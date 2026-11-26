@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitolo 02 — Rappresentazione Vettoriale dei Segnali e Spazi di Hilbert | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Capitolo 2 di Teoria dei Segnali (UniPA, Prof. Garbo): segnali come vettori in L2, Matrice e Teorema di Gram, base reciproca, Teorema della Proiezione, procedimento di Gram-Schmidt, Bessel e Parseval, con videolezione vocale interattiva, 4 laboratori Canvas e 6 esercizi svolti passo-passo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali del sito + Videolezione Cap. 02 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="videolezione-02.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice del capitolo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Teoria dei Segnali <span class="brand-sub">· Capitolo 02</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida capitolo">
+      <a href="../index.html">← Indice</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-segnali-vettori">Segnali-Vettori</a>
+      <a href="#sec-gram">Gram</a>
+      <a href="#sec-proiezione">Proiezione</a>
+      <a href="#sec-gram-schmidt">Gram-Schmidt</a>
+      <a href="#sec-bessel-parseval">Parseval</a>
+      <a href="#sec-esercizi">Esercizi</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Capitolo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice del Capitolo 02">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Navigazione</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Torna all'Indice Completo</span></a></li>
+          <li><a class="sidebar-link" href="01-segnali-e-matematica.html"><span class="sidebar-num">01</span><span>Capitolo 01 · Segnali e Matematica</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Capitolo 02 · Sezioni</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (12 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-segnali-vettori"><span class="sidebar-num">2.1</span><span>Segnali come Vettori in $\Ltwo$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-gram"><span class="sidebar-num">2.2</span><span>Matrice e Teorema di Gram (Lab 1)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-basi-reciproca"><span class="sidebar-num">2.3</span><span>Basi, Coordinate e Base Reciproca</span></a></li>
+          <li><a class="sidebar-link" href="#sec-proiezione"><span class="sidebar-num">2.4</span><span>Teorema della Proiezione (Lab 2)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-gram-schmidt"><span class="sidebar-num">2.5</span><span>Gram-Schmidt Passo-Passo (Lab 3)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-bessel-parseval"><span class="sidebar-num">2.6</span><span>Bessel, Completezza e Parseval (Lab 4)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">2.7</span><span>Palestra Esercizi Svolti (6)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-checklist"><span class="sidebar-num">2.8</span><span>Checklist Orale &amp; Trappole</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF di Riferimento</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Lezioni TdS (Cap. 2)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/Lezione%2003_261118_151849.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Lez. 03 (Parte I)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2003_261118_151914.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Esercizi 03</span></a></li>
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 4–5 + GS)</span></a></li>
+          <li><a class="sidebar-link" href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Raccolta Esercitazioni (Es. 2)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni (Es. 2)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Indice del Corso</a>
+          <span class="sep">/</span>
+          <span>Parte I · Analisi dei Segnali Determinati</span>
+          <span class="sep">/</span>
+          <strong>Capitolo 02</strong>
+        </nav>
+
+        <!-- Chapter Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">Capitolo 02 · Parte I · 4 ore di lezione frontale (Scheda di Trasparenza)</div>
+          <h1>Rappresentazione Vettoriale dei Segnali e Spazi di Hilbert</h1>
+          <p class="hero-subtitle">
+            Il capitolo che trasforma i segnali in <strong>semplici frecce della geometria</strong>: prima guarda e ascolta la <strong>Videolezione Interattiva</strong> spiegata da zero, poi studia le 3 dimostrazioni chieste a <em>ogni</em> appello orale (<strong>Teorema di Gram</strong>, <strong>Teorema della Proiezione</strong>, <strong>Gram-Schmidt</strong>), sperimenta con i 4 laboratori e risolvi i 6 esercizi d'esame.
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Capitolo 2">
+            <span class="formula-chip">$\det G = 0 \iff \text{dip. lin.}$</span>
+            <span class="formula-chip">$\tilde{s}_n = \sum_{i=1}^{n}\inner{s}{u_i}u_i$</span>
+            <span class="formula-chip">$e_i = s_i - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j$</span>
+            <span class="formula-chip">$\norm{s}^2 = \sum_{i=1}^{\infty}\abs{\inner{s}{u_i}}^2$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Guidata (12 Step con Voce IT)</a>
+            <a class="vl-cta-secondary" href="#sec-segnali-vettori">📖 Vai direttamente agli appunti scritti ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (12 STEP CON VOCE + CANVAS + KATEX)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva del Capitolo 02">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Interattiva</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 12</span>
+                <span id="vlTopicChip" class="vl-topic-chip">2.1 · L’idea geniale del Capitolo 2</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi e le formule di questo step">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Espandi la videolezione a tutto schermo (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione vocale passo-passo.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Suggerimento: clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-segnali-vettori">Vai agli appunti ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎓 Spiegazione semplice · livello zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Trattare i segnali come semplici frecce!</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube (avanti/indietro libero) -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button" title="Step precedente">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Indietro di 1 passaggio (freccia sinistra)">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button" title="Avvia o metti in pausa la videolezione">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Avanti di 1 passaggio (freccia destra)">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button" title="Step successivo">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Ricomincia questo step dall'inizio">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Attiva o disattiva la lettura vocale in italiano">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <select id="vlVoiceSelect" class="vl-select" aria-label="Seleziona voce italiana">
+                  <option value="">Caricamento voci IT…</option>
+                </select>
+                <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guida rapida al Capitolo 2 -->
+        <div class="intuition-box">
+          <div class="callout-title">🧭 Perché questo capitolo è un vero regalo all'esame</div>
+          <p>
+            Se guardi il PDF <em>Domande Orale</em>, noterai che in <strong>ogni singolo appello</strong> il Prof. Garbo chiede almeno uno di questi 3 argomenti del Capitolo 2:
+          </p>
+          <ol>
+            <li><strong>Teorema di Gram</strong> ($\det G = 0 \iff$ linearmente dipendenti — dimostrazione cortissima di 4 righe!).</li>
+            <li><strong>Teorema della Proiezione</strong> (migliore approssimazione in $S_n$ — il trucco di sommare e sottrarre $\sum |\inner{s}{u_i}|^2$!).</li>
+            <li><strong>Procedimento di Gram-Schmidt</strong> (costruire una base ortonormale togliendo le "ombre" sui versori precedenti).</li>
+          </ol>
+          <p style="margin-bottom:0">
+            E allo scritto gli esercizi su Gram, proiezione e base reciproca sono <strong>super meccanici</strong>: una volta imparati i 4 passaggi standard che trovi qui sotto, diventano punti assicurati!
+          </p>
+        </div>
+
+        <!-- ================================================================
+             SEZIONE 2.1 — SEGNALI COME VETTORI IN L2 (SPAZIO DI HILBERT)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-segnali-vettori">
+          <h2><span class="section-num">2.1</span> Segnali come Vettori nello Spazio di Hilbert $\Ltwo$</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Prima l'intuizione (zero matematica!)</div>
+            <p>
+              Ricordi i vettori della geometria? Una freccia sul foglio ha 2 coordinate $(x, y)$; una freccia nello spazio 3D ha 3 coordinate $(x, y, z)$. Ora immagina un segnale di energia finita $s(t)$: puoi pensarlo come una <strong>freccia con infinite coordinate</strong> (una per ogni istante $t$)!
+            </p>
+            <p style="margin-bottom:0">
+              In geometria, per fare <em>tutto</em> (lunghezze, distanze, angoli, perpendicolarità) ti basta un solo strumento: il <strong>prodotto scalare</strong>. Nello spazio $\Ltwo$ dei segnali di energia finita facciamo la stessa identica cosa sostituendo le somme finite con un integrale!
+            </p>
+          </div>
+
+          <h3>Il dizionario Geometria 2D/3D ↔ Teoria dei Segnali ($\Ltwo$)</h3>
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Concetto geometrico</th>
+                <th>Frecce in $\C^n$ ($\mathbf{x}, \mathbf{y}$)</th>
+                <th>Segnali di energia in $\Ltwo$ ($s_1, s_2$)</th>
+                <th>Significato "in parole povere"</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Prodotto scalare</strong></td>
+                <td>$\sum_{k=1}^{n} x_k y_k^*$</td>
+                <td>$\inner{s_1}{s_2} = \int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t$</td>
+                <td>Misura quanto due segnali si <strong>assomigliano</strong> (o se sono a $90^\circ$).</td>
+              </tr>
+              <tr>
+                <td><strong>Norma (lunghezza)</strong></td>
+                <td>$\sqrt{\sum |x_k|^2}$</td>
+                <td>$\norm{s} = \sqrt{\inner{s}{s}} = \sqrt{\int_{-\infty}^{+\infty} |s(t)|^2\dd t} = \sqrt{E_s}$</td>
+                <td>La "taglia" del segnale: è la <strong>radice della sua energia</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong>Distanza euclidea</strong></td>
+                <td>$\norm{\mathbf{x} - \mathbf{y}}$</td>
+                <td>$d(s_1, s_2) = \norm{s_1 - s_2} = \sqrt{\int_{-\infty}^{+\infty} |s_1(t)-s_2(t)|^2\dd t}$</td>
+                <td>Quanto i due segnali sono <strong>diversi</strong> (energia dell'errore!).</td>
+              </tr>
+              <tr>
+                <td><strong>Ortogonalità ($90^\circ$)</strong></td>
+                <td>$\inner{\mathbf{x}}{\mathbf{y}} = 0$</td>
+                <td>$\inner{s_1}{s_2} = \int_{-\infty}^{+\infty} s_1(t)s_2^*(t)\dd t = 0$</td>
+                <td>Non interferiscono: $\norm{s_1+s_2}^2 = \norm{s_1}^2 + \norm{s_2}^2$ (Pitagora!).</td>
+              </tr>
+              <tr>
+                <td><strong>Uguaglianza</strong></td>
+                <td>$x_k = y_k \; \forall k$</td>
+                <td>$d(s_1, s_2) = 0 \iff s_1(t) = s_2(t) \text{ q.o.}$</td>
+                <td>Segnali uguali <strong>quasi ovunque</strong> sono la <em>stessa</em> freccia in $\Ltwo$!</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">⚠️ Regole del Prodotto Scalare da non dimenticare MAI (Notazione Garbo)</div>
+            <ul>
+              <li><strong>Simmetria hermitiana:</strong> $\inner{s_2}{s_1} = \inner{s_1}{s_2}^*$. Se i segnali sono <strong>reali</strong>, $\inner{s_2}{s_1} = \inner{s_1}{s_2}$ (puoi scambiarli liberamente!).</li>
+              <li><strong>Lineare a sinistra, antilineare a destra:</strong>
+                $$\inner{\alpha s_1 + \beta s_2}{s_3} = \alpha\inner{s_1}{s_3} + \beta\inner{s_2}{s_3}, \qquad \inner{s_1}{\alpha s_2 + \beta s_3} = \alpha^*\inner{s_1}{s_2} + \beta^*\inner{s_1}{s_3}$$
+              </li>
+              <li><strong>Scorciatoia d'oro per gli esercizi:</strong> se due segnali hanno <strong>supporti disgiunti</strong> ($\operatorname{supp} s_1 \cap \operatorname{supp} s_2 = \emptyset$, cioè non sono mai accesi nello stesso istante), allora il loro prodotto $s_1(t)s_2^*(t)$ è $0$ ovunque $\implies \inner{s_1}{s_2} = 0$ <strong>senza fare nessun integrale!</strong></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.2 — INDIPENDENZA LINEARE, MATRICE E TEOREMA DI GRAM
+             ================================================================ -->
+        <section class="lesson-section" id="sec-gram">
+          <h2><span class="section-num">2.2</span> Indipendenza Lineare, Matrice di Gram e Teorema di Gram</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Cos'è la dipendenza lineare in parole semplicissime?</div>
+            <p>
+              Immagina di avere nel portafoglio una banconota da <strong>5€</strong>, una da <strong>10€</strong> e un buono da <strong>15€</strong>. Il buono da 15€ è un <em>doppione</em>: puoi ottenerlo sommando 5€ + 10€!
+            </p>
+            <p style="margin-bottom:0">
+              Con i segnali è uguale: $n$ segnali $\{s_1, \dots, s_n\}$ sono <strong>linearmente dipendenti</strong> se almeno uno di loro può essere fabbricato combinando gli altri (es. $s_3 = 2s_1 - s_2$). Formalmente, esistono $n$ costanti $c_1, \dots, c_n$ <strong>non tutte nulle</strong> tali che:
+              $$\sum_{i=1}^{n} c_i s_i(t) = 0 \quad (\text{quasi ovunque})$$
+              Se invece l'<em>unico</em> modo per ottenere zero è mettere $c_1 = c_2 = \dots = c_n = 0$, allora sono <strong>linearmente indipendenti</strong> (nessun doppione!).
+            </p>
+          </div>
+
+          <h3>La Matrice di Gram $G$</h3>
+          <p>
+            Dati $n$ segnali $\{s_1, s_2, \dots, s_n\} \subset \Ltwo$, costruiamo la tabella quadrata $n \times n$ di tutti i prodotti scalari a coppie, detta <strong>Matrice di Gram</strong>:
+          </p>
+          <div class="formula-box">
+            $$G(s_1, \dots, s_n) \;=\; \begin{bmatrix}
+              \inner{s_1}{s_1} & \inner{s_1}{s_2} & \cdots & \inner{s_1}{s_n} \\
+              \inner{s_2}{s_1} & \inner{s_2}{s_2} & \cdots & \inner{s_2}{s_n} \\
+              \vdots & \vdots & \ddots & \vdots \\
+              \inner{s_n}{s_1} & \inner{s_n}{s_2} & \cdots & \inner{s_n}{s_n}
+            \end{bmatrix}, \qquad G_{ij} = \inner{s_i}{s_j}$$
+          </div>
+          <ul>
+            <li><strong>Sulla diagonale principale ($i=j$):</strong> trovi sempre le <strong>energie</strong> $G_{ii} = \inner{s_i}{s_i} = \norm{s_i}^2 \ge 0$.</li>
+            <li><strong>Simmetria hermitiana:</strong> $G_{ji} = \inner{s_j}{s_i} = \inner{s_i}{s_j}^* = G_{ij}^*$. Per segnali <strong>reali</strong>, $G$ è <strong>simmetrica</strong> ($G^T = G$): ti basta calcolare gli elementi sopra la diagonale e copiarli sotto!</li>
+            <li><strong>Segnali già ortogonali:</strong> se $\inner{s_i}{s_j} = 0$ per $i \neq j$, $G$ è <strong>diagonale</strong> (tutti zeri fuori dalla diagonale). Se sono <strong>ortonormali</strong>, $G = I$ (matrice identità)!</li>
+          </ul>
+
+          <!-- TEOREMA DI GRAM (ORALE #4) -->
+          <div class="callout callout-theorem" id="sec-teorema-gram">
+            <div class="callout-title">
+              <span>📜 Teorema 4 — Teorema di Gram (chiesto in OGNI appello!)</span>
+              <span class="oral-pill">★ DIMOSTRAZIONE ORALE</span>
+            </div>
+            <p>
+              <strong>Enunciato:</strong> $n$ segnali $\{s_1, s_2, \dots, s_n\} \subset \Ltwo$ sono <strong>linearmente dipendenti</strong> se e solo se il determinante della loro Matrice di Gram è nullo:
+              $$\{s_1, \dots, s_n\} \text{ linearmente dipendenti} \;\Longleftrightarrow\; \det G(s_1, \dots, s_n) = 0$$
+              (Equivalentemente: sono <strong>linearmente indipendenti</strong> $\iff \det G \neq 0$.)
+            </p>
+
+            <h4>Parte 1 — Condizione Necessaria ($\text{dipendenti} \implies \det G = 0$)</h4>
+            <ol class="step-list">
+              <li>
+                <strong>Partiamo dalla definizione di dipendenza lineare:</strong> poiché $\{s_i\}_{i=1}^n$ sono linearmente dipendenti, esistono $n$ costanti $\{c_i\}_{i=1}^n$ <strong>non tutte nulle</strong> tali che:
+                $$\sum_{i=1}^{n} c_i s_i = \mathbf{0} \quad (\text{vettore/segnale nullo})$$
+              </li>
+              <li>
+                <strong>Facciamo il prodotto scalare con ogni segnale $s_j$ ($j = 1, 2, \dots, n$):</strong>
+                $$\inner{\sum_{i=1}^{n} c_i s_i}{s_j} = \inner{\mathbf{0}}{s_j} = 0$$
+                Per la <strong>linearità sul primo argomento</strong> del prodotto scalare, portiamo fuori somma e costanti $c_i$:
+                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad j = 1, 2, \dots, n$$
+                <span class="step-why">Guarda bene cosa abbiamo scritto: è un <strong>sistema lineare omogeneo</strong> di $n$ equazioni nelle $n$ incognite $(c_1, \dots, c_n)$! La matrice dei coefficienti è $G^T$ (che ha lo <em>stesso</em> determinante di $G$: $\det G^T = \det G$).</span>
+              </li>
+              <li>
+                <strong>Applichiamo il Teorema di Cramer:</strong> sappiamo che questo sistema omogeneo ammette almeno una soluzione <strong>non banale</strong> (le nostre costanti $\{c_i\}$ non tutte nulle!). Ma per Cramer, se la matrice avesse determinante $\neq 0$, l'unica soluzione sarebbe quella nulla $(0, \dots, 0)$. Dunque la matrice è singolare:
+                $$\det G^T = \det G = 0 \quad \checkmark$$
+              </li>
+            </ol>
+
+            <h4>Parte 2 — Condizione Sufficiente ($\det G = 0 \implies \text{dipendenti}$)</h4>
+            <ol class="step-list">
+              <li>
+                <strong>Partiamo dall'ipotesi $\det G = 0$:</strong> allora anche $\det G^T = 0$. Per il <strong>Teorema di Rouché-Capelli</strong>, il sistema lineare omogeneo:
+                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad j = 1, 2, \dots, n$$
+                ammette certamente una soluzione <strong>non banale</strong> (non tutta nulla), che chiamiamo $\{\lambda_1, \lambda_2, \dots, \lambda_n\}$.
+              </li>
+              <li>
+                <strong>Costruiamo il segnale combinazione lineare con quei pesi:</strong>
+                $$s \;=\; \sum_{i=1}^{n} \lambda_i s_i$$
+                <span class="step-why">Per dimostrare che $\{s_i\}$ sono dipendenti, ci basta dimostrare che questo segnale $s$ è il <strong>segnale nullo</strong> (cioè $\norm{s}^2 = 0$)!</span>
+              </li>
+              <li>
+                <strong>Calcoliamo $\norm{s}^2 = \inner{s}{s}$ senza saltare un passaggio:</strong>
+                $$\norm{s}^2 = \inner{\sum_{i=1}^{n} \lambda_i s_i}{\sum_{j=1}^{n} \lambda_j s_j}$$
+                Usando linearità a sinistra ($\lambda_i$) e <strong>antilinearità a destra</strong> ($\lambda_j^*$):
+                $$\norm{s}^2 = \sum_{i=1}^{n}\sum_{j=1}^{n} \lambda_i \lambda_j^* \inner{s_i}{s_j} = \sum_{j=1}^{n} \lambda_j^* \underbrace{\left(\sum_{i=1}^{n} \lambda_i \inner{s_i}{s_j}\right)}_{=\,0 \text{ per il sistema!}} = 0$$
+              </li>
+              <li>
+                <strong>Conclusione:</strong> poiché $\norm{s}^2 = 0$, per l'assioma di positività della norma segue $s = \sum_{i=1}^n \lambda_i s_i = \mathbf{0}$ (q.o.) con i coefficienti $\{\lambda_i\}$ non tutti nulli. Dunque i segnali sono <strong>linearmente dipendenti</strong>! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+
+          <!-- LABORATORIO 1: ESPLORATORE MATRICE DI GRAM -->
+          <div class="lab-card" id="lab-gram">
+            <div class="lab-header">
+              <div>
+                <h3>🧪 Laboratorio 1 — Esploratore Live della Matrice di Gram</h3>
+                <p>Sposta il secondo impulso $s_2(t)$ con lo slider e osserva in diretta come cambiano $\inner{s_1}{s_2}$, la matrice $G$ e $\det G$!</p>
+              </div>
+              <span class="badge badge-ready">Interattivo</span>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasGram" width="840" height="260" aria-label="Laboratorio interattivo Matrice di Gram"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="gramShift">Posizione centro di $s_2(t)$: <strong id="gramShiftOut">0.50</strong></label>
+                <input id="gramShift" type="range" min="0" max="1.5" step="0.05" value="0.5">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" data-gshift="0">Sovrapposti (det G = 0!)</button>
+                <button class="lab-btn is-active" type="button" data-gshift="0.5">Metà sovrapposti</button>
+                <button class="lab-btn" type="button" data-gshift="1.0">Disgiunti (Ortogonali!)</button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div><span>Prodotto scalare $\inner{s_1}{s_2}$</span><strong id="gramInner">0.50</strong></div>
+              <div><span>Determinante $\det G$</span><strong id="gramDet">0.75</strong></div>
+              <div><span>Verdetto Teorema di Gram</span><strong id="gramVerdict" style="color:#34d399">INDIPENDENTI</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.3 — BASI GENERICHE, COORDINATE E BASE RECIPROCA
+             ================================================================ -->
+        <section class="lesson-section" id="sec-basi-reciproca">
+          <h2><span class="section-num">2.3</span> Basi Generiche, Base Ortonormale e Base Reciproca</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Assi storti vs Assi dritti (Manhattan!)</div>
+            <p>
+              Una volta scartati eventuali "doppioni" grazie a Gram, hai $n$ segnali linearmente indipendenti $\{s_1, \dots, s_n\}$. Essi formano una <strong>base</strong> per il sottospazio $S_n = \operatorname{span}\{s_1, \dots, s_n\}$: ogni segnale $s \in S_n$ si scrive in modo <strong>unico</strong> come:
+              $$s(t) = \sum_{i=1}^{n} \alpha_i s_i(t)$$
+              Ma <strong>come troviamo le coordinate $\alpha_1, \dots, \alpha_n$</strong>? Dipende da quanto è "comoda" la base!
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>📐 Caso A · Base Generica $\{s_1, \dots, s_n\}$ (storta)</h4>
+              <p>Facendo il prodotto scalare di $s = \sum_{i=1}^n \alpha_i s_i$ con ciascun $s_j$ ($j=1,\dots,n$):</p>
+              $$\sum_{i=1}^{n} \alpha_i \inner{s_i}{s_j} = \inner{s}{s_j}$$
+              <p>In forma matriciale, devi risolvere il <strong>sistema lineare</strong>:</p>
+              $$G^T \begin{bmatrix}\alpha_1 \\ \vdots \\ \alpha_n\end{bmatrix} = \begin{bmatrix}\inner{s}{s_1} \\ \vdots \\ \inner{s}{s_n}\end{bmatrix}$$
+              <p style="margin-bottom:0"><em>Nota:</em> siccome $\{s_i\}$ sono indipendenti, $\det G^T = \det G \neq 0$, quindi il sistema ha <strong>sempre una e una sola soluzione</strong>!</p>
+            </div>
+
+            <div class="compare-card">
+              <h4>✨ Caso B · Base Ortonormale $\{u_1, \dots, u_n\}$ (dritta e lunga 1!)</h4>
+              <p>I segnali della base soddisfano il <strong>delta di Kronecker</strong>:</p>
+              $$\inner{u_i}{u_j} = \delta_{ij} = \begin{cases} 1 & \text{se } i = j \\ 0 & \text{se } i \neq j \end{cases}$$
+              <p>Allora la matrice di Gram è $G = I$ (identità!) e il sistema si risolve <strong>a vista in 1 secondo</strong>:</p>
+              $$\alpha_i = \inner{s}{u_i} = \int_{-\infty}^{+\infty} s(t)\,u_i^*(t)\dd t$$
+              <p style="margin-bottom:0">Nessuna matrice da invertire: ogni coordinata è <strong>un solo prodotto scalare</strong>!</p>
+            </div>
+          </div>
+
+          <h3>Il trucco della Base Reciproca $\{r_1, \dots, r_n\}$</h3>
+          <p>
+            E se hai una base <strong>generica</strong> $\{s_1, \dots, s_n\}$ (non ortogonale), ma vuoi comunque calcolare le coordinate $\alpha_j$ di tanti segnali $s$ facendo un solo prodotto scalare? Si costruisce la <strong>base reciproca</strong> $\{r_1, \dots, r_n\} \subset S_n$, definita dalla condizione di <em>bi-ortogonalità</em>:
+          </p>
+          <div class="formula-box">
+            $$\inner{s_i}{r_j} = \delta_{ij} \quad \text{(oppure equivalentemente } \inner{r_j}{s_i} = \delta_{ij}\text{)} \quad\Longrightarrow\quad \alpha_j = \inner{s}{r_j}$$
+          </div>
+          <p>
+            <strong>Perché funziona?</strong> Fai la verifica in una riga! Se $s = \sum_{i=1}^n \alpha_i s_i$:
+            $$\inner{s}{r_j} = \inner{\sum_{i=1}^n \alpha_i s_i}{r_j} = \sum_{i=1}^n \alpha_i \underbrace{\inner{s_i}{r_j}}_{\delta_{ij}} = \alpha_j \quad \checkmark$$
+          </p>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">🔑 Formula Operativa per trovare la Base Reciproca allo scritto (Mangione Es. 2.3)</div>
+            <p>
+              Poiché ogni vettore reciproco $r_k \in S_n$ si può scrivere come combinazione lineare dei segnali di partenza $r_k = \sum_{m=1}^n c_{mk} s_m$, imponendo $\inner{r_k}{s_j} = \delta_{kj}$ per ogni $k$ e ogni $j$ otteniamo un'unica equazione matriciale:
+            </p>
+            $$G^T \cdot C = I \quad\Longrightarrow\quad C = (G^T)^{-1}$$
+            <p style="margin-bottom:0">
+              <strong>Traduzione facilissima:</strong> calcola l'inversa di $G^T$ (per segnali reali $G^T = G$, quindi basta $G^{-1}$!). La <strong>colonna $k$-esima</strong> di $(G^T)^{-1}$ contiene esattamente i coefficienti per scrivere $r_k$ come combinazione di $s_1, \dots, s_n$! (Vedi l'<strong>Esercizio 2</strong> svolto per intero qui sotto.)
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.4 — MIGLIORE APPROSSIMAZIONE E TEOREMA DELLA PROIEZIONE
+             ================================================================ -->
+        <section class="lesson-section" id="sec-proiezione">
+          <h2><span class="section-num">2.4</span> Migliore Approssimazione e Teorema della Proiezione</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 L'analogia dell'ombra a mezzogiorno</div>
+            <p>
+              Finora abbiamo supposto che $s$ stesse <em>già dentro</em> $S_n$. Ma nella realtà un segnale $s$ (es. la tua voce) è complicatissimo e sta <strong>fuori</strong> dal piccolo sottospazio $S_n$ (es. $n$ rettangoli o $n$ sinusoidi).
+            </p>
+            <p style="margin-bottom:0">
+              Vogliamo trovare dentro $S_n$ la <strong>migliore approssimazione</strong> $\tilde{s}_n \in S_n$, cioè quella che ha la <strong>minima distanza euclidea</strong> da $s$ (minima energia dell'errore $\norm{e}^2 = \norm{s - s_n}^2$). Pensa a un'asta $s$ piantata inclinata sul pavimento $S_n$: qual è il punto del pavimento più vicino alla punta dell'asta? La sua <strong>ombra a mezzogiorno</strong> (caduta a $90^\circ$!), perché il segmento errore $e = s - \tilde{s}_n$ è <strong>perpendicolare</strong> al pavimento!
+            </p>
+          </div>
+
+          <!-- SVG Geometrico Proiezione Ortogonale -->
+          <figure class="visual-figure">
+            <svg viewBox="0 0 720 230" role="img" aria-label="Schema geometrico del Teorema della Proiezione">
+              <defs>
+                <marker id="arrCyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/></marker>
+                <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/></marker>
+                <marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f87171"/></marker>
+                <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#fbbf24"/></marker>
+              </defs>
+              <!-- Piano Sn -->
+              <polygon points="80,190 480,210 610,125 220,108" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.45)" stroke-width="1.6"/>
+              <text x="115" y="182" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Sottospazio Sₙ (dimensione n)</text>
+              <!-- Origine O -->
+              <circle cx="240" cy="162" r="4" fill="#f8fafc"/>
+              <text x="225" y="176" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">O</text>
+              <!-- Vettore s -->
+              <line x1="240" y1="162" x2="395" y2="34" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrCyan)"/>
+              <text x="292" y="84" fill="#38bdf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">s (segnale vero)</text>
+              <!-- Proiezione ottima s_tilde -->
+              <line x1="240" y1="162" x2="395" y2="156" stroke="#34d399" stroke-width="3" marker-end="url(#arrGreen)"/>
+              <text x="290" y="177" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">s̃ₙ (proiezione ottima)</text>
+              <!-- Errore minimo perpendicolare -->
+              <line x1="395" y1="156" x2="395" y2="40" stroke="#f87171" stroke-width="2.6" marker-end="url(#arrRed)"/>
+              <text x="406" y="96" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">e = s - s̃ₙ ⊥ Sₙ</text>
+              <!-- Angolo retto -->
+              <rect x="381" y="142" width="14" height="14" fill="none" stroke="#34d399" stroke-width="1.6"/>
+              <!-- Approssimazione NON ottima -->
+              <line x1="240" y1="162" x2="500" y2="152" stroke="rgba(251,191,36,0.55)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrAmber)"/>
+              <line x1="500" y1="152" x2="399" y2="39" stroke="rgba(251,191,36,0.65)" stroke-width="1.8" stroke-dasharray="5,4"/>
+              <text x="478" y="170" fill="#fbbf24" font-family="Inter, sans-serif" font-size="12">sₙ qualsiasi (errore più lungo!)</text>
+            </svg>
+            <figcaption><strong>Teorema della Proiezione:</strong> tra tutti i segnali $s_n \in S_n$, quello a minima distanza da $s$ è l'unico $\tilde{s}_n$ il cui errore $e = s - \tilde{s}_n$ è ortogonale a tutto $S_n$.</figcaption>
+          </figure>
+
+          <!-- TEOREMA DELLA PROIEZIONE (ORALE #5) -->
+          <div class="callout callout-theorem">
+            <div class="callout-title">
+              <span>📜 Teorema 5 — Teorema della Proiezione (Migliore Approssimazione in $S_n$)</span>
+              <span class="oral-pill">★ DIMOSTRAZIONE ORALE</span>
+            </div>
+            <p>
+              <strong>Ipotesi:</strong> sia $S_n \subset \Ltwo$ un sottospazio di dimensione $n$, sia $s \in \Ltwo$ un segnale qualsiasi e sia $\tilde{s}_n \in S_n$ la migliore approssimazione di $s$ in $S_n$ (cioè che minimizza $\norm{e}^2 = \norm{s - s_n}^2$).<br>
+              <strong>Tesi:</strong> il segnale errore $e = s - \tilde{s}_n$ è <strong>ortogonale a tutto $S_n$</strong> (ovvero $\inner{s - \tilde{s}_n}{u_i} = 0$ per ogni elemento $u_i$ di una base di $S_n$), e rispetto a una base ortonormale $\{u_i\}_{i=1}^n$ risulta $\tilde{s}_n = \sum_{i=1}^n \inner{s}{u_i} u_i$.
+            </p>
+
+            <ol class="step-list">
+              <li>
+                <strong>Esprimiamo un generico segnale $s_n \in S_n$ in una base ortonormale $\{u_i\}_{i=1}^n$ di $S_n$:</strong>
+                $$s_n = \sum_{i=1}^{n} \alpha_i u_i \qquad \text{con } \inner{u_i}{u_j} = \delta_{ij}$$
+                <span class="step-why">Cerchiamo la $n$-upla di coefficienti complessi $\{\alpha_1, \dots, \alpha_n\}$ che rende minimo il quadrato della distanza $\norm{e}^2 = \norm{s - s_n}^2$.</span>
+              </li>
+              <li>
+                <strong>Sviluppiamo $\norm{e}^2 = \inner{s - s_n}{s - s_n}$ passaggio per passaggio:</strong>
+                $$\begin{aligned}
+                \norm{e}^2 &= \inner{s - s_n}{s - s_n} \\
+                &= \inner{s}{s} - \inner{s}{s_n} - \inner{s_n}{s} + \inner{s_n}{s_n} \\
+                &= \norm{s}^2 - \inner{s}{s_n} - \inner{s}{s_n}^* + \norm{s_n}^2
+                \end{aligned}$$
+                Sostituiamo $s_n = \sum_{i=1}^n \alpha_i u_i$ ricordando l'antilinearità sul secondo argomento ($\inner{s}{\alpha_i u_i} = \alpha_i^*\inner{s}{u_i}$) e l'ortonormalità ($\norm{s_n}^2 = \sum_{i=1}^n |\alpha_i|^2$):
+                $$\norm{e}^2 = \norm{s}^2 - \sum_{i=1}^{n} \alpha_i^* \inner{s}{u_i} - \sum_{i=1}^{n} \alpha_i \inner{s}{u_i}^* + \sum_{i=1}^{n} |\alpha_i|^2$$
+              </li>
+              <li>
+                <strong>LA MOSSA CHIAVE (completamento del quadrato!):</strong> sommiamo e sottraiamo la quantità $\sum_{i=1}^{n} |\inner{s}{u_i}|^2$:
+                $$\norm{e}^2 = \norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2 + \sum_{i=1}^{n} \Big(\underbrace{|\alpha_i|^2 - \alpha_i^* \inner{s}{u_i} - \alpha_i \inner{s}{u_i}^* + |\inner{s}{u_i}|^2}_{=\;\abs{\alpha_i - \inner{s}{u_i}}^2}\Big)$$
+                Quindi otteniamo l'identità fondamentale:
+                $$\norm{e}^2 \;=\; \underbrace{\norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2}_{\text{non dipende dagli } \alpha_i} \;+\; \underbrace{\sum_{i=1}^{n} \abs{\alpha_i - \inner{s}{u_i}}^2}_{\ge\, 0}$$
+                <span class="step-why">Controlla il quadrato complesso: $|\alpha - c|^2 = (\alpha - c)(\alpha^* - c^*) = |\alpha|^2 - \alpha c^* - \alpha^* c + |c|^2$. Combacia al millimetro!</span>
+              </li>
+              <li>
+                <strong>Troviamo il minimo assoluto:</strong> poiché l'ultima somma è fatta di moduli al quadrato (tutti $\ge 0$), il valore minimo di $\norm{e}^2$ si ha quando <strong>ogni addendo si annulla</strong>, cioè esattamente per:
+                $$\alpha_i = \inner{s}{u_i}, \qquad i = 1, 2, \dots, n \quad\Longrightarrow\quad \tilde{s}_n = \sum_{i=1}^{n} \inner{s}{u_i}\, u_i$$
+                E in corrispondenza di questa scelta l'energia dell'errore minimo vale:
+                $$\norm{e_{\min}}^2 = \norm{s - \tilde{s}_n}^2 = \norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2$$
+              </li>
+              <li>
+                <strong>Dimostriamo infine che $e = s - \tilde{s}_n$ è ortogonale a tutto $S_n$:</strong> basta verificarlo su ogni elemento $u_j$ della base ortonormale di $S_n$:
+                $$\inner{s - \tilde{s}_n}{u_j} = \inner{s}{u_j} - \inner{\sum_{i=1}^{n}\inner{s}{u_i}u_i}{u_j} = \inner{s}{u_j} - \sum_{i=1}^{n} \inner{s}{u_i}\underbrace{\inner{u_i}{u_j}}_{\delta_{ij}} = \inner{s}{u_j} - \inner{s}{u_j} = 0$$
+                Poiché $s - \tilde{s}_n$ è ortogonale a tutti gli elementi di una base di $S_n$, è ortogonale a <strong>ogni</strong> vettore di $S_n$! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">⚡ Come proiettare quando la base $\{s_1, \dots, s_n\}$ NON è ortonormale?</div>
+            <p>
+              Negli esercizi di Comitini (Lez. 03 e Es. 03) spesso hai una base $\{s_1, \dots, s_n\}$ che <strong>non</strong> è ancora ortonormalizzata. Non serve per forza fare Gram-Schmidt prima! Basta imporre direttamente la condizione del Teorema della Proiezione $\inner{s - \tilde{s}}{s_j} = 0$ con $\tilde{s} = \sum_{i=1}^n \alpha_i s_i$:
+            </p>
+            $$\inner{s - \sum_{i=1}^n \alpha_i s_i}{s_j} = 0 \;\Longleftrightarrow\; \sum_{i=1}^n \alpha_i \inner{s_i}{s_j} = \inner{s}{s_j} \;\Longleftrightarrow\; G^T \boldsymbol{\alpha} = \begin{bmatrix}\inner{s}{s_1} \\ \vdots \\ \inner{s}{s_n}\end{bmatrix}$$
+          </div>
+
+          <!-- LABORATORIO 2: TEOREMA DELLA PROIEZIONE LIVE -->
+          <div class="lab-card" id="lab-projection">
+            <div class="lab-header">
+              <div>
+                <h3>🧪 Laboratorio 2 — Trova la Migliore Approssimazione (Teorema della Proiezione Live)</h3>
+                <p>Approssima la rampa $s(t) = t$ su $[0, 2]$ con due rettangoli $\tilde{s}(t) = \alpha_1 \Pi(t - 0.5) + \alpha_2 \Pi(t - 1.5)$. Muovi $\alpha_1, \alpha_2$ e guarda l'energia dell'errore $\norm{e}^2$ scendere al minimo!</p>
+              </div>
+              <span class="badge badge-ready">Interattivo</span>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasProjection" width="840" height="270" aria-label="Laboratorio interattivo Teorema della Proiezione"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="projA1">Altezza primo rettangolo $\alpha_1$ (su $[0,1]$): <strong id="projA1Out">0.20</strong></label>
+                <input id="projA1" type="range" min="-0.5" max="2.5" step="0.05" value="0.2">
+              </div>
+              <div class="lab-control-group">
+                <label for="projA2">Altezza secondo rettangolo $\alpha_2$ (su $[1,2]$): <strong id="projA2Out">1.90</strong></label>
+                <input id="projA2" type="range" min="-0.5" max="2.5" step="0.05" value="1.9">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" id="projOptimalBtn">★ Imposta Proiezione Ottima ($\alpha_1=0.5, \alpha_2=1.5$)</button>
+                <button class="lab-btn" type="button" id="projBadBtn">Prova scelta non ottima</button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div><span>Energia errore $\norm{e}^2$</span><strong id="projErrVal">0.42</strong></div>
+              <div><span>Minimo teorico $\norm{e_{\min}}^2$</span><strong style="color:#34d399">0.167 (1/6)</strong></div>
+              <div><span>$\inner{e}{u_1}$ e $\inner{e}{u_2}$</span><strong id="projOrthoVal">≠ 0 (non ortogonale)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.5 — PROCEDIMENTO DI GRAM-SCHMIDT
+             ================================================================ -->
+        <section class="lesson-section" id="sec-gram-schmidt">
+          <h2><span class="section-num">2.5</span> Procedimento di Ortonormalizzazione di Gram-Schmidt</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Come funziona Gram-Schmidt senza imparare formule a memoria?</div>
+            <p>
+              Hai un insieme di segnali "storti" $\{s_1, s_2, \dots, s_n\}$ e vuoi trasformarli in una comoda <strong>base ortonormale</strong> $\{u_1, u_2, \dots\}$ per lo stesso sottospazio.
+            </p>
+            <p style="margin-bottom:0">
+              L'idea usa direttamente il Teorema della Proiezione appena visto: per ogni nuovo segnale $s_i$, gli <strong>sottrai la sua proiezione (ombra)</strong> sul sottospazio già costruito $S_{i-1}$. Il resto $e_i$ è automaticamente <strong>a $90^\circ$</strong> rispetto a tutti i versori precedenti! Poi lo dividi per la sua lunghezza $\norm{e_i}$ per farlo diventare lungo $1$. Tutto qui!
+            </p>
+          </div>
+
+          <div class="callout callout-theorem">
+            <div class="callout-title">
+              <span>📜 Procedimento di Ortonormalizzazione di Gram-Schmidt (Libro Garbo p. 36)</span>
+              <span class="oral-pill">★ PROCEDURA ORALE</span>
+            </div>
+            <p>
+              Dato un insieme di segnali $\{s_i\}_{i=1}^n$ (non necessariamente indipendenti), generiamo ricorsivamente sottospazi annidati $S_1 \subset S_2 \subset \dots$ di dimensione crescente:
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 (primo versore):</strong> prendiamo $s_1$ (supposto non nullo) e lo normalizziamo:
+                $$u_1 = \frac{s_1}{\norm{s_1}}$$
+                <span class="step-why">$u_1$ ha norma $1$ e genera il primo sottospazio $S_1$ di dimensione $1$.</span>
+              </li>
+              <li>
+                <strong>Passo 2 (secondo versore):</strong> consideriamo $s_2$ e gli sottraiamo la sua proiezione su $S_1$:
+                $$e_2 = s_2 - \inner{s_2}{u_1} u_1$$
+                <ul>
+                  <li><strong>Se $e_2 = \mathbf{0}$ (q.o.):</strong> allora $s_2$ apparteneva già a $S_1$ (era linearmente dipendente da $s_1$!). Lo <strong>scartiamo</strong> e passiamo al segnale successivo!</li>
+                  <li><strong>Se $e_2 \neq \mathbf{0}$:</strong> per il Teorema della Proiezione, $e_2 \perp S_1$ (cioè $\inner{e_2}{u_1} = 0$). Lo normalizziamo:
+                    $$u_2 = \frac{e_2}{\norm{e_2}}$$
+                    Ora $\{u_1, u_2\}$ è una base ortonormale per $S_2$ (che contiene $S_1$).
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Passo generico $i$:</strong> supposti già costruiti i versori precedenti $\{u_1, \dots, u_{k}\}$, togliamo a $s_i$ la sua proiezione su tutti i versori già pronti:
+                $$e_i = s_i - \sum_{j=1}^{k} \inner{s_i}{u_j}\, u_j, \qquad \text{se } e_i \neq \mathbf{0} \implies u_{k+1} = \frac{e_i}{\norm{e_i}}$$
+                <span class="step-why">Alla fine otteniamo la base ortonormale $\mathcal{B} = \{u_1, u_2, \dots, u_m\}$ dove $m \le n$ è la vera dimensione del sottospazio (i segnali dipendenti vengono eliminati automaticamente!).</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">🧠 Trucco Salva-Calcoli per gli Esercizi Scritti!</div>
+            <p style="margin-bottom:0">
+              L'ordine in cui scegli i segnali $s_1, s_2, \dots$ in Gram-Schmidt è <strong>libero</strong> (basi ortonormali diverse generano lo stesso spazio!). Prima di iniziare, guarda sempre la Matrice di Gram o i disegni: <strong>parti sempre dai segnali che hanno supporti disgiunti</strong> (già ortogonali tra loro!), così i loro prodotti scalari misti sono ZERO e i primi versori si trovano in 10 secondi dividendo solo per $\norm{s_i}$!
+            </p>
+          </div>
+
+          <!-- LABORATORIO 3: GRAM-SCHMIDT STEP-BY-STEP -->
+          <div class="lab-card" id="lab-gs">
+            <div class="lab-header">
+              <div>
+                <h3>🧪 Laboratorio 3 — Gram-Schmidt Passo-Passo (Visualizzazione Geometrica)</h3>
+                <p>Scegli l'angolo tra due vettori $s_1, s_2$ e clicca i 3 passi per vedere come la macchina di Gram-Schmidt toglie l'ombra e li raddrizza in $\{u_1, u_2\}$!</p>
+              </div>
+              <span class="badge badge-ready">Interattivo</span>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasGS" width="840" height="280" aria-label="Laboratorio interattivo Gram-Schmidt"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="gsAngle">Angolo iniziale di $s_2$: <strong id="gsAngleOut">42°</strong></label>
+                <input id="gsAngle" type="range" min="10" max="165" step="1" value="42">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn is-active" type="button" data-gsstep="0">0 · Partenza ($s_1, s_2$)</button>
+                <button class="lab-btn" type="button" data-gsstep="1">1 · Normalizza $u_1$</button>
+                <button class="lab-btn" type="button" data-gsstep="2">2 · Togli ombra $\to e_2$</button>
+                <button class="lab-btn" type="button" data-gsstep="3">3 · Normalizza $u_2$ ✓</button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div><span>Proiezione $\inner{s_2}{u_1}$</span><strong id="gsProjOut">1.19</strong></div>
+              <div><span>Norma residuo $\norm{e_2}$</span><strong id="gsNormE2">1.07</strong></div>
+              <div><span>Verifica $\inner{u_1}{u_2}$</span><strong style="color:#34d399">0.000 (90° esatti!)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.6 — BASI INFINITE, BESSEL, COMPLETEZZA E PARSEVAL
+             ================================================================ -->
+        <section class="lesson-section" id="sec-bessel-parseval">
+          <h2><span class="section-num">2.6</span> Basi Infinite, Disuguaglianza di Bessel, Completezza e Parseval</h2>
+
+          <p>
+            Finora abbiamo approssimato un segnale con un numero <strong>finito</strong> $n$ di versori ortonormali $\{u_1, \dots, u_n\}$. Cosa succede quando il nostro spazio (come $\Ltwo$) ha <strong>dimensione infinita</strong> e usiamo una sequenza infinita numerabile di segnali ortonormali $\{u_i\}_{i=1}^{\infty}$?
+          </p>
+
+          <h3>1. Disuguaglianza di Bessel (si dimostra in 1 riga!)</h3>
+          <p>
+            Dal Teorema della Proiezione sappiamo che per <em>qualsiasi</em> $n$, l'energia dell'errore è sempre $\ge 0$:
+            $$\norm{e_n}^2 = \norm{s - \tilde{s}_n}^2 = \norm{s}^2 - \sum_{i=1}^{n} \abs{\inner{s}{u_i}}^2 \ge 0 \;\Longrightarrow\; \sum_{i=1}^{n} \abs{\inner{s}{u_i}}^2 \le \norm{s}^2$$
+            Poiché la somma a sinistra cresce al crescere di $n$ ma resta sempre bloccata sotto $\norm{s}^2$, passando al limite $n \to \infty$ la serie converge e vale la <strong>Disuguaglianza di Bessel</strong>:
+          </p>
+          <div class="formula-box">
+            $$\sum_{i=1}^{\infty} \abs{\inner{s}{u_i}}^2 \;\le\; \norm{s}^2 \qquad \text{(Disuguaglianza di Bessel)}$$
+          </div>
+
+          <h3>2. Completezza di un sistema ortonormale e Uguaglianza di Parseval</h3>
+          <div class="intuition-box">
+            <div class="callout-title">💡 Perché a volte resta un errore anche con infiniti versori?</div>
+            <p style="margin-bottom:0">
+              Immagina di voler ricostruire una funzione <strong>pari</strong> (es. $\cos(2\pi t/T)$) usando solo i seni $\sqrt{\frac{2}{T}}\sin(2\pi k t/T)$ ($k = 1, 2, 3, \dots$): tutti i seni sono <em>dispari</em>, quindi ogni prodotto scalare fa ZERO! Il sistema dei soli seni è ortonormale, ma <strong>non è completo</strong> per tutti i segnali (è completo solo per i segnali <em>dispari</em>!).
+            </p>
+          </div>
+          <p>
+            Un sistema ortonormale infinito $\{u_i\}_{i=1}^{\infty}$ si dice <strong>completo</strong> (o <em>chiuso</em>) rispetto a una classe di segnali $\mathcal{S} \subseteq \Ltwo$ se, per ogni $s \in \mathcal{S}$, l'energia dell'errore di approssimazione tende a zero al crescere di $n$ (si parla di <strong>convergenza in media quadratica</strong>):
+          </p>
+          <div class="formula-box">
+            $$\lim_{n \to \infty} \norm{s - \sum_{i=1}^{n} \inner{s}{u_i}\, u_i}^2 = 0 \quad\Longleftrightarrow\quad s = \sum_{i=1}^{\infty} \inner{s}{u_i}\, u_i \;\text{ (in media quadratica)}$$
+          </div>
+          <p>
+            E quando $\lim_{n\to\infty}\norm{e_n}^2 = 0$, la Disuguaglianza di Bessel diventa un'<strong>uguaglianza esatta</strong> — il Teorema di Pitagora a infinite dimensioni, chiamato <strong>Uguaglianza di Parseval</strong>:
+          </p>
+          <div class="formula-box">
+            $$\norm{s}^2 = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \sum_{i=1}^{\infty} \abs{\inner{s}{u_i}}^2 \qquad\text{e in generale}\qquad \inner{s_1}{s_2} = \sum_{i=1}^{\infty} \alpha_i \beta_i^*$$
+          </div>
+
+          <!-- LABORATORIO 4: BESSEL & PARSEVAL LIVE -->
+          <div class="lab-card" id="lab-parseval">
+            <div class="lab-header">
+              <div>
+                <h3>🧪 Laboratorio 4 — Bessel &amp; Parseval in Diretta (Base $\sqrt{2/T}\sin(2\pi k t/T)$)</h3>
+                <p>Ricostruisci un'onda quadra dispari ($-1$ su $[-T/2, 0]$, $+1$ su $[0, T/2]$) aumentando il numero di armoniche $N$: vedrai la somma di Bessel $\sum_{k=1}^N |\alpha_k|^2$ salire fino al 100% di $\norm{s}^2$ (Parseval)!</p>
+              </div>
+              <span class="badge badge-ready">Interattivo</span>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasParseval" width="840" height="270" aria-label="Laboratorio interattivo Bessel e Parseval"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="parsN">Numero di armoniche dispari $N$: <strong id="parsNOut">3</strong></label>
+                <input id="parsN" type="range" min="1" max="25" step="1" value="3">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" data-pn="1">N = 1</button>
+                <button class="lab-btn is-active" type="button" data-pn="3">N = 3</button>
+                <button class="lab-btn" type="button" data-pn="8">N = 8</button>
+                <button class="lab-btn" type="button" data-pn="25">N = 25 (quasi 100%!)</button>
+              </div>
+            </div>
+            <div class="lab-readout">
+              <div><span>Energia catturata $\sum_{k=1}^N |\alpha_k|^2$</span><strong id="parsEnergy" style="color:#34d399">93.3%</strong></div>
+              <div><span>Errore residuo $\norm{e_N}^2 / \norm{s}^2$</span><strong id="parsErr" style="color:#f87171">6.7%</strong></div>
+              <div><span>Errore in dB</span><strong id="parsDb">-11.7 dB</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.7 — PALESTRA ESERCIZI SVOLTI (6 ESERCIZI UFFICIALI)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-esercizi">
+          <h2><span class="section-num">2.7</span> Palestra Esercizi Svolti Passo-Passo (6 Esercizi Ufficiali)</h2>
+          <p>
+            Tutti gli esercizi chiave da <a href="../Soluzioni_261118_151445.pdf" target="_blank">Mangione — Esercitazione 2</a>, <a href="../comitini/esercizi/esercizi%2003_261118_151914.pdf" target="_blank">Comitini — Esercizi 03</a> e <a href="../comitini/Lezione%2003_261118_151849.pdf" target="_blank">Comitini — Lezione 03</a>. Prova a impostarli su carta prima di aprire la soluzione!
+          </p>
+
+          <!-- ESERCIZIO 1: Mangione Es. 2.1 + 2.2 -->
+          <div class="compare-card" style="margin-bottom:1.15rem">
+            <h4>📝 Esercizio 1 (Mangione Es. 2.1 &amp; 2.2) — Matrice di Gram e Base Ortonormale</h4>
+            <p>
+              Sono dati 3 impulsi rettangolari di altezza $1$ e durata $T$: $s_1(t)$ su $[T/2, 3T/2]$, $s_2(t)$ su $[0, T]$, $s_3(t)$ su $[T, 2T]$. Costruire la Matrice di Gram $G$, verificare l'indipendenza lineare e determinare una <strong>base ortonormale</strong> $\{u_1, u_2, u_3\}$.
+            </p>
+            <div class="signal-svg-wrap" style="margin:0.65rem 0">
+              <svg viewBox="0 0 720 125" role="img" aria-label="Tre impulsi rettangolari Mangione Es 2.1">
+                <!-- s1 -->
+                <g transform="translate(15,0)">
+                  <line x1="10" y1="95" x2="210" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="35" y1="108" x2="35" y2="18" stroke="#64748b" stroke-width="1.3"/>
+                  <rect x="75" y="38" width="80" height="57" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.4"/>
+                  <text x="115" y="26" fill="#38bdf8" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">s₁(t)</text>
+                  <text x="75" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">T/2</text>
+                  <text x="155" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">3T/2</text>
+                  <text x="26" y="42" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="end">1</text>
+                </g>
+                <!-- s2 -->
+                <g transform="translate(250,0)">
+                  <line x1="10" y1="95" x2="210" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="35" y1="108" x2="35" y2="18" stroke="#64748b" stroke-width="1.3"/>
+                  <rect x="35" y="38" width="80" height="57" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="2.4"/>
+                  <text x="75" y="26" fill="#34d399" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">s₂(t)</text>
+                  <text x="35" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">0</text>
+                  <text x="115" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">T</text>
+                </g>
+                <!-- s3 -->
+                <g transform="translate(485,0)">
+                  <line x1="10" y1="95" x2="210" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="35" y1="108" x2="35" y2="18" stroke="#64748b" stroke-width="1.3"/>
+                  <rect x="115" y="38" width="80" height="57" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2.4"/>
+                  <text x="155" y="26" fill="#a78bfa" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle">s₃(t)</text>
+                  <text x="115" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">T</text>
+                  <text x="195" y="112" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">2T</text>
+                </g>
+              </svg>
+            </div>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Matrice di Gram $G$:</strong> ciascun rettangolo ha altezza $1$ e base $T$, quindi $\inner{s_1}{s_1} = \inner{s_2}{s_2} = \inner{s_3}{s_3} = T$. Guardiamo le sovrapposizioni:
+                    <ul>
+                      <li>$s_1 \cap s_2 = [T/2, T]$ (largo $T/2$) $\implies \inner{s_1}{s_2} = T/2$.</li>
+                      <li>$s_1 \cap s_3 = [T, 3T/2]$ (largo $T/2$) $\implies \inner{s_1}{s_3} = T/2$.</li>
+                      <li>$s_2 \cap s_3 = \emptyset$ (si toccano solo nel punto $T$, misura zero!) $\implies \inner{s_2}{s_3} = 0$!</li>
+                    </ul>
+                    $$G = \begin{bmatrix} T & T/2 & T/2 \\ T/2 & T & 0 \\ T/2 & 0 & T \end{bmatrix} = \frac{T}{2}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}$$
+                    Determinante: $\det G = \left(\frac{T}{2}\right)^3 [2(4-0) - 1(2-0) + 1(0-2)] = \frac{T^3}{8}(8 - 2 - 2) = \frac{T^3}{2} \neq 0 \implies$ <strong>linearmente indipendenti!</strong>
+                  </li>
+                  <li>
+                    <strong>Base ortonormale con il trucco dell'ordine furbo:</strong> siccome $s_2$ e $s_3$ sono già ortogonali ($\inner{s_2}{s_3}=0$), partiamo da loro!
+                    $$u_1(t) = \frac{s_2(t)}{\norm{s_2}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - T/2}{T}\right), \qquad u_2(t) = \frac{s_3(t)}{\norm{s_3}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - 3T/2}{T}\right)$$
+                  </li>
+                  <li>
+                    <strong>Terzo versore da $s_1$:</strong> togliamo a $s_1$ le sue proiezioni su $u_1$ e $u_2$:
+                    $$\inner{s_1}{u_1} = \frac{1}{\sqrt{T}}\cdot\frac{T}{2} = \frac{\sqrt{T}}{2}, \qquad \inner{s_1}{u_2} = \frac{\sqrt{T}}{2}$$
+                    $$e_3(t) = s_1(t) - \frac{\sqrt{T}}{2}\frac{s_2(t)}{\sqrt{T}} - \frac{\sqrt{T}}{2}\frac{s_3(t)}{\sqrt{T}} = s_1(t) - \frac{1}{2}s_2(t) - \frac{1}{2}s_3(t)$$
+                    Calcoliamo quanto vale $e_3(t)$ pezzo per pezzo su $[0, 2T]$:
+                    <ul>
+                      <li>su $[0, T/2]$: $0 - \frac{1}{2} - 0 = -\frac{1}{2}$</li>
+                      <li>su $[T/2, T]$: $1 - \frac{1}{2} - 0 = +\frac{1}{2}$</li>
+                      <li>su $[T, 3T/2]$: $1 - 0 - \frac{1}{2} = +\frac{1}{2}$</li>
+                      <li>su $[3T/2, 2T]$: $0 - 0 - \frac{1}{2} = -\frac{1}{2}$</li>
+                    </ul>
+                    <span class="step-why">Ha sempre modulo $|e_3(t)| = \frac{1}{2}$ su tutto $[0, 2T]$ (lungo $2T$)! Quindi $\norm{e_3}^2 = \left(\frac{1}{2}\right)^2 \cdot 2T = \frac{T}{2} \implies \norm{e_3} = \sqrt{\frac{T}{2}}$!</span>
+                    $$u_3(t) = \sqrt{\frac{2}{T}}\,e_3(t) = \sqrt{\frac{2}{T}}\left[-\frac{1}{2}\Pi\!\left(\frac{t-T/4}{T/2}\right) + \frac{1}{2}\Pi\!\left(\frac{t-T}{T}\right) - \frac{1}{2}\Pi\!\left(\frac{t-7T/4}{T/2}\right)\right]$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 2: Mangione Es. 2.3 (Base Reciproca) -->
+          <div class="compare-card" style="margin-bottom:1.15rem">
+            <h4>📝 Esercizio 2 (Mangione Es. 2.3) — Costruzione della Base Reciproca $\{r_1, r_2, r_3\}$</h4>
+            <p>
+              Determinare i segnali della <strong>base reciproca</strong> $\{r_1(t), r_2(t), r_3(t)\}$ per i 3 segnali dell'Esercizio 1.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Impostiamo il sistema matriciale $G^T C = I$:</strong> poiché i segnali sono reali, $G^T = G$. Cerchiamo $C = G^{-1}$:
+                    $$G = \frac{T}{2}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}, \qquad \det\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix} = 4$$
+                  </li>
+                  <li>
+                    <strong>Calcoliamo la matrice dei cofattori (simmetrica!) e dividiamo per $4$:</strong>
+                    $$\operatorname{cof}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix} = \begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} \implies G^{-1} = \frac{2}{T}\cdot\frac{1}{4}\begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} = \frac{1}{T}\begin{bmatrix} 2 & -1 & -1 \\ -1 & 3/2 & 1/2 \\ -1 & 1/2 & 3/2 \end{bmatrix}$$
+                  </li>
+                  <li>
+                    <strong>Leggiamo le 3 colonne per scrivere $r_1, r_2, r_3$:</strong>
+                    $$r_1(t) = \frac{2}{T}s_1(t) - \frac{1}{T}s_2(t) - \frac{1}{T}s_3(t)$$
+                    $$r_2(t) = -\frac{1}{T}s_1(t) + \frac{3}{2T}s_2(t) + \frac{1}{2T}s_3(t)$$
+                    $$r_3(t) = -\frac{1}{T}s_1(t) + \frac{1}{2T}s_2(t) + \frac{3}{2T}s_3(t)$$
+                    <span class="step-why"><strong>Verifica lampo:</strong> $\inner{r_1}{s_1} = \frac{2}{T}(T) - \frac{1}{T}\left(\frac{T}{2}\right) - \frac{1}{T}\left(\frac{T}{2}\right) = 2 - \frac{1}{2} - \frac{1}{2} = 1$ ✓; $\inner{r_1}{s_2} = \frac{2}{T}\left(\frac{T}{2}\right) - \frac{1}{T}(T) - 0 = 1 - 1 = 0$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 3: Comitini Es. 03 Tripla 1 + Proiezione rampa + Gram-Schmidt -->
+          <div class="compare-card" style="margin-bottom:1.15rem">
+            <h4>📝 Esercizio 3 (Comitini Es. 03 — Tripla 1) — Gram, Proiezione della Rampa e Base Ortonormale</h4>
+            <p>
+              Dati $s_1(t)$ ($+1$ su $[-T/2, 0]$, $-1$ su $[0, T/2]$), $s_2(t)$ ($+1$ su $[-3T/2, -T/2]$) e $s_3(t)$ ($+1$ su $[0, T]$): (a) calcolare $G_1$ e verificare l'indipendenza lineare; (b) trovare una base ortonormale per $S_1$; (c) calcolare la <strong>migliore approssimazione</strong> in $S_1$ della rampa $s(t)$ che scende da $(-T, A)$ a $(T/2, 0)$.
+            </p>
+            <div class="signal-svg-wrap" style="margin:0.65rem 0">
+              <svg viewBox="0 0 720 135" role="img" aria-label="Tripla 1 e segnale rampa Comitini Es 03">
+                <!-- s1 -->
+                <g transform="translate(8,0)">
+                  <line x1="10" y1="68" x2="165" y2="68" stroke="#64748b" stroke-width="1.2"/>
+                  <line x1="88" y1="118" x2="88" y2="16" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="48" y="34" width="40" height="34" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.2"/>
+                  <rect x="88" y="68" width="40" height="34" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.2"/>
+                  <text x="88" y="13" fill="#38bdf8" font-family="JetBrains Mono" font-size="11.5" font-weight="700" text-anchor="middle">s₁ (±1 su [-T/2,T/2])</text>
+                </g>
+                <!-- s2 -->
+                <g transform="translate(182,0)">
+                  <line x1="10" y1="68" x2="165" y2="68" stroke="#64748b" stroke-width="1.2"/>
+                  <line x1="138" y1="118" x2="138" y2="16" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="38" y="34" width="66" height="34" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="2.2"/>
+                  <text x="85" y="13" fill="#34d399" font-family="JetBrains Mono" font-size="11.5" font-weight="700" text-anchor="middle">s₂ ([-3T/2,-T/2])</text>
+                </g>
+                <!-- s3 -->
+                <g transform="translate(358,0)">
+                  <line x1="10" y1="68" x2="165" y2="68" stroke="#64748b" stroke-width="1.2"/>
+                  <line x1="45" y1="118" x2="45" y2="16" stroke="#64748b" stroke-width="1.2"/>
+                  <rect x="45" y="34" width="80" height="34" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2.2"/>
+                  <text x="88" y="13" fill="#a78bfa" font-family="JetBrains Mono" font-size="11.5" font-weight="700" text-anchor="middle">s₃ ([0, T])</text>
+                </g>
+                <!-- s(t) rampa -->
+                <g transform="translate(534,0)">
+                  <line x1="10" y1="90" x2="175" y2="90" stroke="#64748b" stroke-width="1.2"/>
+                  <line x1="108" y1="118" x2="108" y2="16" stroke="#64748b" stroke-width="1.2"/>
+                  <polygon points="36,90 36,30 144,90" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="2.3"/>
+                  <text x="90" y="13" fill="#fbbf24" font-family="JetBrains Mono" font-size="11.5" font-weight="700" text-anchor="middle">s(t) su [-T, T/2]</text>
+                  <text x="36" y="106" fill="#94a3b8" font-family="JetBrains Mono" font-size="10" text-anchor="middle">-T</text>
+                  <text x="144" y="106" fill="#94a3b8" font-family="JetBrains Mono" font-size="10" text-anchor="middle">T/2</text>
+                </g>
+              </svg>
+            </div>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Matrice di Gram $G_1$:</strong> energie $\norm{s_1}^2 = \norm{s_2}^2 = \norm{s_3}^2 = T$. Prodotti misti: $s_2$ è disgiunto sia da $s_1$ sia da $s_3$ ($\inner{s_1}{s_2} = \inner{s_2}{s_3} = 0$!). Invece $s_1$ e $s_3$ si sovrappongono su $[0, T/2]$, dove $s_1 = -1$ e $s_3 = +1$: $\inner{s_1}{s_3} = (-1)(1)\frac{T}{2} = -\frac{T}{2}$.
+                    $$G_1 = \begin{bmatrix} T & 0 & -T/2 \\ 0 & T & 0 \\ -T/2 & 0 & T \end{bmatrix}, \qquad \det G_1 = T\left(T^2 - \frac{T^2}{4}\right) = \frac{3}{4}T^3 \neq 0 \implies \text{indipendenti!}$$
+                  </li>
+                  <li>
+                    <strong>Base ortonormale per $S_1$ (partiamo dai disgiunti $s_2$ e $s_3$):</strong>
+                    $$u_1 = \frac{s_2}{\sqrt{T}}, \qquad u_2 = \frac{s_3}{\sqrt{T}}, \qquad e_3 = s_1 - \inner{s_1}{u_2}u_2 = s_1 - \left(-\frac{\sqrt{T}}{2}\right)\frac{s_3}{\sqrt{T}} = s_1 + \frac{1}{2}s_3$$
+                    Su $[-T/2, 0]$ vale $1$; su $[0, T/2]$ vale $-\frac{1}{2}$; su $[T/2, T]$ vale $+\frac{1}{2}$. Quindi $\norm{e_3}^2 = 1\cdot\frac{T}{2} + \frac{1}{4}\cdot\frac{T}{2} + \frac{1}{4}\cdot\frac{T}{2} = \frac{3T}{4} \implies u_3 = \frac{2}{\sqrt{3T}}\left(s_1 + \frac{1}{2}s_3\right)$.
+                  </li>
+                  <li>
+                    <strong>Migliore approssimazione di $s(t)$ in $S_1$:</strong> la retta per $(-T, A)$ e $(T/2, 0)$ è $s(t) = A\left(\frac{1}{3} - \frac{2t}{3T}\right)$ su $[-T, T/2]$ (vale $A$ in $-T$, $\frac{2A}{3}$ in $-T/2$, $\frac{A}{3}$ in $0$, $0$ in $T/2$). Calcoliamo i prodotti scalari con aree di trapezi/triangoli:
+                    $$\inner{s}{s_2} = \int_{-T}^{-T/2} s(t)\dd t = \frac{A + \frac{2}{3}A}{2}\cdot\frac{T}{2} = \frac{5AT}{12}$$
+                    $$\inner{s}{s_1} = \int_{-T/2}^{0} s(t)\dd t - \int_{0}^{T/2} s(t)\dd t = \frac{AT}{4} - \frac{AT}{12} = \frac{AT}{6}, \qquad \inner{s}{s_3} = \int_{0}^{T/2} s(t)\dd t = \frac{AT}{12}$$
+                    Risolviamo $G_1^T\boldsymbol{\alpha} = \mathbf{b}$:
+                    $$\begin{cases} T\alpha_2 = \frac{5AT}{12} \implies \alpha_2 = \frac{5A}{12} \\ T\alpha_1 - \frac{T}{2}\alpha_3 = \frac{AT}{6} \\ -\frac{T}{2}\alpha_1 + T\alpha_3 = \frac{AT}{12} \end{cases} \implies \alpha_1 = \frac{5A}{18},\quad \alpha_2 = \frac{5A}{12},\quad \alpha_3 = \frac{2A}{9}$$
+                    $$\tilde{s}_1(t) = \frac{5A}{18}s_1(t) + \frac{5A}{12}s_2(t) + \frac{2A}{9}s_3(t)$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 4: Comitini Es. 03 Tripla 2 (dipendente!) -->
+          <div class="compare-card" style="margin-bottom:1.15rem">
+            <h4>📝 Esercizio 4 (Comitini Es. 03 — Tripla 2) — Segnali Dipendenti, Riduzione e Proiezione</h4>
+            <p>
+              Dati $s_1(t)$ ($+1$ su $[0, T]$), $s_2(t)$ ($+1$ su $[-T/2, T]$) e $s_3(t)$ ($-1$ su $[-T/2, 0]$): (a) costruire $G_2$ e verificare che sono <strong>linearmente dipendenti</strong>; (b) trovare una base ortonormale per $S_2$; (c) proiettare la rampa $s(t)$ dell'Esercizio 3 su $S_2$.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Matrice di Gram $G_2$:</strong> $\norm{s_1}^2 = T$, $\norm{s_2}^2 = \frac{3T}{2}$, $\norm{s_3}^2 = \frac{T}{2}$; $\inner{s_1}{s_2} = T$, $\inner{s_1}{s_3} = 0$, $\inner{s_2}{s_3} = -\frac{T}{2}$:
+                    $$G_2 = \begin{bmatrix} T & T & 0 \\ T & 3T/2 & -T/2 \\ 0 & -T/2 & T/2 \end{bmatrix} \implies \det G_2 = T\left(\frac{3T^2}{4} - \frac{T^2}{4}\right) - T\left(\frac{T^2}{2}\right) = \frac{T^3}{2} - \frac{T^3}{2} = 0$$
+                    <span class="step-why">Infatti a colpo d'occhio $s_2(t) = s_1(t) - s_3(t)$! Quindi $s_2$ è un doppione: lo scartiamo e resta $S_2 = \operatorname{span}\{s_1, s_3\}$ (dimensione $2$).</span>
+                  </li>
+                  <li>
+                    <strong>Base ortonormale per $S_2$:</strong> $s_1$ e $s_3$ sono già disgiunti ($\inner{s_1}{s_3}=0$), quindi basta normalizzarli!
+                    $$u_1(t) = \frac{1}{\sqrt{T}}s_1(t), \qquad u_2(t) = \sqrt{\frac{2}{T}}s_3(t)$$
+                  </li>
+                  <li>
+                    <strong>Migliore approssimazione di $s(t)$ in $S_2$ (istantanea con $\{u_1, u_2\}$!):</strong>
+                    $$\inner{s}{u_1} = \frac{1}{\sqrt{T}}\int_0^{T/2} s(t)\dd t = \frac{A\sqrt{T}}{12}, \qquad \inner{s}{u_2} = \sqrt{\frac{2}{T}}\int_{-T/2}^{0}(-1)s(t)\dd t = -\frac{A\sqrt{2T}}{4}$$
+                    $$\tilde{s}_2(t) = \inner{s}{u_1}u_1(t) + \inner{s}{u_2}u_2(t) = \frac{A}{12}s_1(t) - \frac{A}{2}s_3(t)$$
+                    <span class="step-why">Controllo geniale: su $[-T/2, 0]$ vale $+\frac{A}{2}$ (la media esatta della rampa su $[-T/2, 0]$!) e su $[0, T]$ vale $+\frac{A}{12}$ (la media esatta della rampa su $[0, T]$!).</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 5: Comitini Lezione 03 -->
+          <div class="compare-card" style="margin-bottom:1.15rem">
+            <h4>📝 Esercizio 5 (Comitini Lez. 03) — Proiezione di una Rampa su Due Rettangoli</h4>
+            <p>
+              Dati $s_1(t) = A\Pi\!\left(\frac{t + T/2}{T}\right)$ su $[-T, 0]$ e $s_2(t) = A\Pi\!\left(\frac{t - T/2}{T}\right)$ su $[0, T]$, determinare la migliore approssimazione $\tilde{s}(t)$ del segnale rampa $s(t) = A\left(\frac{t}{T} + 1\right)\Pi\!\left(\frac{t}{2T}\right)$ (che sale da $0$ in $-T$ fino a $2A$ in $+T$) nello spazio $S = \operatorname{span}\{s_1, s_2\}$.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Matrice di Gram di $\{s_1, s_2\}$:</strong> supporti disgiunti $[-T, 0]$ e $[0, T]$, quindi $G = \begin{bmatrix} A^2 T & 0 \\ 0 & A^2 T \end{bmatrix}$ (diagonale!).
+                  </li>
+                  <li>
+                    <strong>Prodotti scalari $\inner{s}{s_1}$ e $\inner{s}{s_2}$:</strong>
+                    $$\inner{s}{s_1} = A^2 \int_{-T}^{0} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{-T}^{0} = \frac{A^2 T}{2}$$
+                    $$\inner{s}{s_2} = A^2 \int_{0}^{T} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{0}^{T} = \frac{3A^2 T}{2}$$
+                  </li>
+                  <li>
+                    <strong>Soluzione immediata di $G^T \boldsymbol{\alpha} = \mathbf{b}$:</strong>
+                    $$\alpha_1 = \frac{A^2 T / 2}{A^2 T} = \frac{1}{2}, \qquad \alpha_2 = \frac{3A^2 T / 2}{A^2 T} = \frac{3}{2} \implies \tilde{s}(t) = \frac{1}{2}s_1(t) + \frac{3}{2}s_2(t)$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 6: Comitini Es. 03 — Sistema infinito sin(2pi k t / T) -->
+          <div class="compare-card">
+            <h4>📝 Esercizio 6 (Comitini Es. 03) — Ortonormalità e Completezza di $\sqrt{\frac{2}{T}}\sin\!\left(\frac{2\pi k t}{T}\right)$</h4>
+            <p>
+              Dimostrare che l'insieme infinito di funzioni:
+              $$u_k(t) = \begin{cases} \sqrt{\frac{2}{T}}\sin\!\left(2\pi k \frac{t}{T}\right) & \text{se } t \in \left[-\frac{T}{2}, \frac{T}{2}\right] \\ 0 & \text{altrimenti} \end{cases} \qquad (k = 1, 2, 3, \dots)$$
+              è <strong>ortonormale</strong> e individuare una classe di segnali rispetto alla quale è <strong>completo</strong>.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Caso $k = m$ (normalizzazione: dobbiamo ottenere $1$):</strong> usiamo la formula di bisezione $\sin^2 x = \frac{1 - \cos(2x)}{2}$:
+                    $$\inner{u_k}{u_k} = \frac{2}{T}\int_{-T/2}^{T/2} \sin^2\!\left(\frac{2\pi k t}{T}\right)\dd t = \frac{1}{T}\int_{-T/2}^{T/2}\left[1 - \cos\!\left(\frac{4\pi k t}{T}\right)\right]\dd t = \frac{1}{T}(T - 0) = 1 \quad \checkmark$$
+                    <span class="step-why">Il coseno compie $2k$ periodi interi su $[-T/2, T/2]$, quindi il suo integrale è esattamente $0$!</span>
+                  </li>
+                  <li>
+                    <strong>Caso $k \neq m$ (ortogonalità: dobbiamo ottenere $0$):</strong> usiamo la formula di Werner $\sin\alpha\sin\beta = \frac{1}{2}[\cos(\alpha-\beta) - \cos(\alpha+\beta)]$:
+                    $$\inner{u_k}{u_m} = \frac{1}{T}\int_{-T/2}^{T/2} \left[\cos\!\left(\frac{2\pi(k-m)t}{T}\right) - \cos\!\left(\frac{2\pi(k+m)t}{T}\right)\right]\dd t = 0 - 0 = 0 \quad \checkmark$$
+                    <span class="step-why">Poiché $k \neq m$ e $k, m \ge 1$, sia $(k-m)$ sia $(k+m)$ sono interi non nulli: entrambi i coseni compiono un numero intero di oscillazioni su $[-T/2, T/2]$ e quindi si annullano!</span>
+                  </li>
+                  <li>
+                    <strong>Classe di completezza:</strong> i segnali $u_k(t)$ sono tutte funzioni <strong>dispari</strong> su $[-T/2, T/2]$. Come vedremo nella Serie di Fourier (Capitolo 3), qualsiasi segnale reale <strong>dispari</strong> a quadrato sommabile su $[-T/2, T/2]$ ha valor medio $a_0 = 0$ e coefficienti dei coseni $a_k = 0$: si scrive interamente come serie dei soli seni! Dunque $\{u_k\}_{k=1}^\infty$ è completo rispetto alla classe dei <strong>segnali reali dispari in $\mathcal{L}^2([-T/2, T/2])$</strong> (e analogamente i segnali periodici reali dispari di periodo $T$!).
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 2.8 — CHECKLIST DI RIPASSO PER L'ORALE
+             ================================================================ -->
+        <section class="lesson-section" id="sec-checklist">
+          <h2><span class="section-num">2.8</span> Checklist di Ripasso per l'Esame (Cap. 02)</h2>
+          <p>
+            Spunta ogni voce quando riesci a spiegarla o dimostrarla a foglio bianco (salvata automaticamente nel browser):
+          </p>
+
+          <ul class="checklist-list" id="cap02Checklist">
+            <li><label><input type="checkbox" data-key="c2_1"><span>So tradurre in $\Ltwo$ prodotto scalare $\inner{s_1}{s_2}$, norma $\norm{s}=\sqrt{E_s}$, distanza euclidea $d(s_1,s_2)$ e ricordo che è lineare a sx / antilineare a dx.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_2"><span>So costruire la <strong>Matrice di Gram $G$</strong> sfruttando la simmetria ($G_{ji}=G_{ij}^*$) e i supporti disgiunti ($\inner{s_i}{s_j}=0$).</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_3"><span><strong>ORALE Th. 4:</strong> So dimostrare il <strong>Teorema di Gram</strong> ($\det G = 0 \iff$ linearmente dipendenti) sia all'andata (Cramer) sia al ritorno (Rouché-Capelli + $\norm{s}^2 = 0$).</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_4"><span>So trovare le coordinate in una base generica ($G^T\boldsymbol{\alpha}=\mathbf{b}$), in una base ortonormale ($\alpha_i=\inner{s}{u_i}$) e so costruire la <strong>base reciproca</strong> invertendo $G^T$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_5"><span><strong>ORALE Th. 5:</strong> So dimostrare il <strong>Teorema della Proiezione</strong> completando il quadrato (somma e sottrai $\sum|\inner{s}{u_i}|^2$), ricavare $\alpha_i=\inner{s}{u_i}$ e dimostrare $\inner{s-\tilde{s}_n}{u_j}=0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_6"><span><strong>ORALE Gram-Schmidt:</strong> So esporre il procedimento ricorsivo $e_i = s_i - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j$, $u_i = e_i/\norm{e_i}$ e spiegare cosa succede se $e_i=0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_7"><span>So ricavare la <strong>Disuguaglianza di Bessel</strong> in una riga, definire la <strong>completezza</strong> (convergenza in media quadratica) e scrivere l'<strong>Uguaglianza di Parseval</strong>.</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione tra capitoli -->
+        <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
+          <a class="btn" href="01-segnali-e-matematica.html">← Precedente: Cap. 01 — Segnali e Matematica</a>
+          <a class="btn btn-primary" href="../index.html#cap-03">Prossimo: Cap. 03 — Serie di Fourier (in programma) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Capitolo 02 · UniPA — Ingegneria Informatica</div>
+          <div>Fonti: Garbo–Mamola–Mangione (Cap. 2), Comitini (Lez. 03 + Es. 03), Teoremi teoria (Th. 4–5 + Gram-Schmidt), Soluzioni (Es. 2)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script dei 4 Laboratori Interattivi e della Checklist del Capitolo 02 -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function drawArrow(ctx, x0, y0, x1, y1, color, lw = 2.6, label = '') {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      const ang = Math.atan2(y1 - y0, x1 - x0);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - 9 * Math.cos(ang - 0.35), y1 - 9 * Math.sin(ang - 0.35));
+      ctx.lineTo(x1 - 9 * Math.cos(ang + 0.35), y1 - 9 * Math.sin(ang + 0.35));
+      ctx.closePath(); ctx.fill();
+      if (label) {
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(label, x1 + 8, y1 - 6);
+      }
+      ctx.restore();
+    }
+
+    /* LAB 1: Matrice di Gram live */
+    function initLabGram() {
+      const canvas = document.getElementById('canvasGram');
+      const sl = document.getElementById('gramShift');
+      const out = document.getElementById('gramShiftOut');
+      const innerEl = document.getElementById('gramInner');
+      const detEl = document.getElementById('gramDet');
+      const verdEl = document.getElementById('gramVerdict');
+      const btns = Array.from(document.querySelectorAll('#lab-gram [data-gshift]'));
+      if (!canvas || !sl) return;
+
+      function render() {
+        const shift = parseFloat(sl.value);
+        out.textContent = shift.toFixed(2);
+        btns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.gshift) - shift) < 0.01));
+
+        const ov = Math.max(0, 1 - shift);
+        const det = Math.max(0, 1 - ov * ov);
+        innerEl.textContent = ov.toFixed(2);
+        detEl.textContent = det.toFixed(3);
+        if (det < 0.001) {
+          verdEl.textContent = 'DIPENDENTI (det G = 0!)';
+          verdEl.style.color = '#f87171';
+        } else if (ov < 0.001) {
+          verdEl.textContent = 'ORTOGONALI & INDIPENDENTI';
+          verdEl.style.color = '#38bdf8';
+        } else {
+          verdEl.textContent = 'INDIPENDENTI (det G > 0)';
+          verdEl.style.color = '#34d399';
+        }
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 260);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: i due rettangoli s1 su [0,1] e s2 su [shift, shift+1]
+        const ox = 70, oy = 205, sx = 180, sy = 120;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(30, oy); ctx.lineTo(540, oy); ctx.moveTo(ox, 225); ctx.lineTo(ox, 35); ctx.stroke();
+
+        // s1 (cyan)
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.20)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.fillRect(ox, oy - sy, sx, sy); ctx.strokeRect(ox, oy - sy, sx, sy);
+        // s2 (violet)
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.20)'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.6;
+        ctx.fillRect(ox + shift * sx, oy - sy * 0.88, sx, sy * 0.88);
+        ctx.strokeRect(ox + shift * sx, oy - sy * 0.88, sx, sy * 0.88);
+        // overlap (amber)
+        if (ov > 0.001) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.38)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+          ctx.fillRect(ox + shift * sx, oy - sy * 0.88, ov * sx, sy * 0.88);
+          ctx.strokeRect(ox + shift * sx, oy - sy * 0.88, ov * sx, sy * 0.88);
+        }
+
+        ctx.font = '700 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('s₁(t) [0, 1]', ox + sx / 2, oy - sy - 10);
+        ctx.fillStyle = '#a78bfa'; ctx.fillText(`s₂(t) [${shift.toFixed(1)}, ${(shift + 1).toFixed(1)}]`, ox + (shift + 0.5) * sx, oy - sy - 26);
+
+        // Destra: Matrice 2x2 G
+        const mx = 590, my = 66, cw = 96, ch = 56;
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Matrice di Gram G', mx + cw, my - 18);
+
+        const vals = [['1.00', ov.toFixed(2)], [ov.toFixed(2), '1.00']];
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 2; c++) {
+            const bx = mx + c * (cw + 6), by = my + r * (ch + 6);
+            ctx.fillStyle = r === c ? 'rgba(52,211,153,0.16)' : 'rgba(251,191,36,0.14)';
+            ctx.strokeStyle = r === c ? '#34d399' : '#fbbf24';
+            ctx.lineWidth = 1.6;
+            ctx.fillRect(bx, by, cw, ch); ctx.strokeRect(bx, by, cw, ch);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '700 16px "JetBrains Mono", monospace';
+            ctx.fillText(vals[r][c], bx + cw / 2, by + ch / 2 + 6);
+          }
+        }
+        ctx.fillStyle = det < 0.001 ? '#f87171' : '#34d399';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillText(`det(G) = 1 - ${ov.toFixed(2)}² = ${det.toFixed(3)}`, mx + cw, my + ch * 2 + 34);
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.gshift; render(); }));
+      render();
+    }
+
+    /* LAB 2: Teorema della Proiezione Live */
+    function initLabProjection() {
+      const canvas = document.getElementById('canvasProjection');
+      const sl1 = document.getElementById('projA1');
+      const sl2 = document.getElementById('projA2');
+      const o1 = document.getElementById('projA1Out');
+      const o2 = document.getElementById('projA2Out');
+      const errEl = document.getElementById('projErrVal');
+      const orthoEl = document.getElementById('projOrthoVal');
+      const optBtn = document.getElementById('projOptimalBtn');
+      const badBtn = document.getElementById('projBadBtn');
+      if (!canvas || !sl1 || !sl2) return;
+
+      function render() {
+        const a1 = parseFloat(sl1.value);
+        const a2 = parseFloat(sl2.value);
+        o1.textContent = a1.toFixed(2);
+        o2.textContent = a2.toFixed(2);
+
+        // s(t) = t su [0,2]: ||s||^2 = 8/3; <s,u1>=0.5, <s,u2>=1.5; min err = 8/3 - 0.25 - 2.25 = 1/6
+        const d1 = 0.5 - a1, d2 = 1.5 - a2;
+        const err = (1 / 6) + d1 * d1 + d2 * d2;
+        errEl.textContent = err.toFixed(3);
+        const isOpt = Math.abs(d1) < 0.01 && Math.abs(d2) < 0.01;
+        errEl.style.color = isOpt ? '#34d399' : '#fbbf24';
+        orthoEl.textContent = isOpt ? '0.00 e 0.00 (ORTOGONALE! ✓)' : `${d1.toFixed(2)} e ${d2.toFixed(2)}`;
+        orthoEl.style.color = isOpt ? '#34d399' : '#f87171';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: s(t) = t (cyan) e s_tilde(t) (emerald/amber)
+        const ox = 56, oy = 225, sx = 200, sy = 80;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(28, oy); ctx.lineTo(500, oy); ctx.moveTo(ox, 245); ctx.lineTo(ox, 24); ctx.stroke();
+
+        // Area errore (rosso) tra rampa e gradini
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        for (let i = 0; i <= 100; i++) {
+          const t = (i / 100) * 2;
+          const approx = t < 1 ? a1 : a2;
+          ctx.lineTo(ox + t * sx, oy - t * sy);
+        }
+        for (let i = 100; i >= 0; i--) {
+          const t = (i / 100) * 2;
+          const approx = t < 1 ? a1 : a2;
+          ctx.lineTo(ox + t * sx, oy - approx * sy);
+        }
+        ctx.closePath(); ctx.fill();
+
+        // Rampa s(t)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + 2 * sx, oy - 2 * sy); ctx.stroke();
+
+        // Approssimazione a gradini
+        ctx.strokeStyle = isOpt ? '#34d399' : '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - a1 * sy); ctx.lineTo(ox + sx, oy - a1 * sy);
+        ctx.lineTo(ox + sx, oy - a2 * sy); ctx.lineTo(ox + 2 * sx, oy - a2 * sy); ctx.lineTo(ox + 2 * sx, oy);
+        ctx.stroke();
+
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— s(t) = t (segnale vero)', 70, 36);
+        ctx.fillStyle = isOpt ? '#34d399' : '#fbbf24'; ctx.fillText('— s̃(t) = α₁u₁ + α₂u₂', 70, 54);
+        ctx.fillStyle = '#f87171'; ctx.fillText('■ Errore e(t) = s - s̃', 70, 72);
+
+        // Destra: termometro energia errore
+        const bx = 560, bw = 240, by = 110, bh = 32;
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '700 13px Inter, sans-serif';
+        ctx.fillText('Energia errore ||e||²', bx, by - 14);
+        ctx.fillStyle = 'rgba(30,41,59,0.8)'; ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+        const pct = Math.min(1, err / 2.2);
+        ctx.fillStyle = isOpt ? '#34d399' : '#f87171';
+        ctx.fillRect(bx, by, bw * pct, bh);
+        // Tacca minimo teorico 1/6
+        const minX = bx + bw * ((1 / 6) / 2.2);
+        ctx.strokeStyle = '#34d399'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(minX, by - 8); ctx.lineTo(minX, by + bh + 16); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#34d399'; ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillText('min = 1/6', minX - 24, by + bh + 30);
+      }
+
+      sl1.addEventListener('input', render);
+      sl2.addEventListener('input', render);
+      if (optBtn) optBtn.addEventListener('click', () => { sl1.value = 0.5; sl2.value = 1.5; render(); });
+      if (badBtn) badBtn.addEventListener('click', () => { sl1.value = 0.1; sl2.value = 2.1; render(); });
+      render();
+    }
+
+    /* LAB 3: Gram-Schmidt Passo-Passo */
+    function initLabGS() {
+      const canvas = document.getElementById('canvasGS');
+      const sl = document.getElementById('gsAngle');
+      const angOut = document.getElementById('gsAngleOut');
+      const projOut = document.getElementById('gsProjOut');
+      const e2Out = document.getElementById('gsNormE2');
+      const btns = Array.from(document.querySelectorAll('#lab-gs [data-gsstep]'));
+      if (!canvas || !sl) return;
+      let curStep = 0;
+
+      function render() {
+        const deg = parseFloat(sl.value);
+        angOut.textContent = `${deg}°`;
+        const rad = (deg * Math.PI) / 180;
+        const s2Len = 1.6;
+        const proj = s2Len * Math.cos(rad);
+        const normE2 = s2Len * Math.sin(rad);
+        projOut.textContent = proj.toFixed(2);
+        e2Out.textContent = normE2.toFixed(2);
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 280);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const ox = 360, oy = 225, unit = 105;
+        // Assi leggeri + cerchio unitario
+        ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(80, oy); ctx.lineTo(760, oy); ctx.moveTo(ox, 260); ctx.lineTo(ox, 22); ctx.stroke();
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(ox, oy, unit, Math.PI, 0); ctx.stroke();
+        ctx.setLineDash([]);
+
+        const s1x = 1.8 * unit;
+        const s2x = s2Len * Math.cos(rad) * unit;
+        const s2y = -s2Len * Math.sin(rad) * unit;
+
+        // Vettori originali (sbiaditi dopo passo 0)
+        drawArrow(ctx, ox, oy, ox + s1x, oy, curStep === 0 ? '#38bdf8' : 'rgba(56,189,248,0.3)', 2.8, 's₁');
+        drawArrow(ctx, ox, oy, ox + s2x, oy + s2y, curStep <= 1 ? '#a78bfa' : 'rgba(167,139,250,0.3)', 2.8, 's₂');
+
+        if (curStep >= 1) {
+          drawArrow(ctx, ox, oy, ox + unit, oy, '#34d399', 3.4, 'u₁ = s₁/||s₁||');
+        }
+        if (curStep >= 2) {
+          // Ombra su u1 + linea tratteggiata
+          drawArrow(ctx, ox, oy, ox + s2x, oy, '#fbbf24', 2.4, '<s₂,u₁>u₁');
+          ctx.strokeStyle = 'rgba(251,191,36,0.5)'; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(ox + s2x, oy); ctx.lineTo(ox + s2x, oy + s2y); ctx.stroke();
+          ctx.setLineDash([]);
+          drawArrow(ctx, ox, oy, ox, oy + s2y, curStep === 2 ? '#f87171' : 'rgba(248,113,113,0.35)', 3.2, 'e₂ ⊥ u₁');
+          ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6; ctx.strokeRect(ox, oy - 14, 14, 14);
+        }
+        if (curStep >= 3) {
+          drawArrow(ctx, ox, oy, ox, oy - unit, '#34d399', 3.4, 'u₂ = e₂/||e₂||');
+        }
+
+        const captions = [
+          'Passo 0: partiamo dai due segnali inclinati s₁ e s₂.',
+          'Passo 1: normalizziamo s₁ dividendo per ||s₁|| → otteniamo u₁ lungo 1.',
+          'Passo 2: togliamo a s₂ la sua ombra gialla <s₂,u₁>u₁ → resta e₂ a 90° esatti!',
+          'Passo 3: normalizziamo e₂ dividendo per ||e₂|| → base ortonormale {u₁, u₂} pronta!'
+        ];
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(captions[curStep], 24, 30);
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        curStep = parseInt(b.dataset.gsstep, 10);
+        btns.forEach((x) => x.classList.toggle('is-active', x === b));
+        render();
+      }));
+      render();
+    }
+
+    /* LAB 4: Bessel & Parseval Live */
+    function initLabParseval() {
+      const canvas = document.getElementById('canvasParseval');
+      const sl = document.getElementById('parsN');
+      const nOut = document.getElementById('parsNOut');
+      const enEl = document.getElementById('parsEnergy');
+      const erEl = document.getElementById('parsErr');
+      const dbEl = document.getElementById('parsDb');
+      const btns = Array.from(document.querySelectorAll('#lab-parseval [data-pn]'));
+      if (!canvas || !sl) return;
+
+      function render() {
+        const N = parseInt(sl.value, 10);
+        nOut.textContent = String(N);
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.pn, 10) === N));
+
+        let frac = 0;
+        for (let m = 0; m < N; m++) {
+          const k = 2 * m + 1;
+          frac += 8 / (Math.PI * Math.PI * k * k);
+        }
+        frac = Math.min(1, frac);
+        const errFrac = Math.max(1e-6, 1 - frac);
+        const db = 10 * Math.log10(errFrac);
+        enEl.textContent = `${(frac * 100).toFixed(2)}%`;
+        erEl.textContent = `${(errFrac * 100).toFixed(2)}%`;
+        dbEl.textContent = `${db.toFixed(1)} dB`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 30, oy = 122, amp = 74;
+        const ox = (padL + w - padR) / 2;
+        const span = w - padL - padR - 20;
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, 20); ctx.lineTo(ox, 215); ctx.stroke();
+
+        // Target onda quadra dispari
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(ox - span / 2, oy + amp); ctx.lineTo(ox, oy + amp);
+        ctx.lineTo(ox, oy - amp); ctx.lineTo(ox + span / 2, oy - amp);
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Ricostruzione con N seni
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const u = -0.5 + i / 320;
+          let yv = 0;
+          for (let m = 0; m < N; m++) {
+            const k = 2 * m + 1;
+            yv += (4 / (Math.PI * k)) * Math.sin(2 * Math.PI * k * u);
+          }
+          const x = ox + u * span, y = oy - yv * amp;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.stroke();
+
+        // Barra Parseval in basso
+        const bx = 46, bw = w - 92, by = 232, bh = 22;
+        ctx.fillStyle = 'rgba(30,41,59,0.8)'; ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+        ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(bx, by, bw * frac, bh);
+        ctx.fillStyle = '#060a14'; ctx.font = '700 11.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`Parseval: ${(frac * 100).toFixed(2)}% dell'energia ricostruita`, bx + (bw * frac) / 2, by + 15);
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.pn; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#cap02Checklist input[type="checkbox"]');
+      boxes.forEach((cb) => {
+        const key = 'tds_cap02_' + cb.dataset.key;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabGram();
+      initLabProjection();
+      initLabGS();
+      initLabParseval();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

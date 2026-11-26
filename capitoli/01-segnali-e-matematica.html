@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitolo 01 — Segnali nel Tempo e Richiami di Matematica | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Capitolo 1 di Teoria dei Segnali (UniPA, Prof. Garbo): classificazione dei segnali, energia e potenza, segnali notevoli, integrazione di Lebesgue, spazi Lp, disuguaglianza di Schwarz, spazi di Banach e Hilbert, con laboratori interattivi ed esercizi svolti passo-passo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motore globale del sito -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="videolezione-01.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice del capitolo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Teoria dei Segnali <span class="brand-sub">· Capitolo 01</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida capitolo">
+      <a href="../index.html">← Indice</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-classificazioni">Classificazioni</a>
+      <a href="#sec-segnali-notevoli">Segnali</a>
+      <a href="#sec-lebesgue">Lebesgue</a>
+      <a href="#sec-spazi-lp">Teoremi $\Ltwo$</a>
+      <a href="#sec-hilbert">Hilbert</a>
+      <a href="#sec-esercizi">Esercizi</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Capitolo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice del Capitolo 01">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Navigazione</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Torna all'Indice Completo</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Capitolo 01 · Sezioni</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (14 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-classificazioni"><span class="sidebar-num">1.1</span><span>Segnali e 4 Classificazioni</span></a></li>
+          <li><a class="sidebar-link" href="#sec-energia-potenza"><span class="sidebar-num">1.1b</span><span>Energia vs Potenza (Lab 1)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-segnali-notevoli"><span class="sidebar-num">1.2</span><span>Segnali Notevoli e Operazioni</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab-trasformazioni"><span class="sidebar-num">Lab 2</span><span>Traslazione, Scala e $\rect$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lebesgue"><span class="sidebar-num">1.3</span><span>Integrazione alla Lebesgue</span></a></li>
+          <li><a class="sidebar-link" href="#sec-sinc-l1-l2"><span class="sidebar-num">1.3b</span><span>Dirichlet, $\sinc$, $\Lone$ e $\Ltwo$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-spazi-lp"><span class="sidebar-num">1.4</span><span>Spazi $\mathcal{L}^p$ e Teoremi 1–2</span></a></li>
+          <li><a class="sidebar-link" href="#sec-hilbert"><span class="sidebar-num">1.5</span><span>Da Metrico a Spazio di Hilbert</span></a></li>
+          <li><a class="sidebar-link" href="#sec-hermitiane"><span class="sidebar-num">1.5b</span><span>Complesso, Forme Hermitiane e Th. 3</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">1.6</span><span>Palestra Esercizi Svolti (8)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-checklist"><span class="sidebar-num">1.7</span><span>Checklist Orale &amp; Trappole</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF di Riferimento</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Lezioni TdS (Intro + Cap. 1)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/Lezione%2001_261118_151847.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Lezione 01</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Esercizi 01</span></a></li>
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 1–3)</span></a></li>
+          <li><a class="sidebar-link" href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Raccolta Esercitazioni (Es. 1)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni (Es. 1)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Indice del Corso</a>
+          <span class="sep">/</span>
+          <span>Parte I · Analisi dei Segnali Determinati</span>
+          <span class="sep">/</span>
+          <strong>Capitolo 01</strong>
+        </nav>
+
+        <!-- Chapter Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">Capitolo 01 · Parte I · 4 ore di lezione frontale (Scheda di Trasparenza)</div>
+          <h1>Segnali nel Tempo e Richiami di Matematica</h1>
+          <p class="hero-subtitle">
+            Guida completa pensata per chi parte da zero: prima guarda e ascolta la <strong>Videolezione Interattiva</strong> qui sotto (spiegata in parole semplicissime con voce italiana, grafici animati e formule che compaiono un passo alla volta), poi approfondisci con le dimostrazioni complete, i 4 laboratori e gli 8 esercizi svolti.
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Capitolo 1">
+            <span class="formula-chip">$E = \int_{-\infty}^{+\infty} |s(t)|^2\dd t$</span>
+            <span class="formula-chip">$P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2\dd t$</span>
+            <span class="formula-chip">$\Pi\!\left(\frac{t - t_0}{T}\right)$</span>
+            <span class="formula-chip">$|\inner{x_1}{x_2}| \le \|x_1\|\cdot\|x_2\|$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Guidata (14 Step con Voce IT)</a>
+            <a class="vl-cta-secondary" href="#sec-classificazioni">📖 Vai direttamente agli appunti scritti ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (14 STEP CON VOCE + CANVAS + KATEX)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva del Capitolo 01">
+          <div id="vlPlayer" class="vl-player">
+            <!-- Barra superiore player -->
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Interattiva</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 14</span>
+                <span id="vlTopicChip" class="vl-topic-chip">1.1 · Partiamo da zero</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi e le formule di questo step">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Espandi la videolezione a tutto schermo (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <!-- Timeline cliccabile dei 14 step -->
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Palco 2 colonne: Lavagna Canvas animata + Spiegazione & Formule KaTeX -->
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione vocale passo-passo.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Suggerimento: clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-classificazioni">Vai agli appunti ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎓 Spiegazione semplice · livello zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Cos’è davvero un segnale?</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube (avanti/indietro libero) -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <!-- Barra comandi inferiore (Play/Pausa, Step, Voce IT, Velocità) -->
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button" title="Step precedente">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Indietro di 1 passaggio (freccia sinistra)">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button" title="Avvia o metti in pausa la videolezione">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Avanti di 1 passaggio (freccia destra)">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button" title="Step successivo">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Ricomincia questo step dall'inizio">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Attiva o disattiva la lettura vocale in italiano">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <select id="vlVoiceSelect" class="vl-select" aria-label="Seleziona voce italiana">
+                  <option value="">Caricamento voci IT…</option>
+                </select>
+                <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guida allo studio -->
+        <div class="intuition-box">
+          <div class="callout-title">🧭 Come affrontare questo capitolo (anche se non ti senti forte in matematica)</div>
+          <p>
+            Questo primo capitolo mette insieme i <strong>5 mattoni fondamentali</strong> su cui poggia tutto il resto del corso:
+          </p>
+          <ol>
+            <li><strong>Capire i segnali e classificarli</strong> (soprattutto: <em>ha energia finita oppure potenza finita?</em>).</li>
+            <li><strong>Saper scrivere un segnale a partire dal disegno</strong> usando i mattoncini base ($\Pi$, gradino $u$, rette, parabole, sinusoidi).</li>
+            <li><strong>Capire l'integrale di Lebesgue</strong> senza spaventarti: serve solo a far funzionare la matematica anche su segnali "spigolosi" o con buchi.</li>
+            <li><strong>Dimostrare i 3 Teoremi d'Orale</strong> del capitolo (chiusura di $\Ltwo$, Schwarz integrale, Schwarz per prodotto scalare).</li>
+            <li><strong>Orientarti nella "scala degli spazi"</strong> fino allo <strong>Spazio di Hilbert</strong>, che nel Capitolo 2 ci permetterà di trattare i segnali come se fossero semplici frecce (vettori!).</li>
+          </ol>
+          <p style="margin-bottom:0">
+            <strong>Consiglio pratico:</strong> gioca con i 4 <strong>Laboratori Interattivi</strong> lungo la pagina prima di rileggere le formule — vedere la curva che si muove mentre trascini uno slider fissa l'intuizione in pochi secondi.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             SEZIONE 1.1 — COS'È UN SEGNALE E LE 4 CLASSIFICAZIONI
+             ================================================================ -->
+        <section class="lesson-section" id="sec-classificazioni">
+          <h2><span class="section-num">1.1</span> Che cos'è un segnale e le 4 classificazioni</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere</div>
+            <p>
+              Un <strong>segnale</strong> è semplicemente una grandezza fisica (una tensione elettrica, la pressione dell'aria della tua voce, la luminosità di una foto) che <strong>varia</strong> al cambiare del tempo o dello spazio e che, proprio grazie a queste variazioni, <strong>trasporta informazione</strong>. Matematicamente lo descriviamo come una funzione: se la variabile indipendente è il tempo, scriviamo $s(t)$.
+            </p>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Definizione formale (Garbo, Introduzione)</div>
+            <p>
+              Una grandezza fisica alla cui variazione in funzione di determinate variabili — quali il tempo, le coordinate di un punto nel piano o entrambe — è associata una certa quantità di informazione costituisce un <strong>segnale</strong>.
+            </p>
+          </div>
+
+          <p>
+            Nel programma del corso i segnali vengono classificati secondo <strong>4 criteri diversi</strong> (ognuno risponde a una domanda precisa):
+          </p>
+
+          <h3>1) Classificazione fenomenologica — <em>"Posso prevedere esattamente il segnale?"</em></h3>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🎯 Segnali Determinati</h4>
+              <p>
+                Sono quelli di cui conosciamo il valore esatto in ogni istante $t$. Se ripeti l'esperimento nelle stesse condizioni, ottieni <strong>esattamente lo stesso grafico</strong>.
+              </p>
+              <p>
+                Si descrivono con una <strong>formula analitica</strong> $s(t)$ (es. $5\cos(2\pi f_0 t)$, un rettangolo $\Pi(t/T)$). Li studiamo in tutta la <strong>Parte I</strong> del corso (Capitoli 1–7).
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>🎲 Segnali Aleatori (Casuali)</h4>
+              <p>
+                Il loro andamento esatto nel tempo è <strong>imprevedibile</strong>: anche ripetendo lo stesso esperimento nelle medesime condizioni ottieni grafici diversi (es. rumore termico in un circuito, voce umana non nota a priori, traffico di rete).
+              </p>
+              <p>
+                Non possono essere descritti da una formula fissata a priori: vanno studiati con la <strong>Teoria della Probabilità</strong> e le medie statistiche (<strong>Parte II</strong>, Capitoli 8–10).
+              </p>
+            </div>
+          </div>
+
+          <h3>2) Classificazione morfologica — <em>"Tempo e ampiezza sono continui o a gradini?"</em></h3>
+          <p>
+            Un segnale può essere continuo oppure discreto rispetto a due aspetti indipendenti: la <strong>variabile tempo</strong> (asse orizzontale) e la sua <strong>ampiezza</strong> (asse verticale). Combinandoli nascono esattamente <strong>4 famiglie</strong> (Fig. 1 di Garbo):
+          </p>
+
+          <figure class="visual-figure">
+            <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le 4 classi morfologiche dei segnali: tempo continuo, tempo discreto, quantizzato e numerico">
+              <defs>
+                <marker id="arrAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                </marker>
+              </defs>
+              <!-- Background boxes -->
+              <rect x="10" y="10" width="420" height="155" rx="10" fill="#0d1526" stroke="#1e293b"/>
+              <rect x="450" y="10" width="420" height="155" rx="10" fill="#0d1526" stroke="#1e293b"/>
+              <rect x="10" y="175" width="420" height="155" rx="10" fill="#0d1526" stroke="#1e293b"/>
+              <rect x="450" y="175" width="420" height="155" rx="10" fill="#0d1526" stroke="#1e293b"/>
+
+              <!-- (a) Tempo continuo, Ampiezza continua (Analogico) -->
+              <text x="26" y="34" fill="#38bdf8" font-size="13" font-weight="700" font-family="Inter, sans-serif">a) Tempo Continuo · Ampiezza Continua (Analogico)</text>
+              <line x1="40" y1="115" x2="405" y2="115" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <line x1="75" y1="150" x2="75" y2="48" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <text x="400" y="132" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+              <path d="M 55 82 C 85 78, 115 142, 155 138 C 200 134, 225 58, 275 62 C 325 66, 355 112, 385 95" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+
+              <!-- (b) Tempo discreto, Ampiezza continua (Campionato) -->
+              <text x="466" y="34" fill="#a78bfa" font-size="13" font-weight="700" font-family="Inter, sans-serif">b) Tempo Discreto (tₙ = nT) · Ampiezza Continua</text>
+              <line x1="480" y1="115" x2="845" y2="115" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <line x1="515" y1="150" x2="515" y2="48" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <text x="840" y="132" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+              <path d="M 495 82 C 525 78, 555 142, 595 138 C 640 134, 665 58, 715 62 C 765 66, 795 112, 825 95" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+              <!-- Stems -->
+              <g stroke="#a78bfa" stroke-width="2" fill="#a78bfa">
+                <line x1="515" y1="115" x2="515" y2="85"/><circle cx="515" cy="85" r="3.5"/>
+                <line x1="550" y1="115" x2="550" y2="124"/><circle cx="550" cy="124" r="3.5"/>
+                <line x1="585" y1="115" x2="585" y2="138"/><circle cx="585" cy="138" r="3.5"/>
+                <line x1="620" y1="115" x2="620" y2="120"/><circle cx="620" cy="120" r="3.5"/>
+                <line x1="655" y1="115" x2="655" y2="86"/><circle cx="655" cy="86" r="3.5"/>
+                <line x1="690" y1="115" x2="690" y2="63"/><circle cx="690" cy="63" r="3.5"/>
+                <line x1="725" y1="115" x2="725" y2="66"/><circle cx="725" cy="66" r="3.5"/>
+                <line x1="760" y1="115" x2="760" y2="90"/><circle cx="760" cy="90" r="3.5"/>
+                <line x1="795" y1="115" x2="795" y2="104"/><circle cx="795" cy="104" r="3.5"/>
+              </g>
+
+              <!-- (c) Tempo continuo, Ampiezza discreta (Quantizzato) -->
+              <text x="26" y="199" fill="#fbbf24" font-size="13" font-weight="700" font-family="Inter, sans-serif">c) Tempo Continuo · Ampiezza Discreta (Quantizzato)</text>
+              <g stroke="#334155" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="45" y1="224" x2="395" y2="224"/>
+                <line x1="45" y1="248" x2="395" y2="248"/>
+                <line x1="45" y1="272" x2="395" y2="272"/>
+                <line x1="45" y1="304" x2="395" y2="304"/>
+              </g>
+              <line x1="40" y1="280" x2="405" y2="280" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <line x1="75" y1="318" x2="75" y2="212" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <text x="400" y="297" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+              <polyline points="55,248 100,248 100,272 125,272 125,304 185,304 185,272 215,272 215,248 245,248 245,224 305,224 305,248 340,248 340,272 385,272" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+
+              <!-- (d) Tempo discreto, Ampiezza discreta (Numerico / Digitale) -->
+              <text x="466" y="199" fill="#34d399" font-size="13" font-weight="700" font-family="Inter, sans-serif">d) Tempo Discreto · Ampiezza Discreta (Numerico / Digitale)</text>
+              <g stroke="#334155" stroke-width="1" stroke-dasharray="3 4">
+                <line x1="485" y1="224" x2="835" y2="224"/>
+                <line x1="485" y1="248" x2="835" y2="248"/>
+                <line x1="485" y1="272" x2="835" y2="272"/>
+                <line x1="485" y1="304" x2="835" y2="304"/>
+              </g>
+              <line x1="480" y1="280" x2="845" y2="280" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <line x1="515" y1="318" x2="515" y2="212" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrAxis)"/>
+              <text x="840" y="297" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+              <g stroke="#34d399" stroke-width="2" fill="#34d399">
+                <line x1="515" y1="280" x2="515" y2="248"/><circle cx="515" cy="248" r="3.8"/>
+                <line x1="550" y1="280" x2="550" y2="304"/><circle cx="550" cy="304" r="3.8"/>
+                <line x1="585" y1="280" x2="585" y2="304"/><circle cx="585" cy="304" r="3.8"/>
+                <line x1="620" y1="280" x2="620" y2="272"/><circle cx="620" cy="272" r="3.8"/>
+                <line x1="655" y1="280" x2="655" y2="248"/><circle cx="655" cy="248" r="3.8"/>
+                <line x1="690" y1="280" x2="690" y2="224"/><circle cx="690" cy="224" r="3.8"/>
+                <line x1="725" y1="280" x2="725" y2="224"/><circle cx="725" cy="224" r="3.8"/>
+                <line x1="760" y1="280" x2="760" y2="248"/><circle cx="760" cy="248" r="3.8"/>
+                <line x1="795" y1="280" x2="795" y2="272"/><circle cx="795" cy="272" r="3.8"/>
+              </g>
+            </svg>
+            <figcaption>Le 4 classi morfologiche dei segnali (Garbo, Fig. 1): nei segnali a tempo discreto gli istanti di norma si succedono regolarmente secondo $t_n = nT$, mentre l'ampiezza discreta appartiene a livelli $\{q_n\}$ (quantizzazione).</figcaption>
+          </figure>
+
+          <h3>3) Classificazione dimensionale — <em>"Da quante variabili dipende?"</em></h3>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Variabili indipendenti</th>
+                  <th>Esempio reale</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Monodimensionale (1D)</strong></td>
+                  <td>1 variabile: tempo $t \implies s(t)$</td>
+                  <td>Audio microfono, tensione elettrica $v(t)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Bidimensionale (2D)</strong></td>
+                  <td>2 variabili: spazio $(x,y) \implies s(x,y)$</td>
+                  <td>Fotografia fissa in bianco e nero</td>
+                </tr>
+                <tr>
+                  <td><strong>Tridimensionale (3D)</strong></td>
+                  <td>3 variabili: spazio + tempo $(x,y,t)$</td>
+                  <td>Video / ripresa televisiva in bianco e nero</td>
+                </tr>
+                <tr>
+                  <td><strong>Vettoriale</strong></td>
+                  <td>Collezione di più segnali insieme</td>
+                  <td>Immagine o video a colori <strong>RGB</strong> (3 canali: Rosso, Verde, Blu)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.1b — CLASSIFICAZIONE ENERGETICA (ENERGIA VS POTENZA)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-energia-potenza">
+          <h2><span class="section-num">1.1b</span> Classificazione Energetica: Segnali di Energia vs di Potenza</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — L'analogia del secchio d'acqua e del rubinetto</div>
+            <p>
+              Immagina di misurare l'acqua che esce da un tubo (l'altezza del segnale al quadrato $|s(t)|^2$ è la portata d'acqua istantanea):
+            </p>
+            <ul>
+              <li><strong>Segnale ad Energia Finita (il lampo / il secchio):</strong> apri il rubinetto per 5 secondi e poi lo chiudi (oppure lo chiudi piano piano fino a zero). In tutta la storia dell'universo (da $-\infty$ a $+\infty$) hai raccolto una quantità <strong>finita</strong> di acqua ($E < \infty$). Ma se dividi quel singolo secchio d'acqua per un tempo <em>infinito</em> ($T \to \infty$), la media al secondo (la potenza $P$) fa <strong>zero</strong>!</li>
+              <li><strong>Segnale a Potenza Finita (il rubinetto sempre aperto):</strong> il segnale non si spegne mai (come una sinusoide, una costante o un segnale periodico). Se provi a raccogliere tutta l'acqua da $-\infty$ a $+\infty$, ne raccogli <strong>infinita</strong> ($E = \infty$). Però l'acqua che esce <em>in media ogni secondo</em> (la potenza media $P$) è un numero finito e positivo ($0 < P < \infty$)!</li>
+              <li><strong>Il 3° caso (l'inondazione):</strong> se il segnale cresce sempre di più andando verso l'infinito (es. $s(t) = e^{|t|}$ oppure $s(t) = t$), allora sia l'energia $E$ sia la potenza media $P$ esplodono a $+\infty$. Non è né di energia né di potenza!</li>
+            </ul>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Definizioni di Energia Specifica $E$ e Potenza Media Specifica $P$</div>
+            <p>
+              Il termine <strong>"specifica"</strong> significa che stiamo pensando al segnale $s(t)$ come alla corrente (o tensione) applicata su una <strong>resistenza unitaria $R = 1\,\Omega$</strong>: in fisica la potenza istantanea è $p(t) = R\cdot |i(t)|^2$, quindi per $R=1$ resta semplicemente $|s(t)|^2$.
+            </p>
+            <p>
+              <strong>Perché il modulo al quadrato $|s(t)|^2$?</strong> Perché in Teoria dei Segnali i segnali possono essere <strong>complessi</strong> (es. $e^{j2\pi f_0 t}$). Se $s(t) = a + jb$, allora $s^2(t)$ sarebbe ancora complesso, mentre $|s(t)|^2 = s(t)\,s^*(t) = a^2 + b^2$ è <strong>sempre un numero reale $\ge 0$</strong>. (Se $s(t)$ è reale, $|s(t)|^2$ è semplicemente $s^2(t)$.)
+            </p>
+            <div class="formula-card">
+              $$\text{Tempo Continuo (TC):} \qquad E = \int_{-\infty}^{+\infty} |s(t)|^2 \dd t, \qquad P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2 \dd t$$
+            </div>
+            <div class="formula-card">
+              $$\text{Tempo Discreto (TD):} \qquad E = T \sum_{n=-\infty}^{+\infty} |s(nT)|^2, \qquad P = \lim_{N\to\infty}\frac{1}{2N+1}\sum_{n=-N}^{N} |s(nT)|^2$$
+            </div>
+            <p style="margin-bottom:0">
+              • Un segnale si dice <strong>ad energia finita</strong> se $E < \infty$ (e in tal caso si ha automaticamente $P = 0$).<br>
+              • Un segnale si dice <strong>a potenza finita</strong> se $0 < P < \infty$ (e in tal caso si ha automaticamente $E = \infty$).
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Perché $E < \infty \implies P = 0$ (Mutua esclusione spiegata in 2 righe)</div>
+            <p>
+              Supponiamo che $E = \int_{-\infty}^{+\infty} |s(t)|^2 \dd t$ sia un numero finito (per esempio $E = 10$). Poiché $|s(t)|^2 \ge 0$, integrare solo su $[-T/2, T/2]$ dà un risultato al massimo uguale a $E$:
+            </p>
+            $$0 \le \frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2 \dd t \le \frac{E}{T}$$
+            <p style="margin-bottom:0">
+              Facendo il limite per $T \to \infty$, la frazione $\frac{E}{T} \to 0$ (un numero finito diviso infinito fa zero!). Per il teorema dei carabinieri, <strong>$P = 0$</strong>. Dunque un segnale <strong>non può mai</strong> essere contemporaneamente ad energia finita e a potenza finita (con $P>0$).
+            </p>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">⚠️ Attenzione al refuso famoso nei PDF d'esame!</div>
+            <p style="margin-bottom:0">
+              In un vecchio riassunto degli studenti (<code>Teoremi teoria.pdf</code>, p. 58) si trova scritto erroneamente che "ogni segnale è o di energia o di potenza". <strong>È FALSO!</strong> Come dimostra il Prof. Garbo nell'Esempio 2 dell'Introduzione (qui sotto), esistono segnali che <strong>non sono né ad energia finita né a potenza finita</strong> (ad esempio $s(t) = e^{-\alpha|t|}$ con $\alpha < 0$, oppure $s(t) = t$). All'orale è una classica domanda trabocchetto!
+            </p>
+          </div>
+
+          <h3>Due esempi ufficiali del Prof. Garbo svolti senza saltare un passaggio</h3>
+
+          <div class="example-box">
+            <div class="callout-title">📌 Esempio 1 (Garbo Intro, p. 3) — L'esponenziale complesso $s(t) = e^{j2\pi f_0 t}$</div>
+            <ol class="step-list">
+              <li>
+                <strong>Calcoliamo il modulo quadro $|s(t)|^2$:</strong>
+                $$|e^{j2\pi f_0 t}|^2 = e^{j2\pi f_0 t} \cdot \left(e^{j2\pi f_0 t}\right)^* = e^{j2\pi f_0 t}\cdot e^{-j2\pi f_0 t} = e^0 = 1$$
+                <span class="step-why">Perché: qualunque numero complesso del tipo $e^{j\theta} = \cos\theta + j\sin\theta$ giace sulla circonferenza unitaria, quindi ha sempre modulo $|e^{j\theta}| = \sqrt{\cos^2\theta + \sin^2\theta} = 1$.</span>
+              </li>
+              <li>
+                <strong>Calcoliamo l'energia specifica $E$:</strong>
+                $$E = \int_{-\infty}^{+\infty} 1 \dd t = +\infty$$
+                <span class="step-why">Perché: stiamo calcolando l'area di un rettangolo di altezza $1$ e base infinita! Dunque NON è un segnale ad energia finita.</span>
+              </li>
+              <li>
+                <strong>Calcoliamo la potenza media specifica $P$:</strong>
+                $$P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} 1 \dd t = \lim_{T\to\infty}\frac{1}{T}\Big[t\Big]_{-T/2}^{T/2} = \lim_{T\to\infty}\frac{1}{T}\left(\frac{T}{2} - \left(-\frac{T}{2}\right)\right) = \lim_{T\to\infty}\frac{T}{T} = 1$$
+                <span class="step-why">Conclusione: $0 < P = 1 < \infty$, quindi $s(t) = e^{j2\pi f_0 t}$ è un <strong>segnale a potenza finita</strong>! (Nota: puoi scrivere equivalentemente $\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}$, cambia solo il nome dell'ampiezza dell'intervallo, il risultato è identico.)</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="example-box">
+            <div class="callout-title">📌 Esempio 2 (Garbo Intro, p. 3) — Il segnale "camaleonte" $s(t) = e^{-\alpha |t|}$ al variare di $\alpha \in \R$</div>
+            <p>
+              Questo segnale cambia classe energetica a seconda del segno del parametro reale $\alpha$. Vediamo ogni singolo passaggio!
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Scriviamo $|s(t)|^2$:</strong> essendo $s(t)$ reale e positivo,
+                $$|s(t)|^2 = \left(e^{-\alpha|t|}\right)^2 = e^{-2\alpha|t|}$$
+                <span class="step-why">Ricorda la proprietà delle potenze: $(e^A)^2 = e^{2A}$.</span>
+              </li>
+              <li>
+                <strong>Caso $\alpha > 0$ (esponenziale decrescente a tenda):</strong> spezziamo l'integrale da $-T$ a $+T$ in due pezzi (per $t<0$ si ha $|t|=-t$, per $t\ge 0$ si ha $|t|=t$) e sfruttiamo che la funzione è <strong>pari</strong> (simmetrica rispetto all'asse $y$):
+                $$E = \lim_{T\to\infty}\int_{-T}^{T} e^{-2\alpha|t|}\dd t = \lim_{T\to\infty}\left(\int_{-T}^{0} e^{2\alpha t}\dd t + \int_{0}^{T} e^{-2\alpha t}\dd t\right) = \lim_{T\to\infty} 2\int_{0}^{T} e^{-2\alpha t}\dd t$$
+                Ora integriamo: la primitiva di $e^{-2\alpha t}$ è $\frac{e^{-2\alpha t}}{-2\alpha}$ (verifica derivando: la derivata fa $e^{-2\alpha t}$!). Sostituiamo gli estremi $0$ e $T$:
+                $$E = \lim_{T\to\infty} 2\left[\frac{e^{-2\alpha t}}{-2\alpha}\right]_{0}^{T} = \lim_{T\to\infty} \left[-\frac{e^{-2\alpha t}}{\alpha}\right]_{0}^{T} = \lim_{T\to\infty}\left(-\frac{e^{-2\alpha T}}{\alpha} - \left(-\frac{e^0}{\alpha}\right)\right) = \lim_{T\to\infty}\frac{1 - e^{-2\alpha T}}{\alpha}$$
+                Poiché $\alpha > 0$, quando $T \to +\infty$ l'esponente $-2\alpha T \to -\infty$, quindi $e^{-2\alpha T} \to 0$. Rimane:
+                $$E = \frac{1}{\alpha} < \infty \quad\implies\quad \text{Segnale ad ENERGIA FINITA } (P = 0).$$
+              </li>
+              <li>
+                <strong>Caso $\alpha = 0$ (costante $s(t) = e^0 = 1$):</strong>
+                $$E = \int_{-\infty}^{+\infty} 1 \dd t = \infty, \qquad P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} 1 \dd t = 1 \quad\implies\quad \text{Segnale a POTENZA FINITA.}$$
+              </li>
+              <li>
+                <strong>Caso $\alpha < 0$ (esponenziale crescente che esplode ai lati):</strong> poniamo $\beta = -\alpha > 0$, così $e^{-2\alpha |t|} = e^{2\beta |t|}$. Allora:
+                $$P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} e^{2\beta|t|}\dd t = \lim_{T\to\infty}\frac{2}{T}\int_{0}^{T/2} e^{2\beta t}\dd t = \lim_{T\to\infty}\frac{e^{\beta T} - 1}{\beta T} = +\infty$$
+                <span class="step-why">L'esponenziale $e^{\beta T}$ al numeratore cresce infinitamente più veloce di $T$ al denominatore (anche con de l'Hôpital: $\lim \frac{\beta e^{\beta T}}{\beta} = +\infty$). Quindi $E = \infty$ e $P = \infty$: <strong>né energia finita, né potenza finita!</strong></span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO #1 -->
+          <div class="lab-card" id="lab-energy-power">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 1 · I 3 Regimi di $s(t) = e^{-\alpha|t|}$</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Muovi lo slider del parametro $\alpha$ per vedere in tempo reale come cambia la curva $s(t)$ (linea azzurra) e l'area sottesa da $|s(t)|^2$ (sfumatura colorata), passando dal regime di <strong>Energia Finita</strong> ($\alpha > 0$), a <strong>Potenza Finita</strong> ($\alpha = 0$), fino alla <strong>divergenza</strong> ($\alpha < 0$).
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasEnergyPower" width="840" height="270" aria-label="Grafico interattivo di s(t)=exp(-alpha|t|)"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="alphaSlider">Parametro $\alpha$: <output id="alphaOut">0.80</output></label>
+                  <input id="alphaSlider" type="range" min="-0.5" max="2.0" step="0.05" value="0.80">
+                </div>
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" data-alpha="1.5">$\alpha = 1.5$ (Energia piccola)</button>
+                <button class="lab-btn is-active" type="button" data-alpha="0.8">$\alpha = 0.8$ (Energia finita)</button>
+                <button class="lab-btn" type="button" data-alpha="0">$\alpha = 0$ (Potenza finita!)</button>
+                <button class="lab-btn" type="button" data-alpha="-0.35">$\alpha = -0.35$ (Né E né P!)</button>
+              </div>
+              <div class="lab-readout" id="alphaReadout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Classificazione</span>
+                  <span class="lab-metric-value" id="epClass">Segnale ad Energia Finita</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Energia specifica E</span>
+                  <span class="lab-metric-value" id="epEnergy">1.250</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Potenza media P</span>
+                  <span class="lab-metric-value" id="epPower">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.2 — SEGNALI NOTEVOLI E OPERAZIONI ELEMENTARI NEL TEMPO
+             ================================================================ -->
+        <section class="lesson-section" id="sec-segnali-notevoli">
+          <h2><span class="section-num">1.2</span> Segnali Notevoli e Operazioni Elementari nel Tempo</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — La "cassetta dei LEGO" dei segnali</div>
+            <p>
+              Negli esercizi scritti ti verrà dato un grafico a pezzi (un po' di retta, un arco di parabola, mezza sinusoide…) e ti chiederanno: <em>"Scrivi la sua espressione analitica!"</em>. Invece di usare scomode parentesi graffe a 5 righe, in Teoria dei Segnali si usano dei <strong>mattoncini standard</strong> — soprattutto il <strong>gradino $u(t)$</strong> e il <strong>rettangolo $\Pi(t)$</strong> — che funzionano come delle <strong>forbici matematiche</strong>: moltiplicare una curva per un rettangolo significa "accenderla" solo dentro quell'intervallo e azzerarla fuori!
+            </p>
+          </div>
+
+          <h3>I 6 segnali elementari da conoscere a memoria</h3>
+
+          <div class="signal-grid">
+            <!-- 1. Gradino unitario -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>1. Gradino Unitario (Heaviside)</h4>
+                <span class="badge badge-teoria">Potenza ($P = 1/2$)</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="95" x2="285" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="150" y1="120" x2="150" y2="15" stroke="#64748b" stroke-width="1.3"/>
+                  <polyline points="25,95 150,95 150,35 275,35" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+                  <circle cx="150" cy="35" r="4" fill="#38bdf8"/>
+                  <circle cx="150" cy="95" r="4" fill="#080d18" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="132" y="40" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="155" y="112" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">0</text>
+                  <text x="275" y="110" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                  <text x="195" y="27" fill="#38bdf8" font-size="12" font-weight="700" font-family="Inter, sans-serif">u(t)</text>
+                </svg>
+              </div>
+              <div>
+                $$u(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  "Accende" il segnale da $t=0$ in poi (rende un segnale <strong>causale</strong>). $u(t-T)$ accende da $T$ in poi; $u(-t)$ vale $1$ per $t \le 0$ e $0$ per $t > 0$.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. Rettangolo -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>2. Impulso Rettangolare $\Pi(t)$</h4>
+                <span class="badge badge-esercizi">Energia ($E = 1$)</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="95" x2="285" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="150" y1="120" x2="150" y2="15" stroke="#64748b" stroke-width="1.3"/>
+                  <rect x="95" y="35" width="110" height="60" fill="rgba(52,211,153,0.14)"/>
+                  <polyline points="25,95 95,95 95,35 205,35 205,95 275,95" fill="none" stroke="#34d399" stroke-width="2.8"/>
+                  <text x="80" y="112" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-1/2</text>
+                  <text x="193" y="112" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">+1/2</text>
+                  <text x="155" y="30" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="275" y="110" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                  <text x="215" y="30" fill="#34d399" font-size="12" font-weight="700" font-family="Inter, sans-serif">Π(t)</text>
+                </svg>
+              </div>
+              <div>
+                $$\Pi(t) = \begin{cases} 1, & |t| \le \tfrac{1}{2} \\ 0, & |t| > \tfrac{1}{2} \end{cases} = u\!\left(t+\tfrac{1}{2}\right) - u\!\left(t-\tfrac{1}{2}\right)$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  È la <strong>finestra per eccellenza</strong>: centrata in $0$, larga $1$ (da $-1/2$ a $+1/2$), alta $1$. Nei testi si indica anche $\operatorname{rect}(t)$.
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. Triangolo -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>3. Impulso Triangolare $\Lambda(t)$</h4>
+                <span class="badge badge-esercizi">Energia</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="95" x2="285" y2="95" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="150" y1="120" x2="150" y2="15" stroke="#64748b" stroke-width="1.3"/>
+                  <polygon points="80,95 150,35 220,95" fill="rgba(167,139,250,0.16)"/>
+                  <polyline points="25,95 80,95 150,35 220,95 275,95" fill="none" stroke="#a78bfa" stroke-width="2.8"/>
+                  <text x="72" y="112" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-1</text>
+                  <text x="215" y="112" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">+1</text>
+                  <text x="155" y="34" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="275" y="110" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <div>
+                $$\Lambda_{\text{Es}}(t) = (1 - |t|)\Pi\!\left(\frac{t}{2}\right)$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  <strong>Attenzione alle due convenzioni!</strong> Negli esercizi di Mangione/Comitini ha base $[-1, 1]$ (durata $2$); nel libro di Garbo (Cap. 4) è definito $\Lambda_{\text{Garbo}}(t) = (1 - |2t|)\Pi(t)$ con base $[-1/2, 1/2]$ (durata $1$). Scrivi sempre esplicitamente $(1-|t|/T)\Pi(t/(2T))$ per non avere mai ambiguità!
+                </p>
+              </div>
+            </div>
+
+            <!-- 4. Seno cardinale sinc(t) -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>4. Seno Cardinale $\sinc(t)$</h4>
+                <span class="badge badge-esercizi">Energia ($E = 1$)</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="88" x2="288" y2="88" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="150" y1="122" x2="150" y2="12" stroke="#64748b" stroke-width="1.3"/>
+                  <!-- sinc curve computed smoothly -->
+                  <path d="M 22,88 C 30,83 38,83 46,88 C 54,94 62,94 70,88 C 79,80 87,80 96,88 C 106,102 115,102 123,88 C 132,68 140,26 150,26 C 160,26 168,68 177,88 C 185,102 194,102 204,88 C 213,80 221,80 230,88 C 238,94 246,94 254,88 C 262,83 270,83 278,88" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                  <circle cx="150" cy="26" r="3.5" fill="#fbbf24"/>
+                  <circle cx="123" cy="88" r="2.8" fill="#f43f5e"/><circle cx="177" cy="88" r="2.8" fill="#f43f5e"/>
+                  <circle cx="96" cy="88" r="2.8" fill="#f43f5e"/><circle cx="204" cy="88" r="2.8" fill="#f43f5e"/>
+                  <text x="155" y="25" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="174" y="106" fill="#fb7185" font-size="10" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="201" y="106" fill="#fb7185" font-size="10" font-family="JetBrains Mono, monospace">2</text>
+                  <text x="117" y="106" fill="#fb7185" font-size="10" font-family="JetBrains Mono, monospace">-1</text>
+                  <text x="278" y="104" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <div>
+                $$\sinc(t) = \begin{cases} \dfrac{\sin(\pi t)}{\pi t}, & t \ne 0 \\ 1, & t = 0 \end{cases}$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  In $t=0$ vale $1$ (limite notevole); si annulla in tutti gli <strong>interi non nulli</strong> $t = \pm 1, \pm 2, \dots$. È liscissima ($C^\infty$) e sarà la trasformata del rettangolo!
+                </p>
+              </div>
+            </div>
+
+            <!-- 5. Esponenziale causale -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>5. Esponenziale Causale</h4>
+                <span class="badge badge-esercizi">Energia ($E = T/2$)</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="98" x2="285" y2="98" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="115" y1="120" x2="115" y2="15" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="25" y1="98" x2="115" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
+                  <path d="M 115,30 C 145,58 185,84 275,95" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+                  <line x1="115" y1="98" x2="115" y2="30" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <circle cx="115" cy="30" r="3.8" fill="#38bdf8"/>
+                  <text x="98" y="34" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="155" y="42" fill="#38bdf8" font-size="11" font-family="Inter, sans-serif">e^(-t/T)·u(t)</text>
+                  <text x="275" y="112" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <div>
+                $$s(t) = e^{-t/T}\,u(t) \qquad (T > 0)$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  Nullo per $t<0$, salta a $1$ in $t=0$ e decade con costante di tempo $T$ (dopo un tempo $T$ vale $e^{-1} \approx 0.37$). Altro impulso celebre: la <strong>Gaussiana</strong> $e^{-\pi t^2}$ (liscia $C^\infty$, energia $1/\sqrt{2}$).
+                </p>
+              </div>
+            </div>
+
+            <!-- 6. Sinusoide -->
+            <div class="signal-card">
+              <div class="signal-card-head">
+                <h4>6. Sinusoide</h4>
+                <span class="badge badge-teoria">Potenza ($P = A^2/2$)</span>
+              </div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="68" x2="288" y2="68" stroke="#64748b" stroke-width="1.3"/>
+                  <line x1="150" y1="120" x2="150" y2="14" stroke="#64748b" stroke-width="1.3"/>
+                  <path d="M 20,68 C 40,22 65,22 85,68 C 105,114 130,114 150,68 C 170,22 195,22 215,68 C 235,114 260,114 280,68" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="145" y1="28" x2="155" y2="28" stroke="#e2e8f0" stroke-width="1.2"/>
+                  <text x="158" y="32" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">A</text>
+                  <text x="278" y="84" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <div>
+                $$s(t) = A\cos(2\pi f_0 t + \varphi_0) = A\cos\!\left(2\pi\frac{t - t_0}{T_0}\right)$$
+                <p style="font-size:0.86rem;margin:0.35rem 0 0;color:var(--text-secondary)">
+                  Periodo $T_0 = 1/f_0$, fase $\varphi_0 = -2\pi t_0/T_0$ (dove $t_0$ è l'istante del massimo più vicino!). Ricorda: $\sin(x) = \cos(x - \pi/2)$.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LA FORMULA D'ORO DEL RETTANGOLO -->
+          <div class="theorem-box">
+            <div class="callout-title">⭐ La Formula d'Oro per ritagliare un intervallo $[a, b]$ con il rettangolo $\Pi$</div>
+            <p>
+              Vuoi accendere una funzione <strong>solo tra $t = a$ e $t = b$</strong> (con $a < b$) e renderla zero ovunque fuori? Devi moltiplicarla per il rettangolo:
+            </p>
+            <div class="formula-card">
+              $$\Pi\!\left(\frac{t - t_0}{T}\right) \qquad \text{dove } \quad t_0 = \frac{a + b}{2} \;\text{ (centro)}, \qquad T = b - a \;\text{ (larghezza/durata)}$$
+            </div>
+            <p>
+              <strong>Verifica passo-passo del perché funziona sempre:</strong> per definizione, $\Pi(x) = 1 \iff -\frac{1}{2} \le x \le \frac{1}{2}$. Mettiamo $x = \frac{t - t_0}{T}$ (con $T > 0$):
+            </p>
+            $$-\frac{1}{2} \le \frac{t - t_0}{T} \le \frac{1}{2} \;\xLeftrightarrow{\times T}\; -\frac{T}{2} \le t - t_0 \le \frac{T}{2} \;\xLeftrightarrow{+ t_0}\; t_0 - \frac{T}{2} \le t \le t_0 + \frac{T}{2}$$
+            <p style="margin-bottom:0">
+              Sostituendo $t_0 = \frac{a+b}{2}$ e $\frac{T}{2} = \frac{b-a}{2}$, l'estremo sinistro è $\frac{a+b}{2} - \frac{b-a}{2} = a$, e l'estremo destro è $\frac{a+b}{2} + \frac{b-a}{2} = b$! <strong>Magia algebrica garantita al 100%!</strong>
+            </p>
+          </div>
+
+          <h3>Formule rapide per rette e parabole nei grafici (Mangione Es. 1)</h3>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>📏 Segmento di Retta per due punti $(t_1, y_1)$ e $(t_2, y_2)$</h4>
+              $$y(t) = y_1 + m(t - t_1), \qquad m = \frac{y_2 - y_1}{t_2 - t_1}$$
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0">
+                Poi moltiplichi $y(t)$ per $\Pi\!\left(\frac{t - (t_1+t_2)/2}{t_2 - t_1}\right)$ per ritagliare solo il segmento!
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>🌙 Arco di Parabola con vertice $(t_v, y_v)$</h4>
+              $$y(t) = a\,(t - t_v)^2 + y_v$$
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0">
+                <strong>Trucco rapidissimo:</strong> guarda nel grafico dove la curva è piatta (tangente orizzontale): quello è il vertice $(t_v, y_v)$! Poi trovi $a$ imponendo il passaggio per un altro punto noto $(t_p, y_p) \implies a = \frac{y_p - y_v}{(t_p - t_v)^2}$.
+              </p>
+            </div>
+          </div>
+
+          <h3>Operazioni elementari nel tempo e la TRAPPOLA D'ESAME #1</h3>
+          <p>
+            Dato un segnale $s(t)$, le operazioni principali sull'asse dei tempi sono:
+          </p>
+          <ul>
+            <li><strong>Traslazione $s(t - t_0)$:</strong> se $t_0 > 0$ il grafico si sposta a <strong>destra</strong> (ritardo), se $t_0 < 0$ (es. $s(t+2)$) si sposta a <strong>sinistra</strong> (anticipo).<br>
+              <em>Trucco anti-confusione:</em> chiediti sempre <strong>"per quale valore di $t$ l'argomento dentro la parentesi fa zero?"</strong>. In $s(t - 3)$ l'argomento fa $0$ per $t = +3$ $\implies$ il vecchio punto $0$ ora sta in $+3$ (spostato a destra)! In $s(t + 2)$ fa $0$ per $t = -2$ $\implies$ spostato a sinistra!</li>
+            <li><strong>Cambio di scala $s(t / T)$ (o $s(\alpha t)$):</strong> se $|T| > 1$ (cioè $|\alpha| < 1$) il segnale si <strong>dilata</strong> (diventa più largo e lento); se $|T| < 1$ (cioè $|\alpha| > 1$) si <strong>contrae</strong> (più stretto e veloce).</li>
+            <li><strong>Inversione temporale $s(-t)$:</strong> ribalta il grafico a specchio rispetto all'asse verticale $y$ (come un video mandato all'indietro).</li>
+          </ul>
+
+          <div class="warning-box">
+            <div class="callout-title">⚠️ TRAPPOLA D'ESAME #1 — Traslazione e Cambio di Scala NON commutano! (Mangione Es. 1, p. 9)</div>
+            <p>
+              Molti studenti sbagliano pensando che $\Pi\!\left(\frac{t}{2} - 1\right)$ sia centrato in $t = 1$. <strong>SBAGLIATO!</strong> Guardiamo passo-passo cosa succede applicando le due operazioni in ordine diverso a $\Pi(t)$ (che ha supporto $[-1/2, +1/2]$):
+            </p>
+            <div class="compare-grid" style="margin:0.8rem 0">
+              <div class="compare-card" style="background:rgba(15,23,42,0.75)">
+                <h4 style="color:var(--accent-cyan)">Ordine A: prima scala, poi trasla</h4>
+                <ol style="font-size:0.88rem;padding-left:1.2rem">
+                  <li>Parto da $\Pi(t)$ su $[-0.5,\, 0.5]$.</li>
+                  <li>Scala $t \leftarrow t/2$: ottengo $\Pi(t/2)$ su $[-1,\, 1]$ (largo $2$).</li>
+                  <li>Trasla $t \leftarrow t - 1$: ottengo $\Pi\!\left(\frac{t - 1}{2}\right)$.</li>
+                </ol>
+                <p style="font-size:0.88rem;margin:0">
+                  Dove si annulla l'argomento? $\frac{t-1}{2} = 0 \implies \mathbf{t_0 = 1}$.<br>
+                  Supporto: $[1 - 1,\, 1 + 1] = \mathbf{[0,\, 2]}$.
+                </p>
+              </div>
+              <div class="compare-card" style="background:rgba(15,23,42,0.75)">
+                <h4 style="color:var(--accent-amber)">Ordine B: prima trasla, poi scala</h4>
+                <ol style="font-size:0.88rem;padding-left:1.2rem">
+                  <li>Parto da $\Pi(t)$ su $[-0.5,\, 0.5]$.</li>
+                  <li>Trasla $t \leftarrow t - 1$: ottengo $\Pi(t - 1)$ su $[0.5,\, 1.5]$.</li>
+                  <li>Scala $t \leftarrow t/2$: ottengo $\Pi\!\left(\frac{t}{2} - 1\right)$.</li>
+                </ol>
+                <p style="font-size:0.88rem;margin:0">
+                  Raccogli $1/2$: $\Pi\!\left(\frac{t}{2} - 1\right) = \Pi\!\left(\frac{t - 2}{2}\right) \implies \mathbf{t_0 = 2}$!<br>
+                  Supporto: $[2 - 1,\, 2 + 1] = \mathbf{[1,\, 3]}$.
+                </p>
+              </div>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Regola d'oro salva-voto:</strong> ogni volta che vedi $s(at + b)$, <strong>raccogli sempre $a$</strong> prima di leggere centro e scala: $s\!\left(a\left(t + \frac{b}{a}\right)\right) = s\!\left(\frac{t - (-b/a)}{1/a}\right)$!
+            </p>
+          </div>
+
+          <div class="example-box">
+            <div class="callout-title">⚡ Trucco fondamentale di calcolo: Energia di segnali a tratti disgiunti (Comitini Lez. 01)</div>
+            <p>
+              Supponi che un segnale sia composto da due (o più) pezzi su <strong>intervalli che non si sovrappongono</strong>, per esempio $s(t) = s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)$ dove $\Pi_1$ e $\Pi_2$ non si sovrappongono mai. Quando calcoli l'energia devi fare il quadrato:
+            </p>
+            $$|s(t)|^2 = \Big(s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)\Big)^2 = |s_1(t)|^2\,\Pi_1^2(t) + |s_2(t)|^2\,\Pi_2^2(t) + \underbrace{2\operatorname{Re}[s_1 s_2^*]\,\Pi_1(t)\Pi_2(t)}_{=\,0\text{ perché disgiunti!}}$$
+            <p style="margin-bottom:0">
+              Inoltre $\Pi_k^2(t) = \Pi_k(t)$ (perché $0^2 = 0$ e $1^2 = 1$!). Quindi l'energia totale è semplicemente la <strong>somma delle energie dei singoli pezzi</strong>:
+              $$E[s] = E[s_1\Pi_1] + E[s_2\Pi_2]$$
+            </p>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO #2 -->
+          <div class="lab-card" id="sec-lab-trasformazioni">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 2 · Traslazione, Scalatura, Ribaltamento e Rettangolo $\Pi\!\left(\frac{t-t_0}{T}\right)$</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Scegli un segnale base $g(t)$ (disegnato in <em>grigio tratteggiato</em>) e trasformalo in $s(t) = A\cdot g\!\left(\frac{t - t_0}{T}\right)$ (in <em>ciano</em>). Prova i preset in basso per vedere subito la differenza tra $\Pi\!\left(\frac{t-1}{2}\right)$ e $\Pi\!\left(\frac{t}{2}-1\right)$, oppure porta $T$ negativo per vedere il ribaltamento temporale!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasTransform" width="840" height="290" aria-label="Laboratorio interattivo trasformazioni nel tempo"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="tfWave">Segnale base $g(t)$</label>
+                  <select id="tfWave">
+                    <option value="rect">Rettangolo Π(t)</option>
+                    <option value="tri">Triangolo (1-|t|)Π(t/2)</option>
+                    <option value="step">Gradino u(t)</option>
+                    <option value="exp">Esponenziale causale e^(-t)u(t)</option>
+                    <option value="cos">Cosinusoide finestrata cos(πt)Π(t)</option>
+                  </select>
+                </div>
+                <div class="lab-control-group">
+                  <label for="tfAmp">Ampiezza $A$: <output id="tfAmpOut">1.0</output></label>
+                  <input id="tfAmp" type="range" min="-2.5" max="2.5" step="0.25" value="1">
+                </div>
+                <div class="lab-control-group">
+                  <label for="tfShift">Traslazione $t_0$: <output id="tfShiftOut">1.0</output></label>
+                  <input id="tfShift" type="range" min="-3" max="3" step="0.25" value="1">
+                </div>
+                <div class="lab-control-group">
+                  <label for="tfScale">Scala $T$: <output id="tfScaleOut">2.0</output></label>
+                  <input id="tfScale" type="range" min="-3" max="3" step="0.25" value="2">
+                </div>
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn is-active" type="button" data-tf="rect,1,1,2">Trappola A: Π((t-1)/2) → [0, 2]</button>
+                <button class="lab-btn" type="button" data-tf="rect,1,2,2">Trappola B: Π(t/2 - 1) = Π((t-2)/2) → [1, 3]</button>
+                <button class="lab-btn" type="button" data-tf="exp,1.5,1,-1">Ribaltamento: 1.5·exp(-(t-1)/(-1))u(1-t)</button>
+                <button class="lab-btn" type="button" data-tf="step,1,-1,-1">Gradino ribaltato: u(-t-1)</button>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Formula attiva</span>
+                  <span class="lab-metric-value" id="tfFormula">s(t) = Π((t - 1) / 2)</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Supporto / intervallo</span>
+                  <span class="lab-metric-value" id="tfSupport">[0.00, 2.00]</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Energia E · Potenza P</span>
+                  <span class="lab-metric-value" id="tfEP">E = 2.00 · P = 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.3 — INTEGRAZIONE ALLA LEBESGUE, BOREL E MISURA
+             ================================================================ -->
+        <section class="lesson-section" id="sec-lebesgue">
+          <h2><span class="section-num">1.3</span> Integrazione alla Lebesgue, $\sigma$-Algebra di Borel e Misura</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — L'analogia del cassiere (Riemann vs Lebesgue)</div>
+            <p>
+              Perché mai dobbiamo studiare un nuovo integrale quando conosciamo già l'integrale di Riemann di Analisi 1? Immagina di avere una manciata di monete sparse sul tavolo e di voler calcolare quanti soldi hai in totale:
+            </p>
+            <ul>
+              <li><strong>Metodo di Riemann (affetta l'asse orizzontale $x$):</strong> scorri il tavolo da sinistra verso destra e sommi le monete <em>nell'ordine in cui le incontri</em> (50 cent + 1€ + 10 cent + 2€…). Funziona benissimo per curve lisce, ma se le monete saltellano in modo folle in ogni punto (come nella funzione di Dirichlet), Riemann si blocca.</li>
+              <li><strong>Metodo di Lebesgue (affetta l'asse verticale $y$):</strong> raggruppi prima le monete per <em>valore</em>! Conti tutte le monete da 2€ e moltiplichi $2 \times (\text{quante sono})$, poi tutte quelle da 1€ e moltiplichi $1 \times (\text{quante sono})$, e così via!</li>
+            </ul>
+            <p style="margin-bottom:0">
+              In matematica: <strong>Riemann</strong> partiziona il <strong>dominio $[a,b]$</strong> (asse $x$); <strong>Lebesgue</strong> partiziona il <strong>codominio $[m,M]$</strong> (asse $y$) in fasce orizzontali $I_i = ]y_{i-1}, y_i]$ e misura "quanto è largo" sull'asse $x$ l'insieme dei punti $f^{-1}(I_i)$ in cui la funzione cade in quella fascia!
+            </p>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO #3 -->
+          <div class="lab-card" id="lab-riemann-lebesgue">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 3 · Riemann (fette verticali) vs Lebesgue (fasce orizzontali)</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Confronta visivamente i due metodi sulla stessa curva $f(x)$ su $[0, 4]$. Aumenta il numero di suddivisioni $N$: osserva come a sinistra si affetti l'<strong>asse $x$</strong> e a destra si affetti l'<strong>asse $y$</strong> evidenziando sull'asse $x$ le controimmagini $f^{-1}(I_i)$ (i segmentini $h_{i,j}$ di Fig. 1.1 di Garbo). Per le funzioni continue entrambi convergono allo stesso integrale esatto!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasRiemannLebesgue" width="840" height="310" aria-label="Confronto visivo integrale di Riemann e di Lebesgue"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="rlSlices">Numero suddivisioni $N$: <output id="rlSlicesOut">6</output></label>
+                  <input id="rlSlices" type="range" min="3" max="24" step="1" value="6">
+                </div>
+                <div class="lab-control-group">
+                  <label for="rlBand">Evidenzia fascia Lebesgue $i$: <output id="rlBandOut">3</output></label>
+                  <input id="rlBand" type="range" min="1" max="6" step="1" value="3">
+                </div>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Somme Riemann ($s_R$ · $S_R$)</span>
+                  <span class="lab-metric-value" id="rlRiemannVal">—</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Somme Lebesgue ($s_L$ · $S_L$)</span>
+                  <span class="lab-metric-value" id="rlLebesgueVal">—</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Integrale esatto</span>
+                  <span class="lab-metric-value" id="rlExactVal">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>La costruzione passo-passo (Garbo Cap. 1, §§1.2–1.6)</h3>
+
+          <ol class="step-list">
+            <li>
+              <strong>Dalle somme di Riemann a quelle di Lebesgue:</strong>
+              Sia $f: [a,b] \to [m, M]$ non negativa e limitata.
+              <ul>
+                <li><strong>Riemann</strong> divide $[a,b]$ in $a = x_0 < x_1 < \dots < x_N = b$ e costruisce le somme di Darboux:
+                  $$s_R = \sum_{i=1}^{N} m_i (x_i - x_{i-1}), \qquad S_R = \sum_{i=1}^{N} M_i (x_i - x_{i-1})$$
+                </li>
+                <li><strong>Lebesgue</strong> divide $[m, M]$ in $m = y_0 < y_1 < \dots < y_N = M$ con fasce $I_i = ]y_{i-1}, y_i]$. L'insieme dei punti $x$ in cui $y_{i-1} < f(x) \le y_i$ è la controimmagine $f^{-1}(I_i)$. Chiamando $\mu(f^{-1}(I_i))$ la sua <strong>misura</strong> (nel caso semplice, la somma delle lunghezze $h_{i,j}$ dei suoi intervallini), definisce:
+                  $$s_L = \sum_{i=1}^{N} y_{i-1}\,\mu\!\left(f^{-1}(I_i)\right), \qquad S_L = \sum_{i=1}^{N} y_i\,\mu\!\left(f^{-1}(I_i)\right)$$
+                </li>
+              </ul>
+              <span class="step-why">Se scegliamo le fasce abbastanza sottili ($\max_i(y_i - y_{i-1}) < \varepsilon$), la differenza $S_L - s_L = \sum (y_i - y_{i-1})\mu(f^{-1}(I_i)) < \varepsilon(b-a)$ diventa piccola quanto vogliamo! Le due classi $\{s_L\}$ e $\{S_L\}$ sono contigue e il loro elemento separatore è l'<strong>integrale alla Lebesgue</strong>.</span>
+            </li>
+
+            <li>
+              <strong>Cos'è una $\sigma$-algebra $\mathcal{F}$ (gli insiemi "misurabili"):</strong>
+              Per poter misurare controimmagini anche molto frastagliate, non possiamo dare una misura a *tutti* i sottoinsiemi possibili (ci sono insiemi patologici che generano paradossi). Scegliamo quindi una famiglia non vuota $\mathcal{F}$ di sottoinsiemi di un universo $U$ che sia <strong>chiusa</strong> rispetto alle operazioni insiemistiche:
+              <div class="formula-card">
+                $$(1)\; A \in \mathcal{F} \implies U - A \in \mathcal{F} \qquad\qquad (2)\; \{A_i\}_{i\in I} \subseteq \mathcal{F} \text{ (al più numerabile)} \implies \bigcup_{i\in I} A_i \in \mathcal{F}$$
+              </div>
+              <span class="step-why"><strong>Conseguenze immediate (da saper dire all'orale!):</strong> da (1) e (2) segue subito che $U \in \mathcal{F}$ (perché $A \cup (U-A) = U$), $\emptyset \in \mathcal{F}$ (complemento di $U$), e anche l'<strong>intersezione numerabile</strong> resta in $\mathcal{F}$ (per le leggi di De Morgan: $\bigcap A_i = U - \bigcup (U - A_i)$). Nota: ritroveremo la stessa identica definizione in Probabilità (Cap. 8) per definire gli eventi!</span>
+            </li>
+
+            <li>
+              <strong>La $\sigma$-algebra di Borel su $\R$:</strong>
+              È la <em>più piccola</em> $\sigma$-algebra che contiene tutte le semirette chiuse a destra $]-\infty, x]$ al variare di $x \in \R$. I suoi elementi si chiamano <strong>insiemi di Borel (Borelliani)</strong> e includono tutti gli intervalli aperti, chiusi, semiaperti, punti isolati e tutte le loro unioni/intersezioni numerabili.
+            </li>
+
+            <li>
+              <strong>Misura $\mu$ e Misura di Lebesgue su $\R$ e $\R^N$:</strong>
+              Una <strong>misura</strong> è una funzione $\mu: \mathcal{F} \to \R^+ \cup \{+\infty\}$ che gode della <strong>$\sigma$-additività</strong> su insiemi disgiunti:
+              $$\forall\, i \ne j \implies A_i \cap A_j = \emptyset \quad\Longrightarrow\quad \mu\!\left(\bigcup_{i\in I} A_i\right) = \sum_{i\in I} \mu(A_i)$$
+              Da cui seguono $\mu(\emptyset) = 0$ e la monotonia ($A \subseteq B \implies \mu(A) \le \mu(B)$).<br>
+              Su $\R$, la <strong>misura di Lebesgue</strong> associa a ogni intervallo aperto $]a,b[$ semplicemente la sua lunghezza: $\mu(]a,b[) = b - a$.
+            </li>
+          </ol>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Mini-dimostrazione fondamentale: Un singolo punto ha misura ZERO!</div>
+            <p>
+              Prendiamo un punto $c$ dentro un intervallo aperto $]a, b[$ (quindi $a < c < b$). Possiamo spezzare $]a, b[$ in <strong>tre insiemi disgiunti</strong>:
+              $$]a, b[ \;=\; ]a, c[ \;\cup\; \{c\} \;\cup\; ]c, b[$$
+              Applichiamo la additività della misura di Lebesgue:
+              $$\mu(]a, b[) = \mu(]a, c[) + \mu(\{c\}) + \mu(]c, b[) \implies b - a = (c - a) + \mu(\{c\}) + (b - c)$$
+              Poiché $(c - a) + (b - c) = b - a$, cancellando $b - a$ da entrambi i lati resta:
+              $$\mathbf{\mu(\{c\}) = 0}$$
+            </p>
+            <p style="margin-bottom:0">
+              <strong>Conseguenza spettacolare:</strong> un intervallo chiuso $[a,b]$ ha la stessa misura dell'aperto $]a,b[$ (aggiungere 2 punti aggiunge $0 + 0 = 0$). E ancora più forte: per la $\sigma$-additività, <strong>ogni insieme finito o numerabile di punti</strong> (come $\Z$ o tutti i numeri razionali $\mathbb{Q}$!) ha misura di Lebesgue <strong>uguale a ZERO</strong>: $\mu(\mathbb{Q}) = \sum_{q\in\mathbb{Q}} 0 = 0$!
+              <br><em>Estensione su $\R^N$:</em> per un parallelepipedo aperto $I_{a,b}$, $\mu(I_{a,b}) = \prod_{i=1}^{N}(b_i - a_i)$, con la convenzione che se un fattore è $0$ il prodotto è $0$ anche se un altro fattore è $+\infty$ (es. una retta infinita nel piano ha lunghezza $\infty$ ma larghezza $0$, quindi area $0 \cdot \infty = 0$).
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.3b — FUNZIONI MISURABILI, DIRICHLET, SEGNO MISTO, SINC
+             ================================================================ -->
+        <section class="lesson-section" id="sec-sinc-l1-l2">
+          <h2><span class="section-num">1.3b</span> Funzioni Misurabili, Dirichlet, Uguali q.o., $\Lone$ e il caso $\sinc(t)$</h2>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Funzione Misurabile &amp; Integrale di Segno Misto (Garbo §1.7)</div>
+            <p>
+              • Una funzione $f: A \subseteq \R^N \to \R$ si dice <strong>misurabile</strong> se per ogni $y \in \R$ la controimmagine della semiretta $]-\infty, y]$, cioè $f^{-1}(]-\infty, y])$, è un insieme misurabile.<br>
+              • Se $f$ assume <strong>sia valori positivi sia negativi</strong>, dividiamo il dominio in $A_1 = \{x \in A : f(x) \ge 0\}$ e $A_2 = \{x \in A : f(x) < 0\}$ e definiamo:
+            </p>
+            <div class="formula-card">
+              $$\int_A f(x)\dd x \;=\; \int_{A_1} f(x)\dd x \;-\; \int_{A_2} |f(x)|\dd x$$
+            </div>
+            <p style="margin-bottom:0">
+              <strong>CONDIZIONE FONDAMENTALE:</strong> perché l'integrale di Lebesgue esista finito, <strong>ENTRAMBI gli integrali a destra devono essere finiti</strong> (non è ammesso $+\infty - \infty$)! Questo equivale esattamente a chiedere che $f$ sia <strong>sommabile</strong>, cioè $f \in \Lone(A)$:
+              $$\int_A |f(x)|\dd x = \int_{A_1} f(x)\dd x + \int_{A_2} |f(x)|\dd x < \infty$$
+            </p>
+          </div>
+
+          <h3>I 3 casi celebri che chiariscono tutto (e ricorrono sempre all'orale!)</h3>
+
+          <div class="example-box">
+            <div class="callout-title">1️⃣ La Funzione di Dirichlet — Lebesgue vince dove Riemann fallisce</div>
+            <p>
+              Consideriamo su $[0, 1]$ la funzione che vale $0$ sui numeri razionali $\mathbb{Q}$ e $1$ sugli irrazionali:
+              $$h(x) = \begin{cases} 0, & x \in \mathbb{Q} \cap [0,1] \\ 1, & x \in (\R - \mathbb{Q}) \cap [0,1] \end{cases}$$
+            </p>
+            <ul>
+              <li><strong>Secondo Riemann:</strong> in <em>qualunque</em> intervallino $[x_{i-1}, x_i]$, per quanto minuscolo, cadono sia razionali (dove $h=0 \implies m_i = 0$) sia irrazionali (dove $h=1 \implies M_i = 1$). Quindi $s_R = 0$ e $S_R = 1$ sempre! Non coincidono mai $\implies$ <strong>NON integrabile alla Riemann</strong>.</li>
+              <li><strong>Secondo Lebesgue:</strong> $h(x)$ assume solo due valori ($0$ e $1$). I razionali $\mathbb{Q}$ sono numerabili, quindi $\mu(\mathbb{Q}\cap[0,1]) = 0$. Gli irrazionali su $[0,1]$ hanno misura $\mu([0,1]) - 0 = 1$. Quindi:
+                $$\int_{[0,1]} h(x)\dd x \;=\; 0\cdot \mu(\mathbb{Q}\cap[0,1]) + 1\cdot \mu((\R-\mathbb{Q})\cap[0,1]) \;=\; 0\cdot 0 + 1\cdot 1 \;=\; \mathbf{1}$$
+              </li>
+            </ul>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">2️⃣ Funzioni uguali "quasi ovunque" (q.o.) — Perché i singoli punti non contano</div>
+            <p style="margin-bottom:0">
+              Due funzioni misurabili $f$ e $g$ su $E$ si dicono <strong>uguali quasi ovunque (q.o.)</strong> se l'insieme dei punti in cui sono diverse, $\{x \in E : f(x) \ne g(x)\}$, ha <strong>misura di Lebesgue nulla</strong>.
+              <br><strong>Proprietà chiave:</strong> due funzioni uguali q.o. hanno <strong>lo stesso identico integrale di Lebesgue</strong> (e la stessa energia!). Ecco perché per noi scrivere $\Pi(t) = 1$ per $|t| \le 1/2$ oppure $|t| < 1/2$ cambia solo in due punti (misura zero) e non cambia mai alcun integrale!
+            </p>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">3️⃣ Quando l'integrale improprio di Riemann esiste ma Lebesgue NO!</div>
+            <p>
+              Ogni funzione integrabile alla Riemann <em>in senso proprio</em> (su intervallo chiuso e limitato) è sempre integrabile alla Lebesgue con lo stesso risultato. <strong>Ma su intervalli infiniti (integrali impropri) attenzione!</strong>
+            </p>
+            <ul>
+              <li>
+                <strong>Controesempio 1.1 di Garbo:</strong> $f(x) = \frac{(-1)^{\lfloor x\rfloor}}{\lfloor x\rfloor + 1}\,u(x)$ (gradini di larghezza $1$ e altezze $+1, -\frac{1}{2}, +\frac{1}{3}, -\frac{1}{4}, \dots$).<br>
+                In <strong>Riemann improprio</strong> $\lim_{a\to\infty}\int_0^a f(x)\dd x = \sum_{n=0}^{\infty}\frac{(-1)^n}{n+1} = \ln 2 \approx 0.693$ (perché Riemann impone un ordine fisso da sinistra a destra).<br>
+                In <strong>Lebesgue</strong>, invece, l'integrale della parte positiva è $1 + \frac{1}{3} + \frac{1}{5} + \dots = +\infty$ e quello della parte negativa è $\frac{1}{2} + \frac{1}{4} + \frac{1}{6} + \dots = +\infty$! Riordinando i termini a gruppi di tre ($I_{2k+1} + I_{4k} + I_{4k+2}$) la somma viene addirittura $> \frac{5}{6} \approx 0.833 > \ln 2$! Quindi <strong>NON è Lebesgue-integrabile</strong> ($f \notin \Lone$).
+              </li>
+              <li>
+                <strong>Il caso importantissimo di $\sinc(t) = \frac{\sin(\pi t)}{\pi t}$ (Mangione Es. 1, pp. 13–14):</strong><br>
+                Esattamente come sopra, $\sinc(t)$ oscilla tra lobi positivi e negativi che decrescono come $\frac{1}{\pi t}$. Dimostriamo graficamente che <strong>$\sinc(t) \notin \Lone(\R)$ ma $\sinc(t) \in \Ltwo(\R)$</strong>!
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dimostrazione grafica di Mangione su sinc(t) -->
+          <div class="proof-box">
+            <div class="callout-title">📐 Dimostrazione grafica (Mangione Es. 1): perché $\sinc(t) \notin \Lone(\R)$ ma $\sinc(t) \in \Ltwo(\R)$</div>
+            <figure class="visual-figure" style="margin:0.8rem 0 1rem">
+              <svg viewBox="0 0 840 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangoli inscritti sotto |sinc(t)| e rettangoli circoscritti sopra sinc^2(t)">
+                <!-- Left: |sinc(t)| with inscribed triangles -->
+                <rect x="8" y="8" width="405" height="194" rx="8" fill="#0d1526" stroke="#1e293b"/>
+                <text x="22" y="30" fill="#fb7185" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">a) |sinc(t)| ≥ triangoli inscritti → area = ∞ (∉ L¹)</text>
+                <line x1="30" y1="168" x2="395" y2="168" stroke="#64748b" stroke-width="1.3"/>
+                <line x1="55" y1="185" x2="55" y2="42" stroke="#64748b" stroke-width="1.3"/>
+                <!-- Envelope 1/(pi t) -->
+                <path d="M 105,60 Q 170,120 385,155" fill="none" stroke="#64748b" stroke-dasharray="4 4" stroke-width="1"/>
+                <!-- Lobes of |sinc(t)| for t>=0: [0,1], [1,2], [2,3], [3,4], [4,5] -->
+                <path d="M 55,55 C 80,55 100,125 115,168 C 132,102 158,102 175,168 C 192,126 218,126 235,168 C 252,138 278,138 295,168 C 312,145 338,145 355,168" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+                <!-- Inscribed triangles -->
+                <polygon points="115,168 145,118 175,168" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.6"/>
+                <polygon points="175,168 205,137 235,168" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.6"/>
+                <polygon points="235,168 265,146 295,168" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.6"/>
+                <polygon points="295,168 325,151 355,168" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.6"/>
+                <text x="51" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">0</text>
+                <text x="111" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">1</text>
+                <text x="171" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">2</text>
+                <text x="231" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">3</text>
+                <text x="291" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">4</text>
+                <text x="351" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">5</text>
+
+                <!-- Right: sinc^2(t) with circumscribed rectangles -->
+                <rect x="427" y="8" width="405" height="194" rx="8" fill="#0d1526" stroke="#1e293b"/>
+                <text x="441" y="30" fill="#34d399" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">b) sinc²(t) ≤ rettangoli circoscritti → area &lt; ∞ (∈ L²)</text>
+                <line x1="450" y1="168" x2="815" y2="168" stroke="#64748b" stroke-width="1.3"/>
+                <line x1="475" y1="185" x2="475" y2="42" stroke="#64748b" stroke-width="1.3"/>
+                <!-- Rectangles on [0,1], [1,2], [2,3], [3,4], [4,5] -->
+                <rect x="475" y="55" width="60" height="113" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.4"/>
+                <rect x="535" y="136" width="60" height="32" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.4"/>
+                <rect x="595" y="156" width="60" height="12" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.4"/>
+                <rect x="655" y="162" width="60" height="6" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.4"/>
+                <rect x="715" y="165" width="60" height="3" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.4"/>
+                <!-- Curve sinc^2(t) -->
+                <path d="M 475,55 C 495,55 512,148 535,168 C 552,140 578,140 595,168 C 612,158 638,158 655,168 C 672,163 698,163 715,168 C 732,166 758,166 775,168" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+                <text x="471" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">0</text>
+                <text x="531" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">1</text>
+                <text x="591" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">2</text>
+                <text x="651" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">3</text>
+                <text x="711" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">4</text>
+                <text x="771" y="182" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">5</text>
+                <text x="488" y="49" fill="#34d399" font-size="10" font-family="JetBrains Mono, monospace">h=1</text>
+                <text x="541" y="131" fill="#34d399" font-size="10" font-family="JetBrains Mono, monospace">1/π²</text>
+                <text x="601" y="151" fill="#34d399" font-size="10" font-family="JetBrains Mono, monospace">1/(4π²)</text>
+              </svg>
+            </figure>
+            <ol class="step-list">
+              <li>
+                <strong>Perché $\sinc(t) \notin \Lone(\R)$:</strong> in ogni intervallo $[n, n+1]$ ($n \ge 1$), al punto medio $t = n + \frac{1}{2}$ si ha $|\sin(\pi(n+1/2))| = 1$, quindi l'altezza del lobo è $\frac{1}{\pi(n+1/2)}$. Inscrivendo un triangolo di base $1$ e altezza $\frac{1}{\pi(n+1/2)}$, la sua area è $\frac{1}{2\pi(n+1/2)}$. Sommando su tutti gli $n \ge 1$:
+                $$\int_0^{+\infty} |\sinc(t)|\dd t \;\ge\; \sum_{n=1}^{\infty} \frac{1}{2\pi(n + 1/2)} \;=\; +\infty$$
+                <span class="step-why">La serie diverge come la serie armonica $\sum \frac{1}{n}$! Dunque $|\sinc|$ non ha area finita $\implies \sinc \notin \Lone(\R)$.</span>
+              </li>
+              <li>
+                <strong>Perché $\sinc(t) \in \Ltwo(\R)$:</strong> in $[0,1]$ vale $\sinc^2(t) \le 1$; in ogni intervallo $[n, n+1]$ ($n \ge 1$) si ha $|\sin(\pi t)| \le 1$ e $t \ge n$, quindi $\sinc^2(t) = \frac{\sin^2(\pi t)}{\pi^2 t^2} \le \frac{1}{\pi^2 n^2}$. Circoscrivendo rettangoli di base $1$ e altezza $\frac{1}{\pi^2 n^2}$ (e moltiplicando per $2$ per parità):
+                $$\int_{-\infty}^{+\infty} \sinc^2(t)\dd t \;\le\; 2\left(1 + \frac{1}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2}\right) \;<\; \infty$$
+                <span class="step-why">La serie armonica generalizzata $\sum \frac{1}{n^2}$ converge (vale $\pi^2/6$, e con Parseval nel Cap. 5 scopriremo che l'integrale esatto fa proprio $1$!). Dunque $\sinc(t) \in \Ltwo(\R)$ è un <strong>segnale ad energia finita</strong>!</span>
+              </li>
+            </ol>
+          </div>
+
+          <p>
+            Chiudiamo questa sezione con due strumenti utilissimi per gli integrali in $\Lone(E)$:
+          </p>
+          <ul>
+            <li><strong>Criterio del confronto:</strong> se $f \in \Lone(E)$ e $|g(x)| \le |f(x)|$ q.o. su $E$, allora anche $g \in \Lone(E)$.</li>
+            <li><strong>Disuguaglianza triangolare integrale:</strong> $\displaystyle \left|\int_E f(x)\dd x\right| \le \int_E |f(x)|\dd x < \infty$.</li>
+          </ul>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.4 — SPAZI Lp, L2 E TEOREMI D'ORALE #1 E #2
+             ================================================================ -->
+        <section class="lesson-section" id="sec-spazi-lp">
+          <h2><span class="section-num">1.4</span> Spazi $\mathcal{L}^p(E)$, $\Ltwo$ e i Teoremi d'Orale 1 e 2</h2>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Definizione di Spazio $\mathcal{L}^p(E)$ (Garbo §1.8)</div>
+            <p style="margin-bottom:0">
+              Una funzione misurabile (reale o complessa) $f(x)$ appartiene allo spazio $\mathcal{L}^p(E)$ (con $p \in \N$) se:
+              $$\int_E |f(x)|^p \dd x < \infty$$
+              • Per <strong>$p = 1$</strong> otteniamo $\mathcal{L}(E)$ (funzioni <strong>sommabili</strong>).<br>
+              • Per <strong>$p = 2$</strong> otteniamo $\mathcal{L}^2(E)$ (funzioni <strong>a quadrato sommabile</strong>): su $E = \R$, <strong>$\Ltwo$ è esattamente l'insieme dei segnali ad energia finita!</strong>
+            </p>
+          </div>
+
+          <!-- TEOREMA D'ORALE #1 -->
+          <div class="theorem-box" id="th-1">
+            <div class="callout-title">
+              <span>🏆 Teorema 1 — Chiusura di $\mathcal{L}^2(E)$ rispetto alla somma (e alle combinazioni lineari)</span>
+              <span class="oral-pill">Domanda d'Orale · Th. 1</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> Se $f_1(x), f_2(x) \in \mathcal{L}^2(E)$ (due segnali ad energia finita), allora anche la loro somma $f_1(x) + f_2(x)$ appartiene a $\mathcal{L}^2(E)$ (ha ancora energia finita), e vale:
+              $$\int_E |f_1(x) + f_2(x)|^2 \dd x \;\le\; 2\int_E \Big(|f_1(x)|^2 + |f_2(x)|^2\Big)\dd x \;<\; \infty$$
+              Più in generale, ogni combinazione lineare $\alpha f_1 + \beta f_2$ ($\alpha,\beta \in \C$) appartiene a $\mathcal{L}^2(E)$.
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (senza saltare un solo conto!)</div>
+            <p>
+              <strong>Idea chiave:</strong> vogliamo trovare una disuguaglianza che "elimini" i termini incrociati tra $f_1$ e $f_2$. Usiamo il fatto ovvio che un modulo al quadrato è sempre $\ge 0$!
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Richiamo algebrico su $\C$ (che i PDF danno per scontato):</strong> per due numeri complessi $z_1, z_2$, ricordiamo che $|w|^2 = w \cdot w^*$ e $(z_1 \pm z_2)^* = z_1^* \pm z_2^*$. Sviluppiamo $|f_1 - f_2|^2$:
+                $$0 \le |f_1 - f_2|^2 = (f_1 - f_2)(f_1^* - f_2^*) = f_1 f_1^* - f_1 f_2^* - f_2 f_1^* + f_2 f_2^* = |f_1|^2 + |f_2|^2 - \big(f_1 f_2^* + f_2 f_1^*\big)$$
+                <span class="step-why">Portando a sinistra la parentesi con il segno meno, otteniamo subito la disuguaglianza fondamentale:</span>
+                $$f_1 f_2^* + f_2 f_1^* \;\le\; |f_1|^2 + |f_2|^2$$
+                <span class="step-why">(Nota: poiché $f_2 f_1^* = (f_1 f_2^*)^*$, la somma $f_1 f_2^* + f_2 f_1^*$ è reale e vale $2\operatorname{Re}[f_1 f_2^*]$.)</span>
+              </li>
+              <li>
+                <strong>Ora sviluppiamo $|f_1 + f_2|^2$ allo stesso modo:</strong>
+                $$|f_1 + f_2|^2 = (f_1 + f_2)(f_1^* + f_2^*) = |f_1|^2 + |f_2|^2 + \underbrace{f_1 f_2^* + f_2 f_1^*}_{\le\; |f_1|^2 + |f_2|^2}$$
+              </li>
+              <li>
+                <strong>Sostituiamo la maggiorazione del passo 1:</strong>
+                $$|f_1(x) + f_2(x)|^2 \;\le\; |f_1(x)|^2 + |f_2(x)|^2 + \big(|f_1(x)|^2 + |f_2(x)|^2\big) \;=\; 2\Big(|f_1(x)|^2 + |f_2(x)|^2\Big)$$
+              </li>
+              <li>
+                <strong>Integriamo entrambi i membri sull'insieme $E$:</strong>
+                $$\int_E |f_1(x) + f_2(x)|^2 \dd x \;\le\; 2\left(\int_E |f_1(x)|^2\dd x + \int_E |f_2(x)|^2\dd x\right) \;<\; \infty$$
+                <span class="step-why">Poiché per ipotesi $f_1, f_2 \in \mathcal{L}^2(E)$, i due integrali a destra sono numeri finiti; quindi la loro somma moltiplicata per $2$ è finita. Per il criterio del confronto, anche $|f_1+f_2|^2$ è sommabile, cioè <strong>$f_1 + f_2 \in \mathcal{L}^2(E)$</strong>. Inoltre $|\alpha f_1|^2 = |\alpha|^2|f_1|^2$, quindi anche il prodotto per uno scalare resta in $\mathcal{L}^2(E)$! $\blacksquare$</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- TEOREMA D'ORALE #2 -->
+          <div class="theorem-box" id="th-2">
+            <div class="callout-title">
+              <span>🏆 Teorema 2 — Disuguaglianza di Schwarz Integrale in $\mathcal{L}^2(E)$</span>
+              <span class="oral-pill">Domanda d'Orale · Th. 2</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> Se $f, g \in \mathcal{L}^2(E)$, allora la funzione prodotto $f(x)g(x)$ è sommabile ($fg \in \mathcal{L}(E)$) e vale la <strong>Disuguaglianza di Schwarz</strong>:
+              $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!1/2}\left(\int_E |g(x)|^2\dd x\right)^{\!1/2}$$
+              Vale l'uguaglianza se e solo se $f(x) = k\,g(x)$ quasi ovunque (con $k \in \C$, oppure una delle due è nulla q.o.).
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (Teoremi teoria, p. 3 · Garbo p. 11)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Caso banale (non dimenticarlo all'orale!):</strong> se almeno una tra $f$ e $g$ è nulla quasi ovunque su $E$, allora sia il primo membro sia il secondo membro valgono $0$, quindi $0 \le 0$ è banalmente vera.
+              </li>
+              <li>
+                <strong>Premessa elementare su due reali non negativi $a, b \ge 0$:</strong>
+                $$(a - b)^2 \ge 0 \implies a^2 - 2ab + b^2 \ge 0 \implies 2ab \le a^2 + b^2 \implies \mathbf{ab \le \frac{a^2}{2} + \frac{b^2}{2}}$$
+              </li>
+              <li>
+                <strong>La scelta furba di $a$ e $b$:</strong> poiché né $f$ né $g$ sono nulle q.o., i due numeri positivi $N_f = \left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}$ e $N_g = \left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}$ sono entrambi $> 0$ e finiti (perché $f, g \in \mathcal{L}^2$). Definiamo punto per punto:
+                $$a = \frac{|f(x)|}{\left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}}, \qquad b = \frac{|g(x)|}{\left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}}$$
+                <span class="step-why"><strong>Perché usiamo la variabile muta $\nu$ al denominatore?</strong> Per non confonderla con la $x$ al numeratore! Il denominatore è una <em>costante</em> (un numero già integrato), quindi uscirà fuori dall'integrale nel passaggio successivo!</span>
+              </li>
+              <li>
+                <strong>Sostituiamo $a$ e $b$ nella disuguaglianza $ab \le \frac{a^2}{2} + \frac{b^2}{2}$:</strong>
+                $$\frac{|f(x)\,g(x)|}{\left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}\left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}} \;\le\; \frac{|f(x)|^2}{2\int_E |f(\nu)|^2\dd\nu} \;+\; \frac{|g(x)|^2}{2\int_E |g(\nu)|^2\dd\nu}$$
+              </li>
+              <li>
+                <strong>Integriamo membro a membro rispetto a $x$ sull'insieme $E$:</strong> portiamo fuori dagli integrali le costanti ai denominatori:
+                $$\frac{\int_E |f(x)\,g(x)|\dd x}{\left(\int_E |f|^2\right)^{1/2}\left(\int_E |g|^2\right)^{1/2}} \;\le\; \frac{\cancel{\int_E |f(x)|^2\dd x}}{2\,\cancel{\int_E |f(\nu)|^2\dd\nu}} \;+\; \frac{\cancel{\int_E |g(x)|^2\dd x}}{2\,\cancel{\int_E |g(\nu)|^2\dd\nu}} \;=\; \frac{1}{2} + \frac{1}{2} \;=\; 1$$
+                <span class="step-why">Ecco il colpo di genio: numeratore e denominatore si semplificano esattamente a $1/2 + 1/2 = 1$!</span>
+              </li>
+              <li>
+                <strong>Conclusione:</strong> moltiplicando entrambi i membri per il denominatore positivo di sinistra otteniamo esattamente la Disuguaglianza di Schwarz:
+                $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!1/2}\left(\int_E |g(x)|^2\dd x\right)^{\!1/2} \;<\; \infty$$
+                <span class="step-why">Questo dimostra anche che $f\cdot g$ è sommabile ($\in \mathcal{L}(E)$), e quindi garantisce che il prodotto scalare $\int f(t)g^*(t)\dd t$ tra due segnali ad energia finita esiste sempre finito! $\blacksquare$</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- II TEOREMA DI LEBESGUE -->
+          <div class="theorem-box">
+            <div class="callout-title">📘 II Teorema di Lebesgue (Teorema della Convergenza Dominata — Garbo §1.8)</div>
+            <p>
+              <strong>In parole povere:</strong> quando abbiamo una successione di funzioni $f_n(x)$ che tende a $f(x)$, <em>possiamo scambiare il limite con l'integrale</em>? Non sempre! Il II Teorema di Lebesgue dice: <strong>sì, a patto che tutte le $f_n$ stiano sotto un unico "ombrello" $\varphi(x)$ di area finita</strong>.
+            </p>
+            <p>
+              <strong>Enunciato formale:</strong> Sia $\{f_n(x)\}_{n=1}^{\infty}$ una successione di funzioni sommabili su un insieme misurabile $E$ che converge q.o. ad una funzione $f(x)$. Se esiste una funzione $\varphi(x)$ sommabile su $E$ ($\varphi \in \mathcal{L}(E)$) tale che per ogni $n$ risulti $|f_n(x)| \le \varphi(x)$, allora:
+            </p>
+            <ol style="margin-bottom:0.6rem">
+              <li>$f(x)$ è sommabile su $E$;</li>
+              <li>è lecito scambiare il passaggio al limite con l'integrazione:</li>
+            </ol>
+            <div class="formula-card" style="margin-bottom:0">
+              $$\lim_{n\to\infty}\int_E f_n(x)\dd x \;=\; \int_E \lim_{n\to\infty} f_n(x)\dd x \;=\; \int_E f(x)\dd x$$
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.5 — DAGLI SPAZI METRICI ALLO SPAZIO DI HILBERT
+             ================================================================ -->
+        <section class="lesson-section" id="sec-hilbert">
+          <h2><span class="section-num">1.5</span> La "Scala degli Spazi": da Spazio Metrico a Spazio di Hilbert</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — Perché tutta questa teoria sugli spazi?</div>
+            <p>
+              In geometria elementare ($\R^3$) lavorare con le frecce (vettori) è facilissimo: puoi sommarli, misurarne la lunghezza, misurare la distanza tra due vettori e sapere se formano un angolo di $90^\circ$ (ortogonali). L'obiettivo del corso è <strong>portare tutta questa comodità sui segnali</strong>! Per farlo dobbiamo verificare che l'insieme dei segnali abbia tutte le "dotazioni" giuste, un gradino alla volta, fino ad arrivare al livello massimo: lo <strong>Spazio di Hilbert</strong>.
+            </p>
+          </div>
+
+          <!-- Diagramma SVG Gerarchia degli Spazi -->
+          <figure class="visual-figure">
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scala gerarchica degli spazi: Metrico, Vettoriale, Normato, Banach, Prodotto Scalare, Hilbert">
+              <defs>
+                <marker id="arrStep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                </marker>
+              </defs>
+              <!-- 5 boxes in progression -->
+              <!-- 1. Metrico -->
+              <rect x="10" y="32" width="146" height="156" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+              <text x="83" y="56" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700" font-family="Inter, sans-serif">1. Spazio Metrico</text>
+              <text x="83" y="76" text-anchor="middle" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace">d(x, y)</text>
+              <text x="83" y="102" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Sa misurare</text>
+              <text x="83" y="117" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">la DISTANZA</text>
+              <text x="83" y="132" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">tra due elementi.</text>
+              <text x="83" y="162" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="Inter, sans-serif">+ Cauchy / Limiti</text>
+
+              <line x1="158" y1="110" x2="176" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- 2. Vettoriale -->
+              <rect x="180" y="32" width="146" height="156" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="253" y="56" text-anchor="middle" fill="#e0e7ff" font-size="12" font-weight="700" font-family="Inter, sans-serif">2. Vettoriale</text>
+              <text x="253" y="76" text-anchor="middle" fill="#a78bfa" font-size="12" font-family="JetBrains Mono, monospace">x + y, λ·x</text>
+              <text x="253" y="102" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Sa SOMMARE</text>
+              <text x="253" y="117" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">e moltiplicare</text>
+              <text x="253" y="132" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">per scalari λ ∈ ℂ.</text>
+              <text x="253" y="162" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="Inter, sans-serif">Base · Dimensione</text>
+
+              <line x1="328" y1="110" x2="346" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- 3. Normato -->
+              <rect x="350" y="32" width="146" height="156" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="423" y="56" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="700" font-family="Inter, sans-serif">3. Normato</text>
+              <text x="423" y="76" text-anchor="middle" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace">‖x‖</text>
+              <text x="423" y="102" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Sa misurare</text>
+              <text x="423" y="117" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">la LUNGHEZZA.</text>
+              <text x="423" y="136" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono, monospace">d(x,y) = ‖x-y‖</text>
+              <text x="423" y="162" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="Inter, sans-serif">⇒ è già metrico</text>
+
+              <line x1="498" y1="110" x2="516" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- 4. Banach -->
+              <rect x="520" y="32" width="146" height="156" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+              <text x="593" y="56" text-anchor="middle" fill="#d1fae5" font-size="12" font-weight="700" font-family="Inter, sans-serif">4. Spazio di Banach</text>
+              <text x="593" y="76" text-anchor="middle" fill="#34d399" font-size="11.5" font-family="JetBrains Mono, monospace">Normato + Completo</text>
+              <text x="593" y="102" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Nessun "buco":</text>
+              <text x="593" y="117" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">ogni succ. di Cauchy</text>
+              <text x="593" y="132" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">converge DENTRO.</text>
+              <text x="593" y="162" text-anchor="middle" fill="#34d399" font-size="10" font-family="Inter, sans-serif">Es: L¹(ℝ), Lᵖ(ℝ)</text>
+
+              <line x1="668" y1="110" x2="686" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrStep)"/>
+
+              <!-- 5. Hilbert -->
+              <rect x="690" y="20" width="160" height="180" rx="12" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="770" y="46" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800" font-family="Inter, sans-serif">5. Spazio di HILBERT</text>
+              <text x="770" y="68" text-anchor="middle" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace">⟨x, y⟩ + Completo</text>
+              <text x="770" y="95" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-family="Inter, sans-serif">Ha anche gli ANGOLI</text>
+              <text x="770" y="110" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-family="Inter, sans-serif">e l'ORTOGONALITÀ!</text>
+              <text x="770" y="134" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="JetBrains Mono, monospace">‖x‖ = √⟨x, x⟩</text>
+              <text x="770" y="162" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">Il nostro spazio:</text>
+              <text x="770" y="179" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">L²(ℝ) / q.o.</text>
+            </svg>
+            <figcaption>Ogni gradino aggiunge una proprietà in più: uno Spazio di Hilbert è automaticamente anche uno Spazio di Banach, uno Spazio Normato e uno Spazio Metrico.</figcaption>
+          </figure>
+
+          <h3>Gradino 1 — Spazio Metrico, Successioni di Cauchy e Completezza (Garbo §1.9)</h3>
+          <div class="definition-box">
+            <div class="callout-title">📘 Spazio Metrico $(A, d)$</div>
+            <p>
+              Su un insieme $A$ definiamo una <strong>metrica (distanza)</strong> $d: A \times A \to \R^+$ che per ogni $x, y, z \in A$ soddisfi:
+            </p>
+            <ul style="margin-bottom:0">
+              <li><strong>a) Simmetria:</strong> $d(x, y) = d(y, x)$ (la distanza da Roma a Palermo è uguale a quella da Palermo a Roma).</li>
+              <li><strong>b) Identità:</strong> $d(x, y) = 0 \iff x = y$ (distanza zero solo se sono lo stesso elemento).</li>
+              <li><strong>c) Disuguaglianza triangolare:</strong> $d(x, y) \le d(x, z) + d(z, y)$ (andare dritti è sempre più breve che passare da un terzo punto $z$).</li>
+            </ul>
+          </div>
+
+          <p>
+            Una volta definita una distanza, possiamo dire che una successione $\{x_n\}$ <strong>converge</strong> ad $x \in A$ se $d(x_n, x) \to 0$. Una successione si dice <strong>di Cauchy</strong> se i suoi termini si avvicinano sempre di più <em>tra loro</em>: $\forall \varepsilon > 0, \exists n_\varepsilon$ tale che per $p, q > n_\varepsilon$ si ha $d(x_p, x_q) < \varepsilon$.
+          </p>
+          <p>
+            <strong>Attenzione alla completezza!</strong> Sui numeri reali $\R$, ogni successione di Cauchy converge a un numero reale. Ma in uno spazio metrico generico può capitare che la successione "punti" verso un limite che <strong>non appartiene allo spazio</strong> (c'è un "buco"!). Uno spazio senza buchi — dove <em>ogni successione di Cauchy converge a un elemento dello spazio stesso</em> — si dice <strong>completo</strong>.
+          </p>
+
+          <!-- LABORATORIO INTERATTIVO #4: ESEMPIO 1.2 DI GARBO -->
+          <div class="lab-card" id="lab-cauchy">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 4 · Esempio 1.2 di Garbo: i Trapezi di Cauchy che "bucano" le funzioni continue</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Consideriamo lo spazio $\mathcal{C}$ delle funzioni <strong>continue</strong> dentro $\Lone(\R)$, con distanza $d(f_1, f_2) = \int_{-\infty}^{+\infty} |f_1(x) - f_2(x)|\dd x$ (l'area tra i due grafici!). Osserva la successione di trapezi continui $f_n(x)$ di Garbo al crescere di $n$: ogni $f_n$ è continua, è una successione di Cauchy ($d(f_p, f_q) = \frac{1}{q} - \frac{1}{p} \to 0$), ma il suo limite è il rettangolo $\Pi(x/2)$ che è <strong>DISCONTINUO</strong>! Dunque $\mathcal{C}$ <strong>NON è completo</strong>!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasCauchy" width="840" height="260" aria-label="Successione di Cauchy di funzioni continue a trapezio che tende al rettangolo discontinuo"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="cauchyN">Indice $n$ del trapezio $f_n(x)$: <output id="cauchyNOut">3</output></label>
+                  <input id="cauchyN" type="range" min="1" max="40" step="1" value="3">
+                </div>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Funzione $f_n(x)$</span>
+                  <span class="lab-metric-value" id="cauchyStatus">Continua (trapezio)</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Area di errore $d(f_n, \Pi(x/2)) = 1/n$</span>
+                  <span class="lab-metric-value" id="cauchyErr">0.3333</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Limite per $n\to\infty$</span>
+                  <span class="lab-metric-value">Π(x/2) ∉ 𝒞 (discontinua!)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <div class="callout-title">📐 Formula esatta dell'Esempio 1.2 di Garbo (p. 13)</div>
+            $$f_n(x) = \begin{cases} 1, & |x| < 1 - \dfrac{1}{n} \\ n(1 - |x|), & 1 - \dfrac{1}{n} \le |x| \le 1 \\ 0, & |x| > 1 \end{cases}$$
+            <p style="margin-bottom:0">
+              <strong>Perché $d(f_n, \Pi(x/2)) = \frac{1}{n}$?</strong> Il rettangolo $\Pi(x/2)$ vale $1$ su $[-1, 1]$, quindi ha area $2$. Il trapezio $f_n(x)$ sta tutto sotto $\Pi(x/2)$ e manca soltanto di <strong>due triangolini</strong> agli angoli (uno a sinistra su $[-1, -1+1/n]$ e uno a destra su $[1-1/n, 1]$), ciascuno di base $\frac{1}{n}$ e altezza $1$, quindi area $\frac{1}{2n}$. Sommandoli: $\frac{1}{2n} + \frac{1}{2n} = \frac{1}{n} \to 0$!
+            </p>
+          </div>
+
+          <h3>Gradini 2, 3, 4 — Spazio Vettoriale, Normato e di Banach (Garbo §§1.10–1.11, 1.16)</h3>
+          <ul>
+            <li>
+              <strong>Spazio Vettoriale $X$ su campo $\mathbb{F} = \C$:</strong> è un insieme di elementi (detti <em>vettori</em>, che per noi sono segnali!) dotato di una somma (che forma un gruppo commutativo con vettore nullo $\mathbf{o}$) e di un prodotto per scalari $\lambda \in \C$ che rispetta associatività, distributività e $1\cdot\mathbf{x} = \mathbf{x}$.<br>
+              <em>Vettori linearmente indipendenti (§1.16):</em> $n$ vettori $\mathbf{x}_1,\dots,\mathbf{x}_n$ sono linearmente indipendenti se l'unica combinazione lineare che dà il vettore nullo è quella con tutti i coefficienti nulli:
+              $$\sum_{i=1}^{n}\alpha_i \mathbf{x}_i = \mathbf{o} \iff \sum_{i=1}^{n} |\alpha_i| = 0 \quad (\text{cioè } \alpha_1 = \dots = \alpha_n = 0)$$
+              Se inoltre generano tutto $X$, costituiscono una <strong>base</strong> di $X$ e il numero $n$ è la <strong>dimensione</strong> dello spazio (nota: gli spazi di funzioni come $\Ltwo$ hanno <strong>dimensione infinita</strong>!).
+            </li>
+            <li>
+              <strong>Spazio Normato:</strong> è uno spazio vettoriale dotato di una <strong>norma</strong> $\|\mathbf{x}\| \in \R^+$ (la "lunghezza" del vettore) tale che:
+              $$(a)\;\|\mathbf{x}\| \ge 0,\; \|\mathbf{x}\|=0 \Leftrightarrow \mathbf{x}=\mathbf{o} \qquad (b)\;\|\lambda\mathbf{x}\| = |\lambda|\|\mathbf{x}\| \qquad (c)\;\|\mathbf{x}+\mathbf{y}\| \le \|\mathbf{x}\| + \|\mathbf{y}\|$$
+              Ogni spazio normato è <em>automaticamente</em> uno spazio metrico ponendo $d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|$.
+            </li>
+            <li>
+              <strong>Spazio di Banach:</strong> è semplicemente uno <strong>spazio normato completo</strong> (tutti gli spazi $\mathcal{L}^p(\R)$ sono di Banach!).
+            </li>
+          </ul>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.5b — COMPLESSI, FORME HERMITIANE, PRODOTTO SCALARE, TH. 3, HILBERT
+             ================================================================ -->
+        <section class="lesson-section" id="sec-hermitiane">
+          <h2><span class="section-num">1.5b</span> Richiami su $\C$, Forme Hermitiane, Prodotto Scalare, Teorema 3 e Hilbert</h2>
+
+          <h3>Richiamo lampo sui Numeri Complessi (Comitini Lez. 01)</h3>
+          <p>
+            In tutto il corso l'unità immaginaria si indica con <strong>$j$</strong> (non $i$, che in ingegneria è la corrente!), con $j^2 = -1$. Un numero complesso $z \in \C$ si scrive in due modi equivalenti:
+          </p>
+          <div class="formula-card">
+            $$z = x + jy = \rho\,e^{j\theta} \quad\text{con}\quad \rho = |z| = \sqrt{x^2 + y^2}, \quad z^* = x - jy = \rho\,e^{-j\theta}, \quad z\cdot z^* = |z|^2$$
+          </div>
+          <div class="formula-card">
+            $$\text{Formule di Eulero:} \qquad e^{\pm j\theta} = \cos\theta \pm j\sin\theta \quad\Longleftrightarrow\quad \cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}, \qquad \sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$$
+          </div>
+
+          <h3>Forme Bilineari, Quadratiche ed Hermitiane (Garbo §§1.12–1.14)</h3>
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — Perché ci interessano le forme hermitiane?</div>
+            <p style="margin-bottom:0">
+              Non farti spaventare dal nome! Una <strong>forma hermitiana</strong> è l'equivalente complesso di un polinomio di secondo grado come $3x_1^2 + 2x_1 x_2 + 5x_2^2$. Serve a due scopi precisi nel nostro corso: <strong>1)</strong> dimostrare la Disuguaglianza di Schwarz per il prodotto scalare (Teorema 3 qui sotto); <strong>2)</strong> dimostrare le proprietà della Matrice di Gram nel Capitolo 2 e dell'autocorrelazione nella Parte II!
+            </p>
+          </div>
+
+          <ul>
+            <li><strong>Forma bilineare:</strong> $Q(\mathbf{x},\mathbf{y}) = \mathbf{x}^T A \mathbf{y} = \sum_{i,j=1}^n a_{ij} x_i y_j$.</li>
+            <li><strong>Forma quadratica:</strong> $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x} = \sum_{i,j=1}^n a_{ij} x_i x_j$ (si può sempre scegliere $A$ simmetrica).</li>
+            <li><strong>Matrice Hermitiana e Forma Hermitiana:</strong> una matrice $A$ si dice <strong>hermitiana</strong> se coincide con la sua trasposta coniugata ($A = A^\dagger$, cioè $a_{ij} = a_{ji}^*$ — in particolare gli elementi sulla diagonale principale sono sempre <strong>reali</strong>!). La forma associata è:
+              $$Q(\mathbf{x}) = \mathbf{x}^\dagger A \mathbf{x} = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij} x_i^* x_j$$
+            </li>
+            <li><strong>Proprietà d'oro delle matrici hermitiane:</strong>
+              <ol>
+                <li>$Q(\mathbf{x})$ assume <strong>sempre valori reali</strong> per ogni $\mathbf{x}\in\C^n$! (Infatti $Q^*(\mathbf{x}) = \sum a_{ij}^* x_i x_j^* = \sum a_{ji} x_i x_j^* = Q(\mathbf{x})$.)</li>
+                <li>Tutti gli <strong>autovalori $\lambda_i$</strong> di $A$ sono <strong>reali</strong> e gli autovettori relativi ad autovalori distinti sono <strong>ortogonali</strong> ($\mathbf{v}_i^\dagger \mathbf{v}_j = 0$). Quindi $A$ si diagonalizza sempre in forma canonica: $Q'(\mathbf{z}) = \sum_{i=1}^n \lambda_i |z_i|^2$.</li>
+                <li><strong>Forma hermitiana semidefinita positiva:</strong> $Q(\mathbf{x}) \ge 0\;\forall \mathbf{x}\in\C^n$ (definita positiva se $=0$ solo per $\mathbf{x}=\mathbf{o}$). Ciò equivale a $\lambda_i \ge 0\;\forall i$, che implica $\det(A) = \prod \lambda_i \ge 0$ e, più in generale, che <strong>tutti i determinanti dei minori principali sono $\ge 0$</strong> (condizione necessaria e sufficiente di Sylvester per le forme definite positive; per le semidefinite positive occorre controllare i minori principali non negativi):
+                  $$a_{11} \ge 0, \qquad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} \ge 0, \qquad \dots, \qquad \det(A) \ge 0$$
+                </li>
+              </ol>
+            </li>
+          </ul>
+
+          <div class="example-box">
+            <div class="callout-title">📌 Esempio 1.3 (Garbo Cap. 1, p. 18) — Studio di una forma hermitiana col parametro $\xi$</div>
+            <p>
+              Determinare per quali valori reali di $\xi$ la seguente forma hermitiana è <strong>semidefinita positiva</strong>:
+              $$Q(\mathbf{x}) = (4\xi + 5)x_1 x_1^* + x_1^* x_2 + x_1 x_2^* + (\xi + 2)x_2 x_2^*$$
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Costruiamo la matrice $A$ associata:</strong> leggiamo i coefficienti di $x_i^* x_j$:
+                $$A = \begin{bmatrix} 4\xi + 5 & 1 \\ 1 & \xi + 2 \end{bmatrix}$$
+                <span class="step-why">La matrice è reale e simmetrica, quindi certamente hermitiana ($a_{12} = 1 = a_{21}^*$).</span>
+              </li>
+              <li>
+                <strong>Imponiamo i minori principali $\ge 0$:</strong>
+                <ul>
+                  <li>Primo minore principale (elemento $a_{11}$): $4\xi + 5 \ge 0 \iff \mathbf{\xi \ge -\dfrac{5}{4}} = -1.25$.</li>
+                  <li>Secondo minore principale ($\det A$):
+                    $$\det(A) = (4\xi + 5)(\xi + 2) - 1\cdot 1 = 4\xi^2 + 8\xi + 5\xi + 10 - 1 = 4\xi^2 + 13\xi + 9 \ge 0$$
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Risolviamo la disequazione di secondo grado:</strong> il discriminante è $\Delta = 13^2 - 4(4)(9) = 169 - 144 = 25 = 5^2$. Le radici sono:
+                $$\xi_1 = \frac{-13 + 5}{8} = -1, \qquad \xi_2 = \frac{-13 - 5}{8} = -\frac{9}{4} = -2.25$$
+                Essendo la parabola rivolta verso l'alto ($+4\xi^2$), $\det(A) \ge 0$ per valori esterni: $\xi \le -\frac{9}{4} \;\lor\; \xi \ge -1$.
+              </li>
+              <li>
+                <strong>Intersechiamo le due condizioni</strong> ($\xi \ge -\frac{5}{4}$ E $(\xi \le -\frac{9}{4} \lor \xi \ge -1)$):<br>
+                Siccome $-\frac{9}{4} < -\frac{5}{4} < -1$, l'unica zona in cui valgono <em>entrambe</em> è:
+                $$\mathbf{\xi \ge -1}$$
+                <span class="step-why">(Verifica extra: per $\xi \ge -1$ anche $a_{22} = \xi + 2 \ge 1 > 0$, tutto torna perfettamente!)</span>
+              </li>
+            </ol>
+          </div>
+
+          <h3>Prodotto Scalare e Teorema d'Orale #3 (Garbo §1.15 · Teoremi teoria Th. 3)</h3>
+          <div class="definition-box">
+            <div class="callout-title">📘 Definizione di Prodotto Scalare $\inner{\mathbf{x}}{\mathbf{y}}$ su campo complesso $\C$</div>
+            <p>
+              Uno spazio vettoriale $X$ su $\C$ è dotato di <strong>prodotto scalare</strong> $\inner{\mathbf{x}}{\mathbf{y}} \in \C$ se soddisfa i 4 assiomi:
+            </p>
+            <div class="formula-card">
+              $$\begin{cases}
+                a)\; \inner{\mathbf{x}}{\mathbf{y}} = \inner{\mathbf{y}}{\mathbf{x}}^* & \text{(simmetria hermitiana)} \\[4pt]
+                b)\; \inner{\mathbf{x}}{\mathbf{x}} \ge 0,\quad \inner{\mathbf{x}}{\mathbf{x}} = 0 \iff \mathbf{x} = \mathbf{o} & \text{(positività)} \\[4pt]
+                c)\; \inner{\lambda\mathbf{x}}{\mathbf{y}} = \lambda\inner{\mathbf{x}}{\mathbf{y}} = \inner{\mathbf{x}}{\lambda^*\mathbf{y}} & \text{(lineare a sinistra, ANTILINEARE a destra!)} \\[4pt]
+                d)\; \inner{\mathbf{x}+\mathbf{y}}{\mathbf{z}} = \inner{\mathbf{x}}{\mathbf{z}} + \inner{\mathbf{y}}{\mathbf{z}} & \text{(additività)}
+              \end{cases}$$
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Nel nostro spazio dei segnali $\Ltwo(\R)$ il prodotto scalare è:</strong>
+              $$\inner{s_1}{s_2} = \int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t$$
+              Nota il coniugato sul <strong>secondo</strong> segnale $s_2^*(t)$! Ecco perché se tiri fuori uno scalare $\lambda$ dal secondo posto devi coniugarlo: $\inner{s_1}{\lambda s_2} = \int s_1(t)\,(\lambda s_2(t))^*\dd t = \lambda^*\inner{s_1}{s_2}$.
+            </p>
+          </div>
+
+          <!-- TEOREMA D'ORALE #3 -->
+          <div class="theorem-box" id="th-3">
+            <div class="callout-title">
+              <span>🏆 Teorema 3 — Disuguaglianza di Schwarz per il Prodotto Scalare</span>
+              <span class="oral-pill">Domanda d'Orale · Th. 3</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> In uno spazio vettoriale complesso dotato di prodotto scalare, per ogni coppia di vettori $\mathbf{x}_1, \mathbf{x}_2 \in X$ vale:
+              $$|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \;\le\; \inner{\mathbf{x}_1}{\mathbf{x}_1}^{1/2}\cdot \inner{\mathbf{x}_2}{\mathbf{x}_2}^{1/2} \;=\; \|\mathbf{x}_1\|\cdot\|\mathbf{x}_2\|$$
+              Vale l'uguaglianza se e solo se $\mathbf{x}_1 = \mathbf{o}$, oppure $\mathbf{x}_2 = \mathbf{o}$, oppure $\mathbf{x}_1 = k\,\mathbf{x}_2$ ($k \in \C$, vettori proporzionali).
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (metodo di Garbo via forma hermitiana, pp. 19–20)</div>
+            <p>
+              <strong>Idea chiave:</strong> prendiamo una combinazione lineare arbitraria $k_1\mathbf{x}_1 + k_2\mathbf{x}_2$ (con $k_1, k_2 \in \C$) e imponiamo che il prodotto scalare di un vettore con sé stesso sia $\ge 0$ (assioma $b$). Otterremo una forma hermitiana $2\times 2$ semidefinita positiva, il cui determinante dovrà essere $\ge 0$!
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Partiamo dall'assioma di positività (b):</strong>
+                $$0 \;\le\; \inner{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$$
+              </li>
+              <li>
+                <strong>Espandiamo il primo argomento</strong> usando additività ($d$) e linearità a sinistra ($c$):
+                $$0 \;\le\; k_1\inner{\mathbf{x}_1}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2} \;+\; k_2\inner{\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$$
+              </li>
+              <li>
+                <strong>Applichiamo la simmetria hermitiana (a)</strong> ($\inner{u}{v} = \inner{v}{u}^*$) per portare la somma a sinistra, oppure usiamo direttamente l'antilinearità a destra (ogni scalare che esce dal secondo argomento prende il coniugato $*$!):
+                $$\begin{aligned}
+                  0 &\le k_1\Big(k_1^*\inner{\mathbf{x}_1}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_1}{\mathbf{x}_2}\Big) + k_2\Big(k_1^*\inner{\mathbf{x}_2}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_2}{\mathbf{x}_2}\Big) \\[4pt]
+                    &= \inner{\mathbf{x}_1}{\mathbf{x}_1}\,k_1 k_1^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}\,k_1 k_2^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}^*\,k_1^* k_2 \;+\; \inner{\mathbf{x}_2}{\mathbf{x}_2}\,k_2 k_2^*
+                \end{aligned}$$
+                <span class="step-why">Nel terzo termine abbiamo usato l'assioma (a): $\inner{\mathbf{x}_2}{\mathbf{x}_1} = \inner{\mathbf{x}_1}{\mathbf{x}_2}^*$.</span>
+              </li>
+              <li>
+                <strong>Riconosciamo la forma hermitiana $2 \times 2$ nelle variabili $k_1, k_2$:</strong>
+                $$h(k_1, k_2) = a_{11}k_1 k_1^* + a_{12}k_1 k_2^* + a_{21}k_1^* k_2 + a_{22}k_2 k_2^* \;\ge\; 0 \qquad \forall k_1, k_2 \in \C$$
+                con la matrice hermitiana:
+                $$A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} = \begin{bmatrix} \inner{\mathbf{x}_1}{\mathbf{x}_1} & \inner{\mathbf{x}_1}{\mathbf{x}_2} \\ \inner{\mathbf{x}_1}{\mathbf{x}_2}^* & \inner{\mathbf{x}_2}{\mathbf{x}_2} \end{bmatrix}$$
+              </li>
+              <li>
+                <strong>Poiché $h(k_1, k_2) \ge 0$ sempre, la forma è semidefinita positiva $\implies \det(A) \ge 0$:</strong>
+                $$a_{11}a_{22} - a_{12}a_{21} \ge 0 \implies \inner{\mathbf{x}_1}{\mathbf{x}_1}\inner{\mathbf{x}_2}{\mathbf{x}_2} - \underbrace{\inner{\mathbf{x}_1}{\mathbf{x}_2}\inner{\mathbf{x}_1}{\mathbf{x}_2}^*}_{=\,|\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2} \ge 0$$
+              </li>
+              <li>
+                <strong>Portiamo $|\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2$ a destra ed estraiamo la radice quadrata</strong> (tutto è $\ge 0$):
+                $$|\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2 \le \inner{\mathbf{x}_1}{\mathbf{x}_1}\cdot\inner{\mathbf{x}_2}{\mathbf{x}_2} \implies \mathbf{|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \le \inner{\mathbf{x}_1}{\mathbf{x}_1}^{1/2}\cdot\inner{\mathbf{x}_2}{\mathbf{x}_2}^{1/2}} \qquad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <h3>Norma indotta, Disuguaglianza Triangolare e Spazio di Hilbert</h3>
+          <p>
+            Se uno spazio ha un prodotto scalare, possiamo definire subito la <strong>norma indotta</strong> $\|\mathbf{x}\| = \sqrt{\inner{\mathbf{x}}{\mathbf{x}}}$ e la <strong>distanza indotta</strong> $d(\mathbf{x}_1, \mathbf{x}_2) = \|\mathbf{x}_1 - \mathbf{x}_2\|$. Verifichiamo rapidamente che $\|\mathbf{x}\| = \sqrt{\inner{\mathbf{x}}{\mathbf{x}}}$ soddisfa la proprietà $(c)$ della norma (disuguaglianza triangolare) usando proprio il Teorema 3:
+          </p>
+          <div class="proof-box">
+            <div class="callout-title">✏️ Verifica della disuguaglianza triangolare $\|\mathbf{x}_1 + \mathbf{x}_2\| \le \|\mathbf{x}_1\| + \|\mathbf{x}_2\|$</div>
+            $$\begin{aligned}
+              \|\mathbf{x}_1 + \mathbf{x}_2\|^2 &= \inner{\mathbf{x}_1 + \mathbf{x}_2}{\mathbf{x}_1 + \mathbf{x}_2} = \inner{\mathbf{x}_1}{\mathbf{x}_1} + \inner{\mathbf{x}_1}{\mathbf{x}_2} + \inner{\mathbf{x}_2}{\mathbf{x}_1} + \inner{\mathbf{x}_2}{\mathbf{x}_2} \\
+              &= \|\mathbf{x}_1\|^2 + 2\operatorname{Re}[\inner{\mathbf{x}_1}{\mathbf{x}_2}] + \|\mathbf{x}_2\|^2 \\
+              &\le \|\mathbf{x}_1\|^2 + 2|\inner{\mathbf{x}_1}{\mathbf{x}_2}| + \|\mathbf{x}_2\|^2 \qquad\text{(perché } \operatorname{Re}[z] \le |z|\text{)} \\
+              &\le \|\mathbf{x}_1\|^2 + 2\|\mathbf{x}_1\|\|\mathbf{x}_2\| + \|\mathbf{x}_2\|^2 \qquad\text{(per Schwarz!)} \\
+              &= \big(\|\mathbf{x}_1\| + \|\mathbf{x}_2\|\big)^2
+            \end{aligned}$$
+            <p style="margin-bottom:0">
+              Estraendo la radice quadrata da entrambi i lati otteniamo $\|\mathbf{x}_1 + \mathbf{x}_2\| \le \|\mathbf{x}_1\| + \|\mathbf{x}_2\|$. $\blacksquare$
+            </p>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">🎓 Ortogonalità, Ortonormalità e Definizione di Spazio di Hilbert</div>
+            <ul>
+              <li>Due vettori $\mathbf{x}_1, \mathbf{x}_2$ sono <strong>ortogonali</strong> se $\inner{\mathbf{x}_1}{\mathbf{x}_2} = 0$.</li>
+              <li>Due vettori sono <strong>ortonormali</strong> se sono ortogonali E hanno entrambi norma unitaria: $\inner{\mathbf{x}_1}{\mathbf{x}_2} = 0 \;\land\; \|\mathbf{x}_1\| = \|\mathbf{x}_2\| = 1$.</li>
+              <li><strong>Spazio di Hilbert:</strong> uno spazio vettoriale dotato di prodotto scalare che sia anche <strong>completo</strong> rispetto alla metrica indotta $d(\mathbf{x}_1,\mathbf{x}_2) = \sqrt{\inner{\mathbf{x}_1-\mathbf{x}_2}{\mathbf{x}_1-\mathbf{x}_2}}$.</li>
+            </ul>
+            <p style="margin-bottom:0">
+              <strong>Dettaglio raffinato per il 30 all'orale:</strong> affinché $\Ltwo(\R)$ sia davvero uno Spazio di Hilbert, dobbiamo considerare equivalenti due funzioni che differiscono solo su un insieme di misura nulla (<strong>uguaglianza q.o.</strong>): altrimenti una funzione che vale $1$ in un solo punto e $0$ altrove avrebbe norma $\|\cdot\| = 0$ pur non essendo la funzione identicamente nulla, violando l'assioma $\|x\|=0 \iff x=0$!
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.6 — PALESTRA DI ESERCIZI SVOLTI PASSO-PASSO
+             ================================================================ -->
+        <section class="lesson-section" id="sec-esercizi">
+          <h2><span class="section-num">1.6</span> Palestra di Esercizi Svolti Passo-Passo</h2>
+          <p>
+            Qui trovi <strong>tutti i 6 esercizi grafici</strong> di <a href="../comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank"><code>comitini/esercizi 01</code></a> più <strong>2 esercizi chiave</strong> di <a href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><code>Raccolta Esercitazioni (Es. 1)</code></a>. Prova prima a ragionarci guardando il grafico, poi clicca su <strong>"Mostra passaggi"</strong> per verificare ogni singolo conto!
+          </p>
+
+          <h3>Blocco A — I 6 segnali grafici di Comitini (<code>esercizi 01</code>)</h3>
+          <p style="color:var(--text-secondary)">
+            <strong>Consegna originale:</strong> <em>"Dire, dei seguenti segnali, se si tratta di un segnale di potenza o di energia, quindi scriverne l'espressione analitica."</em>
+          </p>
+
+          <div class="signal-grid">
+            <!-- ESERCIZIO 1 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 1 (in alto a sinistra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="120" x2="305" y2="120" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="170" y1="140" x2="170" y2="16" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- Signal: 0 for t<-T, parabola (-T,0)->(0,2), line (0,2)->(T/2,0), 0 after -->
+                  <line x1="25" y1="120" x2="80" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 80,120 Q 140,120 170,38" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="170" y1="38" x2="215" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="215" y1="120" x2="295" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <text x="155" y="42" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">2</text>
+                  <text x="72" y="136" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-T</text>
+                  <text x="205" y="136" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">T/2</text>
+                  <text x="296" y="134" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                  <text x="176" y="24" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">s(t)</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> il segnale è limitato in ampiezza e diverso da zero solo sull'intervallo finito $[-T, T/2]$ $\implies$ integrale finito $\implies$ <strong>Segnale ad ENERGIA FINITA</strong>.</p>
+                  <p><strong>2. Tratto 1 su $[-T, 0]$ (arco di parabola):</strong></p>
+                  <ul>
+                    <li>Vertice in $(-T, 0) \implies y_1(t) = a(t + T)^2$.</li>
+                    <li>Passa per $(0, 2) \implies 2 = a(0 + T)^2 \implies a = \dfrac{2}{T^2}$.</li>
+                    <li>Rettangolo su $[-T, 0]$: centro $t_0 = \frac{-T+0}{2} = -\frac{T}{2}$, larghezza $T$ $\implies \Pi\!\left(\frac{t + T/2}{T}\right)$.</li>
+                  </ul>
+                  <p><strong>3. Tratto 2 su $[0, T/2]$ (segmento di retta):</strong></p>
+                  <ul>
+                    <li>Passa per $(0, 2)$ e $(T/2, 0)$: pendenza $m = \frac{0 - 2}{T/2 - 0} = -\frac{4}{T}$, intercetta $2 \implies y_2(t) = 2 - \frac{4}{T}t$.</li>
+                    <li>Rettangolo su $[0, T/2]$: centro $t_0 = \frac{T}{4}$, larghezza $\frac{T}{2}$ $\implies \Pi\!\left(\frac{t - T/4}{T/2}\right)$.</li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = \frac{2}{T^2}(t + T)^2\,\Pi\!\left(\frac{t + T/2}{T}\right) + \left(2 - \frac{4}{T}t\right)\Pi\!\left(\frac{t - T/4}{T/2}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- ESERCIZIO 2 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 2 (in alto a destra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="120" x2="305" y2="120" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="175" y1="140" x2="175" y2="16" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- Constant A for t<-T/2, parabola from (-T/2, A) to vertex (0,0), 0 for t>0 -->
+                  <line x1="25" y1="45" x2="48" y2="45" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 4"/>
+                  <line x1="48" y1="45" x2="125" y2="45" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 125,45 Q 145,120 175,120" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="175" y1="120" x2="295" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="125" y1="45" x2="175" y2="45" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+                  <text x="181" y="49" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">A</text>
+                  <text x="110" y="136" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-T/2</text>
+                  <text x="296" y="134" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                  <text x="181" y="24" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">s(t)</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ il segnale resta costante pari ad $A \ne 0$ (i puntini a sinistra indicano che continua all'infinito!). Quindi $E = \infty$. Calcoliamo $P$: su $[-L/2, L/2]$, la coda a sinistra ha lunghezza $\approx L/2$ con altezza $A^2$, mentre il tratto $[-T/2,0]$ ha area finita che divisa per $L\to\infty$ sparisce:
+                    $$P = \lim_{L\to\infty}\frac{1}{L}\int_{-L/2}^{-T/2} A^2\dd t = \frac{A^2}{2} \implies \textbf{Segnale a POTENZA FINITA!}$$
+                  </p>
+                  <p><strong>2. Tratto 1 su $(-\infty, -T/2)$ (costante $A$):</strong> serve un gradino ribaltato che valga $1$ per $t < -T/2$: cioè $-t - \frac{T}{2} > 0 \iff u\!\left(-t - \frac{T}{2}\right)$. Quindi $A\,u\!\left(-t - \frac{T}{2}\right)$.</p>
+                  <p><strong>3. Tratto 2 su $[-T/2, 0]$ (arco di parabola):</strong></p>
+                  <ul>
+                    <li>Vertice in $(0,0) \implies y_2(t) = a t^2$.</li>
+                    <li>Passa per $(-T/2, A) \implies A = a\left(-\frac{T}{2}\right)^2 = a\frac{T^2}{4} \implies a = \frac{4A}{T^2}$.</li>
+                    <li>Rettangolo su $[-T/2, 0]$: centro $-\frac{T}{4}$, larghezza $\frac{T}{2}$ $\implies \Pi\!\left(\frac{t + T/4}{T/2}\right)$.</li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = A\,u\!\left(-t - \frac{T}{2}\right) + \frac{4A}{T^2}\,t^2\,\Pi\!\left(\frac{t + T/4}{T/2}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- ESERCIZIO 3 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 3 (centro sinistra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="20" y1="120" x2="305" y2="120" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="160" y1="140" x2="160" y2="16" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- Constant 1 on [-T,0], concave parabola (0,1)->(T,0) -->
+                  <line x1="25" y1="120" x2="80" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="80" y1="120" x2="80" y2="52" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4 3"/>
+                  <line x1="80" y1="52" x2="160" y2="52" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 160,52 Q 218,52 240,120" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="240" y1="120" x2="295" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <text x="165" y="47" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="72" y="136" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-T</text>
+                  <text x="236" y="136" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">T</text>
+                  <text x="296" y="134" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                  <text x="166" y="24" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">s(t)</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> limitato e a supporto finito $[-T, T]$ $\implies$ <strong>Segnale ad ENERGIA FINITA</strong>.</p>
+                  <p><strong>2. Tratto 1 su $[-T, 0]$ (costante $1$):</strong> centro $-\frac{T}{2}$, larghezza $T \implies \Pi\!\left(\frac{t + T/2}{T}\right)$.</p>
+                  <p><strong>3. Tratto 2 su $[0, T]$ (parabola concava verso il basso):</strong></p>
+                  <ul>
+                    <li>Vertice in $(0, 1) \implies y_2(t) = a t^2 + 1$.</li>
+                    <li>Passa per $(T, 0) \implies 0 = a T^2 + 1 \implies a = -\dfrac{1}{T^2} \implies y_2(t) = 1 - \dfrac{t^2}{T^2}$.</li>
+                    <li>Rettangolo su $[0, T]$: centro $+\frac{T}{2}$, larghezza $T \implies \Pi\!\left(\frac{t - T/2}{T}\right)$.</li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = \Pi\!\left(\frac{t + T/2}{T}\right) + \left(1 - \frac{t^2}{T^2}\right)\Pi\!\left(\frac{t - T/2}{T}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- ESERCIZIO 4 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 4 (centro destra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="80" x2="305" y2="80" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="160" y1="142" x2="160" y2="12" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- Constant A for t<-3T/2, line (-3T/2,A)->(0,0), sine period [0, 2T], 0 after -->
+                  <line x1="18" y1="34" x2="38" y2="34" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 4"/>
+                  <line x1="38" y1="34" x2="85" y2="34" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="85" y1="34" x2="160" y2="80" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 160,80 C 175,18 195,18 210,80 C 225,142 245,142 260,80" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="260" y1="80" x2="298" y2="80" stroke="#fb7185" stroke-width="2.6"/>
+                  <text x="145" y="37" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">A</text>
+                  <text x="139" y="132" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-A</text>
+                  <text x="65" y="96" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">-3T/2</text>
+                  <text x="206" y="96" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">T</text>
+                  <text x="253" y="96" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">2T</text>
+                  <text x="296" y="95" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ resta costante pari ad $A$, quindi esattamente come nell'Es. 2 ha $E = \infty$ e $P = \frac{A^2}{2} \implies$ <strong>Segnale a POTENZA FINITA</strong>.</p>
+                  <p><strong>2. Tratto 1 su $(-\infty, -3T/2)$:</strong> $A\,u\!\left(-t - \frac{3T}{2}\right)$.</p>
+                  <p><strong>3. Tratto 2 su $[-3T/2, 0]$ (retta per $(-3T/2, A)$ e $(0,0)$):</strong></p>
+                  <ul>
+                    <li>Pendenza $m = \frac{0 - A}{0 - (-3T/2)} = -\dfrac{2A}{3T} \implies y_2(t) = -\dfrac{2A}{3T}t$.</li>
+                    <li>Rettangolo su $[-3T/2, 0]$: centro $-\frac{3T}{4}$, larghezza $\frac{3T}{2} \implies \Pi\!\left(\frac{t + 3T/4}{3T/2}\right)$.</li>
+                  </ul>
+                  <p><strong>4. Tratto 3 su $[0, 2T]$ (un periodo di sinusoide):</strong></p>
+                  <ul>
+                    <li>Parte da $0$ salendo ad $+A$ in $T/2$, passa per $0$ in $T$, scende a $-A$ in $3T/2$, torna a $0$ in $2T$: è $A\sin\!\left(\frac{2\pi}{2T}t\right) = A\sin\!\left(\frac{\pi}{T}t\right)$.</li>
+                    <li>Rettangolo su $[0, 2T]$: centro $T$, larghezza $2T \implies \Pi\!\left(\frac{t - T}{2T}\right)$.</li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = A\,u\!\left(-t - \frac{3T}{2}\right) - \frac{2A}{3T}\,t\,\Pi\!\left(\frac{t + 3T/4}{3T/2}\right) + A\sin\!\left(\frac{\pi}{T}t\right)\Pi\!\left(\frac{t - T}{2T}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- ESERCIZIO 5 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 5 (in basso a sinistra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="80" x2="305" y2="80" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="140" y1="142" x2="140" y2="12" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- 0 for t<-T, smooth rise [-T,0] from 0 to 1, cos(pi t / T) on [0, 2T] -->
+                  <line x1="20" y1="80" x2="80" y2="80" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 80,80 C 102,80 118,32 140,32" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 140,32 C 162,32 178,128 200,128 C 222,128 238,32 260,32" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="260" y1="32" x2="260" y2="80" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4 3"/>
+                  <line x1="260" y1="80" x2="298" y2="80" stroke="#fb7185" stroke-width="2.6"/>
+                  <text x="125" y="36" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">1</text>
+                  <text x="119" y="132" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">-1</text>
+                  <text x="72" y="96" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">-T</text>
+                  <text x="196" y="72" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">T</text>
+                  <text x="255" y="96" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">2T</text>
+                  <text x="296" y="95" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> limitato e a supporto finito $[-T, 2T]$ $\implies$ <strong>Segnale ad ENERGIA FINITA</strong>.</p>
+                  <p><strong>2. Tratto 2 su $[0, 2T]$ (un periodo completo di coseno):</strong></p>
+                  <ul>
+                    <li>In $t=0$ vale $+1$, in $t=T$ vale $-1$, in $t=2T$ torna a $+1$ (poi salta a $0$): periodo $T_0 = 2T \implies \cos\!\left(\frac{2\pi}{2T}t\right) = \cos\!\left(\frac{\pi}{T}t\right)$.</li>
+                    <li>Rettangolo su $[0, 2T]$: centro $T$, larghezza $2T \implies \Pi\!\left(\frac{t - T}{2T}\right)$.</li>
+                  </ul>
+                  <p><strong>3. Tratto 1 su $[-T, 0]$ (raccordo morbido da $(-T, 0)$ a $(0, 1)$):</strong></p>
+                  <ul>
+                    <li>Osserva le tangenti orizzontali sia in $(-T,0)$ sia in $(0,1)$: è una <strong>cosinusoide traslata verso l'alto</strong> (mezzo periodo di ampiezza $1/2$ attorno a quota $1/2$):
+                      $$y_1(t) = \frac{1}{2}\left(1 + \cos\!\left(\frac{\pi}{T}t\right)\right) = \cos^2\!\left(\frac{\pi}{2T}t\right)$$
+                      <em>Verifica agli estremi:</em> in $t=-T$ fa $\frac{1}{2}(1 + \cos(-\pi)) = 0$; in $t=0$ fa $\frac{1}{2}(1+1) = 1$!
+                    </li>
+                    <li><em>Nota didattica:</em> se invece l'esercizio intendesse un semplice arco parabolico con vertice $(-T,0)$, sarebbe $\frac{1}{T^2}(t+T)^2$ (che però in $t=0$ avrebbe uno spigolo, non una tangente orizzontale).</li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = \frac{1}{2}\!\left(1 + \cos\!\left(\frac{\pi}{T}t\right)\right)\Pi\!\left(\frac{t + T/2}{T}\right) + \cos\!\left(\frac{\pi}{T}t\right)\Pi\!\left(\frac{t - T}{2T}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- ESERCIZIO 6 -->
+            <div class="exercise-card" style="margin:0">
+              <div class="callout-title">📝 Esercizio 6 (in basso a destra)</div>
+              <div class="signal-svg-wrap">
+                <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="120" x2="305" y2="120" stroke="#64748b" stroke-width="1.4"/>
+                  <line x1="190" y1="140" x2="190" y2="16" stroke="#64748b" stroke-width="1.4"/>
+                  <!-- 0 for t<-2T, parabola (-2T,0)->(-T,A), parabola (-T,A)->(0,0), bell [0,T] -->
+                  <line x1="20" y1="120" x2="70" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 70,120 Q 108,120 130,42" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 130,42 Q 152,120 190,120" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <path d="M 190,120 C 206,120 210,42 220,42 C 230,42 234,120 250,120" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+                  <line x1="250" y1="120" x2="298" y2="120" stroke="#fb7185" stroke-width="2.6"/>
+                  <text x="175" y="45" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace">A</text>
+                  <text x="58" y="136" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">-2T</text>
+                  <text x="122" y="136" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">-T</text>
+                  <text x="246" y="136" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono, monospace">T</text>
+                  <text x="296" y="134" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">t</text>
+                </svg>
+              </div>
+              <details class="solution-details">
+                <summary>Soluzione guidata passo-passo</summary>
+                <div class="solution-body">
+                  <p><strong>1. Classificazione:</strong> limitato e a supporto finito $[-2T, T]$ $\implies$ <strong>Segnale ad ENERGIA FINITA</strong>.</p>
+                  <p><strong>2. Tratto 1 su $[-2T, -T]$:</strong> parabola con vertice $(-2T, 0)$ passante per $(-T, A)$ $\implies \dfrac{A}{T^2}(t + 2T)^2\,\Pi\!\left(\frac{t + 3T/2}{T}\right)$.</p>
+                  <p><strong>3. Tratto 2 su $[-T, 0]$:</strong> parabola con vertice $(0, 0)$ passante per $(-T, A)$ $\implies \dfrac{A}{T^2}\,t^2\,\Pi\!\left(\frac{t + T/2}{T}\right)$.</p>
+                  <p><strong>4. Tratto 3 su $[0, T]$ (campana con massimo $A$ in $T/2$):</strong></p>
+                  <ul>
+                    <li>Con tangente orizzontale agli estremi $0$ e $T$ (come nel disegno): coseno rialzato $\dfrac{A}{2}\left(1 - \cos\!\left(\frac{2\pi}{T}t\right)\right) = A\sin^2\!\left(\frac{\pi}{T}t\right)$ moltiplicato per $\Pi\!\left(\frac{t - T/2}{T}\right)$.</li>
+                    <li><em>(Se invece fosse una semplice semionda sinusoidale senza tangente piatta agli estremi, sarebbe $A\sin\!\left(\frac{\pi}{T}t\right)\Pi\!\left(\frac{t - T/2}{T}\right)$.)</em></li>
+                  </ul>
+                  <div class="formula-card" style="margin-bottom:0">
+                    $$s(t) = \frac{A}{T^2}(t+2T)^2\,\Pi\!\left(\frac{t + \frac{3}{2}T}{T}\right) + \frac{A}{T^2}\,t^2\,\Pi\!\left(\frac{t + \frac{T}{2}}{T}\right) + \frac{A}{2}\!\left(1 - \cos\frac{2\pi t}{T}\right)\Pi\!\left(\frac{t - \frac{T}{2}}{T}\right)$$
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <h3>Blocco B — Esercizi chiave di Mangione (<code>Raccolta Esercitazioni — Es. 1</code> &amp; <code>Soluzioni</code>)</h3>
+
+          <!-- ESERCIZIO 7 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 7 — Scrivere un segnale a tratti usando solo gradini $u(t)$ e rampe $t\cdot u(t)$</div>
+            <p>
+              <strong>Traccia (Es. per casa #1 e #2 di Mangione Es. 1):</strong> Esprimi l'impulso triangolare $\Lambda(t) = (1 - |t|)\Pi(t/2)$ (che vale $0$ per $|t|\ge 1$, sale con pendenza $+1$ da $(-1,0)$ a $(0,1)$, e scende con pendenza $-1$ da $(0,1)$ a $(1,0)$) come <strong>combinazione lineare di sole rampe traslate</strong> $r(t - t_k) = (t - t_k)u(t - t_k)$.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo (il "metodo dei cambi di pendenza")</summary>
+              <div class="solution-body">
+                <p>
+                  <strong>Trucco geniale da ricordare per sempre:</strong> percorri il grafico da sinistra verso destra e guarda solo i punti in cui la <strong>pendenza (derivata) cambia</strong>! A ogni cambio di pendenza $\Delta m = m_{\text{dopo}} - m_{\text{prima}}$ nel punto $t_k$, aggiungi $\Delta m \cdot (t - t_k)u(t - t_k)$!
+                </p>
+                <ol class="step-list">
+                  <li>
+                    <strong>Prima di $t = -1$:</strong> segnale piatto a $0$, pendenza $m = 0$.
+                  </li>
+                  <li>
+                    <strong>In $t = -1$:</strong> la pendenza passa da $0$ a $+1 \implies \Delta m = +1 - 0 = +1$. Aggiungiamo: $+(t + 1)u(t + 1)$.
+                  </li>
+                  <li>
+                    <strong>In $t = 0$:</strong> la pendenza passa da $+1$ a $-1 \implies \Delta m = -1 - (+1) = \mathbf{-2}$! (Non $-1$! Deve prima azzerare il $+1$ e poi farla scendere con $-1$!) Aggiungiamo: $-2\,t\,u(t)$.
+                  </li>
+                  <li>
+                    <strong>In $t = +1$:</strong> la pendenza passa da $-1$ a $0 \implies \Delta m = 0 - (-1) = +1$. Aggiungiamo: $+(t - 1)u(t - 1)$.
+                  </li>
+                </ol>
+                <div class="formula-card">
+                  $$\Lambda(t) \;=\; (t + 1)u(t + 1) \;-\; 2t\,u(t) \;+\; (t - 1)u(t - 1)$$
+                </div>
+                <p style="margin-bottom:0">
+                  <strong>Verifica immediata per $t > 1$:</strong> tutti e tre i gradini valgono $1$, quindi $(t+1) - 2t + (t-1) = 0$! Perfetto!
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 8 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 8 — Il trucco dell'inversione e traslazione: $y(t) = s(t - 1) - s(-1 - t)$ (Mangione Es. 1, Es. casa #3)</div>
+            <p>
+              <strong>Traccia:</strong> Dato un segnale generico $s(t)$ — ad esempio $s(t) = \Pi\!\left(\frac{t - 1/2}{1}\right)$ su $[0, 1]$ — determina il supporto e la simmetria del segnale composto $y(t) = s(t - 1) - s(-1 - t)$.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Studiamo il primo pezzo $s(t - 1)$:</strong> è semplicemente $s(t)$ spostato a <strong>destra di $1$</strong>. Se $s(t)$ vive su $[0, 1]$, allora $s(t - 1)$ vive su $[1, 2]$.
+                  </li>
+                  <li>
+                    <strong>Studiamo il secondo pezzo $s(-1 - t)$ senza cadere nella trappola del segno!</strong> Raccogliamo il segno meno davanti alla $t$:
+                    $$-1 - t \;=\; -(t + 1)$$
+                    Chiediamoci: per quali $t$ l'argomento $-1 - t$ cade dentro $[0, 1]$?
+                    $$0 \le -1 - t \le 1 \;\xLeftrightarrow{+1}\; 1 \le -t \le 2 \;\xLeftrightarrow{\times(-1)}\; -2 \le t \le -1$$
+                    <span class="step-why">Quindi $s(-1 - t)$ è la copia di $s(t)$ ribaltata e portata su $[-2, -1]$! E con il segno meno davanti ($-s(-1-t)$) viene anche capovolta verso il basso (negativa).</span>
+                  </li>
+                  <li>
+                    <strong>Proprietà di simmetria (valida per QUALUNQUE $s(t)$!):</strong> calcoliamo $y(-t)$:
+                    $$y(-t) = s(-t - 1) - s(-1 - (-t)) = s(-1 - t) - s(t - 1) = -\Big(s(t - 1) - s(-1 - t)\Big) = -y(t)$$
+                    <span class="step-why"><strong>Risultato:</strong> qualunque sia il segnale $s(t)$ di partenza, $y(t) = s(t-1) - s(-1-t)$ è <strong>SEMPRE una funzione dispari</strong> ($y(-t) = -y(t)$)!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1.7 — CHECKLIST DI RIPASSO PER L'ORALE
+             ================================================================ -->
+        <section class="lesson-section" id="sec-checklist">
+          <h2><span class="section-num">1.7</span> Checklist di Ripasso per l'Esame (Cap. 01)</h2>
+          <p>
+            Spunta ogni voce quando riesci a spiegarla o dimostrarla a foglio bianco (lo stato si salva automaticamente nel tuo browser):
+          </p>
+
+          <ul class="checklist-list" id="cap01Checklist">
+            <li><label><input type="checkbox" data-key="c1_1"><span>So elencare le <strong>4 classificazioni dei segnali</strong> (fenomenologica, morfologica, energetica, dimensionale) con un esempio per ciascuna.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_2"><span>So scrivere $E$ e $P$ sia a tempo continuo sia a tempo discreto, spiegare perché $E < \infty \implies P = 0$ e fare un esempio di segnale <strong>né di energia né di potenza</strong> ($e^{-\alpha|t|}$ con $\alpha < 0$).</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_3"><span>So ritagliare qualsiasi intervallo $[a,b]$ con $\Pi\!\left(\frac{t - (a+b)/2}{b-a}\right)$ e non cado nella trappola $\Pi(\frac{t-1}{2}) \ne \Pi(\frac{t}{2}-1)$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_4"><span>So spiegare a parole la differenza tra <strong>Riemann</strong> (partizione del dominio) e <strong>Lebesgue</strong> (partizione del codominio), perché $\mu(\{c\}) = 0$, la <strong>funzione di Dirichlet</strong> e il concetto di <strong>quasi ovunque (q.o.)</strong>.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_5"><span>So spiegare perché $\sinc(t) \notin \Lone(\R)$ ma $\sinc(t) \in \Ltwo(\R)$ e so enunciare il <strong>II Teorema di Lebesgue</strong> (convergenza dominata).</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_6"><span><strong>ORALE Th. 1:</strong> So dimostrare la chiusura di $\mathcal{L}^2(E)$ rispetto alla somma da $|f_1-f_2|^2 \ge 0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_7"><span><strong>ORALE Th. 2:</strong> So dimostrare la Disuguaglianza di Schwarz integrale in $\mathcal{L}^2(E)$ da $ab \le \frac{a^2}{2}+\frac{b^2}{2}$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_8"><span>So distinguere <strong>Spazio Metrico, Vettoriale, Normato, di Banach e di Hilbert</strong> e so fare l'esempio dei trapezi di Cauchy che dimostra che $\mathcal{C}$ non è completo.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_9"><span><strong>ORALE Th. 3:</strong> So enunciare i 4 assiomi del prodotto scalare (lineare a sinistra, antilineare a destra!) e dimostrare Schwarz $|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \le \|\mathbf{x}_1\|\|\mathbf{x}_2\|$ tramite la forma hermitiana semidefinita positiva $2\times 2$.</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione tra capitoli -->
+        <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
+          <a class="btn" href="../index.html">← Torna all'Indice Completo</a>
+          <a class="btn btn-primary" href="02-spazi-vettoriali-segnali.html">Prossimo: Cap. 02 — Spazi di Hilbert e Gram-Schmidt →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Capitolo 01 · UniPA — Ingegneria Informatica</div>
+          <div>Fonti: Garbo–Mamola–Mangione (Intro + Cap. 1), Comitini (Lez. 01 + Es. 01), Teoremi teoria (Th. 1–3), Raccolta Esercitazioni (Es. 1)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script dedicato ai 4 Laboratori Interattivi e alla Checklist del Capitolo 01 -->
+  <script>
+  (() => {
+    'use strict';
+
+    /* Utility per Canvas ad alta risoluzione (HiDPI) */
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad) {
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const toX = (x) => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = (y) => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
+
+      // Grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+        const px = toX(gx);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      }
+      const yStep = (yMax - yMin) > 4 ? 1 : 0.5;
+      for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax; gy += yStep) {
+        const py = toY(gy);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+      }
+
+      // Main axes
+      const y0 = toY(0);
+      const x0 = toX(0);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.4;
+      if (y0 >= pad.t && y0 <= h - pad.b) {
+        ctx.beginPath(); ctx.moveTo(pad.l, y0); ctx.lineTo(w - pad.r, y0); ctx.stroke();
+      }
+      if (x0 >= pad.l && x0 <= w - pad.r) {
+        ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, h - pad.b); ctx.stroke();
+      }
+
+      // X tick labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+        if (gx === 0) continue;
+        ctx.fillText(String(gx), toX(gx), Math.min(h - 6, y0 + 15));
+      }
+      return { toX, toY, plotW, plotH };
+    }
+
+    /* =====================================================================
+       LAB 1: Energia vs Potenza su s(t) = exp(-alpha |t|)
+       ===================================================================== */
+    function initLab1() {
+      const canvas = document.getElementById('canvasEnergyPower');
+      const slider = document.getElementById('alphaSlider');
+      const out = document.getElementById('alphaOut');
+      const elClass = document.getElementById('epClass');
+      const elE = document.getElementById('epEnergy');
+      const elP = document.getElementById('epPower');
+      const presetBtns = Array.from(document.querySelectorAll('#lab-energy-power [data-alpha]'));
+      if (!canvas || !slider) return;
+
+      function render() {
+        const alpha = parseFloat(slider.value);
+        out.textContent = alpha.toFixed(2);
+        presetBtns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.alpha) - alpha) < 0.001));
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const xMin = -5, xMax = 5, yMin = -0.2, yMax = 3.2;
+        const pad = { l: 42, r: 24, t: 20, b: 28 };
+        const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad);
+
+        // Choose regime colors
+        let color = '#34d399', fill = 'rgba(52, 211, 153, 0.20)';
+        if (Math.abs(alpha) < 0.001) {
+          color = '#fbbf24'; fill = 'rgba(251, 191, 36, 0.20)';
+          elClass.textContent = 'Segnale a POTENZA FINITA (costante s(t)=1)';
+          elClass.style.color = '#fbbf24';
+          elE.textContent = '∞ (area infinita)';
+          elP.textContent = '1.000';
+        } else if (alpha > 0) {
+          color = '#34d399'; fill = 'rgba(52, 211, 153, 0.20)';
+          elClass.textContent = 'Segnale ad ENERGIA FINITA';
+          elClass.style.color = '#34d399';
+          elE.textContent = `1 / ${alpha.toFixed(2)} = ${(1 / alpha).toFixed(3)}`;
+          elP.textContent = '0';
+        } else {
+          color = '#fb7185'; fill = 'rgba(251, 113, 133, 0.22)';
+          elClass.textContent = 'NÉ energia finita, NÉ potenza finita!';
+          elClass.style.color = '#fb7185';
+          elE.textContent = '∞ (diverge)';
+          elP.textContent = '∞ (diverge)';
+        }
+
+        // Fill |s(t)|^2 = exp(-2*alpha*|t|)
+        ctx.beginPath();
+        const steps = 260;
+        ctx.moveTo(toX(xMin), toY(0));
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const ySq = Math.min(yMax + 0.5, Math.exp(-2 * alpha * Math.abs(t)));
+          ctx.lineTo(toX(t), toY(ySq));
+        }
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+
+        // Stroke |s(t)|^2 dashed
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const ySq = Math.min(yMax + 0.5, Math.exp(-2 * alpha * Math.abs(t)));
+          if (i === 0) ctx.moveTo(toX(t), toY(ySq));
+          else ctx.lineTo(toX(t), toY(ySq));
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Stroke s(t) = exp(-alpha |t|) solid cyan
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const y = Math.min(yMax + 0.5, Math.exp(-alpha * Math.abs(t)));
+          if (i === 0) ctx.moveTo(toX(t), toY(y));
+          else ctx.lineTo(toX(t), toY(y));
+        }
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        // Legend
+        ctx.font = '12px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('— s(t) = exp(-α|t|)', 56, 36);
+        ctx.fillStyle = color;
+        ctx.fillText('--- |s(t)|² = exp(-2α|t|)  (area = Energia)', 56, 54);
+      }
+
+      slider.addEventListener('input', render);
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          slider.value = btn.dataset.alpha;
+          render();
+        });
+      });
+      render();
+    }
+
+    /* =====================================================================
+       LAB 2: Traslazione, Scalatura, Ribaltamento e Rettangolo
+       ===================================================================== */
+    function initLab2() {
+      const canvas = document.getElementById('canvasTransform');
+      const waveSel = document.getElementById('tfWave');
+      const ampSl = document.getElementById('tfAmp');
+      const shiftSl = document.getElementById('tfShift');
+      const scaleSl = document.getElementById('tfScale');
+      const ampOut = document.getElementById('tfAmpOut');
+      const shiftOut = document.getElementById('tfShiftOut');
+      const scaleOut = document.getElementById('tfScaleOut');
+      const fOut = document.getElementById('tfFormula');
+      const sOut = document.getElementById('tfSupport');
+      const epOut = document.getElementById('tfEP');
+      const presets = Array.from(document.querySelectorAll('#sec-lab-trasformazioni [data-tf]'));
+      if (!canvas || !waveSel) return;
+
+      function baseFn(type, x) {
+        switch (type) {
+          case 'rect': return Math.abs(x) <= 0.5 ? 1 : 0;
+          case 'tri': return Math.abs(x) <= 1 ? 1 - Math.abs(x) : 0;
+          case 'step': return x >= 0 ? 1 : 0;
+          case 'exp': return x >= 0 ? Math.exp(-x) : 0;
+          case 'cos': return Math.abs(x) <= 0.5 ? Math.cos(Math.PI * x) : 0;
+          default: return 0;
+        }
+      }
+
+      function render() {
+        const type = waveSel.value;
+        const A = parseFloat(ampSl.value);
+        const t0 = parseFloat(shiftSl.value);
+        let T = parseFloat(scaleSl.value);
+        if (Math.abs(T) < 0.25) T = T < 0 ? -0.25 : 0.25;
+
+        ampOut.textContent = A.toFixed(2);
+        shiftOut.textContent = t0.toFixed(2);
+        scaleOut.textContent = T.toFixed(2);
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const xMin = -5, xMax = 5, yMin = -2.8, yMax = 2.8;
+        const pad = { l: 42, r: 24, t: 22, b: 28 };
+        const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad);
+
+        const steps = 600;
+
+        // Draw original g(t) dashed slate
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const y = baseFn(type, t);
+          if (i === 0) ctx.moveTo(toX(t), toY(y));
+          else ctx.lineTo(toX(t), toY(y));
+        }
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Fill transformed signal
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const y = A * baseFn(type, (t - t0) / T);
+          ctx.lineTo(toX(t), toY(y));
+        }
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+        ctx.fill();
+
+        // Stroke transformed signal
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = xMin + (i / steps) * (xMax - xMin);
+          const y = A * baseFn(type, (t - t0) / T);
+          if (i === 0) ctx.moveTo(toX(t), toY(y));
+          else ctx.lineTo(toX(t), toY(y));
+        }
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        // Marker for center t0
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(toX(t0), pad.t); ctx.lineTo(toX(t0), h - pad.b); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`t₀=${t0}`, toX(t0), pad.t - 6);
+
+        // Legend
+        ctx.textAlign = 'left';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('--- Originale g(t)', 54, 36);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('— Trasformato s(t) = A·g((t - t₀)/T)', 54, 54);
+
+        // Readout strings
+        const names = { rect: 'Π', tri: 'Λ', step: 'u', exp: 'exp_c', cos: 'cosΠ' };
+        const shiftStr = t0 === 0 ? 't' : (t0 > 0 ? `t - ${t0}` : `t + ${Math.abs(t0)}`);
+        const argStr = T === 1 ? shiftStr : (T === -1 ? `-(${shiftStr})` : `(${shiftStr}) / ${T}`);
+        const aPrefix = A === 1 ? '' : (A === -1 ? '-' : `${A} · `);
+        fOut.textContent = `s(t) = ${aPrefix}${names[type]}(${argStr})`;
+
+        const absT = Math.abs(T);
+        if (type === 'rect') {
+          sOut.textContent = `[${(t0 - absT / 2).toFixed(2)}, ${(t0 + absT / 2).toFixed(2)}]  (centro ${t0.toFixed(2)}, largh. ${absT.toFixed(2)})`;
+          epOut.textContent = `Energia E = ${(A * A * absT).toFixed(3)} · P = 0`;
+        } else if (type === 'tri') {
+          sOut.textContent = `[${(t0 - absT).toFixed(2)}, ${(t0 + absT).toFixed(2)}]  (largh. ${(2 * absT).toFixed(2)})`;
+          epOut.textContent = `Energia E = ${(A * A * (2 / 3) * absT).toFixed(3)} · P = 0`;
+        } else if (type === 'step') {
+          sOut.textContent = T > 0 ? `[${t0.toFixed(2)}, +∞)` : `(-∞, ${t0.toFixed(2)}] (ribaltato!)`;
+          epOut.textContent = `E = ∞ · Potenza P = ${(A * A / 2).toFixed(3)}`;
+        } else if (type === 'exp') {
+          sOut.textContent = T > 0 ? `[${t0.toFixed(2)}, +∞)` : `(-∞, ${t0.toFixed(2)}] (ribaltato!)`;
+          epOut.textContent = `Energia E = ${(A * A * absT / 2).toFixed(3)} · P = 0`;
+        } else if (type === 'cos') {
+          sOut.textContent = `[${(t0 - absT / 2).toFixed(2)}, ${(t0 + absT / 2).toFixed(2)}]`;
+          epOut.textContent = `Energia E = ${(A * A * absT / 2).toFixed(3)} · P = 0`;
+        }
+      }
+
+      [waveSel, ampSl, shiftSl, scaleSl].forEach((el) => el.addEventListener('input', render));
+      presets.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presets.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const [w, a, s, sc] = btn.dataset.tf.split(',');
+          waveSel.value = w; ampSl.value = a; shiftSl.value = s; scaleSl.value = sc;
+          render();
+        });
+      });
+      render();
+    }
+
+    /* =====================================================================
+       LAB 3: Confronto Visivo Riemann vs Lebesgue
+       ===================================================================== */
+    function initLab3() {
+      const canvas = document.getElementById('canvasRiemannLebesgue');
+      const nSl = document.getElementById('rlSlices');
+      const bandSl = document.getElementById('rlBand');
+      const nOut = document.getElementById('rlSlicesOut');
+      const bandOut = document.getElementById('rlBandOut');
+      const rVal = document.getElementById('rlRiemannVal');
+      const lVal = document.getElementById('rlLebesgueVal');
+      const eVal = document.getElementById('rlExactVal');
+      if (!canvas || !nSl) return;
+
+      // Smooth non-monotonic positive function on [0, 4]
+      const f = (x) => 1.45 + 0.85 * Math.sin(1.45 * x) + 0.35 * Math.cos(2.7 * x);
+      const a = 0, b = 4;
+      const samples = 2000;
+      let fMin = Infinity, fMax = -Infinity, exactArea = 0;
+      const dxSample = (b - a) / samples;
+      for (let i = 0; i <= samples; i++) {
+        const x = a + i * dxSample;
+        const y = f(x);
+        if (y < fMin) fMin = y;
+        if (y > fMax) fMax = y;
+        if (i < samples) exactArea += f(x + dxSample / 2) * dxSample;
+      }
+
+      function render() {
+        const N = parseInt(nSl.value, 10);
+        nOut.textContent = String(N);
+        bandSl.max = String(N);
+        if (parseInt(bandSl.value, 10) > N) bandSl.value = String(N);
+        const hiBand = parseInt(bandSl.value, 10) - 1;
+        bandOut.textContent = String(hiBand + 1);
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 310);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const yMin = 0, yMax = 3.0;
+        const halfW = 415;
+
+        function drawPanel(ox, title, titleColor) {
+          ctx.fillStyle = '#0b1222';
+          ctx.fillRect(ox + 6, 8, halfW - 12, h - 16);
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(ox + 6, 8, halfW - 12, h - 16);
+          ctx.fillStyle = titleColor;
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(title, ox + 20, 30);
+
+          const pl = ox + 40, pr = ox + halfW - 20, pt = 46, pb = h - 34;
+          const toX = (x) => pl + ((x - a) / (b - a)) * (pr - pl);
+          const toY = (y) => pb - ((y - yMin) / (yMax - yMin)) * (pb - pt);
+
+          // Axes
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(pl, pb); ctx.lineTo(pr, pb); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pl, pb); ctx.lineTo(pl, pt); ctx.stroke();
+
+          return { toX, toY, pl, pr, pt, pb };
+        }
+
+        /* --- LEFT PANEL: RIEMANN --- */
+        const L = drawPanel(0, 'Riemann: affetta il DOMINIO (asse x)', '#38bdf8');
+        let sR = 0, SR = 0;
+        const dx = (b - a) / N;
+        for (let i = 0; i < N; i++) {
+          const x0 = a + i * dx, x1 = x0 + dx;
+          let m = Infinity, M = -Infinity;
+          for (let k = 0; k <= 40; k++) {
+            const v = f(x0 + (k / 40) * dx);
+            if (v < m) m = v;
+            if (v > M) M = v;
+          }
+          sR += m * dx; SR += M * dx;
+
+          // Upper rectangle outline
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.09)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.fillRect(L.toX(x0), L.toY(M), L.toX(x1) - L.toX(x0), L.pb - L.toY(M));
+          ctx.strokeRect(L.toX(x0), L.toY(M), L.toX(x1) - L.toX(x0), L.pb - L.toY(M));
+
+          // Lower rectangle fill
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+          ctx.fillRect(L.toX(x0), L.toY(m), L.toX(x1) - L.toX(x0), L.pb - L.toY(m));
+        }
+        // Curve on left
+        ctx.beginPath();
+        for (let i = 0; i <= 250; i++) {
+          const x = a + (i / 250) * (b - a);
+          if (i === 0) ctx.moveTo(L.toX(x), L.toY(f(x)));
+          else ctx.lineTo(L.toX(x), L.toY(f(x)));
+        }
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.3; ctx.stroke();
+
+        /* --- RIGHT PANEL: LEBESGUE --- */
+        const R = drawPanel(425, 'Lebesgue: affetta il CODOMINIO (asse y)', '#a78bfa');
+        const dy = (fMax - fMin) / N;
+        let sL = 0, SL = 0;
+
+        // Horizontal bands on Y
+        for (let i = 0; i < N; i++) {
+          const y0 = fMin + i * dy;
+          const y1 = y0 + dy;
+          const isHi = (i === hiBand);
+
+          // Draw faint horizontal strip
+          ctx.fillStyle = isHi ? 'rgba(251, 191, 36, 0.14)' : 'rgba(167, 139, 250, 0.05)';
+          ctx.fillRect(R.pl, R.toY(y1), R.pr - R.pl, R.toY(y0) - R.toY(y1));
+          ctx.strokeStyle = isHi ? 'rgba(251, 191, 36, 0.7)' : 'rgba(167, 139, 250, 0.25)';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(R.pl, R.toY(y1)); ctx.lineTo(R.pr, R.toY(y1)); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Measure preimage f^-1(]y0, y1]) numerically and draw columns
+          const sub = 500;
+          const step = (b - a) / sub;
+          let count = 0;
+          let inSeg = false, segStart = 0;
+          for (let k = 0; k <= sub; k++) {
+            const x = a + k * step;
+            const y = k < sub ? f(x + step / 2) : -999;
+            const inside = (i === 0) ? (y >= y0 - 1e-6 && y <= y1 + 1e-6) : (y > y0 && y <= y1 + 1e-6);
+            if (inside) {
+              count++;
+              if (!inSeg) { inSeg = true; segStart = x; }
+            } else if (inSeg) {
+              inSeg = false;
+              const segEnd = x;
+              // Draw lower Lebesgue rectangle on this preimage interval
+              ctx.fillStyle = isHi ? 'rgba(251, 191, 36, 0.36)' : 'rgba(167, 139, 250, 0.22)';
+              ctx.fillRect(R.toX(segStart), R.toY(y0), R.toX(segEnd) - R.toX(segStart), R.pb - R.toY(y0));
+              if (isHi) {
+                // Highlight preimage segment h_{i,j} right on the x-axis!
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 4.5;
+                ctx.beginPath(); ctx.moveTo(R.toX(segStart), R.pb); ctx.lineTo(R.toX(segEnd), R.pb); ctx.stroke();
+              }
+            }
+          }
+          const meas = count * step;
+          sL += y0 * meas;
+          SL += y1 * meas;
+        }
+        // Curve on right
+        ctx.beginPath();
+        for (let i = 0; i <= 250; i++) {
+          const x = a + (i / 250) * (b - a);
+          if (i === 0) ctx.moveTo(R.toX(x), R.toY(f(x)));
+          else ctx.lineTo(R.toX(x), R.toY(f(x)));
+        }
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.3; ctx.stroke();
+
+        // Highlight note on right
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillText(`Fascia I_${hiBand + 1}: segmenti gialli sull'asse x = f⁻¹(I_${hiBand + 1})`, R.pl + 8, h - 13);
+
+        rVal.textContent = `s_R = ${sR.toFixed(3)} · S_R = ${SR.toFixed(3)}`;
+        lVal.textContent = `s_L = ${sL.toFixed(3)} · S_L = ${SL.toFixed(3)}`;
+        eVal.textContent = exactArea.toFixed(3);
+      }
+
+      nSl.addEventListener('input', render);
+      bandSl.addEventListener('input', render);
+      render();
+    }
+
+    /* =====================================================================
+       LAB 4: Successione di Cauchy di Trapezi (Garbo Esempio 1.2)
+       ===================================================================== */
+    function initLab4() {
+      const canvas = document.getElementById('canvasCauchy');
+      const sl = document.getElementById('cauchyN');
+      const out = document.getElementById('cauchyNOut');
+      const errOut = document.getElementById('cauchyErr');
+      if (!canvas || !sl) return;
+
+      function render() {
+        const n = parseInt(sl.value, 10);
+        out.textContent = String(n);
+        errOut.textContent = `1/${n} = ${(1 / n).toFixed(4)}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 260);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const xMin = -1.8, xMax = 1.8, yMin = -0.2, yMax = 1.35;
+        const pad = { l: 42, r: 24, t: 22, b: 28 };
+        const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad);
+
+        const knee = 1 - 1 / n;
+
+        // Error triangles shaded rose (difference between Pi(x/2) and f_n)
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(toX(-1), toY(0));
+        ctx.lineTo(toX(-1), toY(1));
+        ctx.lineTo(toX(-knee), toY(1));
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(toX(1), toY(0));
+        ctx.lineTo(toX(1), toY(1));
+        ctx.lineTo(toX(knee), toY(1));
+        ctx.closePath();
+        ctx.fill();
+
+        // Limit function Pi(x/2) dashed amber
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        ctx.lineTo(toX(-1), toY(0));
+        ctx.lineTo(toX(-1), toY(1));
+        ctx.lineTo(toX(1), toY(1));
+        ctx.lineTo(toX(1), toY(0));
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Trapezoid f_n(x) solid emerald
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        ctx.lineTo(toX(-1), toY(0));
+        ctx.lineTo(toX(-knee), toY(1));
+        ctx.lineTo(toX(knee), toY(1));
+        ctx.lineTo(toX(1), toY(0));
+        ctx.lineTo(toX(xMax), toY(0));
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Legend
+        ctx.font = '12px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`— f_${n}(x) continua (trapezio)`, 54, 34);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('--- Limite Π(x/2) (discontinua in ±1!)', 54, 52);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText(`■ Errore L¹ (due triangolini) = 1/${n}`, 54, 70);
+      }
+
+      sl.addEventListener('input', render);
+      render();
+    }
+
+    /* Checklist persistence in localStorage */
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#cap01Checklist input[type="checkbox"]');
+      boxes.forEach((cb) => {
+        const key = 'tds_cap01_' + cb.dataset.key;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => {
+            localStorage.setItem(key, cb.checked ? '1' : '0');
+          });
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLab1();
+      initLab2();
+      initLab3();
+      initLab4();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

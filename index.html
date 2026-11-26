@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teoria dei Segnali (9 CFU) — Indice Completo del Programma</title>
+  <meta name="description" content="Portale di studio per Teoria dei Segnali (9 CFU, UniPA — Prof. Giovanni Garbo): programma allineato alla Scheda di Trasparenza e catalogo completo dei 40 PDF di teoria, dimostrazioni ed esercizi.">
+
+  <!-- Fonts (con fallback di sistema offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 CSS & JS (rendering matematico ad alta leggibilità) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e logica base del sito -->
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice laterale" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Teoria dei Segnali <span class="brand-sub">· 9 CFU · UniPA</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida">
+      <a href="#parte-1">Parte I · Determinati</a>
+      <a href="#parte-2">Parte II · Aleatori</a>
+      <a href="#parte-3">Parte III · Esame</a>
+      <a href="#catalogo-file">Catalogo 40 PDF</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato del motore di rendering formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice Cliccabile -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice completo del programma">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Parte I · Segnali Determinati</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#cap-01"><span class="sidebar-num">01</span><span>Segnali nel Tempo e Matematica</span></a></li>
+          <li><a class="sidebar-link" href="#cap-02"><span class="sidebar-num">02</span><span>Spazi Vettoriali e Hilbert</span></a></li>
+          <li><a class="sidebar-link" href="#cap-03"><span class="sidebar-num">03</span><span>Segnali Periodici e Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="#cap-04"><span class="sidebar-num">04</span><span>Teoria delle Distribuzioni</span></a></li>
+          <li><a class="sidebar-link" href="#cap-05"><span class="sidebar-num">05</span><span>Trasformata di Fourier e Convoluzione</span></a></li>
+          <li><a class="sidebar-link" href="#cap-06"><span class="sidebar-num">06</span><span>Sistemi LTI, Filtri e Hilbert</span></a></li>
+          <li><a class="sidebar-link" href="#cap-07"><span class="sidebar-num">07</span><span>Campionamento e Tempo Discreto</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Parte II · Segnali Aleatori</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#cap-08"><span class="sidebar-num">08</span><span>Probabilità e Variabili Aleatorie</span></a></li>
+          <li><a class="sidebar-link" href="#cap-09"><span class="sidebar-num">09</span><span>Funzioni di V.A., Medie e Gaussiane</span></a></li>
+          <li><a class="sidebar-link" href="#cap-10"><span class="sidebar-num">10</span><span>Segnali Aleatori, PSD e Rumore</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Parte III · Esame &amp; Risorse</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#cap-11"><span class="sidebar-num">11</span><span>Dimostrazioni e Prova Orale</span></a></li>
+          <li><a class="sidebar-link" href="#cap-12"><span class="sidebar-num">12</span><span>Formulari ed Eserciziari Scritti</span></a></li>
+          <li><a class="sidebar-link" href="#catalogo-file"><span class="sidebar-num">40</span><span>Catalogo Completo dei PDF</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero-eyebrow">Università degli Studi di Palermo · Ingegneria Informatica · Cod. 07393 · 9 CFU</div>
+        <h1>Indice Ragionato del Programma e Archivio Fonti</h1>
+        <p class="hero-subtitle">
+          Tutti i <strong>40 file PDF</strong> della cartella — inclusa la <em>Scheda di Trasparenza</em> ufficiale del <strong>Prof. Giovanni Garbo</strong>, gli appunti manoscritti su lavagna digitale, le scansioni <em>Vivere Ingegneria</em>, il manuale <em>Garbo–Mamola–Mangione</em>, la <em>Dispensa Sollazzo</em> e le esercitazioni con soluzioni — sono stati analizzati anche visivamente e allineati al programma ufficiale.
+        </p>
+
+        <div class="hero-formulas" aria-label="Formule simbolo del corso">
+          <span class="formula-chip">$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$</span>
+          <span class="formula-chip">$y(t) = (x * h)(t) \;\rightleftharpoons\; Y(f) = X(f)H(f)$</span>
+          <span class="formula-chip">$f_c \ge 2 f_m$</span>
+          <span class="formula-chip">$W_s(f) = \F[R_s(\tau)]$</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">40</div>
+            <div class="stat-label">PDF verificati (39 studio + Scheda)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">57h + 24h</div>
+            <div class="stat-label">Lezioni frontali + esercitazioni (81h)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Capitoli allineati al programma</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">KaTeX</div>
+            <div class="stat-label">Motore LaTeX con macro dedicate</div>
+          </div>
+        </div>
+
+        <div class="syllabus-banner" aria-label="Dati ufficiali Scheda di Trasparenza">
+          <div class="syllabus-meta">
+            <span><strong>Docente:</strong> Prof. Giovanni Garbo (IINF-03/A)</span>
+            <span><strong>Esame:</strong> Scritto e orale contestuali (18–30L)</span>
+            <span><strong>Studio personale:</strong> 144h</span>
+            <span><strong>Testo consigliato:</strong> Dispense docente · Luise–Vitetta (3ª ed.)</span>
+          </div>
+          <a class="btn btn-primary" href="scheda_trasparenza_219859_261120_014326.pdf" target="_blank">Apri Scheda di Trasparenza (PDF) ↗</a>
+        </div>
+      </section>
+
+      <!-- Global Search & Controls -->
+      <div class="controls-bar" role="search">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Cerca argomenti, teoremi, autori o nomi di file (es. Parseval, Poisson, Bayes, Hilbert, Comitini)…" aria-label="Cerca nei capitoli e nei 40 file PDF">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="controls-actions">
+          <button id="toggleAllChapters" class="btn" type="button">Espandi tutti i capitoli</button>
+          <button id="clearSearch" class="btn" type="button">Reset filtri</button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           PARTE I — SEGNALI DETERMINATI E SISTEMI LINEARI
+           =================================================================== -->
+      <section id="parte-1" aria-labelledby="heading-parte-1">
+        <div class="section-header">
+          <div>
+            <span class="section-part-tag part-det">Parte I · Analisi dei Segnali Determinati</span>
+            <h2 id="heading-parte-1">Segnali nel Tempo, Spazi $L^2$, Fourier, Distribuzioni, Sistemi LTI e Campionamento</h2>
+            <p>Dalla classificazione energetica e dai fondamenti di misura secondo Lebesgue fino ai sistemi LTI, alla trasformata di Hilbert e al campionamento.</p>
+          </div>
+        </div>
+
+        <div class="chapters-list">
+          <!-- CAPITOLO 01 -->
+          <article class="chapter-card is-open" id="cap-01" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">01</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/01-segnali-e-matematica.html" data-ready="true" data-title="Capitolo 1 — Segnali nel Tempo e Richiami di Matematica">Segnali nel Tempo e Richiami di Matematica</a>
+                    <span class="badge badge-hours">4h lezione</span>
+                    <span class="badge badge-ready">Disponibile</span>
+                  </div>
+                  <p class="chapter-summary">Classificazione fenomenologica, morfologica ed energetica, segnali notevoli, integrazione di Lebesgue, spazi $L^p(\R)$, disuguaglianza di Schwarz e spazi di Banach/Hilbert.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/01-segnali-e-matematica.html" data-ready="true" data-title="Capitolo 1 — Segnali nel Tempo e Richiami di Matematica">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 1" aria-expanded="true">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Definizione di segnale; classificazione (determinati/aleatori, tempo continuo/discreto, analogici/quantizzati/digitali, energia finita vs potenza finita).</li>
+                    <li>Segnali elementari e operazioni nel tempo: rettangolo $\rect(t/T)$, gradino $u(t)$, triangolo $\Lambda(t)$, $\sinc(t)$, rette, parabole, sinusoidi, traslazione e scalatura.</li>
+                    <li>$\sigma$-algebra di Borel, misura e integrale di Lebesgue (funzione di Dirichlet), funzioni uguali q.o., spazi $\Lone$ e $\Ltwo$.</li>
+                    <li>Chiusura di $\Ltwo$, Disuguaglianza di Schwarz (integrale e vettoriale), II Teorema di Lebesgue, spazi metrici/Banach/Hilbert e forme hermitiane.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$E_s = \int_{-\infty}^{+\infty} |s(t)|^2 \dd t < \infty \qquad\text{vs}\qquad P_s = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2 \dd t < \infty$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2001_261118_151847.pdf" target="_blank">comitini / Lezione 01 — Richiami, spazi $L^p$ e segnali elementari</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank">comitini / esercizi 01 — Classificazione energia/potenza e analitica</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Teoria%20dei%20segnali%20_261118_151449.pdf" target="_blank">Teoria dei segnali (estratto 9 pp.) — Introduzione e Lebesgue</a>
+                      <span class="badge badge-teoria">Teoria</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Intro + Cap. 1), <em>Dispensa TDS</em> (Cap. 1), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 1), <em>Blocco dello Zio</em> (pp. 4–7), <em>Teoremi teoria</em> (Th. 1–3).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 02 -->
+          <article class="chapter-card" id="cap-02" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">02</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/02-spazi-vettoriali-segnali.html" data-ready="true" data-title="Capitolo 2 — Rappresentazione Vettoriale dei Segnali e Spazi di Hilbert">Rappresentazione Vettoriale dei Segnali e Spazi di Hilbert</a>
+                    <span class="badge badge-hours">4h lezione</span>
+                    <span class="badge badge-ready">Disponibile</span>
+                  </div>
+                  <p class="chapter-summary">Spazio $\Ltwo$ come spazio di Hilbert, prodotto scalare, Matrice e Teorema di Gram, base reciproca, Teorema della Proiezione, Gram-Schmidt e Uguaglianza di Parseval.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/02-spazi-vettoriali-segnali.html" data-ready="true" data-title="Capitolo 2 — Rappresentazione Vettoriale dei Segnali e Spazi di Hilbert">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 2" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Prodotto scalare $\inner{s_1}{s_2}$, norma $\norm{s}$, distanza euclidea $d(s_1,s_2)$ e classi di equivalenza q.o.</li>
+                    <li>Indipendenza lineare, Matrice di Gram $G_{ij}=\inner{s_i}{s_j}$ e <strong>Teorema di Gram</strong> ($\det G = 0 \iff$ dipendenza lineare).</li>
+                    <li>Coordinate rispetto a base generica, base reciproca e base ortonormale ($\inner{u_i}{u_j}=\delta_{ij}$).</li>
+                    <li>Migliore approssimazione in $S_n$, <strong>Teorema della Proiezione</strong> ($\inner{s-\tilde{s}}{u_i}=0$), procedimento di <strong>Gram-Schmidt</strong>, disuguaglianza di Bessel e Uguaglianza di Parseval.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$\tilde{s} = \sum_{i=1}^{n} \inner{s}{u_i} u_i, \qquad \inner{s - \tilde{s}}{u_j} = 0, \qquad \norm{s}^2 = \sum_{i=1}^{\infty} \abs{\inner{s}{u_i}}^2$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2003_261118_151849.pdf" target="_blank">comitini / Lezione 03 (Parte I) — Gram, Proiezione e Gram-Schmidt</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2003_261118_151914.pdf" target="_blank">comitini / esercizi 03 — Matrice di Gram, proiezione, basi e completezza</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 2), <em>Dispensa TDS</em> (Cap. 2), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 2), <em>Blocco dello Zio</em> (pp. 8–12), <em>Teoremi teoria</em> (Th. 4–5), <em>BLOCCO LAVAGNA</em> (pp. 90–98), <em>Blocco Telecom</em> (N. 8, 13).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 03 -->
+          <article class="chapter-card" id="cap-03" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">03</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/03-serie-di-fourier.html" data-ready="false" data-title="Capitolo 3 — Segnali Periodici e Serie di Fourier">Segnali Periodici e Serie di Fourier</a>
+                    <span class="badge badge-hours">4h (Serie + TF)</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Potenza media su un periodo, sviluppo in Serie di Fourier esponenziale e trigonometrica, simmetria hermitiana, fenomeno di Gibbs, Parseval e serie da segnale generatore.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/03-serie-di-fourier.html" data-ready="false" data-title="Capitolo 3 — Segnali Periodici e Serie di Fourier">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 3" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Segnale periodico e potenza specifica media $P = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2}|s(t)|^2\dd t$; segnale troncato $s_{T_0}(t)$.</li>
+                    <li>Base esponenziale ortonormale $u_n(t) = \frac{1}{\sqrt{T_0}}e^{j2\pi n t/T_0}\rect(t/T_0)$ e <strong>Serie di Fourier esponenziale</strong>.</li>
+                    <li><strong>Serie di Fourier trigonometrica</strong>, forma ampiezza/fase per segnali reali, spettro di ampiezza pari e fase dispari.</li>
+                    <li>Proprietà della serie, Parseval ed errore di troncamento in dB, fenomeno di Gibbs, calcolo rapido $S_n = \frac{1}{T_0}S(n/T_0)$ da segnale generatore, cenni 2D.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j2\pi n \frac{t}{T_0}}, \qquad S_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(t)\,e^{-j2\pi n \frac{t}{T_0}}\dd t$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2003_261118_151849.pdf" target="_blank">comitini / Lezione 03 (Parte II) — Serie di Fourier, Parseval e Gibbs</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2007_261118_151852.pdf" target="_blank">comitini / Lezione 07 (Parte I) — Serie da segnale generatore e riepilogo</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2007_261118_151918.pdf" target="_blank">comitini / esercizi 07 — Serie di Fourier, basi e convoluzione</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 3), <em>Dispensa TDS</em> (Cap. 3), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 3), <em>Blocco dello Zio</em> (pp. 13–19), <em>Teoremi teoria</em> (Th. 6–7), <em>Esercizi Garbo</em> (Es. 61).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 04 -->
+          <article class="chapter-card" id="cap-04" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">04</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/04-distribuzioni.html" data-ready="false" data-title="Capitolo 4 — Teoria delle Distribuzioni e Calcolo Generalizzato">Teoria delle Distribuzioni e Calcolo Generalizzato</a>
+                    <span class="badge badge-hours">5h lezione</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Funzioni di prova $\mathcal{D}$, distribuzioni regolari e singolari ($\delta$ di Dirac, $\Pf(t^{-1})$), derivata generalizzata con salti, derivazione/integrazione grafica, Formula di Poisson e distribuzioni temperate $\mathcal{S}'$.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/04-distribuzioni.html" data-ready="false" data-title="Capitolo 4 — Teoria delle Distribuzioni e Calcolo Generalizzato">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 4" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Convergenza puntuale/uniforme, spazio delle funzioni di prova $\mathcal{D}$ ($C^\infty$ a supporto compatto) e funzionali lineari continui $\mathcal{D}'$.</li>
+                    <li>Distribuzioni regolari e singolari: gradino $u(t)$, <strong>Delta di Dirac</strong> $\delta(t)$ (proprietà campionatrice), pseudofunzione $\Pf(t^{-1})$ e valore principale di Cauchy $\VP$.</li>
+                    <li>Derivata distribuzionale $\inner{T^{(k)}}{\phi} = (-1)^k\inner{T}{\phi^{(k)}}$, derivata generalizzata con salti, tecniche di derivazione e integrazione grafica.</li>
+                    <li>Distribuzioni a supporto limitato ($\mathcal{E}'$), convoluzione di distribuzioni, <strong>Formula di Poisson</strong> e spazio delle funzioni temperate $\mathcal{S}$ per la Trasformata di Fourier.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty} \delta(t - kT), \qquad \inner{\F[T]}{\phi} = \inner{T}{\F[\phi]}$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2002_261118_151849.pdf" target="_blank">comitini / Lezione 02 — Distribuzioni, derivata debole e calcolo grafico</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2002_261118_151914.pdf" target="_blank">comitini / esercizi 02 — Derivazione e integrazione grafica di segnali</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 5), <em>Dispensa TDS</em> (Cap. 5), <em>Blocco dello Zio</em> (pp. 30–37), <em>Teoremi teoria</em> (Th. 13–16, 18).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 05 -->
+          <article class="chapter-card" id="cap-05" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">05</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/05-trasformata-fourier-convoluzione.html" data-ready="false" data-title="Capitolo 5 — Trasformata di Fourier, Convoluzione e Caratterizzazione Energetica">Trasformata di Fourier, Convoluzione e Caratterizzazione Energetica</a>
+                    <span class="badge badge-hours">3h Wiener + TF</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Deduzione dalla serie, esistenza in $\Lone$ e $\Ltwo$, proprietà e trasformate notevoli (energia e potenza finita), convoluzione analitica/grafica, autocorrelazione e Teorema di Wiener-Khinchin.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/05-trasformata-fourier-convoluzione.html" data-ready="false" data-title="Capitolo 5 — Trasformata di Fourier, Convoluzione e Caratterizzazione Energetica">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 5" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Deduzione euristica dell'integrale di Fourier; esistenza in $\Lone$, $\Lone \cap \Ltwo$ (Plancherel-Parseval) ed estensione a $\Ltwo$.</li>
+                    <li>Proprietà operative (linearità, coniugazione, traslazione, scalatura, dualità, derivazione nel tempo e in frequenza), decadimento asintotico $|S(f)| \le k_n/|2\pi f|^n$.</li>
+                    <li>Trasformate notevoli (energia e potenza finita: $\rect$, $\Lambda$, $e^{-\pi t^2}$, $1$, $\delta$, $\cos/\sin$, $\sgm$, $u(t)$, periodici) e metodo rapido della derivata.</li>
+                    <li>Convoluzione analitica e grafica (supporti limitati, segnali di potenza), densità spettrale di energia $W(f)=|S(f)|^2$ e potenza, autocorrelazione/mutua correlazione e <strong>Wiener-Khinchin</strong>.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$\F[s_1 * s_2] = S_1(f)S_2(f), \qquad \gamma(\tau) = \int_{-\infty}^{+\infty} s(t+\tau)s^*(t)\dd t \;\rightleftharpoons\; W(f) = |S(f)|^2$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2004_261118_151850.pdf" target="_blank">comitini / Lezione 04 — Convoluzione e Trasformata di Fourier</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2004_261118_151916.pdf" target="_blank">comitini / esercizi 04 — Trasformate di Fourier di 6 segnali a tratti</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2005_261118_151851.pdf" target="_blank">comitini / Lezione 05 — Convoluzione grafica, correlazione e PSD/DSE</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2005_261118_151917.pdf" target="_blank">comitini / esercizi 05 — Convoluzione, cross-correlazione e DSE</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 4, 7), <em>Dispensa TDS</em> (Cap. 4, 7), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 4), <em>Blocco dello Zio</em> (pp. 20–29, 38), <em>Teoremi teoria</em> (Th. 8–12, 17), <em>Esercizi Garbo</em> &amp; <em>BLOCCO LAVAGNA</em>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 06 -->
+          <article class="chapter-card" id="cap-06" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">06</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/06-sistemi-lti-hilbert.html" data-ready="false" data-title="Capitolo 6 — Sistemi LTI, Filtraggio, Segnale Analitico e Passabanda">Sistemi LTI, Filtraggio, Segnale Analitico e Trasformata di Hilbert</a>
+                    <span class="badge badge-hours">5h Hilbert/PB + 5h LTI</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Proprietà dei sistemi, risposta impulsiva $h(t)$, stabilità BIBO, risposta in frequenza $H(f)$, filtri ideali, segnale analitico, Trasformata di Hilbert e segnali passa-basso/passa-banda reali.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/06-sistemi-lti-hilbert.html" data-ready="false" data-title="Capitolo 6 — Sistemi LTI, Filtraggio, Modulazione e Trasformata di Hilbert">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 6" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Sistemi analogici/numerici, causalità, memoria, linearità, tempo-invarianza; nucleo $\tilde{h}(t,\tau)$ e risposta impulsiva $h(t)$ per sistemi LTI.</li>
+                    <li><strong>Stabilità BIBO</strong>: dimostrazione di necessità e sufficienza $\int_{-\infty}^{+\infty}|h(t)|\dd t < \infty$ per sistemi LTI.</li>
+                    <li>Risposta in frequenza $H(f) = \F[h(t)]$, autofunzioni esponenziali, trasmissione senza distorsione, ritardo di gruppo, filtri ideali (PB, PA, passa-banda, notch) e schemi a blocchi (serie, parallelo, retroazione, modulatori/demodulatori).</li>
+                    <li><strong>Trasformata di Hilbert</strong> $\hat{s}(t) = s(t) * \Pf\!\left(\frac{1}{\pi t}\right)$, segnale analitico $z(t)=s(t)+j\hat{s}(t)$, inviluppo complesso e relazioni di Kramers-Kronig.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$Y(f) = H(f)X(f), \qquad \int_{-\infty}^{+\infty}|h(t)|\dd t < \infty, \qquad \F[\hat{s}(t)] = -j\sgm(f)S(f)$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2006_261118_151851.pdf" target="_blank">comitini / Lezione 06 (Parte I) — Sistemi LTI, BIBO, filtri e blocchi</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2007_261118_151852.pdf" target="_blank">comitini / Lezione 07 (Parte II) — Trasformata di Hilbert e segnale analitico</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2006_261118_151917.pdf" target="_blank">comitini / esercizi 06 (Parte I) — Modulatore, retroazione e BIBO</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 6, 8), <em>Dispensa TDS</em> (Cap. 6, 8.5), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 5), <em>Blocco dello Zio</em> (pp. 39–40), <em>Teoremi teoria</em> (Th. 19, BIBO), <em>Blocco Telecom</em> (N. 12, 16, 33).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 07 -->
+          <article class="chapter-card" id="cap-07" data-part="determinati">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">07</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/07-campionamento-tempo-discreto.html" data-ready="false" data-title="Capitolo 7 — Conversione A/D, Campionamento, Aliasing e Tempo Discreto">Conversione A/D, Campionamento, Aliasing e Tempo Discreto</a>
+                    <span class="badge badge-hours">5h lezione</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Conversione A/D, segnali a banda limitata, Teorema di Nyquist-Shannon, campionamento naturale/istantaneo, aliasing e prefiltraggio (+ approfondimento tempo discreto DFS/DTFT/DFT dal manuale).</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/07-campionamento-tempo-discreto.html" data-ready="false" data-title="Capitolo 7 — Campionamento, Aliasing e Segnali a Tempo Discreto">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 7" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Segnali a banda e durata rigorosamente limitata (incompatibilità, limitatezza di $s(t)$ e di tutte le sue derivate).</li>
+                    <li><strong>Teorema del Campionamento (Nyquist-Shannon)</strong>: $f_c \ge 2f_m$ e formula di ricostruzione tramite $\sinc$.</li>
+                    <li><strong>Campionamento naturale</strong> e <strong>campionamento istantaneo</strong> (flat-top), distorsione d'apertura $\frac{T}{T_c}\sinc(fT)$, <strong>aliasing</strong>, prefiltro anti-aliasing ed errore relativo in dB, impulsi a coseno rialzato.</li>
+                    <li>Campionamento passa-banda e del 2° ordine; estensione ai <strong>segnali e sistemi a tempo discreto</strong> (DFS, DTFT, FIR/IIR, finestre temporali, DFT e convoluzione circolare).</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$s(t) = \sum_{n=-\infty}^{+\infty} s(nT_c)\,\sinc\!\left(\frac{t - nT_c}{T_c}\right), \qquad S_c(f) = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} S(f - nf_c)$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2006_261118_151851.pdf" target="_blank">comitini / Lezione 06 (Parte II) — Nyquist-Shannon, aliasing e dB</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2006_261118_151917.pdf" target="_blank">comitini / esercizi 06 (Parte II) — Frequenza minima ed errore $-20\text{ dB}$</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 9–12, unico manuale con tempo discreto completo), <em>Dispensa TDS</em> (Cap. 8), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 6), <em>Blocco dello Zio</em> (pp. 41–51), <em>Teoremi teoria</em> (Th. 20–24, aliasing).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PARTE II — PROBABILITÀ, VARIABILI ALEATORIE E SEGNALI ALEATORI
+           =================================================================== -->
+      <section id="parte-2" aria-labelledby="heading-parte-2">
+        <div class="section-header">
+          <div>
+            <span class="section-part-tag part-ale">Parte II · Analisi dei Segnali Aleatori</span>
+            <h2 id="heading-parte-2">Probabilità, Variabili Aleatorie, Trasformazioni, Processi Stocastici e Rumore</h2>
+            <p>Dallo spazio di probabilità assiomatico e dal Teorema di Bayes alle trasformazioni di variabili aleatorie, fino a stazionarietà, ergodicità, PSD e rumore bianco nei sistemi LTI.</p>
+          </div>
+        </div>
+
+        <div class="chapters-list">
+          <!-- CAPITOLO 08 -->
+          <article class="chapter-card" id="cap-08" data-part="aleatori">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">08</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/08-probabilita-variabili-aleatorie.html" data-ready="false" data-title="Capitolo 8 — Teoria della Probabilità e Variabili Aleatorie">Teoria della Probabilità e Variabili Aleatorie</a>
+                    <span class="badge badge-hours">4h lezione</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Spazio di probabilità, assiomi, probabilità condizionata, Teorema di Bayes e probabilità totale, CDF/PDF di v.a. discrete, continue e miste, e distribuzioni notevoli.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/08-probabilita-variabili-aleatorie.html" data-ready="false" data-title="Capitolo 8 — Teoria della Probabilità e Variabili Aleatorie">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 8" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Esperimento casuale, spazio di probabilità $(\Omega,\mathcal{E},P)$, assiomi, indipendenza statistica, <strong>Teorema di Bayes</strong> e teorema delle probabilità composte/totali.</li>
+                    <li>Esercizi classici d'esame: urne, sorgenti di trasmissione, probabilità di errore su $n$ bit, terno al lotto, paradosso del compleanno.</li>
+                    <li>Variabili aleatorie, <strong>funzione di distribuzione (CDF)</strong> $P_X(x)$ e proprietà (monotonia, continuità a destra, insieme numerabile di discontinuità), <strong>densità di probabilità (PDF)</strong> continua, discreta e mista.</li>
+                    <li>Distribuzioni notevoli: Bernoulli, Binomiale, Poisson (traffico), Uniforme, Esponenziale, Laplace, <strong>Gaussiana</strong> ($\operatorname{erf}/\operatorname{erfc}$), Rayleigh.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$P(A \mid B) = \frac{P(B \mid A)P(A)}{\sum_i P(B \mid A_i)P(A_i)}, \qquad p_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2008_261118_151852.pdf" target="_blank">comitini / Lezione 08 — Probabilità, Bayes, CDF, Bernoulli e Binomiale</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2008_261118_151918.pdf" target="_blank">comitini / esercizi 08 — Binomiale (8 bit) e Bayes (stazioni / urne)</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 13–14, 17), <em>Dispensa TDS</em> (Cap. 9–10, 13), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 7), <em>Blocco dello Zio</em> (pp. 52–53, 60–61), <em>BLOCCO LAVAGNA</em> (pp. 105–118).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 09 -->
+          <article class="chapter-card" id="cap-09" data-part="aleatori">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">09</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/09-funzioni-va-medie-gaussiane.html" data-ready="false" data-title="Capitolo 9 — Trasformazioni di Variabili Aleatorie, Medie Statistiche e Gaussiane Congiunte">Trasformazioni di V.A., Medie Statistiche e Gaussiane Congiunte</a>
+                    <span class="badge badge-hours">5h lezione</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Densità di $Y=f(X)$ (tratti continui e impulsi), coppie di v.a. ($\max$, $\min$, somma $X+Y$, condizionate), Chebyshev, Teorema della Media, Funzione Caratteristica e vettori gaussiani.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/09-funzioni-va-medie-gaussiane.html" data-ready="false" data-title="Capitolo 9 — Trasformazioni di Variabili Aleatorie, Medie Statistiche e Gaussiane Congiunte">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 9" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Funzioni di una v.a. $Y=f(X)$: formula con somma sulle controimmagini $\frac{p_X(x_i)}{|f'(x_i)|}$ + impulsi $\delta(y-y_j)$ sui tratti costanti.</li>
+                    <li>Variabili aleatorie bidimensionali: densità congiunta, marginalizzazione, densità condizionata e Bayes per densità, trasformazioni $Z=X+Y$ (convoluzione $p_X*p_Y$), $Z=\max/\min$, $X^2+Y^2$ su domini geometrici.</li>
+                    <li>Medie statistiche, momenti, varianza, covarianza, <strong>Disuguaglianza di Chebyshev</strong>, <strong>Teorema della Media</strong> e <strong>Funzione Caratteristica</strong> $F_X(u) = \E[e^{juX}]$ (1D e $N$-D).</li>
+                    <li><strong>Variabili aleatorie congiuntamente gaussiane</strong>: vettore medie $\mathbf{m}$, matrice di covarianza $\mathbf{\Sigma}$, densità condizionata e Teorema del Limite Centrale.</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$p_Y(y) = \sum_i \left.\frac{p_X(x)}{|f'(x)|}\right|_{x=x_i} + \sum_j P_j\,\delta(y-y_j), \qquad F_X(u) = \int_{-\infty}^{+\infty} e^{jux}p_X(x)\dd x$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2009_261118_151852.pdf" target="_blank">comitini / Lezione 09 — V.A. continue, congiunte, max/min e condizionate</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2009_261118_151920.pdf" target="_blank">comitini / esercizi 09 — Trasformazioni 2D, condizionate ed Es. Bonus</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/soluzione%20esercizio%20bonus_261118_151921.pdf" target="_blank">comitini / soluzione esercizio bonus — $Z=\max(|X|,|Y|)$ su pentagono</a>
+                      <span class="badge badge-soluzioni">Soluzione</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2010_261118_151852.pdf" target="_blank">comitini / Lezione 10 — $Y=f(X)$, momenti, funzione caratteristica, gaussiane</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2010_261118_151921.pdf" target="_blank">comitini / esercizi 10 — $Y=f(X)$ miste, $F_X(u)$ e gaussiane 2D</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Es%20Probabilit%C3%A0_261118_151348.pdf" target="_blank">Es Probabilità (17 pp.) — 14 esercizi svolti su $Y=f(X)$, max/min, condizionate</a>
+                      <span class="badge badge-soluzioni">Svolti</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 15–16, 20), <em>Dispensa TDS</em> (Cap. 11–12, 17), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 8), <em>Blocco dello Zio</em> (pp. 54–61), <em>Teoremi teoria</em> (Th. 25–26, 29–30), <em>Esercizi Garbo</em>, <em>Blocco Telecom</em>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 10 -->
+          <article class="chapter-card" id="cap-10" data-part="aleatori">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">10</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/10-segnali-aleatori-rumore.html" data-ready="false" data-title="Capitolo 10 — Segnali Aleatori, Stazionarietà, Analisi Spettrale e Rumore">Segnali Aleatori, Stazionarietà, Analisi Spettrale e Rumore</a>
+                    <span class="badge badge-hours">5h + 3h Gauss + 5h PSD/LTI</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Processi stocastici del 1° e 2° ordine, autocorrelazione semidefinita positiva, stazionarietà (SSS/SSL), ergodicità, segnali gaussiani, PSD, filtraggio/campionamento di segnali aleatori e risposta LTI a processi stazionari e non.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/10-segnali-aleatori-rumore.html" data-ready="false" data-title="Capitolo 10 — Segnali Aleatori, Stazionarietà, Analisi Spettrale e Rumore">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 10" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Contenuti del capitolo</h3>
+                  <ul class="topic-list">
+                    <li>Segnali aleatori $s(t,\zeta)$, manifestazioni, PDF del 1°, 2° e $n$-esimo ordine, segnali aleatori deterministici (Jacobiano).</li>
+                    <li>Medie statistiche, <strong>autocorrelazione</strong> $R_s(t_1,t_2) = \E[s^*(t_1)s(t_2)]$ (simmetria hermitiana, <strong>semidefinitezza positiva</strong>, disuguaglianza di Schwarz) e autocovarianza.</li>
+                    <li><strong>Stazionarietà</strong> in senso stretto (SSS) e lato (WSS/SSL), medie temporali ed <strong>ergodicità</strong>; segnali <strong>ciclostazionari</strong> (treni PAM) e spettro 2D $G_s(f_1,f_2)$.</li>
+                    <li><strong>Densità spettrale di potenza</strong> $W_s(f)$ e <strong>Wiener-Khinchin</strong>; segnali gaussiani (WSS $\Rightarrow$ SSS); <strong>rumore bianco</strong> ($W_n(f)=\eta$), transito in sistemi LTI ($W_y(f)=|H(f)|^2 W_x(f)$), stimatore lineare ottimo e segnali passabanda (Rayleigh/Rice).</li>
+                  </ul>
+                  <div class="formula-preview">
+                    $$W_s(f) = \F\!\big[R_s(\tau)\big], \qquad W_y(f) = |H(f)|^2 W_x(f), \qquad R_n(\tau) = \eta\,\delta(\tau)$$
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File dedicati al capitolo</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2011_261118_152624.pdf" target="_blank">comitini / Lezione 11 — Processi aleatori, WSS, ergodicità, PSD e 8 es.</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2011_261118_152624_ocr.pdf" target="_blank">comitini / Lezione 11 (copia OCR) — Identica visivamente alla Lezione 11</a>
+                      <span class="badge badge-scan">Copia OCR</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/Lezione%2011%20extra_261118_151853.pdf" target="_blank">comitini / Lezione 11 extra — Segnali gaussiani e proiezione AWGN</a>
+                      <span class="badge badge-scan">Manoscritto</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="comitini/esercizi/esercizi%2011_261118_151921.pdf" target="_blank">comitini / esercizi 11 — PDF 1° ordine, PSD, LTI, stima ottima, $R_{xy}$</a>
+                      <span class="badge badge-esercizi">Esercizi</span>
+                    </li>
+                  </ul>
+                  <div class="source-note">
+                    <strong>Nei testi trasversali:</strong> <em>Lezioni TdS</em> (Cap. 18–23), <em>Dispensa TDS</em> (Cap. 14–18), <em>Raccolta Esercitazioni</em> &amp; <em>Soluzioni</em> (Es. 9), <em>Blocco dello Zio</em> (pp. 62–70), <em>Teoremi teoria</em> (Th. 27–28, stazionari/ciclostazionari), <em>Blocco Telecom</em> (cuore del file).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PARTE III — RISORSE TRASVERSALI & PREPARAZIONE ESAME (SCRITTO + ORALE)
+           =================================================================== -->
+      <section id="parte-3" aria-labelledby="heading-parte-3">
+        <div class="section-header">
+          <div>
+            <span class="section-part-tag part-exa">Parte III · Sintesi, Dimostrazioni e Allenamento d'Esame</span>
+            <h2 id="heading-parte-3">Manuali Integrali, Teoremi per l'Orale, Formulari ed Eserciziari Trasversali</h2>
+            <p>I 12 volumi e compendi che coprono trasversalmente l'intero programma, raggruppati in due moduli dedicati alla prova orale e alla prova scritta.</p>
+          </div>
+        </div>
+
+        <div class="chapters-list">
+          <!-- CAPITOLO 11 -->
+          <article class="chapter-card" id="cap-11" data-part="esame">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">11</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/11-dimostrazioni-e-orale.html" data-ready="false" data-title="Capitolo 11 — Teoremi, Dimostrazioni per l'Orale e Domande d'Appello">Manuali Completi, Dimostrazioni per l'Orale e Domande d'Appello</a>
+                    <span class="badge badge-hours">57h teoria</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Riferimenti ufficiali del corso (Garbo–Mamola–Mangione e Dispensa Sollazzo), i 30 teoremi canonici dell'orale con schemi chiave e le domande reali raccolte agli appelli 2021–2022.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/11-dimostrazioni-e-orale.html" data-ready="false" data-title="Capitolo 11 — Teoremi, Dimostrazioni per l'Orale e Domande d'Appello">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 11" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Cosa include questo modulo</h3>
+                  <ul class="topic-list">
+                    <li>I due testi teorici integrali: il manuale ufficiale dei docenti (23 capitoli, incluso tempo discreto e segnali passabanda) e la dispensa LaTeX di Ivan Sollazzo (18 capitoli).</li>
+                    <li>Tutte le <strong>30 dimostrazioni d'orale</strong> (da chiusura $\Ltwo$, Schwarz, Gram, Proiezione e Parseval fino a Poisson, distribuzioni, Wiener-Khinchin, Nyquist-Shannon, Chebyshev, $R_s$ s.d.p. e media/varianza gaussiana).</li>
+                    <li>Mappa delle domande più frequenti registrate in 5 sessioni d'esame orale (2021–2022), inclusi esercizi estemporanei di trasformata, convoluzione e probabilità.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File del modulo (6 PDF)</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank">Lezioni di TEORIA DEI SEGNALI (295 pp.) — Garbo, Mamola, Mangione</a>
+                      <span class="badge badge-teoria">Manuale</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Dispensa%20TDS_261118_151333.pdf" target="_blank">Dispensa TDS (306 pp.) — Ivan Sollazzo (agg. 2025)</a>
+                      <span class="badge badge-teoria">Dispensa</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Blocco%20dello%20Zio_261118_151324.pdf" target="_blank">Blocco dello Zio (70 pp.) — Dimostrazioni complete manoscritte</a>
+                      <span class="badge badge-orale">Orale · Scan</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Teoremi%20teoria_261118_151447.pdf" target="_blank">Teoremi teoria (60 pp.) — 30 dimostrazioni digitali + appendici</a>
+                      <span class="badge badge-orale">Orale</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank">Blocco Teoremi Punti chiave (5 pp.) — Scaletta sintetica 30 teoremi</a>
+                      <span class="badge badge-orale">Schemi</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Domande%20Orale_261118_151347.pdf" target="_blank">Domande Orale (6 pp.) — Appelli reali 2021–2022</a>
+                      <span class="badge badge-orale">Appelli</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAPITOLO 12 -->
+          <article class="chapter-card" id="cap-12" data-part="esame">
+            <div class="chapter-head">
+              <div class="chapter-head-main">
+                <div class="chapter-badge-num">12</div>
+                <div class="chapter-title-wrap">
+                  <div class="chapter-title-row">
+                    <a class="chapter-link" href="capitoli/12-formulario-ed-eserciziari.html" data-ready="false" data-title="Capitolo 12 — Formulari Operativi ed Eserciziari Completi per la Prova Scritta">Formulari Operativi ed Eserciziari Completi per la Prova Scritta</a>
+                    <span class="badge badge-hours">24h esercitazioni</span>
+                    <span class="badge badge-planned">In programma</span>
+                  </div>
+                  <p class="chapter-summary">Formulario operativo Garbo (15 procedure), le 9 esercitazioni ufficiali Mangione con soluzioni 1-a-1, il Blocco Lavagna Finale, gli Esercizi 9 CFU Garbo e il Blocco Telecom.</p>
+                </div>
+              </div>
+              <div class="chapter-head-actions">
+                <a class="chapter-open-btn" href="capitoli/12-formulario-ed-eserciziari.html" data-ready="false" data-title="Capitolo 12 — Formulari Operativi ed Eserciziari Completi per la Prova Scritta">Apri capitolo →</a>
+                <button class="accordion-btn" type="button" aria-label="Espandi dettagli Capitolo 12" aria-expanded="false">▾</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Cosa include questo modulo</h3>
+                  <ul class="topic-list">
+                    <li>Procedure passo-passo per tutte le tipologie d'esame scritto (convoluzione/correlazione grafica, TF per derivazione, Gram-Schmidt, $Y=f(X)$, $\max/\min$, condizionamento, filtri LTI, processi aleatori).</li>
+                    <li>Accoppiamento diretto tra le <strong>9 Esercitazioni di Mangione</strong> e il file <strong>Soluzioni.pdf</strong> (tutti i 38 esercizi per casa risolti 1-a-1 con grafici MATLAB).</li>
+                    <li>Raccolte storiche manoscritte d'appello (<em>Esercizi Garbo 9 CFU</em>, <em>Blocco Telecom</em>, <em>Blocco Lavagna Finale</em>) con avvertenze sugli esercizi rifatti o corretti a mano.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="sub-heading">File del modulo (6 PDF)</h3>
+                  <ul class="source-list">
+                    <li class="source-item">
+                      <a href="FORMULARIO%20ESERCIZI%20GARBO%20FINALE_261118_151355.pdf" target="_blank">FORMULARIO ESERCIZI GARBO FINALE (14 pp.) — 15 procedure d'esame</a>
+                      <span class="badge badge-formulario">Formulario</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank">Raccolta Completa Esercitazioni TdS (148 pp.) — 9 moduli Mangione</a>
+                      <span class="badge badge-esercizi">Esercitazioni</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Soluzioni_261118_151445.pdf" target="_blank">Soluzioni (33 pp.) — Soluzioni 1-a-1 dei 38 esercizi per casa (Mangione)</a>
+                      <span class="badge badge-soluzioni">Soluzioni</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="BLOCCO%20LAVAGNA%20FINALE_261118_151615.pdf" target="_blank">BLOCCO LAVAGNA FINALE (298 pp.) — Mega-compendio scritto ibrido</a>
+                      <span class="badge badge-scan">Ibrido · Scan</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank">Esercizi TdS 9 CFU Garbo (112 pp.) — 61+ esercizi svolti manoscritti</a>
+                      <span class="badge badge-scan">Svolti · Scan</span>
+                    </li>
+                    <li class="source-item">
+                      <a href="Blocco%20Telecom%20con%20soluzioni%20Teoria%20dei%20Segnali%209C_261118_151326.pdf" target="_blank">Blocco Telecom con soluzioni 9C (39 pp. doppie) — Focus aleatori</a>
+                      <span class="badge badge-scan">Svolti · Scan</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CATALOGO COMPLETO E FILTRABILE DEI 40 FILE PDF
+           =================================================================== -->
+      <section id="catalogo-file" aria-labelledby="heading-catalogo">
+        <div class="section-header">
+          <div>
+            <span class="section-part-tag part-cat">Inventario Verificato · 40 / 40 File</span>
+            <h2 id="heading-catalogo">Catalogo Completo dei 40 PDF in Ordine Logico di Programma</h2>
+            <p>Ogni file è stato aperto e verificato anche visivamente, inclusa la Scheda di Trasparenza ufficiale. Clicca sul titolo per aprire direttamente il PDF originale.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtra file per categoria o formato">
+          <button class="filter-pill active" type="button" data-filter="all">Tutti (40)</button>
+          <button class="filter-pill" type="button" data-filter="teoria">Teoria &amp; Manuali</button>
+          <button class="filter-pill" type="button" data-filter="esercizi">Esercizi</button>
+          <button class="filter-pill" type="button" data-filter="soluzioni">Svolti &amp; Soluzioni</button>
+          <button class="filter-pill" type="button" data-filter="orale">Orale &amp; Teoremi</button>
+          <button class="filter-pill" type="button" data-filter="formulario">Formulario</button>
+          <button class="filter-pill" type="button" data-filter="scan">Scansionati / Manoscritti</button>
+          <button class="filter-pill" type="button" data-filter="digitale">Digitali Nativi</button>
+          <span id="catalogCount" class="catalog-meta">40 / 40 file visibili</span>
+        </div>
+
+        <div class="catalog-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>File PDF (cliccabile)</th>
+                <th>Modulo</th>
+                <th>Pagine &amp; Formato</th>
+                <th>Contenuto verificato</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Programma Ufficiale -->
+              <tr data-tags="teoria orale digitale programma">
+                <td><code>00</code></td>
+                <td>
+                  <a class="file-title-link" href="scheda_trasparenza_219859_261120_014326.pdf" target="_blank">Scheda di Trasparenza — Programma Ufficiale TdS (Cod. 07393)</a>
+                  <span class="file-path-code">scheda_trasparenza_219859_261120_014326.pdf</span>
+                </td>
+                <td><a href="#top">Programma</a></td>
+                <td><div class="badges-stack"><span class="badge badge-hours">Ufficiale</span><span class="badge badge-digital">3 pp · Digitale</span></div></td>
+                <td class="file-desc">Scheda ufficiale UniPA (Ing. Informatica, Prof. Giovanni Garbo, 9 CFU): distribuzione oraria (57h lezioni + 24h esercitazioni + 144h studio), prerequisiti, criteri d'esame (scritto+orale contestuale) e testi consigliati.</td>
+              </tr>
+
+              <!-- Cap. 01 -->
+              <tr data-tags="teoria scan cap01">
+                <td><code>01</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2001_261118_151847.pdf" target="_blank">Lezione 01 — Richiami matematici e segnali nel tempo</a>
+                  <span class="file-path-code">comitini/Lezione 01_261118_151847.pdf</span>
+                </td>
+                <td><a href="#cap-01">Cap. 01</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Richiami su $\C$, spazi $L^p/L^2$, forme bilineari/hermitiane, matrice di Gram, integrale di Lebesgue; esercizi svolti su gradino, $\rect$, rette, parabole, sinusoidi, energia vs potenza.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap01">
+                <td><code>02</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank">Esercizi 01 — Classificazione energia/potenza e forma analitica</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 01_261118_151913.pdf</span>
+                </td>
+                <td><a href="#cap-01">Cap. 01</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">6 segnali assegnati graficamente: classificare se sono di energia o di potenza e scriverne l'espressione analitica.</td>
+              </tr>
+              <tr data-tags="teoria digitale cap01">
+                <td><code>03</code></td>
+                <td>
+                  <a class="file-title-link" href="Teoria%20dei%20segnali%20_261118_151449.pdf" target="_blank">Teoria dei segnali (estratto parziale Vivere Ingegneria)</a>
+                  <span class="file-path-code">Teoria dei segnali _261118_151449.pdf</span>
+                </td>
+                <td><a href="#cap-01">Cap. 01</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-digital">9 pp · Digitale</span></div></td>
+                <td class="file-desc">Estratto (sommario + pp. 5–12) con annotazioni: definizione e classificazione segnali, integrale/misura di Lebesgue, Borel, funzioni sommabili e quadrato sommabili.</td>
+              </tr>
+
+              <!-- Cap. 02 & 03 -->
+              <tr data-tags="teoria scan cap02 cap03">
+                <td><code>04</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2003_261118_151849.pdf" target="_blank">Lezione 03 — Spazi $L^2$, Gram-Schmidt e Serie di Fourier</a>
+                  <span class="file-path-code">comitini/Lezione 03_261118_151849.pdf</span>
+                </td>
+                <td><a href="#cap-02">Cap. 02–03</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Teorema e matrice di Gram, approssimazione e Teorema della Proiezione, Gram-Schmidt, Serie di Fourier complessa e trigonometrica, Parseval, fenomeno di Gibbs e base di coseni.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap02">
+                <td><code>05</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2003_261118_151914.pdf" target="_blank">Esercizi 03 — Gram, migliore approssimazione e basi ortonormali</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 03_261118_151914.pdf</span>
+                </td>
+                <td><a href="#cap-02">Cap. 02</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Matrice di Gram per 2 triple di segnali, proiezione ortogonale di una rampa, Gram-Schmidt, ortonormalità e completezza di $\sqrt{2/T}\sin(2\pi k t/T)$.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap03">
+                <td><code>06</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2007_261118_151918.pdf" target="_blank">Esercizi 07 — Riepilogo Serie di Fourier, basi e convoluzione</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 07_261118_151918.pdf</span>
+                </td>
+                <td><a href="#cap-03">Cap. 03</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Sviluppo in Serie di Fourier di 3 segnali periodici grafici (onda quadra, triangolo, rettangolo), base ortonormale da 3 segnali e convoluzione a tratti.</td>
+              </tr>
+
+              <!-- Cap. 04 -->
+              <tr data-tags="teoria scan cap04">
+                <td><code>07</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2002_261118_151849.pdf" target="_blank">Lezione 02 — Distribuzioni, derivata debole e calcolo grafico</a>
+                  <span class="file-path-code">comitini/Lezione 02_261118_151849.pdf</span>
+                </td>
+                <td><a href="#cap-04">Cap. 04</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Convergenza uniforme, II Teorema di Lebesgue, funzioni di prova $\mathcal{D}$, distribuzioni $\mathcal{D}'$, $\delta$ di Dirac, $u'=\delta$, derivata generalizzata con salti + 4 esercizi grafici.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap04">
+                <td><code>08</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2002_261118_151914.pdf" target="_blank">Esercizi 02 — Derivazione e integrazione grafica di segnali</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 02_261118_151914.pdf</span>
+                </td>
+                <td><a href="#cap-04">Cap. 04</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Derivazione grafica (con impulsi $\delta$ sui salti) di 4 segnali a tratti e integrazione grafica di 4 segnali $\phi'(t)$.</td>
+              </tr>
+
+              <!-- Cap. 05 -->
+              <tr data-tags="teoria scan cap05">
+                <td><code>09</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2004_261118_151850.pdf" target="_blank">Lezione 04 — Convoluzione e Trasformata di Fourier</a>
+                  <span class="file-path-code">comitini/Lezione 04_261118_151850.pdf</span>
+                </td>
+                <td><a href="#cap-05">Cap. 05</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Convoluzione TC/TD, Trasformata di Fourier (proprietà, Parseval, ODE, trasformate notevoli) e 5 esercizi svolti via derivazione e segnali a potenza finita.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap05">
+                <td><code>10</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2004_261118_151916.pdf" target="_blank">Esercizi 04 — Trasformate di Fourier di segnali a tratti</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 04_261118_151916.pdf</span>
+                </td>
+                <td><a href="#cap-05">Cap. 05</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Calcolo della Trasformata di Fourier di 6 segnali grafici (rampe, gradini, archi parabolici, semionde sinusoidali, potenza finita).</td>
+              </tr>
+              <tr data-tags="teoria scan cap05">
+                <td><code>11</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2005_261118_151851.pdf" target="_blank">Lezione 05 — Convoluzione grafica, correlazione e DSE</a>
+                  <span class="file-path-code">comitini/Lezione 05_261118_151851.pdf</span>
+                </td>
+                <td><a href="#cap-05">Cap. 05</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Convoluzione grafica tramite derivazione, segnali di potenza, cross-correlazione, autocorrelazione, Wiener-Khinchin, $W(f)=|S(f)|^2$ e 5 esercizi svolti.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap05">
+                <td><code>12</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2005_261118_151917.pdf" target="_blank">Esercizi 05 — Convoluzione, cross-correlazione e DSE</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 05_261118_151917.pdf</span>
+                </td>
+                <td><a href="#cap-05">Cap. 05</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Convoluzione di 3 coppie di segnali, dimostrazione di coincidenza con cross-correlazione e densità spettrale di energia dei segnali di <em>esercizi 04</em>.</td>
+              </tr>
+
+              <!-- Cap. 06 & 07 -->
+              <tr data-tags="teoria scan cap06 cap07">
+                <td><code>13</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2006_261118_151851.pdf" target="_blank">Lezione 06 — Sistemi LTI, Filtri Ideali e Campionamento</a>
+                  <span class="file-path-code">comitini/Lezione 06_261118_151851.pdf</span>
+                </td>
+                <td><a href="#cap-06">Cap. 06–07</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Sistemi LTI, causalità, stabilità BIBO, risposta in frequenza, filtri ideali, retroazione + Teorema di Nyquist-Shannon, aliasing, errore in dB e 6 esercizi svolti.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap06 cap07">
+                <td><code>14</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2006_261118_151917.pdf" target="_blank">Esercizi 06 — Sistemi LTI, BIBO e Campionamento</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 06_261118_151917.pdf</span>
+                </td>
+                <td><a href="#cap-06">Cap. 06–07</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Modulatore + filtro PB, $H(f)$ da eq. ingresso-uscita e da schema retroazionato, causalità/BIBO, $f_c$ minima senza aliasing e $f_c$ per errore $-20\text{ dB}$.</td>
+              </tr>
+              <tr data-tags="teoria scan cap03 cap06">
+                <td><code>15</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2007_261118_151852.pdf" target="_blank">Lezione 07 — Riepilogo Fourier/Convoluzione e Trasformata di Hilbert</a>
+                  <span class="file-path-code">comitini/Lezione 07_261118_151852.pdf</span>
+                </td>
+                <td><a href="#cap-06">Cap. 03 / 06</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Serie di Fourier da TF generatore, Gram-Schmidt, convoluzione di potenza + Valore Principale di Cauchy, Trasformata di Hilbert, segnale analitico e Kramers-Kronig.</td>
+              </tr>
+
+              <!-- Cap. 08 -->
+              <tr data-tags="teoria scan cap08">
+                <td><code>16</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2008_261118_151852.pdf" target="_blank">Lezione 08 — Teoria della Probabilità e V.A. Discrete</a>
+                  <span class="file-path-code">comitini/Lezione 08_261118_151852.pdf</span>
+                </td>
+                <td><a href="#cap-08">Cap. 08</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Spazio di probabilità, assiomi, probabilità condizionata, Teorema di Bayes, probabilità totale, CDF, Bernoulli, Binomiale + 2 esercizi svolti (3 sorgenti, 7 bit).</td>
+              </tr>
+              <tr data-tags="esercizi scan cap08">
+                <td><code>17</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2008_261118_151918.pdf" target="_blank">Esercizi 08 — Binomiale e Teorema di Bayes</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 08_261118_151918.pdf</span>
+                </td>
+                <td><a href="#cap-08">Cap. 08</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Errore su 8 bit (binomiale), 3 stazioni di trasmissione (Bayes) e 3 urne con palline rosse/blu (Bayes).</td>
+              </tr>
+
+              <!-- Cap. 09 -->
+              <tr data-tags="teoria scan cap09">
+                <td><code>18</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2009_261118_151852.pdf" target="_blank">Lezione 09 — V.A. Continue, Congiunte e Trasformazioni 2D</a>
+                  <span class="file-path-code">comitini/Lezione 09_261118_151852.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">PDF, teorema della media, $Y=f(X)$, v.a. congiunte, Bayes generalizzato, Uniforme/Gaussiana/Rayleigh + 6 esercizi svolti ($\max/\min$, condizionate, cerchio, rombo).</td>
+              </tr>
+              <tr data-tags="esercizi scan cap09">
+                <td><code>19</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2009_261118_151920.pdf" target="_blank">Esercizi 09 — Coppie di V.A., max/min, condizionate e Bonus</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 09_261118_151920.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">PDF di $\max/\min$ e $X^2+Y^2$, densità condizionate ad eventi su rettangoli + Esercizio Bonus su dominio pentagonale.</td>
+              </tr>
+              <tr data-tags="soluzioni scan cap09">
+                <td><code>20</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/soluzione%20esercizio%20bonus_261118_151921.pdf" target="_blank">Soluzione Esercizio Bonus — $Z=\max(|X|,|Y|)$ su pentagono</a>
+                  <span class="file-path-code">comitini/esercizi/soluzione esercizio bonus_261118_151921.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Soluzione</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Svolgimento geometrico e analitico completo dell'esercizio bonus di <em>esercizi 09</em> con calcolo a tratti di $F(z)$ e $p(z)$ su $[0,1]$.</td>
+              </tr>
+              <tr data-tags="teoria scan cap09">
+                <td><code>21</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2010_261118_151852.pdf" target="_blank">Lezione 10 — $Y=f(X)$, Momenti, Funzione Caratteristica e Gaussiane</a>
+                  <span class="file-path-code">comitini/Lezione 10_261118_151852.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">2 esercizi su trasformazioni miste $Y=f(X)$, momenti centrali, funzione caratteristica $F_X(u)$ + v.a. congiuntamente gaussiane con calcolo di $\Sigma^{-1}$ e $p_{X|Y=0}$.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap09">
+                <td><code>22</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2010_261118_151921.pdf" target="_blank">Esercizi 10 — Trasformazioni $Y=f(X)$, $F_X(u)$ e Gaussiane 2D</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 10_261118_151921.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">2 trasformazioni grafiche a tratti $Y=f(X)$, funzione caratteristica di 3 v.a. discrete e PDF congiunta/condizionata di coppia gaussiana.</td>
+              </tr>
+              <tr data-tags="esercizi soluzioni scan cap09">
+                <td><code>23</code></td>
+                <td>
+                  <a class="file-title-link" href="Es%20Probabilit%C3%A0_261118_151348.pdf" target="_blank">Es Probabilità — Quaderno svolto su $Y=f(X)$, max/min e condizionate</a>
+                  <span class="file-path-code">Es Probabilità_261118_151348.pdf</span>
+                </td>
+                <td><a href="#cap-09">Cap. 09</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Svolti</span><span class="badge badge-scan">17 pp · Manoscritto</span></div></td>
+                <td class="file-desc">14 esercizi svolti a mano (senza OCR): 6 su $p_Y(y)$ per $Y=f(X)$ con tratti costanti/parabolici e 8 su coppie di v.a. ($\max/\min$, condizionate, rombi).</td>
+              </tr>
+
+              <!-- Cap. 10 -->
+              <tr data-tags="teoria soluzioni scan cap10">
+                <td><code>24</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2011_261118_152624.pdf" target="_blank">Lezione 11 — Segnali Aleatori, Stazionarietà, Ergodicità e PSD</a>
+                  <span class="file-path-code">comitini/Lezione 11_261118_152624.pdf</span>
+                </td>
+                <td><a href="#cap-10">Cap. 10</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Distribuzioni 1°/2° ordine, PAM, autocorrelazione, SSS/SSL, ergodicità, Wiener-Khinchin, rumore bianco, filtraggio LTI, stimatore ottimo + 8 esercizi svolti.</td>
+              </tr>
+              <tr data-tags="teoria scan cap10">
+                <td><code>25</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2011_261118_152624_ocr.pdf" target="_blank">Lezione 11 (versione OCR) — Copia identica di Lezione 11</a>
+                  <span class="file-path-code">comitini/Lezione 11_261118_152624_ocr.pdf</span>
+                </td>
+                <td><a href="#cap-10">Cap. 10</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Duplicato</span><span class="badge badge-scan">1 p · Manoscritto+OCR</span></div></td>
+                <td class="file-desc">Copia visivamente identica al 100% di <em>Lezione 11_261118_152624.pdf</em> con strato OCR sovrapposto (non affidabile sulle formule manoscritte).</td>
+              </tr>
+              <tr data-tags="teoria scan cap10">
+                <td><code>26</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/Lezione%2011%20extra_261118_151853.pdf" target="_blank">Lezione 11 extra — Segnali Aleatori Gaussiani e Proiezione AWGN</a>
+                  <span class="file-path-code">comitini/Lezione 11 extra_261118_151853.pdf</span>
+                </td>
+                <td><a href="#cap-10">Cap. 10</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Teoria</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">Processi gaussiani, autocovarianza, proprietà SSL $\Rightarrow$ SSS ed esercizio svolto sulla proiezione di rumore bianco gaussiano su base ortonormale.</td>
+              </tr>
+              <tr data-tags="esercizi scan cap10">
+                <td><code>27</code></td>
+                <td>
+                  <a class="file-title-link" href="comitini/esercizi/esercizi%2011_261118_151921.pdf" target="_blank">Esercizi 11 — Processi Aleatori, PSD, LTI e Stima Ottima</a>
+                  <span class="file-path-code">comitini/esercizi/esercizi 11_261118_151921.pdf</span>
+                </td>
+                <td><a href="#cap-10">Cap. 10</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Tracce</span><span class="badge badge-scan">1 p · Manoscritto</span></div></td>
+                <td class="file-desc">PDF 1° ordine, PSD a 2 realizzazioni, $\rect(t/T)$ con $T$ uniforme, sogliatore, filtro PB con rumore + coseno, stima lineare ottima e cross-correlazione di 2 filtri PB.</td>
+              </tr>
+
+              <!-- Cap. 11 (Manuali & Orale) -->
+              <tr data-tags="teoria digitale cap11">
+                <td><code>28</code></td>
+                <td>
+                  <a class="file-title-link" href="Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank">Lezioni di TEORIA DEI SEGNALI — Manuale Ufficiale UniPA (2024)</a>
+                  <span class="file-path-code">Lezioni di TEORIA DEI SEGNALI_261118_151406.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 01–11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Manuale</span><span class="badge badge-digital">295 pp · Digitale</span></div></td>
+                <td class="file-desc">Testo ufficiale Garbo–Mamola–Mangione (20/05/2024), 23 capitoli: copertura integrale 100% inclusi tempo discreto (DFS/DTFT/FIR/IIR/DFT), 2D/Hankel, ciclostazionari e passabanda (Rice).</td>
+              </tr>
+              <tr data-tags="teoria digitale cap11">
+                <td><code>29</code></td>
+                <td>
+                  <a class="file-title-link" href="Dispensa%20TDS_261118_151333.pdf" target="_blank">Dispensa TDS — Dispensa LaTeX Completa (Ivan Sollazzo, 2025)</a>
+                  <span class="file-path-code">Dispensa TDS_261118_151333.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 01–11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-teoria">Dispensa</span><span class="badge badge-digital">306 pp · Digitale</span></div></td>
+                <td class="file-desc">18 capitoli dettagliati con dimostrazioni estese ed esempi: da Lebesgue/Hilbert e Fourier/Distribuzioni fino a campionamento, probabilità, v.a., processi aleatori, gaussiani e rumore in LTI.</td>
+              </tr>
+              <tr data-tags="teoria orale scan cap11">
+                <td><code>30</code></td>
+                <td>
+                  <a class="file-title-link" href="Blocco%20dello%20Zio_261118_151324.pdf" target="_blank">Blocco dello Zio — Dimostrazioni Complete per la Prova Orale</a>
+                  <span class="file-path-code">Blocco dello Zio_261118_151324.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-orale">Orale</span><span class="badge badge-scan">70 pp · Manoscritto</span></div></td>
+                <td class="file-desc">Esclusivamente teoria e dimostrazioni per l'orale (indice digitale pp. 1–3, appunti manoscritti pp. 4–70): $L^2$, Gram, Proiezione, Fourier, Distribuzioni/Poisson, BIBO, Campionamento, Probabilità e Aleatori.</td>
+              </tr>
+              <tr data-tags="teoria orale digitale cap11">
+                <td><code>31</code></td>
+                <td>
+                  <a class="file-title-link" href="Teoremi%20teoria_261118_151447.pdf" target="_blank">Teoremi teoria — 30 Dimostrazioni Digitali + Appendici Orale</a>
+                  <span class="file-path-code">Teoremi teoria_261118_151447.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-orale">Orale</span><span class="badge badge-digital">60 pp · Digitale</span></div></td>
+                <td class="file-desc">Esportazione OneNote con i 30 teoremi numerati dell'orale + 4 sezioni (aliasing, BIBO, stazionari, ciclostazionari) + formulario finale (con qualche refuso segnalato).</td>
+              </tr>
+              <tr data-tags="orale digitale cap11">
+                <td><code>32</code></td>
+                <td>
+                  <a class="file-title-link" href="Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank">Blocco Teoremi Punti chiave — Scaletta Sintetica dei 30 Teoremi</a>
+                  <span class="file-path-code">Blocco Teoremi  Punti chiave_261118_151327.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-orale">Schemi</span><span class="badge badge-digital">5 pp · Digitale</span></div></td>
+                <td class="file-desc">Traccia sintetica dei passaggi chiave per ripassare rapidamente tutte e 30 le dimostrazioni di <em>Teoremi teoria</em>.</td>
+              </tr>
+              <tr data-tags="orale digitale cap11">
+                <td><code>33</code></td>
+                <td>
+                  <a class="file-title-link" href="Domande%20Orale_261118_151347.pdf" target="_blank">Domande Orale — Raccolta Appelli Reali (2021–2022)</a>
+                  <span class="file-path-code">Domande Orale_261118_151347.pdf</span>
+                </td>
+                <td><a href="#cap-11">Cap. 11</a></td>
+                <td><div class="badges-stack"><span class="badge badge-orale">Appelli</span><span class="badge badge-digital">6 pp · Digitale</span></div></td>
+                <td class="file-desc">Elenco delle domande ed esercizi chiesti in 5 sessioni d'esame orale (Estiva 2021 2°/3°, Settembre 2021, Novembre 2021, Invernale 2022).</td>
+              </tr>
+
+              <!-- Cap. 12 (Formulario & Eserciziari) -->
+              <tr data-tags="formulario scan cap12">
+                <td><code>34</code></td>
+                <td>
+                  <a class="file-title-link" href="FORMULARIO%20ESERCIZI%20GARBO%20FINALE_261118_151355.pdf" target="_blank">FORMULARIO ESERCIZI GARBO FINALE — 15 Procedure d'Esame</a>
+                  <span class="file-path-code">FORMULARIO ESERCIZI GARBO FINALE_261118_151355.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-formulario">Formulario</span><span class="badge badge-scan">14 pp · Misto</span></div></td>
+                <td class="file-desc">Prontuario operativo in 15 voci (correlazione, convoluzione, DSE, $Y=f(X)$, Fourier, Gram-Schmidt, marginali, Bayes, $F_X(u)$, $\max/\min$) con ritagli manoscritti e slide.</td>
+              </tr>
+              <tr data-tags="esercizi soluzioni digitale cap12">
+                <td><code>35</code></td>
+                <td>
+                  <a class="file-title-link" href="Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank">Raccolta Completa Esercitazioni TdS — 9 Moduli Mangione (2019/20)</a>
+                  <span class="file-path-code">Raccolta Completa Esercitazioni TdS_261118_151437.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 01–12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-esercizi">Esercitazioni</span><span class="badge badge-digital">148 pp · Digitale</span></div></td>
+                <td class="file-desc">9 slide deck progressivi (segnali notevoli, spazi $L^2$, serie e TF, sistemi LTI, campionamento, probabilità, funzioni di v.a., segnali aleatori) con esercizi svolti + 38 esercizi per casa.</td>
+              </tr>
+              <tr data-tags="soluzioni digitale cap12">
+                <td><code>36</code></td>
+                <td>
+                  <a class="file-title-link" href="Soluzioni_261118_151445.pdf" target="_blank">Soluzioni — Soluzioni Ufficiali 1-a-1 delle 9 Esercitazioni Mangione</a>
+                  <span class="file-path-code">Soluzioni_261118_151445.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 01–12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Soluzioni</span><span class="badge badge-digital">33 pp · Digitale</span></div></td>
+                <td class="file-desc">Svolgimenti ufficiali completi (con figure MATLAB) di tutti i 38 "Esercizi per casa" proposti nelle 9 esercitazioni di <em>Raccolta Completa Esercitazioni TdS</em>.</td>
+              </tr>
+              <tr data-tags="esercizi soluzioni scan cap12">
+                <td><code>37</code></td>
+                <td>
+                  <a class="file-title-link" href="BLOCCO%20LAVAGNA%20FINALE_261118_151615.pdf" target="_blank">BLOCCO LAVAGNA FINALE — Compendio Scritto Completo</a>
+                  <span class="file-path-code">BLOCCO LAVAGNA FINALE_261118_151615.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Compendio</span><span class="badge badge-scan">298 pp · Ibrido</span></div></td>
+                <td class="file-desc">Mega-raccolta composita: esercizi manoscritti BL/BT ordinati per argomento (pp. 3–125) + Paradosso compleanno + 9 slide Mangione (pp. 126–273) + Soluzioni Es. 1–7 (pp. 274–298).</td>
+              </tr>
+              <tr data-tags="esercizi soluzioni scan cap12">
+                <td><code>38</code></td>
+                <td>
+                  <a class="file-title-link" href="Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank">Esercizi Teoria dei Segnali 9 CFU Garbo — 61+ Esercizi Svolti</a>
+                  <span class="file-path-code">Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Svolti</span><span class="badge badge-scan">112 pp · Manoscritto</span></div></td>
+                <td class="file-desc">Quaderno manoscritto (61+ esercizi BL/BT/appelli): convoluzione e mutua correlazione grafica, TF per derivazione, Gram-Schmidt, LTI, probabilità e ampia sezione su $Y=f(X)$ e v.a. 2D.</td>
+              </tr>
+              <tr data-tags="esercizi soluzioni formulario scan cap12">
+                <td><code>39</code></td>
+                <td>
+                  <a class="file-title-link" href="Blocco%20Telecom%20con%20soluzioni%20Teoria%20dei%20Segnali%209C_261118_151326.pdf" target="_blank">Blocco Telecom con Soluzioni (9 CFU) — Esercizi Svolti + 2 Formulari</a>
+                  <span class="file-path-code">Blocco Telecom con soluzioni Teoria dei Segnali 9C_261118_151326.pdf</span>
+                </td>
+                <td><a href="#cap-12">Cap. 10 / 12</a></td>
+                <td><div class="badges-stack"><span class="badge badge-soluzioni">Svolti</span><span class="badge badge-scan">39 pp doppie · Scan</span></div></td>
+                <td class="file-desc">Scansione manoscritta di 69 facciate con forte focus su variabili aleatorie (condizionate, gaussiane, $\max/\min$) e segnali aleatori (PAM, filtraggio rumore, AWGN, ciclostazionari) + 2 formulari.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div>Teoria dei Segnali (9 CFU) · Struttura base del portale di studio (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>).</div>
+        <div>Formule renderizzate con <strong>KaTeX</strong> · 40/40 PDF indicizzati e verificati (inclusa Scheda di Trasparenza).</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Anteprima Capitolo (per i capitoli non ancora redatti) -->
+  <div id="chapterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Capitolo in programma</h3>
+        <button class="modal-close" type="button" data-modal-close aria-label="Chiudi">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <p>La pagina dedicata <code id="modalPath"></code> non è ancora stata scritta: questa è la struttura base del sito. Puoi già consultare tutti i PDF originali espandendo il capitolo qui nell'indice oppure richiedere la stesura di questo capitolo.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-modal-close>Chiudi</button>
+        <button id="modalExpandChapter" class="btn btn-primary" type="button">Mostra dettagli e PDF fonti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+</body>
+</html>
