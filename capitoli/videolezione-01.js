@@ -1,49 +1,58 @@
 /* ==========================================================================
    VIDEOLEZIONE INTERATTIVA — CAPITOLO 01 (Teoria dei Segnali, 9 CFU)
-   14 step sequenziali pensati per chi parte da zero:
-   - Spiegazione didattica passo-passo in italiano semplice
-   - Comparsa progressiva delle formule con KaTeX
-   - Grafici animati su Canvas 2D sincronizzati con ogni battuta
-   - Lettura ad alta voce in italiano tramite Web Speech API (con fallback timer)
+   14 step approfonditi e spiegati da zero (zero abbreviazioni pigre,
+   ogni passaggio algebrico e ogni notazione spiegati con calma):
+   - Voce unica italiana più fluida e naturale tramite videolezione-engine.js
+   - Barra temporale slide stile YouTube con anteprima e micro-step
+   - Comparsa progressiva delle formule KaTeX + 14 lavagne Canvas 2D animate
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. I 14 STEP DELLA VIDEOLEZIONE (Spiegati come a chi inizia da zero)
+     1. I 14 STEP APPROFONDITI DELLA VIDEOLEZIONE (CAPITOLO 01)
      ------------------------------------------------------------------------ */
   const STEPS = [
     {
       id: 'intro-segnale',
-      topic: '1.1 · Partiamo da zero',
-      title: 'Cos’è davvero un segnale?',
-      analogy: 'Pensa alla tua voce al microfono o alla temperatura di casa durante la giornata.',
+      topic: '1.1 · Partiamo davvero da zero',
+      title: 'Cos’è davvero un segnale e come leggere $s(t)$ senza paura',
+      analogy: 'Pensa alla tua voce registrata sul telefono o al termometro che registra la temperatura di casa ora per ora.',
       canvasTag: 'Oscilloscopio live · s(t)',
       jumpHref: '#sec-classificazioni',
       jumpLabel: 'Vai agli appunti §1.1 ↓',
-      tip: '<strong>Regola d’oro per iniziare:</strong> non farti spaventare dal simbolo $s(t)$. Leggilo sempre così: "il valore della grandezza all’istante $t$". Tutto qui!',
+      tip: '<strong>Regola d’oro contro le abbreviazioni:</strong> ogni volta che vedi scritto $s(t)$, leggilo per esteso: "il valore del segnale all’istante $t$". Se sugli appunti stampati vedi solo $s$ o $f$, ricorda che è quasi sempre un’abbreviazione pigra di $s(t)$ o $f(x)$!',
       beats: [
         {
-          label: 'L’idea base',
-          text: 'Un <strong>segnale</strong> non è niente di misterioso: è semplicemente una grandezza fisica che <strong>cambia nel tempo</strong> e trasporta un’informazione, come la tua voce in una chiamata o il battito cardiaco su un monitor.',
-          speak: 'Benvenuto nella videolezione del primo capitolo! Partiamo davvero da zero. Un segnale non è niente di misterioso: è semplicemente una grandezza fisica che cambia nel tempo e trasporta un’informazione, come la tua voce al telefono o il battito del cuore su un monitor.'
+          phase: 0,
+          label: '1 · Che cos’è un segnale nella vita reale',
+          text: 'Un <strong>segnale</strong> non è nulla di astratto: è una grandezza fisica — per esempio la pressione dell’aria prodotta dalla tua voce, la tensione elettrica in un cavo, o la luminosità di un pixel — che <strong>cambia</strong> al variare del tempo o dello spazio, e proprio cambiando trasporta <strong>informazione</strong>.',
+          speak: 'Benvenuto nella videolezione completa del primo capitolo di Teoria dei Segnali! Qui non diamo proprio nulla per scontato e andiamo passo per passo con molta calma. Cominciamo dalla base: che cos’è un segnale? Non è niente di misterioso. È una qualunque grandezza fisica, come la tua voce nel microfono, la corrente elettrica in un circuito, oppure la temperatura in una stanza, che cambia nel tempo e proprio grazie a questi cambiamenti trasporta un’informazione.'
         },
         {
-          label: 'Come si scrive in matematica',
-          text: 'Per studiarlo al computer o sul foglio, trasformiamo questa grandezza in una funzione: tu scegli un istante di tempo $t$ sull’asse orizzontale, e la formula ti restituisce l’altezza $s(t)$ sull’asse verticale.',
-          speak: 'Per studiarlo sul foglio, lo scriviamo come una funzione matematica: scegli un istante di tempo t sull’asse orizzontale, e la curva ti dice quanto vale s di t in quel preciso momento.',
+          phase: 1,
+          label: '2 · Tradurre il segnale in matematica: perché scriviamo $s(t)$',
+          text: 'Per fare calcoli su questa grandezza fisica, la descriviamo come una <strong>funzione matematica $s(t)$</strong>. La lettera dentro parentesi, $t$, è l’istante di tempo sull’asse orizzontale; l’intera scrittura $s(t)$ è l’altezza della curva sull’asse verticale in quel preciso istante. Guarda il punto giallo sull’oscilloscopio: mentre $t$ scorre, $s(t)$ ti dice quanto è alto il segnale.',
+          speak: 'Per studiarlo sul quaderno o al computer, traduciamo quella grandezza fisica in una funzione matematica, che indichiamo con s di t. Fai bene attenzione a cosa significa questa scrittura: la lettera t dentro le parentesi rappresenta l’istante di tempo sull’asse orizzontale, mentre l’intera espressione s di t indica il valore, cioè l’altezza del segnale in quel preciso istante. Guarda il puntino giallo che scorre sul grafico: scegli una t in basso, sali fino alla curva azzurra, e leggi subito quanto vale s di t.',
           formula: {
-            tex: 't \\in \\R \\;\\longrightarrow\\; s(t)',
-            meaning: 'In parole povere: "dimmi che ora è ($t$), e io ti dico quanto è alto il segnale ($s(t)$)".'
+            tex: 't \\in \\R \\;\\longmapsto\\; s(t) \\qquad (\\text{ingresso: istante } t \\;\\longrightarrow\\; \\text{uscita: altezza } s(t))',
+            meaning: 'Non staccare mai mentalmente la $(t)$ dalla $s$: il segnale cambia proprio al variare di $t$!'
           }
         },
         {
-          label: 'Reale o complesso?',
-          text: 'Nella vita di tutti i giorni i segnali sono numeri reali (volt, gradi, pressione). A volte in Teoria dei Segnali usiamo anche numeri <strong>complessi</strong>: non perché esistano volt immaginari, ma perché rendono i calcoli con le onde radio dieci volte più facili!',
-          speak: 'Nel mondo reale un segnale è un numero normale, come i volt o i gradi. A volte useremo anche segnali complessi, ma non spaventarti: sono solo un trucco matematico comodissimo per fare i conti con le onde e con Fourier.',
+          phase: 1,
+          label: '3 · Occhio alle "pigrizie degli appunti": $s(t)$ vs $s$',
+          text: 'Un avvertimento prezioso fin dal minuto uno! Sui quaderni e nei libri universitari capita spesso che per fare in fretta si passi da $f(x)$ a $f$, oppure da $s(t)$ a $s$, lasciando sottintesa la variabile. In questa videolezione e negli appunti scritti <strong>non lo faremo mai per pigrizia</strong>: scriveremo sempre esplicitamente $s(t)$ e $f(x)$, e quando la variabile sparisce apposta (come negli integrali già calcolati) te lo segnaleremo chiaramente!',
+          speak: 'Prima di andare avanti ti do un avvertimento utilissimo per studiare senza impazzire. Negli appunti presi a lezione e sui libri, i professori per fare prima spesso tolgono le parentesi e scrivono semplicemente f al posto di f di x, oppure s al posto di s di t. Chi sta imparando da zero giustamente si chiede da dove sia uscita quella lettera nuova! Sappilo subito: è sempre la stessa funzione f di x oppure s di t. Qui scriveremo sempre tutto per esteso, e ogni volta che la variabile sparisce per un motivo matematico preciso te lo spiegherò chiaramente.'
+        },
+        {
+          phase: 2,
+          label: '4 · Segnali reali e segnali complessi: perché usiamo i complessi?',
+          text: 'Nella realtà fisica le tensioni e le onde sonore sono sempre <strong>numeri reali</strong> ($s: \\R \\to \\R$). Eppure nel corso useremo spesso segnali <strong>complessi</strong> ($s(t) = a(t) + j\\,b(t)$, dove $j$ è l’unità immaginaria con $j^2 = -1$, e mai $i$ perché in ingegneria $i$ è la corrente!). Non perché esistano volt immaginari, ma perché con la formula di Eulero $e^{j\\theta} = \\cos\\theta + j\\sin\\theta$ gestire onde e sfasamenti diventa facilissimo.',
+          speak: 'Ultima cosa di questa introduzione: un segnale può essere reale oppure complesso. Nella realtà fisica le grandezze che misuriamo con gli strumenti sono sempre numeri reali. Però in Teoria dei Segnali incontreremo spesso segnali complessi, scritti con la lettera j al posto di i per l’unità immaginaria, perché in ingegneria la lettera i indica la corrente elettrica. Non spaventarti: i segnali complessi sono semplicemente una coppia di segnali reali messi insieme con il trucco di Eulero, che trasforma seni e coseni in comodissimi esponenziali.',
           formula: {
-            tex: 's : \\R \\to \\R \\quad (\\text{reale}) \\qquad\\text{oppure}\\qquad s : \\R \\to \\C \\quad (\\text{complesso})',
-            meaning: 'Per i segnali complessi ricorderemo sempre il modulo $|s(t)|$, cioè la sua "grandezza" senza segno.'
+            tex: 's(t) \\in \\R \\;\\text{ (reale)} \\qquad\\Big|\\qquad s(t) = a(t) + j\\,b(t) \\in \\C, \\quad |s(t)| = \\sqrt{a^2(t) + b^2(t)}',
+            meaning: 'Il modulo $|s(t)|$ è sempre un numero reale $\\ge 0$: misura l’ampiezza del segnale complesso all’istante $t$.'
           }
         }
       ],
@@ -51,75 +60,93 @@
     },
     {
       id: 'classificazioni',
-      topic: '1.1 · Le 4 etichette',
-      title: 'Come classificare un segnale a colpo d’occhio',
-      analogy: 'Come catalogare una foto: a colori o bianco e nero? Stampata o digitale?',
+      topic: '1.1 · Le 4 classificazioni ufficiali',
+      title: 'Come classificare un segnale con le 4 domande d’esame',
+      analogy: 'È come compilare la carta d’identità di un segnale: 4 domande precise e sai esattamente con chi hai a che fare.',
       canvasTag: '4 mondi a confronto',
       jumpHref: '#sec-classificazioni',
       jumpLabel: 'Approfondisci le 4 classificazioni ↓',
-      tip: '<strong>Per l’esame:</strong> in tutta la <strong>Parte I</strong> del corso studiamo segnali <strong>determinati</strong> (prevedibili). Nella <strong>Parte II</strong> entreranno i segnali <strong>aleatori</strong> (il rumore!).',
+      tip: '<strong>Mappa del corso:</strong> nella <strong>Parte I</strong> (Capitoli 1–7) studiamo segnali <strong>determinati</strong>. Nella <strong>Parte II</strong> (Capitoli 8–10) entreranno i segnali <strong>aleatori</strong> con la Probabilità!',
       beats: [
         {
-          label: '1 · Determinato vs Aleatorio',
-          text: 'Prima domanda: <strong>posso prevedere il futuro del segnale?</strong> Se ho una formula esatta (come un’onda sinusoidale), è <strong>determinato</strong>. Se cambia a caso e non posso indovinarlo (come il fruscio della radio), è <strong>aleatorio</strong>.',
-          speak: 'Prima di fare calcoli, impariamo a mettere le etichette giuste a un segnale. Prima scelta: se conosci la formula e puoi prevederlo perfettamente, è un segnale determinato. Se invece è imprevedibile come il fruscio del rumore, è un segnale aleatorio.'
+          phase: 0,
+          label: '1 · Classificazione fenomenologica: Determinato vs Aleatorio',
+          text: 'Prima domanda: <strong>posso prevedere con certezza il valore del segnale in ogni istante?</strong> Se esiste una formula precisa (come $s(t) = 5\\cos(2\\pi f_0 t)$) e ripetendo l’esperimento ottengo sempre lo stesso identico grafico, il segnale è <strong>determinato</strong>. Se invece è imprevedibile — come il fruscio del rumore termico in una radio — è un segnale <strong>aleatorio</strong> (o casuale), che si studia con la probabilità.',
+          speak: 'All’orale il professore potrebbe chiederti come si classificano i segnali. Per ricordarlo senza imparare elenchi a memoria, basta farsi quattro domande molto semplici. Prima domanda, chiamata classificazione fenomenologica: posso prevedere il segnale con certezza? Se ho una formula esatta e ripetendo l’esperimento ottengo sempre la stessa identica curva azzurra, il segnale è determinato. Se invece cambia a caso in modo imprevedibile come la linea rossa del rumore radio, è un segnale aleatorio.'
         },
         {
-          label: '2 · Tempo Continuo vs Discreto',
-          text: 'Seconda domanda: il tempo scorre senza interruzioni (un filo continuo $s(t)$), oppure guardo il segnale solo a <strong>scatti regolari</strong> come i fotogrammi di un video ($s[n]$, i "lecca-lecca" sul grafico)?',
-          speak: 'Seconda etichetta: tempo continuo oppure tempo discreto. A tempo continuo il segnale esiste in ogni istante, come una linea senza stacchi. A tempo discreto lo misuriamo solo a scatti regolari, come tanti bastoncini separati.',
+          phase: 1,
+          label: '2 · Classificazione morfologica (asse tempo): Continuo vs Discreto',
+          text: 'Seconda domanda: guardiamo l’<strong>asse orizzontale del tempo</strong>. Un segnale è a <strong>tempo continuo</strong> $s(t)$ se è definito in ogni singolo istante reale senza interruzioni (una curva continua verde sul grafico). È invece a <strong>tempo discreto</strong> se lo osserviamo solo in istanti separati, di solito equidistanti $t_n = nT$ (con $n \\in \\Z$, come i fotogrammi di un video): sul grafico compare come tanti bastoncini gialli $s(nT)$ o $s[n]$.',
+          speak: 'Seconda domanda, la classificazione morfologica, che guarda prima l’asse orizzontale del tempo e poi l’asse verticale dell’ampiezza. Sull’asse del tempo abbiamo due casi: se il segnale esiste in ogni singolo istante senza stacchi, come la curva verde, è a tempo continuo e lo scriviamo s di t. Se invece prendiamo delle fotografie del segnale solo a intervalli regolari t con n uguale a n per T, otteniamo i bastoncini gialli: è un segnale a tempo discreto, scritto s di n T oppure s tra parentesi quadre n.',
           formula: {
-            tex: '\\text{Continuo: } s(t),\\; t \\in \\R \\qquad\\text{vs}\\qquad \\text{Discreto: } s[n],\\; n \\in \\Z',
-            meaning: 'Parentesi tonde $(t)$ = tempo continuo. Parentesi quadre $[n]$ = campione numero $n$.'
+            tex: '\\text{Tempo Continuo: } s(t),\\; t \\in \\R \\qquad\\Big|\\qquad \\text{Tempo Discreto: } s(nT) \\text{ o } s[n],\\; n \\in \\Z',
+            meaning: 'Qui $T$ è il periodo di campionamento, cioè la distanza in secondi tra un bastoncino e il successivo.'
           }
         },
         {
-          label: '3 · Analogico, Quantizzato, Digitale',
-          text: 'Infine l’asse verticale (l’ampiezza): un segnale <strong>analogico</strong> può assumere qualsiasi altezza. Se arrotondiamo le altezze su gradini fissi diventa <strong>quantizzato</strong>; se traduciamo quei gradini in bit $0$ e $1$, diventa <strong>digitale</strong> — proprio come fa lo smartphone con la tua voce!',
-          speak: 'Terza etichetta, guardando l’altezza: analogico vuol dire che può assumere qualsiasi valore. Se lo arrotondiamo su gradini fissi diventa quantizzato, e se trasformiamo ogni gradino in zero e uno otteniamo finalmente un segnale digitale.',
+          phase: 2,
+          label: '3 · Classificazione morfologica (asse ampiezza): Analogico, Quantizzato, Digitale',
+          text: 'Adesso guardiamo l’<strong>asse verticale delle altezze</strong>. Se l’ampiezza può assumere qualsiasi numero reale in un intervallo, il segnale è ad <strong>ampiezza continua</strong> (se anche il tempo è continuo si chiama <strong>analogico</strong>). Se invece arrotondiamo le altezze su un numero finito di livelli fissi $\\{q_k\\}$, diventa <strong>quantizzato</strong> (a scalini). Quando un segnale è sia a tempo discreto SIA quantizzato e codificato in bit $0$ e $1$, diventa un segnale <strong>numerico (o digitale)</strong>!',
+          speak: 'Ora spostiamo lo sguardo sull’asse verticale delle altezze. Se il segnale può assumere qualunque altezza intermedia si dice ad ampiezza continua; se sia tempo sia ampiezza sono continui, è il classico segnale analogico. Se però costringiamo le altezze su pochi gradini prestabiliti, diventa un segnale quantizzato. E quando combini entrambe le cose, cioè tempo discreto più ampiezza quantizzata tradotta in sequenze di zero e uno, ottieni il segnale numerico o digitale, esattamente quello che viaggia nel tuo smartphone.',
           formula: {
-            tex: '\\text{Analogico} \\xrightarrow{\\text{campiona}} \\text{Tempo Discreto} \\xrightarrow{\\text{quantizza}} \\text{Digitale } (0, 1)',
-            meaning: 'È esattamente la catena che trasforma la tua voce in un file audio MP3.'
+            tex: '\\text{Analogico } (t\\in\\R,\\; y\\in\\R) \\xrightarrow{\\text{campionamento}} \\text{Tempo Discreto} \\xrightarrow{\\text{quantizzazione}} \\text{Digitale } (0, 1)',
+            meaning: 'Combinando i 2 casi sul tempo e i 2 casi sull’ampiezza nascono le 4 famiglie disegnate nella Figura 1 del libro di Garbo!'
           }
+        },
+        {
+          phase: 2,
+          label: '4 · Classificazione dimensionale (quante variabili?) ed energetica',
+          text: 'Le ultime due classificazioni sono rapidissime. La <strong>dimensionale</strong> conta da quante variabili indipendenti dipende il segnale: <strong>1D</strong> come l’audio $s(t)$, <strong>2D</strong> come una foto in bianco e nero $s(x, y)$, <strong>3D</strong> come un video in bianco e nero $s(x, y, t)$, e <strong>vettoriale</strong> come un’immagine a colori RGB (che contiene 3 segnali insieme: rosso, verde e blu). Infine c’è la <strong>classificazione energetica</strong> — la più importante per gli esercizi — che vediamo nel prossimo step!',
+          speak: 'Infine ci sono le ultime due etichette. La classificazione dimensionale ti chiede semplicemente da quante variabili dipende il segnale: una sola variabile, il tempo t, per l’audio monodimensionale; due variabili spaziali x e y per una fotografia bidimensionale; tre variabili x, y e t per un video tridimensionale; e se hai più canali insieme come rosso, verde e blu di una foto a colori, parliamo di segnale vettoriale. La quarta e più importante classificazione è quella energetica, che affrontiamo con tutta calma nel prossimo step!'
         }
       ],
       draw: drawStep1
     },
     {
       id: 'energia-potenza',
-      topic: '1.1b · Fondamentale',
-      title: 'Energia vs Potenza: il Secchio e il Rubinetto',
-      analogy: 'Un battito di mani finisce subito (secchio). La corrente elettrica non finisce mai (rubinetto).',
+      topic: '1.1b · Cuore degli esercizi scritti',
+      title: 'Energia Specifica vs Potenza Media: il Secchio e il Rubinetto',
+      analogy: 'Un battito di mani si spegne subito e riempie un secchio finito (Energia). La corrente di casa scorre per sempre come un rubinetto aperto (Potenza).',
       canvasTag: 'Secchio (E) vs Rubinetto (P)',
       jumpHref: '#sec-energia-potenza',
       jumpLabel: 'Vai alla teoria di Energia e Potenza ↓',
-      tip: '<strong>Domanda gettonatissima all’orale:</strong> un segnale può essere SIA di energia SIA di potenza? <strong>NO!</strong> Se $E$ è finita, dividere un numero finito per un tempo infinito dà sempre $P = 0$.',
+      tip: '<strong>Domanda classica all’orale:</strong> "Un segnale può essere sia di energia finita sia di potenza finita (positiva)?" <strong>NO, mai!</strong> E attenzione: esistono anche segnali che non sono NÉ di energia NÉ di potenza!',
       beats: [
         {
-          label: 'L’analogia del secchio (Energia)',
-          text: 'Immagina un <strong>battito di mani</strong> o un lampo: dura poco e poi torna il silenzio. Se raccogli tutta la sua forza (elevata al quadrato per togliere i segni meno) dentro un <strong>secchio</strong>, ottieni un numero finito. Questo è un <strong>segnale di Energia</strong>!',
-          speak: 'Ecco il concetto più importante dell’inizio del corso: la differenza tra segnali di energia e segnali di potenza. Immagina un battito di mani: dura un attimo e poi si spegne. Puoi raccogliere tutta la sua energia in un secchio e ottieni un numero finito. È un segnale di energia!',
+          phase: 0,
+          label: '1 · Perché facciamo $|s(t)|^2$ e cosa vuol dire "specifica"?',
+          text: 'Prima di scrivere le formule, capiamo perché compare sempre il <strong>modulo al quadrato $|s(t)|^2$</strong>. In fisica elettrica, la potenza istantanea su una resistenza $R$ è $p(t) = R\\,|i(t)|^2$. In Teoria dei Segnali fissiamo convenzionalmente $R = 1\\,\\Omega$ (ecco perché si dice energia e potenza <strong>specifiche</strong>!) così resta solo $|s(t)|^2$. E usiamo il modulo al quadrato — non $s^2(t)$ — perché se $s(t)$ è complesso, $|s(t)|^2 = s(t)\\,s^*(t)$ è comunque garantito <strong>reale e $\\ge 0$</strong>!',
+          speak: 'Arriviamo al concetto più importante dell’inizio del corso: distinguere i segnali ad energia finita dai segnali a potenza finita. Prima però chiariamo due parole che spaventano sempre i principianti: perché parliamo di energia specifica e perché mettiamo il modulo al quadrato? In fisica la potenza istantanea su una resistenza è R per la corrente al quadrato. Per non trascinarci dietro la resistenza in ogni formula, fissiamo R uguale a un ohm, e questo si chiama grandezza specifica. E mettiamo il modulo al quadrato, cioè s di t per il suo coniugato, così anche se il segnale è negativo o complesso otteniamo sempre un numero reale maggiore o uguale a zero.'
+        },
+        {
+          phase: 0,
+          label: '2 · L’analogia del Secchio: Segnali ad Energia Finita ($E < \\infty$)',
+          text: 'Immagina un <strong>battito di mani</strong> o un impulso breve: si accende, fa il suo picco, e poi si spegne a zero. Se raccogli in un <strong>secchio</strong> tutta l’area sotto la curva verde $|s(t)|^2$ da $-\\infty$ a $+\\infty$, il secchio contiene una quantità <strong>finita</strong>. Un segnale con $0 < E < \\infty$ (o semplicemente $E < \\infty$) si dice <strong>segnale ad energia finita</strong>!',
+          speak: 'Ora guarda la metà sinistra della lavagna e pensa all’analogia del secchio. Immagina un battito di mani oppure un lampo: dura un istante e poi torna il silenzio. Se raccogli tutta l’area verde sotto modulo di s di t al quadrato, da meno infinito a più infinito, ottieni un numero finito, come un secchio con dieci litri d’acqua. Questo è un segnale ad energia finita.',
           formula: {
-            tex: 'E_s = \\int_{-\\infty}^{+\\infty} |s(t)|^2 \\dd t < \\infty',
-            meaning: 'Prendi il segnale, lo elevi al quadrato (così anche le parti negative contano positivo) e calcoli tutta l’area totale.'
+            tex: 'E = \\int_{-\\infty}^{+\\infty} |s(t)|^2\\dd t < \\infty \\qquad (\\text{a tempo discreto: } E = T\\sum_{n=-\\infty}^{+\\infty} |s(nT)|^2)',
+            meaning: 'In parole povere: prendi il segnale, elevi il modulo al quadrato, e calcoli tutta l’area totale sull’intera retta del tempo.'
           }
         },
         {
-          label: 'L’analogia del rubinetto (Potenza)',
-          text: 'Ora pensa invece a un’onda che continua <strong>per sempre</strong> (come la corrente della presa di casa). Se provi a riempire il secchio per un tempo infinito, il secchio trabocca ($E = \\infty$)! Allora ha senso misurare quanta energia esce <strong>in media al secondo</strong>: la <strong>Potenza media</strong>.',
-          speak: 'Ora pensa invece alla corrente elettrica della presa di casa: non si spegne mai! È come un rubinetto sempre aperto. L’acqua totale su un tempo infinito è infinita, ma puoi misurare quanta acqua esce in media ogni secondo. Quella media al secondo si chiama potenza media.',
+          phase: 1,
+          label: '3 · L’analogia del Rubinetto: Segnali a Potenza Finita ($0 < P < \\infty$)',
+          text: 'Adesso guarda la metà destra: un’onda sinusoidale o una corrente costante che continua <strong>per tutta l’eternità</strong> senza mai spegnersi! Se provi a calcolare l’energia totale da $-\\infty$ a $+\\infty$, il secchio trabocca: $E = +\\infty$. Ha invece perfettamente senso guardare dentro una finestra temporale larga $T$ (da $-T/2$ a $+T/2$), dividere l’energia raccolta per $T$ (ottenendo l’energia media <em>al secondo</em>) e poi mandare $T \\to +\\infty$. Questa è la <strong>potenza media specifica $P$</strong>!',
+          speak: 'Adesso sposta lo sguardo sulla metà destra della lavagna e pensa a un rubinetto lasciato sempre aperto, come la corrente della presa di casa o una sinusoide infinita. Se provi a sommare l’energia su un tempo infinito, il secchio trabocca e l’energia è infinita. Allora cambiamo strategia: prendiamo una finestra di tempo larga T, da meno T mezzi a più T mezzi, misuriamo l’energia dentro quella finestra, e dividiamo per T per sapere quanta energia arriva in media ogni singolo secondo. Facendo il limite per T che tende a più infinito otteniamo la potenza media specifica P.',
           formula: {
-            tex: 'P_s = \\lim_{T \\to +\\infty} \\frac{1}{T} \\int_{-T/2}^{T/2} |s(t)|^2 \\dd t',
-            meaning: 'Guardi l’energia dentro una finestra larga $T$, dividi per $T$ per fare la media al secondo, e poi allarghi la finestra all’infinito.'
+            tex: 'P = \\lim_{T \\to +\\infty} \\frac{1}{T} \\int_{-T/2}^{T/2} |s(t)|^2\\dd t \\qquad (\\text{TD: } P = \\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{n=-N}^{N} |s(nT)|^2)',
+            meaning: 'Se $0 < P < \\infty$, il segnale si dice <strong>a potenza finita</strong> (es. costanti, sinusoidi, segnali periodici, gradino $u(t)$).'
           }
         },
         {
-          label: 'Mutua esclusione (non puoi averle entrambe!)',
-          text: 'Guarda la formula della potenza: se $E_s$ è un numero finito (es. $10$) e lo dividi per $T \\to \\infty$, ottieni $10 / \\infty = 0$! Quindi le due classi si <strong>escludono a vicenda</strong>: o hai energia finita (con $P=0$), oppure hai potenza finita positiva (con $E=\\infty$).',
-          speak: 'Attento a questa regola d’oro per l’orale: se l’energia totale è un numero finito, quando fai la potenza dividi quel numero per un tempo infinito e viene sempre zero! Quindi un segnale di energia ha sempre potenza nulla, e un segnale di potenza ha sempre energia infinita.',
+          phase: 2,
+          label: '4 · Dimostrazione in 2 righe: perché $E < \\infty \\implies P = 0$ (Mutua esclusione)',
+          text: 'All’orale il professore chiede spesso: <em>"Perché un segnale di energia ha sempre potenza nulla?"</em> Rispondi così: poiché $|s(t)|^2 \\ge 0$, l’integrale su una finestra finita $[-T/2, T/2]$ è sicuramente minore o uguale all’integrale su tutta la retta $E$. Quindi $0 \\le \\frac{1}{T}\\int_{-T/2}^{T/2} |s(t)|^2\\dd t \\le \\frac{E}{T}$. Ma se $E$ è un numero finito (es. $10$) e lo dividi per $T \\to +\\infty$, $\\frac{E}{T} \\to 0$! Per il teorema dei carabinieri, <strong>$P = 0$</strong>!',
+          speak: 'Questa è una domanda che esce spessissimo all’orale: perché un segnale di energia finita ha sempre potenza media uguale a zero? La dimostrazione è così semplice che la ricorderai per sempre. Siccome il modulo al quadrato è sempre positivo o nullo, l’energia dentro la finestra da meno T mezzi a più T mezzi è sempre minore o uguale all’energia totale E. Quindi, dividendo per T, la nostra frazione sta schiacciata tra zero ed E diviso T. Quando T va all’infinito, un numero finito diviso infinito fa zero! Per il teorema dei carabinieri, la potenza media è per forza zero. Quindi le due classi si escludono a vicenda.',
           formula: {
-            tex: '0 < E_s < \\infty \\;\\Longrightarrow\\; P_s = 0 \\qquad\\big|\\qquad 0 < P_s < \\infty \\;\\Longrightarrow\\; E_s = \\infty',
-            meaning: 'Esiste anche una terza possibilità: segnali che esplodono all’infinito, dove sia $E$ che $P$ sono infinite!'
+            tex: '0 \\le \\frac{1}{T}\\int_{-T/2}^{T/2} |s(t)|^2\\dd t \\le \\frac{E}{T} \\xrightarrow{T\\to\\infty} 0 \\;\\Longrightarrow\\; P = 0',
+            meaning: 'Di conseguenza, se $0 < P < \\infty$ allora necessariamente $E = \\infty$. E se un segnale esplode all’infinito? Avrà $E=\\infty$ e $P=\\infty$!'
           }
         }
       ],
@@ -127,88 +154,111 @@
     },
     {
       id: 'esempio-garbo',
-      topic: '1.1b · Primo esercizio vero',
-      title: 'Il test completo: $s(t) = e^{-\\alpha |t|}$',
-      analogy: 'Un solo segnale che, girando la manopola $\\alpha$, attraversa tutti e 3 i casi possibili!',
+      topic: '1.1b · Primo calcolo vero passo-passo',
+      title: 'Il segnale "camaleonte" di Garbo: $s(t) = e^{-\\alpha |t|}$',
+      analogy: 'Una sola formula che, girando la manopola del parametro $\\alpha$, ti mostra tutti e 3 i destini energetici possibili!',
       canvasTag: 'Animazione di s(t) = exp(-α|t|)',
       jumpHref: '#sec-energia-potenza',
       jumpLabel: 'Prova tu stesso nel Laboratorio 1 ↓',
-      tip: '<strong>Trucco d’esame:</strong> siccome $|t|$ è <strong>pari</strong> (uguale a destra e a sinistra), invece di integrare da $-\\infty$ a $+\\infty$ fai $2$ volte l’integrale da $0$ a $+\\infty$ e togli subito il valore assoluto!',
+      tip: '<strong>Trucco d’esame contro il valore assoluto:</strong> ogni volta che un integrale è simmetrico tra $-a$ e $+a$ e la funzione è <strong>pari</strong> ($g(-t) = g(t)$), sostituisci $\\int_{-a}^{a}$ con $2\\int_{0}^{a}$ e togli subito il valore assoluto $|t| = t$!',
       beats: [
         {
-          label: 'Caso 1 · $\\alpha > 0$ (La tenda che si spegne)',
-          text: 'Quando $\\alpha$ è <strong>positivo</strong>, l’esponenziale $e^{-\\alpha |t|}$ scende velocemente a zero sia a destra che a sinistra. Elevandolo al quadrato diventa $e^{-2\\alpha |t|}$. L’area totale è finita e vale esattamente $1/\\alpha$: è un <strong>segnale di Energia</strong>!',
-          speak: 'Applichiamo subito le formule a un esempio classico del professor Garbo: s di t uguale a e elevato a meno alfa per modulo di t. Primo caso: alfa maggiore di zero. La curva scende subito a zero come una tenda da campeggio. L’area del quadrato è finita e vale uno diviso alfa: quindi è un segnale di energia!',
+          phase: 0,
+          label: '1 · Prepariamo il modulo al quadrato $|s(t)|^2$',
+          text: 'Studiamo l’esempio ufficiale dell’Introduzione di Garbo: $s(t) = e^{-\\alpha |t|}$, dove $\\alpha \\in \\R$ è un parametro reale fissato. Prima di calcolare energia o potenza, costruiamo $|s(t)|^2$. Poiché l’esponenziale reale è sempre positivo, il modulo non cambia nulla, e per la proprietà delle potenze $(e^A)^2 = e^{2A}$ otteniamo $|s(t)|^2 = e^{-2\\alpha |t|}$. Inoltre, siccome $|{-t}| = |t|$, questa funzione è <strong>pari</strong> (speculare a destra e a sinistra)!',
+          speak: 'Applichiamo subito le formule a un esercizio fondamentale tratto direttamente dall’Introduzione del professor Garbo: il segnale s di t uguale a e elevato a meno alfa per valore assoluto di t, al variare del parametro reale alfa. Primo passo, senza saltare nulla: calcoliamo il modulo al quadrato. Siccome un esponenziale reale è sempre positivo, il modulo sparisce e fare il quadrato significa moltiplicare l’esponente per due, ottenendo e elevato a meno due alfa modulo di t. Nota subito che è una funzione pari: identica per t positivo e per t negativo.',
           formula: {
-            tex: '\\alpha > 0 : \\quad E = 2\\int_{0}^{+\\infty} e^{-2\\alpha t}\\dd t = 2\\left[-\\frac{e^{-2\\alpha t}}{2\\alpha}\\right]_0^{\\infty} = \\frac{1}{\\alpha} < \\infty',
-            meaning: 'Energia finita $\\implies$ potenza $P = 0$. Più $\\alpha$ è grande, più la tenda è stretta e meno energia ha.'
+            tex: 's(t) = e^{-\\alpha |t|} \\;\\Longrightarrow\\; |s(t)|^2 = \\left(e^{-\\alpha |t|}\\right)^2 = e^{-2\\alpha |t|} \\quad (\\text{funzione pari!})',
+            meaning: 'Essendo pari, integrare da $-T$ a $+T$ equivale a fare $2$ volte l’integrale da $0$ a $+T$, dove $|t| = t$!'
           }
         },
         {
-          label: 'Caso 2 · $\\alpha = 0$ (La retta piatta infinita)',
-          text: 'Se metti $\\alpha = 0$, ottieni $s(t) = e^0 = 1$ per sempre! L’area sotto la retta $1$ è ovviamente infinita ($E = \\infty$). Ma in una finestra larga $T$, l’area è $T$, e dividendo per $T$ la media resta sempre $1$: è un <strong>segnale di Potenza</strong>!',
-          speak: 'Secondo caso: mettiamo alfa uguale a zero. La funzione diventa costante uguale a uno per sempre! L’energia totale è infinita, ma la media al secondo vale uno diviso T per T, cioè esattamente uno. Quindi per alfa uguale a zero è un segnale di potenza!',
+          phase: 0,
+          label: '2 · Caso 1 ($\\alpha > 0$): ogni passaggio dell’integrale di energia',
+          text: 'Quando $\\alpha > 0$, la curva scende a zero ai lati come una tenda (in verde sul grafico). Calcoliamo l’energia sfruttando la parità: $E = \\lim_{T\\to\\infty} 2\\int_{0}^{T} e^{-2\\alpha t}\\dd t$. La primitiva di $e^{-2\\alpha t}$ è $\\frac{e^{-2\\alpha t}}{-2\\alpha}$: moltiplicata per il $2$ davanti, il $2$ si semplifica lasciando $-\\frac{e^{-2\\alpha t}}{\\alpha}$. Sostituendo $t=T$ e poi $t=0$ (dove $e^0 = 1$) resta $\\frac{1 - e^{-2\\alpha T}}{\\alpha}$. Poiché $\\alpha > 0$, $e^{-2\\alpha T} \\to 0$ e rimane $E = \\frac{1}{\\alpha} < \\infty$!',
+          speak: 'Studiamo il primo caso: alfa maggiore di zero. La curva scende verso zero da entrambi i lati come una tenda. Scriviamo l’energia come il limite per T che va a più infinito di due volte l’integrale da zero a T di e alla meno due alfa t in dt. La primitiva di e alla meno due alfa t è e alla meno due alfa t diviso meno due alfa. Il due davanti si semplifica con il due al denominatore! Sostituendo l’estremo superiore T e sottraendo il valore in zero, dove e alla zero fa uno, otteniamo uno meno e alla meno due alfa T, tutto diviso alfa. Siccome alfa è positivo, quando T va all’infinito l’esponenziale sparisce a zero e rimane esattamente uno diviso alfa. Energia finita, e quindi potenza zero!',
           formula: {
-            tex: '\\alpha = 0 : \\quad s(t) = 1 \\implies E = \\infty,\\quad P = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2} 1\\dd t = 1',
-            meaning: 'Un segnale costante diverso da zero è sempre un segnale di potenza con $P = A^2$.'
+            tex: 'E = \\lim_{T\\to\\infty} 2\\left[\\frac{e^{-2\\alpha t}}{-2\\alpha}\\right]_{0}^{T} = \\lim_{T\\to\\infty} \\frac{1 - e^{-2\\alpha T}}{\\alpha} = \\frac{1}{\\alpha} < \\infty \\;\\Longrightarrow\\; P = 0',
+            meaning: 'Più $\\alpha$ è grande, più la tenda è stretta e meno energia contiene.'
           }
         },
         {
-          label: 'Caso 3 · $\\alpha < 0$ (L’esplosione!)',
-          text: 'Se $\\alpha$ è <strong>negativo</strong>, i due segni meno fanno più ($-\\alpha > 0$): la curva schizza verso l’infinito come un razzo! Sia l’energia che la potenza diventano infinite: <strong>non è né di energia né di potenza</strong>.',
-          speak: 'Terzo e ultimo caso: alfa negativo. I due segni meno si annullano e l’esponenziale cresce all’infinito come un razzo! Sia l’energia che la potenza sono infinite: questo segnale non appartiene a nessuna delle due categorie.',
+          phase: 1,
+          label: '3 · Caso 2 ($\\alpha = 0$): la retta costante $s(t) = 1$',
+          text: 'Adesso mettiamo $\\alpha = 0$ nella formula: $s(t) = e^{0} = 1$ per ogni istante $t \\in \\R$! La curva diventa una retta orizzontale infinita alta $1$. L’area totale da $-\\infty$ a $+\\infty$ è ovviamente $E = +\\infty$. Passiamo allora alla potenza media $P$: dentro $[-T/2, T/2]$ l’integrale di $1$ è la larghezza dell’intervallo, cioè $T/2 - (-T/2) = T$. Dividendo per $T$ abbiamo $\\frac{T}{T} = 1$! Quindi per $\\alpha = 0$ è un <strong>segnale a potenza finita</strong> con $P = 1$.',
+          speak: 'Secondo caso: mettiamo alfa esattamente uguale a zero. Allora l’esponente diventa zero e s di t vale e alla zero, cioè uno per ogni istante di tempo, una linea dritta infinita. L’energia totale è chiaramente infinita. Allora calcoliamo la potenza media: integriamo uno da meno T mezzi a più T mezzi, che fa esattamente T, e dividiamo per T. T diviso T fa uno! Quindi per alfa uguale a zero otteniamo un segnale a potenza finita pari a uno.',
           formula: {
-            tex: '\\alpha < 0 : \\quad s(t) = e^{|\\alpha|\\,|t|} \\to +\\infty \\implies E = \\infty,\\; P = \\infty',
-            meaning: 'In fisica un segnale del genere non può esistere per sempre perché richiederebbe energia infinita in ogni secondo.'
+            tex: '\\alpha = 0 : \\quad s(t) = 1 \\implies E = +\\infty, \\qquad P = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2} 1\\dd t = \\lim_{T\\to\\infty}\\frac{T}{T} = 1',
+            meaning: 'In generale, una costante $s(t) = A \\neq 0$ ha sempre energia infinita e potenza media $P = |A|^2$.'
           }
+        },
+        {
+          phase: 2,
+          label: '4 · Caso 3 ($\\alpha < 0$): l’esplosione e la sostituzione $\\beta = -\\alpha > 0$',
+          text: 'Ultimo caso: $\\alpha < 0$. Per non impazzire coi segni meno, poniamo $\\beta = -\\alpha > 0$, così $|s(t)|^2 = e^{2\\beta |t|}$ che esplode a $+\\infty$ sia a destra sia a sinistra! L’energia è subito $E = +\\infty$. Calcoliamo la potenza media passo-passo: $P = \\lim_{T\\to\\infty} \\frac{2}{T}\\int_{0}^{T/2} e^{2\\beta t}\\dd t = \\lim_{T\\to\\infty} \\frac{2}{T}\\left[\\frac{e^{2\\beta t}}{2\\beta}\\right]_{0}^{T/2} = \\lim_{T\\to\\infty}\\frac{e^{\\beta T} - 1}{\\beta T} = +\\infty$ perché l’esponenziale batte qualunque potenza di $T$!',
+          speak: 'Terzo caso, importantissimo: alfa minore di zero. Per evitare errori di segno, chiamiamo beta uguale a meno alfa, così beta è un numero positivo e il modulo al quadrato diventa e elevato a due beta modulo di t. La curva schizza verso l’infinito come un razzo da entrambi i lati! L’energia è ovviamente infinita. Ma proviamo a calcolare la potenza media: due su T per l’integrale da zero a T mezzi di e alla due beta t. La primitiva è e alla due beta t diviso due beta; il due si semplifica e sostituendo T mezzi l’esponente diventa beta per T. Resta il limite di e alla beta T meno uno, tutto diviso beta T. Ma l’esponenziale cresce infinitamente più in fretta della retta al denominatore, quindi anche la potenza va a più infinito!',
+          formula: {
+            tex: 'P = \\lim_{T\\to\\infty}\\frac{2}{T}\\left[\\frac{e^{2\\beta t}}{2\\beta}\\right]_{0}^{T/2} = \\lim_{T\\to\\infty}\\frac{e^{\\beta T} - 1}{\\beta T} = +\\infty \\qquad (E = \\infty,\\; P = \\infty)',
+            meaning: 'Con $\\alpha < 0$ il segnale <strong>non è né ad energia finita né a potenza finita</strong>!'
+          }
+        },
+        {
+          phase: 2,
+          label: '5 · La trappola famosa negli appunti d’esame',
+          text: 'Attento a un errore che circola in vecchi riassunti degli studenti: qualcuno scrive che "ogni segnale è o di energia o di potenza". <strong>È falso!</strong> Come hai appena dimostrato con $s(t) = e^{-\\alpha |t|}$ per $\\alpha < 0$ (oppure semplicemente con la rampa $s(t) = t$), esistono segnali che hanno sia $E = \\infty$ sia $P = \\infty$. Se all’orale ti chiedono un esempio di segnale né di energia né di potenza, rispondi subito questo!',
+          speak: 'Chiudiamo questo step con un’allerta d’esame! In alcuni riassunti vecchi si legge che ogni segnale o è di energia o è di potenza. Ecco, questa frase è falsa e all’orale è una trappola classica! Hai appena dimostrato coi tuoi occhi che per alfa negativo questo segnale non appartiene a nessuna delle due categorie. Tienilo sempre pronto in tasca se il professore ti fa la domanda trabocchetto!'
         }
       ],
       draw: drawStep3
     },
     {
       id: 'mattoncini',
-      topic: '1.2 · I 4 mattoncini LEGO',
-      title: 'I 4 segnali elementari che costruiscono tutto',
-      analogy: 'Imparare queste 4 forme è come imparare le vocali prima di leggere un libro.',
+      topic: '1.2 · I 4 mattoncini LEGO del corso',
+      title: 'I 4 segnali elementari che costruiscono ogni esercizio',
+      analogy: 'Imparare $u(t)$, $\\Pi(t)$, $\\Lambda(t)$ e $\\sinc(t)$ è come imparare le vocali prima di saper leggere qualunque frase.',
       canvasTag: 'I 4 mattoncini base',
       jumpHref: '#sec-segnali-notevoli',
       jumpLabel: 'Guarda tutte le schede segnale ↓',
-      tip: '<strong>Nota sul triangolo $\\Lambda(t)$:</strong> il libro di Garbo ha base da $-1$ a $+1$ (larga $2$). Alcuni fogli di esercizi usano base larga $1$: controlla sempre dove tocca lo zero!',
+      tip: '<strong>Attenzione al triangolo $\\Lambda(t)$:</strong> nel libro di Garbo la base va da $-1$ a $+1$ (larga $2$). In qualche foglio di esercizi la base è larga $1$: controlla sempre dove il triangolo tocca lo zero!',
       beats: [
         {
-          label: '1 · Il Gradino $u(t)$ (L’interruttore)',
-          text: 'Il <strong>gradino unitario $u(t)$</strong> è l’interruttore della luce: prima di $t=0$ è spento (vale $0$), da $t=0$ in poi è acceso (vale $1$). Se moltiplichi qualsiasi funzione per $u(t)$, la "cancelli" per tutti i tempi negativi!',
-          speak: 'In Teoria dei Segnali quasi tutti gli esercizi si costruiscono combinando quattro mattoncini fondamentali. Il primo è il gradino u di t: immaginalo come l’interruttore della luce. Prima di zero è spento e vale zero; dopo zero si accende e vale uno.',
+          phase: 0,
+          label: '1 · Il Gradino Unitario $u(t)$ (l’interruttore che accende a $t=0$)',
+          text: 'Il primo mattoncino è il <strong>gradino unitario $u(t)$</strong>: vale $0$ per tutti i tempi negativi ($t < 0$) e salta a $1$ per tutti i tempi positivi ($t > 0$). Immaginalo come un interruttore: se moltiplichi una curva qualsiasi $g(t)$ per $u(t)$, azzeri tutto ciò che accade prima di $t = 0$ e tieni vivo solo il futuro ($t > 0$). Quanto vale la sua potenza? Sta acceso esattamente metà del tempo (da $0$ a $+\\infty$), quindi ha $E = \\infty$ e <strong>$P = \\frac{1}{2}$</strong>!',
+          speak: 'Adesso impariamo i quattro mattoncini fondamentali con cui sono costruiti quasi tutti gli esercizi scritti. Il primo è il gradino unitario u di t. Immaginalo come l’interruttore della luce: per tutti i tempi negativi è spento e vale zero; all’istante zero si accende e resta fisso a uno per sempre. A cosa serve? Se moltiplichi qualsiasi funzione per u di t, la spegni per tutti i tempi negativi. Nota anche la sua potenza media: siccome è acceso solo sulla metà positiva della retta, ha energia infinita e potenza media pari esattamente a un mezzo!',
           formula: {
-            tex: 'u(t) = \\begin{cases} 1 & t > 0 \\\\ 0 & t < 0 \\end{cases}',
-            meaning: 'Serve a "far partire" un segnale all’istante $t=0$ (segnali causali).'
+            tex: 'u(t) = \\begin{cases} 1 & \\text{se } t > 0 \\\\ 0 & \\text{se } t < 0 \\end{cases} \\qquad \\Big|\\qquad E = \\infty,\\; P = \\frac{1}{2}',
+            meaning: 'Il valore esatto nel singolo punto di salto $t = 0$ (spesso $1/2$) non cambia mai alcun integrale!'
           }
         },
         {
-          label: '2 · Il Rettangolo $\\Pi(t)$ (La finestra)',
-          text: 'Il <strong>rettangolo $\\Pi(t)$</strong> (si legge "rect di t") è un interruttore acceso <strong>solo</strong> tra $-\\frac{1}{2}$ e $+\\frac{1}{2}$. È centrato in $0$, è largo esattamente $1$ ed è alto $1$. Serve a "ritagliare" un pezzo di curva!',
-          speak: 'Il secondo mattoncino è il re assoluto degli esercizi: il rettangolo pi greco di t, chiamato anche rect. Vale uno solo tra meno un mezzo e più un mezzo, e zero ovunque fuori. È largo uno, alto uno e centrato in zero.',
+          phase: 1,
+          label: '2 · L’Impulso Rettangolare $\\Pi(t)$ (la finestra ritaglia-segnali)',
+          text: 'Il secondo mattoncino è il re assoluto degli esercizi: il <strong>rettangolo unitario $\\Pi(t)$</strong> (letto "pi greco di $t$" o "rect di $t$"). Vale $1$ <em>solo</em> quando $|t| < \\frac{1}{2}$ (cioè tra $-\\frac{1}{2}$ e $+\\frac{1}{2}$), e $0$ dappertutto fuori. Ha <strong>centro $0$</strong>, <strong>larghezza $1$</strong>, <strong>altezza $1$</strong> ed energia $E = 1^2 \\cdot 1 = 1$. Puoi anche pensarlo come differenza di due gradini: $\\Pi(t) = u(t + \\frac{1}{2}) - u(t - \\frac{1}{2})$!',
+          speak: 'Il secondo mattoncino è il più usato in assoluto: l’impulso rettangolare, scritto con la lettera pi greco maiuscola di t, oppure rect di t. È acceso, cioè vale uno, solamente nell’intervallo compreso tra meno un mezzo e più un mezzo, mentre fuori vale zero. Ricorda queste tre caratteristiche del rettangolo base: è centrato in zero, è largo uno, ed è alto uno, quindi la sua energia è esattamente uno. Inoltre funziona come delle forbici: moltiplicare una curva per un rettangolo significa ritagliarla solo dentro quell’intervallo!',
           formula: {
-            tex: '\\Pi(t) = \\begin{cases} 1 & |t| < \\tfrac{1}{2} \\\\ 0 & |t| > \\tfrac{1}{2} \\end{cases} \\quad (\\text{centro } 0,\\; \\text{base } 1)',
-            meaning: 'Area del rettangolo base = base $\\times$ altezza = $1 \\times 1 = 1$.'
+            tex: '\\Pi(t) = \\begin{cases} 1 & \\text{se } |t| < \\tfrac{1}{2} \\\\ 0 & \\text{se } |t| > \\tfrac{1}{2} \\end{cases} = u\\!\\left(t + \\frac{1}{2}\\right) - u\\!\\left(t - \\frac{1}{2}\\right)',
+            meaning: 'Centro $= 0$, base $= 1$, altezza $= 1$, energia $E = 1$, potenza $P = 0$.'
           }
         },
         {
-          label: '3 · Il Triangolo $\\Lambda(t)$ (La tenda)',
-          text: 'Il <strong>triangolo $\\Lambda(t)$</strong> vale $1$ al centro ($t=0$) e scende in linea retta fino a toccare lo zero in $t=-1$ e $t=+1$. La sua base totale è larga $2$, e la sua energia è $\\frac{2}{3}$.',
-          speak: 'Il terzo mattoncino è il triangolo lambda di t: una tenda alta uno al centro che scende dritta fino a toccare lo zero a meno uno e a più uno.',
+          phase: 2,
+          label: '3 · L’Impulso Triangolare $\\Lambda(t)$ (la tenda simmetrica)',
+          text: 'Il terzo mattoncino è il <strong>triangolo $\\Lambda(t)$</strong> ("lambda di $t$"): ha il vertice in $(0, 1)$ e scende linearmente a zero nei punti $t = -1$ e $t = +1$. Per questo la sua formula è $(1 - |t|)$ ritagliata dal rettangolo largo $2$, cioè $\\Pi(t/2)$. Calcoliamone l’energia sfruttando la parità: $E = 2\\int_{0}^{1} (1 - t)^2\\dd t = 2\\left[-\\frac{(1-t)^3}{3}\\right]_0^1 = \\frac{2}{3}$!',
+          speak: 'Il terzo mattoncino è l’impulso triangolare lambda di t. Vale uno nel centro t uguale a zero, e scende in linea retta fino a toccare lo zero in meno uno e in più uno. Quindi la sua base totale è larga due. La sua formula analitica è uno meno modulo di t, moltiplicato per il rettangolo di t mezzi che lo spegne fuori dall’intervallo tra meno uno e uno. E se calcoli la sua energia integrando il quadrato, viene esattamente due terzi!',
           formula: {
-            tex: '\\Lambda(t) = (1 - |t|)\\,\\Pi\\!\\left(\\frac{t}{2}\\right)',
-            meaning: 'Fuori da $[-1, 1]$ il rettangolo $\\Pi(t/2)$ lo spegne completamente a zero.'
+            tex: '\\Lambda(t) = (1 - |t|)\\,\\Pi\\!\\left(\\frac{t}{2}\\right), \\qquad E = 2\\int_{0}^{1} (1-t)^2\\dd t = \\frac{2}{3}',
+            meaning: 'Altezza $= 1$ in $t=0$, base totale $= 2$ (da $-1$ a $+1$).'
           }
         },
         {
-          label: '4 · Il Seno Cardinale $\\sinc(t)$ (L’onda che si spegne)',
-          text: 'Ultimo mattoncino, ma importantissimo per Fourier: $\\sinc(t) = \\frac{\\sin(\\pi t)}{\\pi t}$. Al centro ($t=0$) vale $1$, poi oscilla diventando sempre più piccola e tocca esattamente lo zero su tutti i numeri interi $\\pm 1, \\pm 2, \\pm 3, \\dots$',
-          speak: 'Quarto mattoncino: il seno cardinale, scritto sinc di t, cioè seno di pi greco t diviso pi greco t. In zero vale uno, poi oscilla rimpicciolendosi e passa per zero su tutti i numeri interi: più o meno uno, più o meno due, più o meno tre.',
+          phase: 3,
+          label: '4 · Il Seno Cardinale $\\sinc(t)$ (il protagonista di Fourier!)',
+          text: 'Quarto mattoncino: il <strong>seno cardinale $\\sinc(t) = \\frac{\\sin(\\pi t)}{\\pi t}$</strong>. In $t = 0$ darebbe la forma $0/0$, ma per il limite notevole $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$, poniamo per continuità $\\sinc(0) = 1$. Poi oscilla attenuandosi come $\\frac{1}{\\pi |t|}$ e si annulla esattamente su tutti gli interi non nulli $t = \\pm 1, \\pm 2, \\pm 3, \\dots$ perché lì $\\sin(\\pi k) = 0$! Nel corso di Garbo il $\\pi$ è <strong>sempre dentro</strong> la definizione di $\\sinc(t)$.',
+          speak: 'Quarto e ultimo mattoncino, che diventerà famosissimo quando arriveremo a Fourier: il seno cardinale, scritto sinc di t, definito come seno di pi greco t diviso pi greco t. In t uguale a zero verrebbe zero su zero, ma grazie al celebre limite notevole del seno vale esattamente uno! Poi oscilla diventando sempre più piccolo e taglia l’asse orizzontale su tutti i numeri interi diversi da zero: più o meno uno, più o meno due, più o meno tre. Ricorda sempre che nel nostro corso il pi greco è incluso dentro la definizione di sinc di t!',
           formula: {
-            tex: '\\sinc(t) = \\frac{\\sin(\\pi t)}{\\pi t}, \\qquad \\sinc(0) = 1, \\qquad \\sinc(k) = 0 \\; (k \\in \\Z \\setminus \\{0\\})',
-            meaning: 'Ricorda che la versione del corso ha sempre il $\\pi$ dentro (così gli zeri cadono sugli interi!).'
+            tex: '\\sinc(t) = \\frac{\\sin(\\pi t)}{\\pi t}, \\qquad \\sinc(0) = 1, \\qquad \\sinc(k) = 0 \\;\\text{ per ogni } k \\in \\Z \\setminus \\{0\\}',
+            meaning: 'È una funzione pari, con energia finita $E = \\int_{-\\infty}^{+\\infty}\\sinc^2(t)\\dd t = 1$ (come dimostreremo più avanti!).'
           }
         }
       ],
@@ -217,39 +267,48 @@
     {
       id: 'formula-oro-rect',
       topic: '1.2 · Formula d’oro e Trappola #1',
-      title: 'Spostare e allargare $\\Pi(t)$ senza cadere nella trappola',
-      analogy: 'Immagina una finestra scorrevole: prima decidi quanto è larga, poi dove metti il centro.',
+      title: 'Spostare e scalare $\\Pi(t)$ senza mai cadere nella trappola',
+      analogy: 'Pensa a una finestra scorrevole: prima leggi la sua larghezza al denominatore, poi leggi dove sta il centro al numeratore.',
       canvasTag: 'Formula d’oro + Trappola d’esame',
       jumpHref: '#sec-lab-trasformazioni',
       jumpLabel: 'Sperimenta nel Laboratorio 2 ↓',
-      tip: '<strong>Antidoto anti-errore:</strong> ogni volta che vedi qualcosa dentro $\\Pi(\\dots)$, <strong>raccogli sempre il numero davanti a $t$</strong> finché sopra non rimane $(t - t_0)$ pulito!',
+      tip: '<strong>Antidoto salva-voto:</strong> ogni volta che dentro $\\Pi(\\dots)$ vedi una cosa tipo $a\\,t + b$, <strong>raccogli sempre il coefficiente $a$ davanti a $t$</strong> finché sopra non appare $(t - t_0)$ pulito!',
       beats: [
         {
-          label: 'La Formula d’Oro del corso',
-          text: 'Non serve imparare mille casi a memoria. Per disegnare <strong>qualsiasi</strong> rettangolo basta una sola formula: $\\Pi\\!\\left(\\frac{t - t_0}{T}\\right)$. Il numero sottratto a $t$ ($t_0$) è il <strong>centro</strong>; il numero al denominatore ($T$) è la <strong>larghezza totale</strong>!',
-          speak: 'Ecco la formula che ti farà guadagnare più punti allo scritto: pi greco di t meno t con zero, tutto diviso T. Devi ricordare solo due numeri: t con zero è il centro del rettangolo, e T è la sua larghezza totale.',
+          phase: 0,
+          label: '1 · La Formula d’Oro del rettangolo generico',
+          text: 'Per ritagliare un intervallo qualunque $[a, b]$ sull’asse dei tempi non devi inventare nulla: usa sempre la <strong>Formula d’Oro</strong> $A\\,\\Pi\\!\\left(\\frac{t - t_0}{T}\\right)$. Controlliamo perché funziona! Il rettangolo è acceso quando l’argomento sta tra $-\\frac{1}{2}$ e $+\\frac{1}{2}$: $-\\frac{1}{2} < \\frac{t - t_0}{T} < \\frac{1}{2}$. Moltiplicando per $T > 0$ e sommando $t_0$ ottieni $t_0 - \\frac{T}{2} < t < t_0 + \\frac{T}{2}$! Dunque <strong>$t_0$ è il centro</strong> e <strong>$|T|$ è la larghezza totale</strong>!',
+          speak: 'Adesso impariamo la formula che ti farà guadagnare più punti in assoluto allo scritto: la formula d’oro del rettangolo traslato e scalato, cioè A per pi greco di t meno t con zero tutto diviso T. Vediamo da dove esce, senza impararla a memoria! Il rettangolo base è acceso quando quello che c’è dentro parentesi sta tra meno un mezzo e più un mezzo. Se moltiplichi per T e porti t con zero a destra, scopri subito che t deve stare tra t con zero meno T mezzi e t con zero più T mezzi. Morale facilissima: t con zero è il centro esatto del rettangolo, T è la sua larghezza totale, e A è la sua altezza!',
           formula: {
-            tex: '\\Pi\\!\\left(\\frac{t - t_0}{T}\\right) \\implies \\text{centro } = t_0,\\qquad \\text{larghezza } = |T|',
-            meaning: 'Quindi il rettangolo va da $t_0 - T/2$ (bordo sinistro) fino a $t_0 + T/2$ (bordo destro).'
+            tex: 'A\\,\\Pi\\!\\left(\\frac{t - t_0}{T}\\right) : \\quad \\text{centro } t_0 = \\frac{a+b}{2}, \\quad \\text{larghezza } |T| = b - a, \\quad \\text{energia } E = |A|^2\\,|T|',
+            meaning: 'Se vuoi ritagliare l’intervallo $[a, b]$, calcola la media $t_0 = \\frac{a+b}{2}$ e la differenza $T = b - a$!'
           }
         },
         {
-          label: 'Esempio pulito: $\\Pi\\!\\left(\\frac{t - 1}{2}\\right)$',
-          text: 'Guarda $\\Pi\\!\\left(\\frac{t - 1}{2}\\right)$: qui la forma è già pulita! Il centro è $t_0 = 1$ e la larghezza è $T = 2$. Spostandoti di metà larghezza ($1$) a sinistra e a destra dal centro $1$, il rettangolo vive sull’intervallo $[0, 2]$ (in verde sul grafico).',
-          speak: 'Facciamo un esempio: rettangolo di t meno uno tutto diviso due. Il centro è uno e la larghezza è due. Quindi si allarga di uno a sinistra e uno a destra dal centro: va esattamente da zero a due, come vedi in verde sul grafico.',
+          phase: 1,
+          label: '2 · Esempio pulito: $\\Pi\\!\\left(\\frac{t - 1}{2}\\right)$ (rettangolo verde)',
+          text: 'Proviamo subito su $\\Pi\\!\\left(\\frac{t - 1}{2}\\right)$. Qui la $t$ al numeratore ha già coefficiente $1$, quindi leggiamo a colpo d’occhio: il <strong>centro è $t_0 = 1$</strong> (nota il segno: dentro c’è $t - 1$, quindi il centro è $+1$, spostato a destra!), e la <strong>larghezza totale è $T = 2$</strong>. Spostandoti di metà larghezza (cioè $1$) a sinistra e a destra dal centro $1$, ottieni i bordi $1 - 1 = 0$ e $1 + 1 = 2$: il rettangolo verde vive su $[0, 2]$!',
+          speak: 'Facciamo subito un esempio pulito: rettangolo di t meno uno, tutto diviso due. Qui la forma è già perfetta perché davanti alla t c’è semplicemente uno. Quindi leggiamo subito i due numeri: il centro t con zero è più uno, attento al segno meno della formula che sposta il grafico a destra, e la larghezza totale T è due. Partendo dal centro uno, ci allarghiamo di metà larghezza a sinistra e di metà a destra, cioè di uno da ogni lato: il rettangolo verde copre esattamente l’intervallo da zero a due!',
           formula: {
-            tex: '\\Pi\\!\\left(\\frac{t - 1}{2}\\right) : \\quad t_0 = 1,\\; T = 2 \\implies \\text{supporto } [1-1,\\; 1+1] = [0,\\; 2]',
-            meaning: 'E se è moltiplicato per $A$, la sua energia è subito $E = A^2 \\cdot |T|$!'
+            tex: '\\Pi\\!\\left(\\frac{t - 1}{2}\\right) : \\quad t_0 = +1,\\; T = 2 \\;\\Longrightarrow\\; \\text{supporto } [1 - 1,\\; 1 + 1] = [0,\\; 2]',
+            meaning: 'Verifica veloce: sostituisci gli estremi $t=0$ e $t=2$ dentro $\\frac{t-1}{2}$ e ottieni proprio $-\\frac{1}{2}$ e $+\\frac{1}{2}$!'
           }
         },
         {
-          label: 'ATTENZIONE · La Trappola #1 allo scritto!',
-          text: 'Adesso guarda $\\Pi\\!\\left(\\frac{t}{2} - 1\\right)$: sembra uguale, vero? <strong>SBAGLIATO!</strong> Perché qui il $-1$ NON è diviso per $2$! Fai il denominatore comune: $\\frac{t}{2} - 1 = \\frac{t - 2}{2}$. Il vero centro è $t_0 = 2$ (intervallo $[1, 3]$, in rosso sul grafico)!',
-          speak: 'Ora attento alla trappola numero uno dell’esame! Guarda rettangolo di t mezzi meno uno. Sembra identico a prima, ma è diverso! Perché il meno uno non è diviso per due. Se fai il denominatore comune viene t meno due tutto diviso due: il vero centro è due, non uno! Guarda il rettangolo rosso che scivola da uno a tre.',
+          phase: 2,
+          label: '3 · LA TRAPPOLA #1 ALLO SCRITTO: $\\Pi\\!\\left(\\frac{t}{2} - 1\\right)$ (rettangolo rosso!)',
+          text: 'Adesso guarda $\\Pi\\!\\left(\\frac{t}{2} - 1\\right)$: moltissimi studenti lo disegnano uguale a quello di prima e perdono tutto l’esercizio! Perché è diverso? Perché qui il $-1$ <strong>NON è diviso per $2$</strong>! Devi fare il denominatore comune (raccogliere $\\frac{1}{2}$): $\\frac{t}{2} - 1 = \\frac{t - 2}{2}$! Ora sì che vedi la verità: la larghezza è sempre $T = 2$, ma il vero centro è <strong>$t_0 = 2$</strong>, quindi il rettangolo rosso vive su $[2-1, 2+1] = [1, 3]$!',
+          speak: 'Ora fai massima attenzione alla trappola numero uno dell’esame scritto! Confronta la formula di prima con pi greco di t mezzi meno uno. A prima vista sembrano gemelle, ma sono due segnali completamente diversi! Qui infatti il meno uno è fuori dalla frazione e non è diviso per due. Per non sbagliare, fai sempre il denominatore comune: t mezzi meno uno è uguale a t meno due tutto diviso due. Adesso la forma è pulita e vedi la verità: il vero centro è due, non uno! Quindi il rettangolo rosso slitta sull’intervallo da uno a tre!',
           formula: {
-            tex: '\\Pi\\!\\left(\\frac{t}{2} - 1\\right) = \\Pi\\!\\left(\\frac{t - 2}{2}\\right) \\implies \\text{centro } t_0 = 2,\\; \\text{intervallo } [1,\\; 3]',
-            meaning: 'Traslazione e scalatura NON commutano: metti sempre tutto nella forma $(t - t_0)/T$!'
+            tex: '\\Pi\\!\\left(\\frac{t}{2} - 1\\right) = \\Pi\\!\\left(\\frac{t - 2}{2}\\right) \\;\\Longrightarrow\\; t_0 = 2,\\; T = 2 \\;\\Longrightarrow\\; [1,\\; 3]',
+            meaning: 'Morale: traslazione e scalatura <strong>NON commutano</strong>! Riscrivi sempre tutto nella forma $\\frac{t - t_0}{T}$!'
           }
+        },
+        {
+          phase: 2,
+          label: '4 · E se davanti a $t$ c’è un segno meno? (Ribaltamento temporale)',
+          text: 'Cosa succede in un segnale come $u(-t - 2)$ oppure $\\Pi\\!\\left(\\frac{-t + 1}{2}\\right)$? Stesso metodo infallibile: raccogli il segno meno! Per $u(-t - 2)$ chiediti quando l’argomento è positivo: $-t - 2 > 0 \\iff -t > 2 \\iff t < -2$ (è un gradino ribaltato verso sinistra che si accende per $t < -2$!). E per il rettangolo $\\Pi$, siccome $\\Pi(-x) = \\Pi(x)$ (è pari!), un segno meno al denominatore sparisce: $\\Pi\\!\\left(\\frac{t - t_0}{-T}\\right) = \\Pi\\!\\left(\\frac{t - t_0}{T}\\right)$!',
+          speak: 'E cosa fai se dentro un gradino o un segnale trovi un segno meno davanti alla t, per esempio u di meno t meno due? Non andare a intuito, che è facile sbagliare lato! Scrivi semplicemente la disequazione: l’argomento deve essere maggiore di zero, cioè meno t meno due maggiore di zero, che significa t minore di meno due. Ecco fatto: è un gradino ribaltato che sta acceso per tutti i tempi a sinistra di meno due! E per il rettangolo è ancora più facile, perché il rettangolo è simmetrico e il segno meno davanti al tutto si elimina da solo.'
         }
       ],
       draw: drawStep5
@@ -257,74 +316,92 @@
     {
       id: 'scrivere-da-grafico',
       topic: '1.2 · Metodo pratico per lo scritto',
-      title: 'Come scrivere la formula guardando un disegno',
-      analogy: 'È come ritagliare due figure con le forbici e incollarle una accanto all’altra.',
+      title: 'Come scrivere la formula analitica partendo da un disegno',
+      analogy: 'È come ritagliare due figure geometriche con le forbici e incollarle una accanto all’altra sul foglio.',
       canvasTag: 'Costruzione passo-passo da grafico',
       jumpHref: '#sec-esercizi',
       jumpLabel: 'Fai pratica con gli 8 esercizi svolti ↓',
-      tip: '<strong>Trucco salva-calcoli:</strong> se due pezzi NON si sovrappongono mai, non fare il quadrato del binomio $(s_1+s_2)^2$ con il doppio prodotto! Il doppio prodotto è zero, quindi $E_{tot} = E_1 + E_2$!',
+      tip: '<strong>Trucco salva-calcoli:</strong> se due pezzi hanno <strong>supporti disgiunti</strong> (non si sovrappongono mai), il doppio prodotto nel quadrato vale sempre $0$, quindi $E_{\\text{tot}} = E_1 + E_2$!',
       beats: [
         {
-          label: 'Passo 1 · Dividi il disegno in pezzi separati',
-          text: 'All’esame ti danno un grafico a pezzi, per esempio una salita dritta da $0$ a $1$ sull’intervallo $[0,1]$, seguita da un tratto piatto alto $1$ su $[1,2]$. Prima cosa: <strong>spezza il disegno</strong> in zone che non si toccano mai.',
-          speak: 'Adesso vediamo come si risolve un vero esercizio d’esame: ti danno un disegno e ti chiedono di scrivere la formula e calcolare l’energia. Primo passo semplicissimo: dividi il grafico in zone separate che non si sovrappongono. Qui abbiamo una rampa da zero a uno, e un rettangolo da uno a due.'
+          phase: 0,
+          label: '1 · Passo 1: Dividi il grafico in intervalli separati',
+          text: 'Negli esercizi di Comitini ti danno un grafico disegnato a pezzi e ti chiedono: <em>"Classificalo e scrivi la sua espressione analitica $s(t)$."</em> Guardiamo l’esempio sulla lavagna: il segnale è $0$ ovunque tranne su $[0, 1]$ (dove sale dritto da $(0,0)$ a $(1,1)$) e su $[1, 2]$ (dove resta piatto a quota $1$). Primo passo: riconosci subito che il supporto $[0, 2]$ è finito e limitato $\\implies$ è un <strong>segnale ad energia finita</strong>, e dividilo nei due intervalli disgiunti $[0, 1]$ e $[1, 2]$.',
+          speak: 'Vediamo adesso il metodo passo dopo passo per risolvere il classico esercizio scritto di Comitini: ti danno un grafico e ti chiedono di classificarlo e di scriverne la formula analitica. Guarda la figura sulla lavagna: prima di zero vale zero, tra zero e uno sale in linea retta fino a uno, tra uno e due resta piatto ad altezza uno, e poi torna a zero. Prima cosa: è acceso solo sull’intervallo finito da zero a due, quindi è subito un segnale ad energia finita! Seconda cosa: spezziamo il grafico in due zone che non si sovrappongono mai, cioè da zero a uno e da uno a due.'
         },
         {
-          label: 'Passo 2 · Ritaglia ogni pezzo col suo rettangolo $\\Pi$',
-          text: 'La salita tra $0$ e $1$ è la retta $y = t$, ma la retta continuerebbe all’infinito! Allora la <strong>ritagliamo</strong> moltiplicandola per il rettangolo su $[0,1]$, cioè $\\Pi(t - 0.5)$. Poi sommiamo il rettangolo su $[1,2]$, cioè $\\Pi(t - 1.5)$.',
-          speak: 'Secondo passo: per il primo pezzo prendi la retta y uguale a t, e per accenderla solo tra zero e uno la moltiplichi per il rettangolo centrato in zero virgola cinque. Poi sommi semplicemente il secondo pezzo, che è un rettangolo centrato in uno virgola cinque.',
+          phase: 1,
+          label: '2 · Passo 2: Trova la curva di ogni tratto e ritagliala con $\\Pi$',
+          text: 'Tratto 1 su $[0, 1]$: la retta che passa per $(0, 0)$ e $(1, 1)$ ha pendenza $m = \\frac{1-0}{1-0} = 1$, quindi è $y_1(t) = t$. Ma la retta $y_1(t) = t$ continuerebbe all’infinito! Per tenerla viva <strong>solo</strong> su $[0, 1]$ la moltiplichiamo per il rettangolo di centro $t_0 = \\frac{0+1}{2} = 0.5$ e larghezza $T = 1 - 0 = 1$, cioè $\\Pi(t - 0.5)$. Tratto 2 su $[1, 2]$: è costante $1$ su $[1, 2]$ (centro $1.5$, larghezza $1$), cioè semplicemente $1\\cdot\\Pi(t - 1.5)$!',
+          speak: 'Adesso scriviamo la formula di ciascun pezzo e lo ritagliamo col suo rettangolo. Sul primo tratto, da zero a uno, la curva è la retta y uguale a t. Siccome la retta da sola andrebbe all’infinito, la moltiplichiamo per il rettangolo che vive esattamente su zero uno: centro zero virgola cinque, larghezza uno, cioè pi greco di t meno zero virgola cinque. Sul secondo tratto, da uno a due, il segnale è costante uguale a uno: quindi basta il rettangolo centrato in uno virgola cinque, largo uno. Poi sommiamo i due pezzi!',
           formula: {
-            tex: 's(t) = \\underbrace{t\\,\\Pi(t - 0.5)}_{\\text{rampa su } [0,1]} + \\underbrace{\\Pi(t - 1.5)}_{\\text{piatto su } [1,2]}',
-            meaning: 'Il rettangolo funziona come delle "forbici matematiche" che tengono viva la curva solo dove serve.'
+            tex: 's(t) = \\underbrace{t\\,\\Pi(t - 0.5)}_{\\text{tratto 1 su } [0, 1]} + \\underbrace{\\Pi(t - 1.5)}_{\\text{tratto 2 su } [1, 2]}',
+            meaning: 'Verifica mentale: se metti $t = 0.4$, il secondo $\\Pi$ vale $0$ e resta $0.4$; se metti $t = 1.4$, il primo $\\Pi$ vale $0$ e resta $1$!'
           }
         },
         {
-          label: 'Passo 3 · Calcola l’energia pezzo per pezzo',
-          text: 'Siccome i due pezzi vivono su intervalli diversi ($[0,1]$ e $[1,2]$), quando elevi al quadrato il doppio prodotto è zero! Calcoli l’energia del primo pezzo ($\\int_0^1 t^2\\dd t = \\frac{1}{3}$), quella del secondo ($1$), e le sommi: $E = \\frac{4}{3}$!',
-          speak: 'Terzo passo: l’energia totale! Poiché i due pezzi non si sovrappongono mai, puoi calcolare l’energia di ciascun pezzo separatamente e poi sommarle. La rampa ha energia un terzo, il rettangolo ha energia uno, quindi l’energia totale è quattro terzi. Facilissimo!',
+          phase: 2,
+          label: '3 · Passo 3: Perché l’energia totale è $E_1 + E_2$ (senza doppio prodotto!)',
+          text: 'Quando calcoliamo $|s(t)|^2 = \\big(s_1(t)\\Pi_1(t) + s_2(t)\\Pi_2(t)\\big)^2$, dovremmo fare il quadrato del binomio: $|s_1(t)|^2\\Pi_1^2(t) + |s_2(t)|^2\\Pi_2^2(t) + 2\\operatorname{Re}[s_1(t)s_2^*(t)]\\,\\Pi_1(t)\\Pi_2(t)$. Ma guarda il termine incrociato: i due rettangoli <strong>non sono mai accesi insieme</strong>, quindi $\\Pi_1(t)\\Pi_2(t) = 0$ per ogni $t$! Inoltre $\\Pi^2(t) = \\Pi(t)$ (perché $0^2=0$ e $1^2=1$). Dunque il doppio prodotto scompare e sommi semplicemente le due energie separate!',
+          speak: 'Ora calcoliamo l’energia totale usando un trucco che ti farà risparmiare tantissimo tempo e tanti errori di calcolo. Quando elevi al quadrato la somma di due pezzi, in teoria compare il doppio prodotto tra il primo pezzo e il secondo pezzo. Ma qui i due rettangoli vivono su intervalli separati e non sono mai accesi nello stesso istante! Quindi il loro prodotto fa zero dappertutto, e il doppio prodotto svanisce! Inoltre il quadrato di un rettangolo è uguale al rettangolo stesso, perché zero al quadrato fa zero e uno al quadrato fa uno.',
           formula: {
-            tex: 'E_s = E_1 + E_2 = \\int_0^1 t^2\\dd t + \\int_1^2 1^2\\dd t = \\frac{1}{3} + 1 = \\frac{4}{3}',
-            meaning: 'Questa tecnica ti risolve in 2 minuti quasi tutti i primi esercizi di Comitini!'
+            tex: 'E[s(t)] = E_1 + E_2 = \\int_{0}^{1} t^2\\dd t + \\int_{1}^{2} 1^2\\dd t = \\left[\\frac{t^3}{3}\\right]_{0}^{1} + \\Big[t\\Big]_{1}^{2} = \\frac{1}{3} + 1 = \\frac{4}{3}',
+            meaning: 'Questa regola vale per qualsiasi numero di tratti disgiunti: $E_{\\text{tot}} = E_1 + E_2 + \\dots + E_k$!'
           }
+        },
+        {
+          phase: 2,
+          label: '4 · Come riconoscere subito rette, parabole e sinusoidi nei grafici d’esame',
+          text: 'Negli 8 esercizi qui sotto incontrerai anche <strong>parabole</strong> e <strong>sinusoidi</strong>. Trucco rapido per una parabola con vertice noto $(t_V, y_V)$: scrivi subito $y(t) = a(t - t_V)^2 + y_V$ e trova la costante $a$ imponendo il passaggio per l’altro estremo del tratto! E per una sinusoide o cosinusoide: leggi dal disegno quanto dura un <strong>periodo completo $T_0$</strong>, poi scrivi $\\sin\\!\\left(\\frac{2\\pi}{T_0} t\\right)$ oppure $\\cos\\!\\left(\\frac{2\\pi}{T_0} t\\right)$!',
+          speak: 'Un ultimo consiglio pratico prima di passare agli integrali di Lebesgue: nei fogli di esercizi troverai spesso archi di parabola e pezzi di sinusoidi. Per trovare subito la formula di una parabola di cui vedi il vertice nel punto t con V e y con V, scrivi a per t meno t con V tutto al quadrato più y con V, e ricava la costante a sostituendo un altro punto noto del grafico. Per una sinusoide, misura quanto è largo un periodo completo T con zero, e metti due pi greco diviso T con zero dentro il seno o il coseno. Con questi tre trucchi risolvi l’intera prima esercitazione!'
         }
       ],
       draw: drawStep6
     },
     {
       id: 'riemann-lebesgue',
-      topic: '1.3 · Integrale di Lebesgue senza panico',
+      topic: '1.3 · Integrale di Lebesgue spiegato semplice',
       title: 'Riemann vs Lebesgue: l’analogia del cassiere',
-      analogy: 'Due modi diversi di contare le stesse monete sul bancone.',
+      analogy: 'Due modi diversi di contare le stesse monete sparse sul bancone: da sinistra a destra (Riemann) oppure raggruppandole per valore (Lebesgue).',
       canvasTag: 'Riemann (verticale) vs Lebesgue (orizzontale)',
       jumpHref: '#sec-lebesgue',
       jumpLabel: 'Gioca col Laboratorio 3 (Riemann vs Lebesgue) ↓',
-      tip: '<strong>Tranquillizzati:</strong> negli esercizi pratici calcolerai gli integrali con le solite primitive del liceo! Lebesgue serve solo a rendere la teoria a prova di segnali "spigolosi" o pieni di buchi.',
+      tip: '<strong>Tranquillizzati per lo scritto:</strong> negli esercizi pratici calcolerai gli integrali con le normali primitive del liceo! Lebesgue serve a rendere solida la teoria quando i segnali hanno salti o infiniti buchi.',
       beats: [
         {
-          label: 'Come fa Riemann (quello del liceo)',
-          text: 'Immagina di avere tante monete sparse sul tavolo. <strong>Riemann</strong> le somma <strong>in ordine da sinistra a destra</strong>: 1€ + 2€ + 1€ + 50c... Sul grafico vuol dire tagliare l’asse orizzontale $x$ in tante <strong>fette verticali</strong> sottili.',
-          speak: 'Molti studenti si spaventano appena sentono il nome integrale di Lebesgue, ma l’idea è di una semplicità disarmante! Immagina un cassiere che deve contare un mucchio di monete sul tavolo. Riemann, quello che hai visto al liceo, le somma da sinistra verso destra una alla volta: sul grafico taglia l’asse x in fette verticali.',
+          phase: 0,
+          label: '1 · Come ragiona Riemann (fette verticali sull’asse $x$)',
+          text: 'Immagina di avere tante monete sparse su un tavolo e di voler sapere quanto hai in totale. <strong>Riemann</strong> (quello di Analisi 1) scorre il tavolo da sinistra a destra e le somma nell’ordine in cui le incontra: 1€ + 50c + 2€ + 1€… Sul grafico della funzione $f(x)$ su $[a, b]$, questo significa tagliare l’<strong>asse orizzontale $x$ (il dominio)</strong> in $N$ fette verticali e costruire le somme inferiori $s_R$ e superiori $S_R$.',
+          speak: 'Appena molti studenti sentono nominare l’integrale di Lebesgue vanno nel panico, ma l’idea di base è talmente intuitiva che ti farà sorridere! Immagina un cassiere davanti a un mucchio di monete sparse sul bancone. L’integrale di Riemann, quello che conosci già dal liceo o da Analisi uno, conta le monete una dopo l’altra da sinistra a destra nell’ordine in cui capitano. Sul grafico di f di x significa affettare l’asse orizzontale x, cioè il dominio, in tante strisce verticali sottili.',
           formula: {
-            tex: '\\text{Riemann: } \\sum_k f(x_k)\\,\\Delta x_k \\quad (\\text{taglia l’asse } x \\text{ in verticale})',
-            meaning: 'Funziona bene sulle curve lisce, ma va in crisi se la funzione salta impazzita in ogni punto.'
+            tex: 's_R = \\sum_{i=1}^{N} m_i\\,(x_i - x_{i-1}), \\qquad S_R = \\sum_{i=1}^{N} M_i\\,(x_i - x_{i-1})',
+            meaning: 'Qui $m_i$ è l’altezza minima e $M_i$ l’altezza massima di $f(x)$ dentro l’intervallino $[x_{i-1}, x_i]$.'
           }
         },
         {
-          label: 'L’idea geniale di Lebesgue',
-          text: '<strong>Lebesgue</strong> è un cassiere più furbo: prima <strong>raggruppa tutte le monete uguali</strong> (tutti i 2€, tutti gli 1€, tutti i 50c) e poi moltiplica ogni valore per quanto è grande il gruppo! Sul grafico taglia l’asse verticale $y$ in <strong>fasce orizzontali</strong> e guarda quali pezzi di $x$ ci finiscono dentro ($f^{-1}(I_i)$).',
-          speak: 'Lebesgue invece è un cassiere più furbo: prima raggruppa tutte le monete dello stesso valore, e poi moltiplica il valore per la quantità! Sul grafico significa tagliare l’asse verticale y in fasce orizzontali, e misurare sull’asse x la lunghezza di tutti i pezzetti che hanno quell’altezza.',
+          phase: 1,
+          label: '2 · L’idea geniale di Lebesgue (fasce orizzontali sull’asse $y$)',
+          text: '<strong>Lebesgue</strong> è un cassiere molto più organizzato: prima <strong>raggruppa tutte le monete uguali</strong> (tutti i 2€, tutti gli 1€, tutti i 50c) e poi moltiplica ogni valore per quanto è grande il gruppo! Sul grafico significa tagliare l’<strong>asse verticale $y$ (il codominio)</strong> in fasce orizzontali $I_i = ]y_{i-1}, y_i]$ e misurare sull’asse $x$ la lunghezza totale $\\mu(f^{-1}(I_i))$ di tutti i pezzetti $x$ la cui altezza cade dentro quella fascia!',
+          speak: 'Lebesgue invece fa una cosa molto più furba: prima raggruppa tutte le monete che hanno lo stesso valore, per esempio tutte quelle da due euro insieme, poi tutte quelle da un euro, e infine moltiplica ogni valore per quante monete ci sono in quel mucchio! Tradotto sul grafico, significa tagliare l’asse verticale y, cioè il codominio, in fasce orizzontali, e poi misurare sull’asse x quanto sono larghi complessivamente tutti gli intervallini dove la funzione raggiunge quell’altezza. Questa larghezza totale si chiama misura di Lebesgue della controimmagine.',
           formula: {
-            tex: '\\text{Lebesgue: } \\sum_i y_i\\,\\mu\\!\\left(f^{-1}(I_i)\\right) \\quad (\\text{taglia l’asse } y \\text{ in orizzontale})',
-            meaning: 'Qui $\\mu(\\dots)$ significa semplicemente "la lunghezza totale" (misura di Lebesgue) dei pezzetti sull’asse $x$.'
+            tex: 's_L = \\sum_{i=1}^{N} y_{i-1}\\,\\mu\\!\\left(f^{-1}(I_i)\\right), \\qquad S_L = \\sum_{i=1}^{N} y_i\\,\\mu\\!\\left(f^{-1}(I_i)\\right)',
+            meaning: 'Il simbolo $f^{-1}(I_i) = \\{x : y_{i-1} < f(x) \\le y_i\\}$ è l’insieme dei punti $x$ la cui altezza cade nella fascia $I_i$.'
           }
         },
         {
-          label: 'Perché è più potente? La funzione di Dirichlet!',
-          text: 'Prendi la funzione "mostro" di <strong>Dirichlet</strong>: vale $1$ sui numeri razionali (frazioni) e $0$ sugli irrazionali. Riemann si blocca! Ma per Lebesgue è banale: ci sono solo due valori ($1$ e $0$). Siccome i razionali hanno lunghezza totale $0$, l’integrale vale $1\\cdot 0 + 0\\cdot 1 = 0$!',
-          speak: 'Perché Lebesgue è più potente? Prendi la funzione di Dirichlet, che vale uno sulle frazioni e zero sugli irrazionali. Riemann va completamente in crisi. Lebesgue invece fa in un attimo: uno per la misura dei razionali che è zero, più zero per il resto, risultato esatto zero!',
+          phase: 1,
+          label: '3 · $\\sigma$-algebra di Borel e misura $\\mu$: solo 2 parole da capire',
+          text: 'Per poter applicare la misura $\\mu$ a controimmagini anche molto frastagliate, definiamo quali insiemi sono "misurabili": una famiglia $\\mathcal{F}$ chiusa rispetto al complemento ($U - A$) e all’unione numerabile si chiama <strong>$\\sigma$-algebra</strong> (su $\\R$, la più piccola che contiene tutte le semirette $]-\\infty, x]$ è la <strong>$\\sigma$-algebra di Borel</strong>). E la misura di Lebesgue su $\\R$ assegna semplicemente a ogni intervallo $]a, b[$ la sua lunghezza $b - a$, sommando i pezzi disgiunti ($\\sigma$-additività).',
+          speak: 'Negli appunti trovi due parole che sembrano difficili ma hanno un significato molto concreto: sigma algebra di Borel e misura di Lebesgue. Siccome esistono sottoinsiemi matematici mostruosi a cui non si riesce a dare una lunghezza coerente, scegliamo una famiglia ordinata di insiemi buoni, detta sigma algebra, che contiene tutti gli intervalli e rimane chiusa se fai complementi e unioni numerabili. Su questi insiemi buoni, la misura di Lebesgue non è altro che la generalizzazione della lunghezza: per un intervallo da a a b vale semplicemente b meno a.'
+        },
+        {
+          phase: 2,
+          label: '4 · La prova del fuoco: la Funzione di Dirichlet!',
+          text: 'Guarda perché Lebesgue batte Riemann sulla <strong>funzione di Dirichlet</strong> su $[0, 1]$, che vale $0$ sui numeri razionali $\\mathbb{Q}$ (frazioni) e $1$ sugli irrazionali! Per <strong>Riemann</strong>, in ogni fettina verticale $[x_{i-1}, x_i]$ cadono sempre sia razionali ($m_i = 0$) sia irrazionali ($M_i = 1$): dunque $s_R = 0$ e $S_R = 1$ non si incontrano mai $\\implies$ Riemann fallisce! Per <strong>Lebesgue</strong> invece ci sono solo due valori: $0$ (su $\\mathbb{Q}$, che ha misura $0$) e $1$ (sugli irrazionali, che hanno misura $1$). Risultato istantaneo: $0\\cdot 0 + 1\\cdot 1 = 1$!',
+          speak: 'Ecco l’esempio che fa capire subito perché Lebesgue è più potente di Riemann, ed è anche una domanda classica dell’orale: la funzione di Dirichlet su zero uno, che vale zero sui numeri razionali e uno sugli irrazionali. Se provi con Riemann, in qualsiasi fettina verticale microscopica troverai sempre sia razionali sia irrazionali: quindi la somma inferiore rimane bloccata a zero e quella superiore bloccata a uno, e Riemann non riesce a integrarla! Lebesgue invece guarda solo le due altezze: zero sui razionali, che come vedremo subito hanno misura zero, e uno sugli irrazionali, che hanno misura uno. Zero per zero più uno per uno fa esattamente uno!',
           formula: {
-            tex: 'D(x) = \\begin{cases} 1 & x \\in \\mathbb{Q} \\\\ 0 & x \\notin \\mathbb{Q} \\end{cases} \\implies \\int_0^1 D(x)\\dd x = 1\\cdot \\mu(\\mathbb{Q}\\cap[0,1]) + 0\\cdot 1 = 0',
-            meaning: 'Sulle funzioni normali Riemann e Lebesgue danno lo stesso risultato; su quelle "strane" vince sempre Lebesgue!'
+            tex: 'h(x) = \\begin{cases} 0 & x \\in \\mathbb{Q}\\cap[0,1] \\\\ 1 & x \\in (\\R-\\mathbb{Q})\\cap[0,1] \\end{cases} \\implies \\int_{[0,1]} h(x)\\dd x = 0\\cdot 0 + 1\\cdot 1 = 1',
+            meaning: 'Nota bene: se la funzione ha sia parti positive sia negative, l’integrale di Lebesgue esiste finito solo se $\\int_A |f(x)|\\dd x < \\infty$!'
           }
         }
       ],
@@ -332,39 +409,42 @@
     },
     {
       id: 'misura-nulla-qo',
-      topic: '1.3b · Un concetto chiave all’orale',
-      title: 'Insiemi di misura nulla e "uguali quasi ovunque"',
-      analogy: 'Un granello di polvere su un tavolo non cambia la superficie del tavolo.',
+      topic: '1.3b · Fondamentale per tutto il corso',
+      title: 'Misura nulla di un punto e funzioni "uguali quasi ovunque"',
+      analogy: 'Un granello di polvere posato su un tavolo ha area zero: non cambia minimamente la superficie del tavolo.',
       canvasTag: 'Punti isolati: ΔArea = 0',
       jumpHref: '#sec-sinc-l1-l2',
       jumpLabel: 'Leggi la dimostrazione di μ({c})=0 ↓',
-      tip: '<strong>Formula da ricordare all’orale:</strong> $\\int |f - g|^2 \\dd x = 0$ NON vuol dire $f(x)=g(x)$ in ogni singolo punto, ma vuol dire <strong>$f(x) = g(x)$ quasi ovunque (q.o.)</strong>!',
+      tip: '<strong>Domanda trappola all’orale:</strong> se $\\int_{-\\infty}^{+\\infty} |f(t) - g(t)|^2\\dd t = 0$, puoi concludere che $f(t) = g(t)$ per <em>ogni</em> $t$? <strong>NO!</strong> Puoi concludere solo che <strong>$f(t) = g(t)$ quasi ovunque (q.o.)</strong>!',
       beats: [
         {
-          label: 'Quanto è largo un singolo punto?',
-          text: 'Un intervallo da $a$ a $b$ ha lunghezza $b - a$. Ma un <strong>punto singolo</strong> $\\{c\\}$ puoi chiuderlo dentro un intervallino largo $\\varepsilon$ piccolo quanto vuoi ($0.0001$, $0.0000001$, …). Quindi la sua misura di Lebesgue è <strong>esattamente zero</strong>!',
-          speak: 'Adesso capiamo una frase che troverai in tutto il corso: uguali quasi ovunque. Quanto è largo un singolo punto sulla retta? Zero! Perché puoi racchiuderlo in un intervallino stretto quanto vuoi. Quindi un punto isolato ha misura di Lebesgue uguale a zero.',
+          phase: 0,
+          label: '1 · Mini-dimostrazione elegante: perché $\\mu(\\{c\\}) = 0$?',
+          text: 'Dimostriamo in 3 righe che un singolo punto $\\{c\\}$ ha misura di Lebesgue esattamente zero! Prendi un intervallo aperto $]a, b[$ che contiene $c$ ($a < c < b$) e spezzalo in <strong>tre insiemi disgiunti</strong>: $]a, b[ = ]a, c[ \\cup \\{c\\} \\cup ]c, b[$. Applica l’additività della misura: $b - a = (c - a) + \\mu(\\{c\\}) + (b - c)$. Ma $(c - a) + (b - c)$ fa già esattamente $b - a$! Cancellando $b - a$ da entrambi i lati resta <strong>$\\mu(\\{c\\}) = 0$</strong>!',
+          speak: 'Adesso dimostriamo in tre righe un risultato bellissimo che spiega tutto il concetto di misura nulla: perché un singolo punto sulla retta ha misura uguale a zero? Prendi un punto c dentro un intervallo aperto da a a b, e dividilo in tre pezzi che non si toccano: l’intervallo da a a c, il punto c da solo, e l’intervallo da c a b. La lunghezza totale b meno a deve essere la somma delle tre misure, cioè c meno a, più la misura del punto c, più b meno c. Ma c meno a più b meno c fa già esattamente b meno a! Quindi la misura del singolo punto c è per forza zero.',
           formula: {
-            tex: '\\mu(\\{c\\}) = 0 \\qquad\\text{e anche per infiniti punti numerabili: } \\mu(\\mathbb{Q}) = 0',
-            meaning: 'Anche sommando infiniti zeri (un’infinità numerabile, come gli interi o le frazioni) resta comunque misura zero!'
+            tex: ']a, b[ = ]a, c[ \\cup \\{c\\} \\cup ]c, b[ \\implies b - a = (c - a) + \\mu(\\{c\\}) + (b - c) \\implies \\mu(\\{c\\}) = 0',
+            meaning: 'E per la $\\sigma$-additività, anche l’unione numerabile di punti (come $\\Z$ o tutte le frazioni $\\mathbb{Q}$!) ha misura $\\sum_{k=1}^{\\infty} 0 = 0$!'
           }
         },
         {
-          label: 'Cosa succede se "sporchi" un segnale in pochi punti?',
-          text: 'Guarda il grafico: abbiamo un segnale pulito $f(t)$ e poi creiamo $g(t)$ cambiando il valore in $3$ punti isolati (i puntini rossi in alto). Quei $3$ puntini hanno base larga ZERO: quindi l’area sotto la curva <strong>non cambia nemmeno di un miliardesimo</strong>!',
-          speak: 'Guarda cosa succede sul grafico: prendiamo un segnale pulito e spostiamo tre punti isolati verso l’alto. Sembrano tre errori, ma ognuno di quei punti ha larghezza zero! Quindi l’integrale, cioè l’area sotto la curva, resta identico al centesimo.',
+          phase: 1,
+          label: '2 · Che cosa vuol dire "uguali quasi ovunque (q.o.)"?',
+          text: 'Guarda la curva azzurra $f(t)$ sulla lavagna e immagina di creare una nuova funzione $g(t)$ prendendo $3$ punti isolati e sparandoli in alto (i puntini rossi). Le due funzioni sono uguali in tutti i punti tranne che in quei $3$ istanti. Siccome $3$ punti hanno misura totale $0 + 0 + 0 = 0$, diciamo che <strong>$f(t) = g(t)$ quasi ovunque (abbreviato: q.o.)</strong>! E poiché quei 3 puntini hanno larghezza zero, l’area sotto $g(t)$ è <strong>identica al millesimo</strong> all’area sotto $f(t)$!',
+          speak: 'Da questo nasce una delle frasi che leggerai più spesso in tutto il corso: due funzioni sono uguali quasi ovunque, abbreviato q punto o punto. Guarda la lavagna: prendiamo la curva pulita f di t e spostiamo tre punti isolati verso l’alto, quelli rossi. Le due funzioni f di t e g di t sono diverse solo su tre punti, cioè su un insieme di misura zero. Per questo si dicono uguali quasi ovunque. E siccome ciascun puntino ha base larga zero, cambiare il segnale in quei punti non aggiunge nemmeno un atomo all’area dell’integrale!',
           formula: {
-            tex: 'f(t) = g(t) \\text{ q.o.} \\iff \\mu\\!\\left(\\{t \\in \\R : f(t) \\neq g(t)\\}\\right) = 0',
-            meaning: 'Si legge: "$f$ e $g$ sono uguali quasi ovunque" (cioè possono differire al massimo su un insieme di misura nulla).'
+            tex: 'f(t) = g(t) \\text{ quasi ovunque (q.o.)} \\iff \\mu\\!\\left(\\{t \\in \\R : f(t) \\neq g(t)\\}\\right) = 0',
+            meaning: 'Due funzioni uguali quasi ovunque hanno sempre lo stesso integrale di Lebesgue e la stessa energia!'
           }
         },
         {
-          label: 'Perché agli ingegneri conviene tantissimo?',
-          text: 'Perché non dobbiamo impazzire a chiederci se nei punti di salto del rettangolo $\\Pi(t)$ (cioè in $t = \\pm 1/2$) il valore sia $0$, $1$ oppure $1/2$: sono solo $2$ punti! Per l’energia e per gli integrali di Fourier, due segnali uguali <strong>q.o.</strong> sono indistinguibili.',
-          speak: 'Questo ci semplifica enormemente la vita! Nei punti di salto di un rettangolo o di un gradino non importa se il singolo punto vale zero, mezzo o uno: ha misura zero e non cambia né l’energia né le trasformate.',
+          phase: 2,
+          label: '3 · Perché questo ci salva la vita negli esercizi e in $\\Ltwo$',
+          text: 'Primo vantaggio pratico: nei punti di salto di un rettangolo $\\Pi(t)$ (cioè in $t = -\\frac{1}{2}$ e $t = +\\frac{1}{2}$) o di un gradino $u(t)$ (in $t = 0$) non dobbiamo mai preoccuparci se scrivere $<$ oppure $\\le$, perché cambiare $1$ o $2$ punti non cambia alcun integrale! Secondo vantaggio teorico: se $\\int_{-\\infty}^{+\\infty} |f(t) - g(t)|^2\\dd t = 0$, significa che $f(t) = g(t)$ quasi ovunque — quindi in $\\Ltwo$ consideriamo due segnali uguali q.o. come lo <strong>stesso identico segnale</strong>!',
+          speak: 'Questo è un regalo enorme per chi fa gli esercizi. Nei punti di discontinuità di un rettangolo o di un gradino non devi impazzire chiedendoti se nel singolo punto di salto la funzione valga zero, un mezzo oppure uno: è un punto solo, ha misura zero e non cambia mai né l’energia né gli integrali di Fourier. E ricorda bene questa equivalenza per l’orale: l’integrale del modulo quadro della differenza è zero se e solo se i due segnali sono uguali quasi ovunque.',
           formula: {
-            tex: '\\int_{-\\infty}^{+\\infty} |f(t) - g(t)|^2 \\dd t = 0 \\iff f(t) = g(t) \\text{ q.o.}',
-            meaning: 'Segnali uguali q.o. hanno distanza nulla in $\\Ltwo$: li consideriamo lo stesso elemento dello spazio!'
+            tex: '\\int_{-\\infty}^{+\\infty} |f(t) - g(t)|^2\\dd t = 0 \\;\\Longleftrightarrow\\; f(t) = g(t) \\text{ quasi ovunque (q.o.)}',
+            meaning: 'È proprio questa identificazione (quoziente rispetto a q.o.) che rende $\\Ltwo$ uno Spazio di Hilbert perfetto!'
           }
         }
       ],
@@ -372,39 +452,42 @@
     },
     {
       id: 'spazi-l1-l2-sinc',
-      topic: '1.3b · Classico d’esame',
-      title: 'Gli spazi $\\mathcal{L}^1$ e $\\mathcal{L}^2$: il caso della $\\sinc(t)$',
-      analogy: 'Elevare al quadrato un numero piccolo (come $0.1$) lo fa diventare piccolissimo ($0.01$)!',
+      topic: '1.3b · Dimostrazione classica d’esame',
+      title: 'Spazi $\\mathcal{L}^1(\\R)$ e $\\mathcal{L}^2(\\R)$: perché $\\sinc(t) \\in \\mathcal{L}^2$ ma $\\notin \\mathcal{L}^1$',
+      analogy: 'Se un numero è piccolo (come $0.1$), elevarlo al quadrato lo schiaccia a un numero minuscolo ($0.01$)!',
       canvasTag: '|sinc(t)| ∉ L¹ vs |sinc(t)|² ∈ L²',
       jumpHref: '#sec-sinc-l1-l2',
       jumpLabel: 'Leggi la dimostrazione grafica di Mangione ↓',
-      tip: '<strong>Domanda classica dell’orale:</strong> "Fammi un esempio di un segnale di energia finita ($\\in \\Ltwo$) che però NON è assolutamente integrabile ($\\notin \\Lone$)." Risposta immediata: <strong>$\\sinc(t)$!</strong>',
+      tip: '<strong>Domanda classica dell’orale:</strong> "Un segnale di energia finita ($\\in \\Ltwo$) è sempre assolutamente integrabile ($\\in \\Lone$)?" <strong>NO!</strong> Controesempio immediato: <strong>$\\sinc(t)$</strong>!',
       beats: [
         {
-          label: 'Traduzione semplice di $\\mathcal{L}^1$ e $\\mathcal{L}^2$',
-          text: 'Non lasciarti intimorire dalle lettere eleganti! Dire $s \\in \\mathcal{L}^1(\\R)$ significa semplicemente che <strong>l’area di $|s(t)|$ è finita</strong>. Dire $s \\in \\mathcal{L}^2(\\R)$ significa che <strong>l’energia (l’area di $|s(t)|^2$) è finita</strong>.',
-          speak: 'Quando sui libri leggi elle uno ed elle due, traduci subito in italiano semplice! Un segnale sta in elle uno se l’area del suo valore assoluto è finita. Sta in elle due se la sua energia, cioè l’area del quadrato, è finita.',
+          phase: 0,
+          label: '1 · Traduciamo $\\mathcal{L}^1(E)$ e $\\mathcal{L}^2(E)$ in italiano semplice',
+          text: 'Non lasciarti intimorire dalle lettere calligrafiche! Fissato un insieme $E$ (di solito $E = \\R$), dire che una funzione $s(t)$ appartiene allo spazio $\\mathcal{L}^p(E)$ significa semplicemente che l’integrale di $|s(t)|^p$ su $E$ è un numero finito. In particolare: $s(t) \\in \\Lone(\\R)$ significa che l’area del valore assoluto $|s(t)|$ è finita (funzione <strong>sommabile</strong>); $s(t) \\in \\Ltwo(\\R)$ significa che l’area del quadrato $|s(t)|^2$ è finita — cioè <strong>$\\Ltwo(\\R)$ è esattamente la casa di tutti i segnali ad energia finita</strong>!',
+          speak: 'Quando sui libri incontri i simboli elle uno ed elle due, non farti spaventare dal linguaggio formale e traduci subito in italiano semplicissimo. Una funzione s di t sta in elle uno se l’area del suo valore assoluto è un numero finito, cioè se è sommabile. Sta invece in elle due se l’area del suo modulo al quadrato è finita: in pratica, elle due non è altro che l’insieme di tutti i segnali ad energia finita!',
           formula: {
-            tex: 's \\in \\Lone \\iff \\int_{\\R}|s(t)|\\dd t < \\infty \\qquad\\Big|\\qquad s \\in \\Ltwo \\iff \\int_{\\R}|s(t)|^2\\dd t < \\infty',
-            meaning: '$\\Ltwo$ è semplicemente la "casa" matematica di tutti i segnali di energia finita!'
+            tex: 's(t) \\in \\Lone(\\R) \\iff \\int_{-\\infty}^{+\\infty} |s(t)|\\dd t < \\infty \\qquad\\Big|\\qquad s(t) \\in \\Ltwo(\\R) \\iff \\int_{-\\infty}^{+\\infty} |s(t)|^2\\dd t < \\infty',
+            meaning: 'Attenzione: su tutta la retta $\\R$, nessuno dei due spazi è contenuto nell’altro!'
           }
         },
         {
-          label: 'Perché $\\sinc(t)$ NON sta in $\\mathcal{L}^1$?',
-          text: 'Guarda la curva rossa $|\\sinc(t)| = \\frac{|\\sin(\\pi t)|}{\\pi |t|}$: le sue "gobbe" diminuiscono piano, come $\\frac{1}{n}$ ($1, \\frac{1}{2}, \\frac{1}{3}, \\frac{1}{4}\\dots$). La serie armonica $\\sum \\frac{1}{n}$ diverge all’infinito! Quindi l’area totale di $|\\sinc(t)|$ è <strong>infinita</strong>.',
-          speak: 'Ora guarda l’esempio più famoso del corso: la funzione sinc di t. Se prendi il valore assoluto, le sue gobbe scendono troppo lentamente, come uno su n. Sommando tutte le gobbe ottieni la serie armonica, che va all’infinito! Quindi sinc non sta in elle uno.',
+          phase: 1,
+          label: '2 · Dimostrazione grafica (Mangione): perché $\\sinc(t) \\notin \\Lone(\\R)$',
+          text: 'Guardiamo la metà sinistra della lavagna: abbiamo il valore assoluto $|\\sinc(t)| = \\frac{|\\sin(\\pi t)|}{\\pi |t|}$. Su ogni intervallo $[n, n+1]$ (con $n \\ge 1$), al punto medio $t = n + \\frac{1}{2}$ il seno vale $\\pm 1$, quindi il picco della gobba è alto $\\frac{1}{\\pi(n+1/2)}$. Se dentro ogni gobba inscriviamo un <strong>triangolo</strong> di base $1$ e altezza $\\frac{1}{\\pi(n+1/2)}$, la sua area è $\\frac{1}{2\\pi(n+1/2)}$. Sommando tutti questi triangoli otteniamo una serie che si comporta come la <strong>serie armonica $\\sum_{n=1}^{\\infty} \\frac{1}{n} = +\\infty$</strong>!',
+          speak: 'Ora dimostriamo il controesempio più famoso del capitolo, spiegato con il metodo grafico dell’esercitazione di Mangione: perché il seno cardinale sinc di t non sta in elle uno, ma sta in elle due? Guarda la metà sinistra con la curva rossa del modulo di sinc di t. In ogni intervallo tra n ed n più uno c’è una gobba alta circa uno diviso pi greco n. Se dentro ogni gobba disegni un triangolino di base uno, la sua area scende lentamente come uno diviso n. Sommando tutte le aree dei triangoli ottieni la serie armonica, che diverge all’infinito! Siccome la curva sta sopra i triangoli, anche l’area di modulo di sinc di t è infinita: quindi sinc di t non appartiene ad elle uno.',
           formula: {
-            tex: '\\int_{-\\infty}^{+\\infty} |\\sinc(t)|\\dd t \\ge \\frac{2}{\\pi}\\sum_{n=1}^{\\infty}\\frac{1}{n} = +\\infty \\implies \\sinc \\notin \\Lone',
-            meaning: 'Le code di $|\\sinc(t)|$ si spengono troppo lentamente ($\\sim 1/t$).'
+            tex: '\\int_{0}^{+\\infty} |\\sinc(t)|\\dd t \\;\\ge\\; \\sum_{n=1}^{\\infty} \\frac{1}{2\\pi\\left(n + \\frac{1}{2}\\right)} = +\\infty \\;\\Longrightarrow\\; \\sinc(t) \\notin \\Lone(\\R)',
+            meaning: 'Anche se $\\sinc(t)$ tende a zero, le sue code $1/t$ scendono troppo piano perché l’area assoluta sia finita!'
           }
         },
         {
-          label: 'Ma $\\sinc(t)$ SÌ che sta in $\\mathcal{L}^2$!',
-          text: 'Quando invece <strong>eleviamo al quadrato</strong> (curva verde $|\\sinc(t)|^2$), i numeri piccoli diventano minuscoli! Le gobbe crollano come $\\frac{1}{n^2}$ ($1, \\frac{1}{4}, \\frac{1}{9}, \\frac{1}{16}\\dots$), che converge velocissimo! L’energia totale è finita e vale esattamente $1$!',
-          speak: 'Ma guarda cosa succede se eleviamo al quadrato! Un decimo al quadrato diventa un centesimo: le gobbe vengono schiacciate subito a zero come uno su n quadro, che ha somma finita! Quindi sinc sta in elle due, e la sua energia totale vale esattamente uno!',
+          phase: 2,
+          label: '3 · Ma elevando al quadrato: perché $\\sinc(t) \\in \\Ltwo(\\R)$!',
+          text: 'Adesso guarda la metà destra in verde: eleviamo al quadrato, ottenendo $|\\sinc(t)|^2 = \\frac{\\sin^2(\\pi t)}{\\pi^2 t^2}$. Su $[0, 1]$ sta sotto il rettangolo alto $1$. Su ogni intervallo $[n, n+1]$ ($n \\ge 1$), siccome $\\sin^2(\\pi t) \\le 1$ e $t \\ge n$, tutta la gobba sta <strong>sotto il rettangolo</strong> di base $1$ e altezza $\\frac{1}{\\pi^2 n^2}$! Sommando le aree di tutti i rettangoli (moltiplicati per $2$ per parità) compare la serie $\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6} < \\infty$, che converge velocemente! Quindi <strong>$\\sinc(t) \\in \\Ltwo(\\R)$</strong> (e il suo integrale esatto vale $1$)!',
+          speak: 'Guarda invece la magia sulla metà destra quando eleviamo al quadrato! Un numero piccolo come un decimo, elevato al quadrato, crolla a un centesimo. Su ogni intervallo da n ad n più uno, sinc al quadrato rimane tutto schiacciato sotto un rettangolo di altezza uno diviso pi greco quadro n quadro. E stavolta la somma dei rettangoli contiene la serie di uno su n al quadrato, che converge a un numero finito! Dunque sinc di t ha energia finita, cioè sta in elle due, e con Parseval scopriremo che la sua energia vale esattamente uno!',
           formula: {
-            tex: '\\int_{-\\infty}^{+\\infty} |\\sinc(t)|^2\\dd t = 1 < \\infty \\implies \\sinc \\in \\Ltwo',
-            meaning: 'Morale: $\\Ltwo$ e $\\Lone$ su tutta la retta $\\R$ non si contengono a vicenda!'
+            tex: '\\int_{-\\infty}^{+\\infty} |\\sinc(t)|^2\\dd t \\;\\le\\; 2\\left(1 + \\frac{1}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{1}{n^2}\\right) < \\infty \\;\\Longrightarrow\\; \\sinc(t) \\in \\Ltwo(\\R)',
+            meaning: 'Ricorda anche l’esempio opposto su $(0,1)$: $f(t) = t^{-1/2}\\Pi(t - 0.5)$ sta in $\\Lone$, ma il suo quadrato $1/t$ esplode quindi $\\notin \\Ltwo$!'
           }
         }
       ],
@@ -412,39 +495,68 @@
     },
     {
       id: 'teoremi-l2',
-      topic: '1.4 · Teoremi d’Orale 1 e 2',
-      title: 'Somma in $\\mathcal{L}^2$ e Disuguaglianza di Schwarz',
-      analogy: 'Due regole che ci assicurano che sommando o moltiplicando segnali di energia finita non "rompiamo" niente.',
+      topic: '1.4 · Teoremi d’Orale 1 e 2 (ogni passaggio!)',
+      title: 'Dimostrazioni complete: Chiusura di $\\mathcal{L}^2(E)$ e Schwarz Integrale',
+      analogy: 'Due garanzie fondamentali: sommando o moltiplicando due segnali di energia finita non rompi mai la matematica!',
       canvasTag: 'Chiusura di L² + Limite di Schwarz',
       jumpHref: '#sec-spazi-lp',
       jumpLabel: 'Leggi le dimostrazioni complete riga per riga ↓',
-      tip: '<strong>Segreto per l’orale:</strong> per dimostrare la chiusura di $\\Ltwo$ parti sempre da $(|f|-|g|)^2 \\ge 0$! Da quella sola riga esce $2|f||g| \\le |f|^2+|g|^2$, e il teorema è già finito in 3 passaggi!',
+      tip: '<strong>Per l’orale non saltare MAI questi due dettagli:</strong> nel Teorema 1 mostra anche $\\alpha f_1(x) \\in \\Ltwo$; nel Teorema 2 cita subito il <strong>caso banale</strong> ($f(x)=0$ o $g(x)=0$ q.o.) prima di dividere per le radici!',
       beats: [
         {
-          label: 'Teorema 1 · Se sommo due segnali in $\\Ltwo$, resto in $\\Ltwo$?',
-          text: 'Sì! Immagina di sommare due segnali di energia finita $f$ e $g$. Per dimostrare che anche $f+g$ ha energia finita, usiamo un trucco geniale delle scuole medie: qualsiasi numero al quadrato è $\\ge 0$, quindi $(|f|-|g|)^2 \\ge 0$. Sviluppando viene fuori $2|f||g| \\le |f|^2 + |g|^2$!',
-          speak: 'Eccoci ai primi due teoremi che il professore chiede spesso all’orale, ma vedrai che l’idea è semplicissima! Primo teorema: se sommo due segnali di energia finita, anche la somma ha energia finita? Il trucco geniale parte da una cosa ovvia: il quadrato della differenza tra modulo di f e modulo di g è sempre maggiore o uguale a zero.',
+          phase: 0,
+          label: '1 · Teorema 1 (Enunciato e occhio alla notazione!)',
+          text: '<strong>Teorema 1:</strong> se due funzioni $f_1(x)$ e $f_2(x)$ appartengono a $\\mathcal{L}^2(E)$ (hanno energia finita), allora anche la loro somma $f_1(x) + f_2(x)$ appartiene a $\\mathcal{L}^2(E)$. <em>Occhio alla notazione:</em> nei PDF d’esame spesso qui scrivono $|f_1 - f_2|^2$ togliendo $(x)$ per fretta — ma noi qui scriviamo sempre esplicitamente $f_1(x)$ e $f_2(x)$ in ogni riga, così sai esattamente cosa stai moltiplicando!',
+          speak: 'Eccoci ai primi due teoremi che il professore chiede spessissimo all’orale, e qui faremo ogni singolo passaggio senza togliere mai la x dalle funzioni! Partiamo dal Teorema uno: se f uno di x ed f due di x stanno entrambe in elle due di E, allora anche la loro somma f uno di x più f due di x sta ancora in elle due di E. Ricorda che se leggi gli appunti stampati spesso sparisce la x per pigrizia, ma qui la teniamo scritta sempre così non perdi mai il filo.'
+        },
+        {
+          phase: 0,
+          label: '2 · Teorema 1 (Passo 1): il trucco di $|f_1(x) - f_2(x)|^2 \\ge 0$',
+          text: 'Fissiamo un generico punto $x \\in E$. Poiché il modulo al quadrato di qualunque numero complesso è sempre $\\ge 0$, partiamo da $0 \\le |f_1(x) - f_2(x)|^2$. Ricordando che $|w|^2 = w\\cdot w^*$ e che $(z_1 - z_2)^* = z_1^* - z_2^*$, sviluppiamo il prodotto termine a termine: otteniamo $|f_1(x)|^2 + |f_2(x)|^2 - \\big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\\big) \\ge 0$. Spostando la parentesi col segno meno a sinistra, ricaviamo la disuguaglianza chiave!',
+          speak: 'Come inizia la dimostrazione? Da una cosa completamente ovvia: fissato un punto x, il modulo al quadrato della differenza tra f uno di x ed f due di x è sempre maggiore o uguale a zero. Sviluppiamolo usando i numeri complessi: il modulo al quadrato è il numero moltiplicato per il suo coniugato. Facendo tutti e quattro i prodotti esce modulo di f uno di x al quadrato, più modulo di f due di x al quadrato, meno la parentesi con i due termini misti f uno per f due coniugato più f due per f uno coniugato. Portando questa parentesi a sinistra abbiamo subito la disuguaglianza chiave!',
           formula: {
-            tex: '(|f| - |g|)^2 \\ge 0 \\;\\Longrightarrow\\; 2|f||g| \\le |f|^2 + |g|^2',
-            meaning: 'Questa piccola disuguaglianza ci permette di sostituire il prodotto misto con due quadrati che sappiamo integrare!'
+            tex: '0 \\le |f_1(x) - f_2(x)|^2 = |f_1(x)|^2 + |f_2(x)|^2 - \\big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\\big) \\implies f_1(x)f_2^*(x) + f_2(x)f_1^*(x) \\le |f_1(x)|^2 + |f_2(x)|^2',
+            meaning: 'Questa riga serve proprio a liberarci dei prodotti incrociati tra $f_1(x)$ e $f_2(x)$!'
           }
         },
         {
-          label: 'Chiusura della somma in un colpo solo',
-          text: 'Ora guarda $|f+g|^2$: per la disuguaglianza triangolare è $\\le (|f|+|g|)^2 = |f|^2 + |g|^2 + 2|f||g|$. Sostituendo $2|f||g| \\le |f|^2+|g|^2$ otteniamo che $|f+g|^2$ sta <strong>sempre sotto il "soffitto" $2|f|^2 + 2|g|^2$</strong> (linea tratteggiata gialla sul grafico)! Integrando, entrambi i pezzi sono finiti!',
-          speak: 'Adesso guarda sul grafico: il quadrato della somma sta sempre schiacciato sotto il soffitto giallo, che è due volte il quadrato di f più due volte il quadrato di g. Siccome f e g hanno energia finita, anche l’area del soffitto è finita, e quindi la somma sta per forza in elle due!',
+          phase: 1,
+          label: '3 · Teorema 1 (Passi 2–4): il "soffitto" $2(|f_1(x)|^2 + |f_2(x)|^2)$ e gli scalari',
+          text: 'Adesso sviluppiamo $|f_1(x) + f_2(x)|^2 = |f_1(x)|^2 + |f_2(x)|^2 + \\big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\\big)$. Sostituendo ai termini misti la maggiorazione appena trovata, otteniamo $|f_1(x) + f_2(x)|^2 \\le 2\\big(|f_1(x)|^2 + |f_2(x)|^2\\big)$ — il soffitto giallo sul grafico! Integrando su $E$, i due integrali a destra sono finiti per ipotesi, quindi anche l’integrale della somma è finito! E per uno scalare $\\alpha \\in \\C$, $|\\alpha f_1(x)|^2 = |\\alpha|^2|f_1(x)|^2$ ha integrale $|\\alpha|^2\\int_E |f_1(x)|^2\\dd x < \\infty$. Dunque $\\mathcal{L}^2(E)$ è uno <strong>spazio vettoriale</strong>!',
+          speak: 'Ora fai la stessa espansione ma con il segno più: modulo di f uno di x più f due di x al quadrato. Compaiono gli stessi identici termini misti, ma col segno più! Li sostituiamo con il limite superiore trovato al passo uno, e otteniamo che il quadrato della somma sta sempre schiacciato sotto il soffitto giallo, cioè due volte modulo di f uno di x al quadrato più modulo di f due di x al quadrato. Integriamo entrambi i lati su E: a destra abbiamo due numeri finiti per ipotesi, quindi anche la somma ha energia finita! E se moltiplichi f uno di x per una costante alfa, il modulo quadro di alfa esce dall’integrale e resta finito. Teorema uno dimostrato al cento per cento!',
           formula: {
-            tex: '|f+g|^2 \\le 2|f|^2 + 2|g|^2 \\implies \\int_E |f+g|^2\\dd x \\le 2\\int_E|f|^2\\dd x + 2\\int_E|g|^2\\dd x < \\infty',
-            meaning: 'Tradotto: $\\Ltwo$ è uno <strong>spazio vettoriale</strong> (puoi sommare segnali liberamente senza uscirne!).'
+            tex: '\\int_E |f_1(x) + f_2(x)|^2\\dd x \\le 2\\int_E |f_1(x)|^2\\dd x + 2\\int_E |f_2(x)|^2\\dd x < \\infty',
+            meaning: 'Combinando somma e prodotto per scalare: $\\alpha f_1(x) + \\beta f_2(x) \\in \\mathcal{L}^2(E)$ per ogni $\\alpha, \\beta \\in \\C$!'
           }
         },
         {
-          label: 'Teorema 2 · La Disuguaglianza di Schwarz integrale',
-          text: 'E se invece di sommarli, <strong>moltiplichiamo</strong> due segnali $f$ e $g^*$ di energia finita? La <strong>Disuguaglianza di Schwarz</strong> garantisce che l’integrale del prodotto esiste finito, e non può mai superare il prodotto delle radici delle due energie!',
-          speak: 'Secondo teorema d’esame: la disuguaglianza di Schwarz! Ti dice che se moltiplichi due segnali di energia finita, il modulo dell’integrale del loro prodotto non può mai superare il prodotto delle radici delle loro energie. È fondamentale perché garantisce che il prodotto scalare tra due segnali esista sempre!',
+          phase: 2,
+          label: '4 · Teorema 2 (Schwarz Integrale): Enunciato, caso banale e $ab \\le \\frac{a^2}{2} + \\frac{b^2}{2}$',
+          text: 'Passiamo al <strong>Teorema 2 (Disuguaglianza di Schwarz in $\\mathcal{L}^2(E)$)</strong>: se $f(x), g(x) \\in \\mathcal{L}^2(E)$, allora il prodotto $f(x)g(x)$ è sommabile e $\\int_E |f(x)g(x)|\\dd x \\le \\left(\\int_E |f(x)|^2\\dd x\\right)^{1/2}\\left(\\int_E |g(x)|^2\\dd x\\right)^{1/2}$. Per dimostrarla: <strong>prima cita il caso banale</strong> (se $f(x)=0$ o $g(x)=0$ q.o., viene $0 \\le 0$, vero subito!). Altrimenti usiamo la premessa elementare per due reali $a, b \\ge 0$: da $(a - b)^2 \\ge 0$ segue $a^2 - 2ab + b^2 \\ge 0$, cioè $ab \\le \\frac{a^2}{2} + \\frac{b^2}{2}$.',
+          speak: 'Adesso dimostriamo il Teorema due: la Disuguaglianza di Schwarz integrale. Dice che se f di x e g di x stanno in elle due, allora l’integrale del valore assoluto del loro prodotto è sempre minore o uguale al prodotto delle radici delle loro energie. Prima mossa da non dimenticare mai all’orale: controlla il caso banale! Se almeno una tra f di x e g di x è nulla quasi ovunque, entrambi i lati fanno zero e zero minore o uguale a zero è subito vera. Ora supponiamo che nessuna delle due sia nulla, e partiamo dalla semplicissima disuguaglianza algebrica per due numeri reali a e b: a meno b al quadrato maggiore o uguale a zero, da cui a per b è minore o uguale di a quadro mezzi più b quadro mezzi.',
           formula: {
-            tex: '\\left|\\int_E f(x)\\,g^*(x)\\dd x\\right| \\le \\sqrt{\\int_E |f(x)|^2\\dd x}\\cdot\\sqrt{\\int_E |g(x)|^2\\dd x}',
-            meaning: 'Si dimostra con lo stesso trucco $(a-b)^2 \\ge 0$ usando versioni "normalizzate" di $f$ e $g$!'
+            tex: '(a - b)^2 \\ge 0 \\;\\Longrightarrow\\; 2ab \\le a^2 + b^2 \\;\\Longrightarrow\\; ab \\le \\frac{a^2}{2} + \\frac{b^2}{2}',
+            meaning: 'Questa disuguaglianza vale per qualunque coppia di numeri reali $a, b \\ge 0$.'
+          }
+        },
+        {
+          phase: 2,
+          label: '5 · Teorema 2: la scelta furba di $a$ e $b$ (e perché usiamo $\\nu$ al denominatore!)',
+          text: 'Adesso facciamo la mossa geniale: scegliamo $a = \\frac{|f(x)|}{(\\int_E |f(\\nu)|^2\\dd\\nu)^{1/2}}$ e $b = \\frac{|g(x)|}{(\\int_E |g(\\nu)|^2\\dd\\nu)^{1/2}}$. Perché i denominatori esistono e non sono zero? Perché $f(x), g(x) \\in \\mathcal{L}^2(E)$ e abbiamo escluso il caso nullo! E <strong>perché abbiamo cambiato lettera da $x$ a $\\nu$ al denominatore?</strong> Perché l’integrale definito è già un <strong>numero costante</strong> che non dipende da $x$ — cambiare il nome della variabile muta non cambia quel numero, e ci ricorda che al prossimo passo il denominatore esce fuori dall’integrale in $\\dd x$!',
+          speak: 'Ecco il colpo di genio della dimostrazione: scegliamo come numero a il modulo di f di x diviso la radice dell’integrale di modulo di f di ni al quadrato in d ni, e allo stesso modo b per la funzione g di x. Fermiamoci un secondo su quella lettera greca ni al denominatore: perché abbiamo usato ni invece di x? Perché l’integrale definito è già un numero fisso, una costante! Cambiare il nome della variabile di integrazione da x a ni non cambia il valore dell’integrale, ma ci evita di confonderla con la x del numeratore quando tra un secondo integreremo tutto rispetto a x!',
+          formula: {
+            tex: 'a = \\frac{|f(x)|}{\\left(\\int_E |f(\\nu)|^2\\dd\\nu\\right)^{1/2}}, \\qquad b = \\frac{|g(x)|}{\\left(\\int_E |g(\\nu)|^2\\dd\\nu\\right)^{1/2}}',
+            meaning: 'Sostituendo $a$ e $b$ in $ab \\le \\frac{a^2}{2} + \\frac{b^2}{2}$ otteniamo subito il prodotto $|f(x)g(x)|$ a sinistra!'
+          }
+        },
+        {
+          phase: 2,
+          label: '6 · Teorema 2: integrazione, semplificazione $\\frac{1}{2} + \\frac{1}{2} = 1$ e chiusura!',
+          text: 'Sostituendo $a$ e $b$ in $ab \\le \\frac{a^2}{2} + \\frac{b^2}{2}$ e integrando tutto rispetto a $x$ sull’insieme $E$, portiamo fuori i denominatori costanti. A destra compare $\\frac{\\int_E |f(x)|^2\\dd x}{2\\int_E |f(\\nu)|^2\\dd\\nu} + \\frac{\\int_E |g(x)|^2\\dd x}{2\\int_E |g(\\nu)|^2\\dd\\nu}$: numeratore e denominatore sono <strong>lo stesso identico numero</strong>, quindi si semplificano e rimane $\\frac{1}{2} + \\frac{1}{2} = 1$! Moltiplicando entrambi i lati per il denominatore positivo di sinistra, abbiamo dimostrato Schwarz!',
+          speak: 'Adesso sostituiamo a e b nella disuguaglianza e integriamo entrambi i membri rispetto a x sull’insieme E, portando fuori i denominatori perché sono costanti. Guarda cosa succede a destra: sopra hai l’integrale di modulo di f di x al quadrato, sotto hai due volte lo stesso identico numero scritto con la variabile muta ni! Si semplificano a vicenda e resta un mezzo. Lo stesso identico taglio avviene per g, dando un altro mezzo. Un mezzo più un mezzo fa esattamente uno! Ora moltiplica entrambi i lati per le due radici del denominatore di sinistra, ed ecco davanti ai tuoi occhi la Disuguaglianza di Schwarz dimostrata fino all’ultimo segno!',
+          formula: {
+            tex: '\\frac{\\int_E |f(x)g(x)|\\dd x}{\\left(\\int_E |f(\\nu)|^2\\dd\\nu\\right)^{1/2}\\left(\\int_E |g(\\nu)|^2\\dd\\nu\\right)^{1/2}} \\le \\frac{1}{2} + \\frac{1}{2} = 1 \\implies \\int_E |f(x)g(x)|\\dd x \\le \\|f\\|_2\\,\\|g\\|_2',
+            meaning: 'Questa disuguaglianza garantisce che il prodotto scalare $\\int_{-\\infty}^{+\\infty} f(t)g^*(t)\\dd t$ tra due segnali di $\\Ltwo$ esiste sempre finito!'
           }
         }
       ],
@@ -452,39 +564,48 @@
     },
     {
       id: 'scala-spazi-banach',
-      topic: '1.5 · La scala degli spazi',
-      title: 'Da Spazio Metrico fino a Spazio di Banach (senza buchi!)',
-      analogy: 'Come arredare una stanza passo dopo passo: prima un righello, poi la somma, poi la lunghezza, poi tappiamo tutti i buchi!',
+      topic: '1.5 · La scala degli spazi matematici',
+      title: 'Da Spazio Metrico a Spazio di Banach (e i trapezi di Garbo)',
+      analogy: 'Come arredare una stanza un pezzo alla volta: prima un righello, poi la somma, poi la lunghezza, poi tappiamo ogni buco!',
       canvasTag: 'Scala degli Spazi + Esempio 1.2 Garbo',
       jumpHref: '#sec-hilbert',
       jumpLabel: 'Esplora la scala completa e il Laboratorio 4 ↓',
-      tip: '<strong>Frase chiave da sapere all’orale:</strong> "Uno spazio di Banach è uno spazio normato <strong>completo</strong>, cioè ogni successione di Cauchy converge a un limite che appartiene <em>ancora</em> allo spazio."',
+      tip: '<strong>Frase perfetta per l’orale:</strong> "Uno Spazio di Banach è uno spazio normato <strong>completo</strong>, cioè senza buchi: ogni successione di Cauchy converge a un elemento che appartiene ancora allo spazio."',
       beats: [
         {
-          label: 'I primi 3 gradini: Metrico → Vettoriale → Normato',
-          text: 'Non studiare queste definizioni come parole staccate, ma come una <strong>scala</strong>: allo <strong>Spazio Metrico</strong> dai solo un righello per la distanza $d(x,y)$. Aggiungi somma e prodotto per scalare: hai uno <strong>Spazio Vettoriale</strong>. Aggiungi la "lunghezza" $\\|x\\|$ di ogni elemento: hai uno <strong>Spazio Normato</strong>!',
-          speak: 'Per capire gli spazi matematici del capitolo uno, immagina una scala a gradini dove aggiungi uno strumento alla volta. Primo gradino: spazio metrico, hai solo un righello per misurare la distanza. Secondo gradino: spazio vettoriale, puoi sommare segnali. Terzo gradino: spazio normato, ogni segnale ha una sua lunghezza chiamata norma.',
+          phase: 0,
+          label: '1 · Gradino 1 (Spazio Metrico): dare solo un righello $d(x, y)$',
+          text: 'Per non confondere tutte le definizioni del Capitolo 1, vedile come una <strong>scala a 5 gradini</strong> dove ogni gradino aggiunge uno strumento nuovo. Al <strong>Gradino 1 (Spazio Metrico)</strong> abbiamo un insieme qualsiasi $A$ con una sola funzione <strong>distanza $d(x, y) \\ge 0$</strong> che rispetta 3 regole ovvie: simmetria ($d(x,y)=d(y,x)$), identità ($d(x,y)=0 \\iff x=y$) e disuguaglianza triangolare ($d(x,y) \\le d(x,z) + d(z,y)$: andare dritti è sempre più breve che passare per un terzo punto $z$).',
+          speak: 'Spesso i nomi spazio metrico, normato, di Banach e di Hilbert sembrano parole difficili e slegate tra loro, ma in realtà formano una semplicissima scala a cinque gradini: a ogni gradino aggiungi uno strumento in più! Partiamo dal gradino uno: lo spazio metrico. Qui hai solo un righello per misurare la distanza d tra due elementi x e y. Le sue tre regole sono di puro buon senso: la distanza da x a y è uguale a quella da y a x; la distanza è zero solo se sono lo stesso elemento; e andare dritti da x a y è sempre più corto che deviare passando per un terzo punto z.'
+        },
+        {
+          phase: 0,
+          label: '2 · Gradini 2 e 3: Spazio Vettoriale e Spazio Normato',
+          text: 'Al <strong>Gradino 2 (Spazio Vettoriale su $\\C$)</strong> aggiungiamo le due operazioni algebriche: saper <strong>sommare</strong> due elementi ($x + y$) e saperli <strong>moltiplicare per uno scalare</strong> ($\\lambda x$). Al <strong>Gradino 3 (Spazio Normato)</strong> aggiungiamo un righello ancora migliore: la <strong>norma $\\|x\\|$</strong>, cioè la "lunghezza" di ogni singolo vettore ($\\|x\\| \\ge 0$, $\\|\\lambda x\\| = |\\lambda|\\|x\\|$, $\\|x+y\\| \\le \\|x\\|+\\|y\\|$). Nota che ogni spazio normato è automaticamente metrico, perché basta definire la distanza come $d(x, y) = \\|x - y\\|$!',
+          speak: 'Saliamo al gradino due: lo spazio vettoriale, dove oltre a essere un insieme sappiamo sommare gli elementi e moltiplicarli per numeri reali o complessi. Qui impari anche i concetti di base e dimensione, ricordando che lo spazio dei segnali elle due ha dimensione infinita! Saliamo al gradino tre: lo spazio normato, dove ogni elemento ha una sua lunghezza chiamata norma, indicata con le doppie barrette. Se hai la norma, hai subito gratis anche la distanza: basta misurare la lunghezza della differenza tra x e y!',
           formula: {
-            tex: '\\text{Metrico } (d) \\;\\longrightarrow\\; \\text{Vettoriale } (+, \\cdot) \\;\\longrightarrow\\; \\text{Normato } (\\|x\\|)',
-            meaning: 'In $\\Ltwo$, la norma di un segnale è semplicemente la radice della sua energia: $\\|s\\| = \\sqrt{E_s}$!'
+            tex: '\\text{Metrico } (d) \\;\\longrightarrow\\; \\text{Vettoriale } (+, \\lambda\\cdot) \\;\\longrightarrow\\; \\text{Normato } (\\|x\\|,\\; d(x,y)=\\|x-y\\|)',
+            meaning: 'Nel nostro spazio dei segnali $\\Ltwo(\\R)$, la norma è semplicemente la radice dell’energia: $\\|s\\| = \\sqrt{E_s}$!'
           }
         },
         {
-          label: 'Cos’è la Completezza? (Niente buchi!)',
-          text: 'Immagina una successione di segnali $x_1, x_2, x_3, \\dots$ che si avvicinano sempre di più l’uno all’altro (si chiama <strong>successione di Cauchy</strong>). Se il punto a cui arrivano esiste <em>dentro</em> lo spazio, lo spazio si dice <strong>completo</strong>. Uno spazio normato e completo si chiama <strong>Spazio di Banach</strong>!',
-          speak: 'Quarto gradino: lo spazio di Banach! È uno spazio normato che è anche completo, cioè non ha buchi! Cosa vuol dire? Se una fila di segnali si avvicina sempre di più, cioè è una successione di Cauchy, allora il segnale finale verso cui converge appartiene ancora allo stesso spazio.',
+          phase: 1,
+          label: '3 · Gradino 4 (Spazio di Banach): successioni di Cauchy e Completezza',
+          text: 'Che cos’è una <strong>successione di Cauchy</strong> $\\{x_n\\}_{n=1}^{\\infty}$? È una sequenza di elementi che si avvicinano sempre di più <em>tra di loro</em> ($d(x_p, x_q) < \\varepsilon$ per indici $p, q$ grandi). Uno spazio si dice <strong>completo</strong> se non ha "buchi": cioè ogni successione di Cauchy converge a un limite che vive <strong>ancora dentro lo spazio</strong>! (Esempio: i razionali $\\mathbb{Q}$ hanno buchi perché puoi avvicinarti a $\\sqrt{2}$ senza mai raggiungerlo in $\\mathbb{Q}$; i reali $\\R$ sono completi!). Uno spazio <strong>normato e completo</strong> si chiama <strong>Spazio di Banach</strong>!',
+          speak: 'Eccoci al gradino quattro: lo Spazio di Banach, che significa semplicemente spazio normato e completo. Ma cosa vuol dire completo? Immagina una fila di elementi x uno, x due, x tre che si schiacciano sempre di più l’uno contro l’altro: questa si chiama successione di Cauchy. Lo spazio è completo se non ha buchi, cioè se il punto verso cui corre la successione esiste ancora dentro quello spazio! Per esempio i numeri razionali non sono completi perché manca radice di due; i numeri reali invece sono completi. Tutti gli spazi elle p, incluso il nostro elle due, sono spazi di Banach!',
           formula: {
-            tex: '\\text{Banach} = \\text{Normato} + \\text{Completo} \\quad (\\text{ogni succ. di Cauchy converge dentro lo spazio})',
-            meaning: 'Esempio semplice: i numeri razionali $\\mathbb{Q}$ hanno "buchi" (manca $\\sqrt{2}$); i reali $\\R$ sono completi!'
+            tex: '\\text{Spazio di Banach} \\;=\\; \\text{Spazio Normato} + \\text{Completo} \\quad (\\text{es. } \\Lone(\\R),\\; \\Ltwo(\\R))',
+            meaning: 'Se uno spazio è completo, quando fai un limite di segnali non rischi mai di "cadere fuori" dallo spazio!'
           }
         },
         {
-          label: 'L’Esempio 1.2 di Garbo: i trapezi continui "escono" dallo spazio!',
-          text: 'Guarda l’animazione sul grafico! I trapezi verdi $f_n(x)$ sono <strong>tutti continui</strong> (nessun salto). Man mano che $n$ cresce, i fianchi diventano sempre più ripidi e convergono al rettangolo giallo $\\Pi(x/2)$… che però ha due <strong>gradini verticali</strong> (è discontinuo!). Quindi le funzioni continue NON sono complete, mentre <strong>$\\Ltwo$ è completo</strong>!',
-          speak: 'Guarda l’animazione dell’esempio uno punto due di Garbo: questi trapezi verdi sono funzioni perfettamente continue, senza salti. Ma aumentando n, i loro fianchi diventano verticali e la figura si trasforma in un rettangolo giallo con due gradini bruschi, che non è più continuo! Questo dimostra che lo spazio delle funzioni continue ha dei buchi, mentre elle due è completo.',
+          phase: 2,
+          label: '4 · Esempio 1.2 di Garbo: i trapezi continui che "bucano" lo spazio $\\mathcal{C}$!',
+          text: 'Guarda l’animazione sulla lavagna! Prendiamo lo spazio $\\mathcal{C}$ delle funzioni <strong>continue</strong> con distanza integrale $d(f_1, f_2) = \\int_{-\\infty}^{+\\infty} |f_1(x) - f_2(x)|\\dd x$, e consideriamo i trapezi continui $f_n(x)$ di Garbo (in verde): valgono $1$ per $|x| < 1 - \\frac{1}{n}$ e scendono linearmente a $0$ su $[1 - \\frac{1}{n}, 1]$. La differenza rispetto al rettangolo $\\Pi(x/2)$ (in giallo) sono solo due triangolini di area $\\frac{1}{2n}$ ciascuno, quindi $d(f_n, \\Pi(x/2)) = \\frac{1}{2n} + \\frac{1}{2n} = \\frac{1}{n} \\to 0$! Ma il rettangolo limite è <strong>discontinuo</strong> ($\\notin \\mathcal{C}$): dunque $\\mathcal{C}$ NON è completo!',
+          speak: 'Guarda ora l’animazione dell’esempio uno punto due di Garbo, un vero gioiello da raccontare all’orale! Prendi lo spazio delle funzioni continue con distanza uguale all’area tra due grafici. Ogni trapezio verde f con n di x è una funzione perfettamente continua, senza alcun salto. Man mano che n cresce, i suoi due lati obliqui diventano sempre più dritti: l’area mancante rispetto al rettangolo giallo pi greco di x mezzi è fatta solo da due triangolini agli angoli, la cui somma fa esattamente uno su n, che va a zero! Quindi è una successione di Cauchy, ma il suo limite è un rettangolo con due gradini verticali, che è discontinuo ed esce fuori dallo spazio delle funzioni continue! Ecco perché in Teoria dei Segnali lavoriamo in elle due e non nello spazio delle sole funzioni continue!',
           formula: {
-            tex: 'f_n \\in C[-2,2] \\;\\xrightarrow{\\;\\|f_n - f\\|_1 = \\frac{1}{n} \\to 0\\;}\\; \\Pi\\!\\left(\\frac{x}{2}\\right) \\notin C[-2,2]',
-            meaning: 'Ecco perché in Teoria dei Segnali usiamo $\\Ltwo$ e Lebesgue: lì nessun segnale "scappa via" al limite!'
+            tex: 'd\\!\\left(f_n,\\; \\Pi\\!\\left(\\frac{x}{2}\\right)\\right) = \\frac{1}{2n} + \\frac{1}{2n} = \\frac{1}{n} \\xrightarrow{n\\to\\infty} 0, \\qquad \\text{ma } \\Pi\\!\\left(\\frac{x}{2}\\right) \\notin \\mathcal{C}',
+            meaning: 'In $\\mathcal{L}^1(\\R)$ e in $\\mathcal{L}^2(\\R)$, invece, il rettangolo sta dentro lo spazio: nessun buco!'
           }
         }
       ],
@@ -492,39 +613,52 @@
     },
     {
       id: 'spazio-hilbert',
-      topic: '1.5b · La cima della scala',
-      title: 'Lo Spazio di Hilbert: trattare i segnali come frecce!',
-      analogy: 'Un segnale di energia finita ha lunghezza, angolo e proiezione… esattamente come un vettore 2D!',
-      canvasTag: 'Frecce e Segnali Ortogonali',
+      topic: '1.5b · Cima della scala + Teorema 3',
+      title: 'Prodotto Scalare, Spazio di Hilbert e Teorema 3 (Schwarz Vettoriale)',
+      analogy: 'Il prodotto scalare è il goniometro che mancava: ora i segnali hanno lunghezza, angolo e ortogonalità proprio come le frecce 2D!',
+      canvasTag: 'Frecce, Ortogonalità e Schwarz',
       jumpHref: '#sec-hermitiane',
       jumpLabel: 'Approfondisci Forme Hermitiane e Teorema 3 ↓',
-      tip: '<strong>Attento al coniugato!</strong> Nel corso di Garbo il prodotto scalare è lineare a sinistra e <strong>antilineare a destra</strong>: $\\langle x, \\alpha y \\rangle = \\alpha^* \\langle x, y \\rangle$ (il secondo fattore porta il coniugato $*$!).',
+      tip: '<strong>Attento all’assioma (c) del Prof. Garbo:</strong> il prodotto scalare è <strong>lineare a sinistra</strong> ($\\inner{\\lambda \\mathbf{x}}{\\mathbf{y}} = \\lambda\\inner{\\mathbf{x}}{\\mathbf{y}}$) ma <strong>ANTILINEARE a destra</strong> ($\\inner{\\mathbf{x}}{\\lambda \\mathbf{y}} = \\lambda^*\\inner{\\mathbf{x}}{\\mathbf{y}}$)!',
       beats: [
         {
-          label: 'L’ultimo superpotere: il Prodotto Scalare',
-          text: 'Siamo arrivati in cima alla scala: lo <strong>Spazio di Hilbert</strong>! È uno spazio di Banach a cui aggiungiamo un ultimo strumento: il <strong>prodotto scalare</strong> $\\langle x, y \\rangle$. In geometria misura quanto due frecce puntano nella stessa direzione; nei segnali misura quanto due onde si <strong>assomigliano</strong>!',
-          speak: 'Eccoci in cima alla scala: lo spazio di Hilbert! È uno spazio di Banach a cui aggiungiamo un ultimo superpotere: il prodotto scalare. Con le frecce della geometria il prodotto scalare misura l’angolo tra due vettori; con i segnali misura quanto due onde si assomigliano!',
+          phase: 0,
+          label: '1 · Gradino 5 (Spazio di Hilbert): i 4 assiomi del Prodotto Scalare',
+          text: 'Siamo arrivati in cima alla scala: lo <strong>Spazio di Hilbert</strong>! È uno spazio vettoriale complesso dotato di <strong>prodotto scalare $\\inner{\\mathbf{x}}{\\mathbf{y}} \\in \\C$</strong> che sia anche <strong>completo</strong>. I 4 assiomi del prodotto scalare sono: (a) simmetria hermitiana $\\inner{\\mathbf{x}}{\\mathbf{y}} = \\inner{\\mathbf{y}}{\\mathbf{x}}^*$; (b) positività $\\inner{\\mathbf{x}}{\\mathbf{x}} \\ge 0$ (e $=0 \\iff \\mathbf{x}=\\mathbf{o}$); (c) linearità a sinistra e antilinearità a destra; (d) additività. Nel nostro spazio $\\Ltwo(\\R)$, il prodotto scalare è $\\inner{s_1}{s_2} = \\int_{-\\infty}^{+\\infty} s_1(t)\\,s_2^*(t)\\dd t$!',
+          speak: 'Eccoci finalmente sul quinto e ultimo gradino della nostra scala: lo Spazio di Hilbert! È uno spazio vettoriale dotato di prodotto scalare che sia anche completo. Il prodotto scalare tra due vettori x e y rispetta quattro regole semplicissime: prima, se scambi l’ordine prendi il complesso coniugato; seconda, il prodotto di un vettore con se stesso è sempre reale positivo o nullo; terza, le costanti escono normali dal primo posto a sinistra ma escono coniugate dal secondo posto a destra; quarta, è additivo rispetto alla somma. Nel nostro spazio elle due, il prodotto scalare tra due segnali è l’integrale da meno infinito a più infinito di s uno di t per s due coniugato di t! Nota perché dentro le parentesi angolari non scriviamo la t: perché la t è stata integrata via, lasciando un singolo numero!',
           formula: {
-            tex: '\\inner{x}{y} = \\int_{-\\infty}^{+\\infty} x(t)\\,y^*(t)\\dd t',
-            meaning: 'Nota l’asterisco $^*$ su $y(t)$: è il complesso coniugato, serve perché $\\langle x, x \\rangle = \\int |x(t)|^2\\dd t \\ge 0$ sia sempre reale positivo!'
+            tex: '\\inner{s_1}{s_2} = \\int_{-\\infty}^{+\\infty} s_1(t)\\,s_2^*(t)\\dd t \\qquad\\Big|\\qquad \\inner{\\lambda s_1}{s_2} = \\lambda\\inner{s_1}{s_2}, \\quad \\inner{s_1}{\\lambda s_2} = \\lambda^*\\inner{s_1}{s_2}',
+            meaning: 'Il coniugato su $s_2^*(t)$ garantisce che $\\inner{s}{s} = \\int_{-\\infty}^{+\\infty} |s(t)|^2\\dd t \\ge 0$ sia sempre reale positivo!'
           }
         },
         {
-          label: 'Lunghezza e Ortogonalità ($90^\\circ$)',
-          text: 'Dal prodotto scalare nasce subito la lunghezza del segnale ($\\|x\\| = \\sqrt{\\langle x, x\\rangle} = \\sqrt{E_x}$). E quando $\\langle x, y \\rangle = 0$ diciamo che i due segnali sono <strong>ortogonali</strong> ($x \\perp y$): proprio come due frecce a $90^\\circ$, o come un seno e un coseno su un periodo!',
-          speak: 'Guarda l’animazione sul grafico: quando l’angolo tra le due frecce arriva a novanta gradi, il loro prodotto scalare si azzera! Per i segnali significa che sono ortogonali, cioè indipendenti, proprio come un seno e un coseno sullo stesso periodo.',
+          phase: 1,
+          label: '2 · Norma indotta, Ortogonalità ($90^\\circ$) e Ortonormalità',
+          text: 'Dal prodotto scalare nasce subito la <strong>norma indotta</strong> $\\|\\mathbf{x}\\| = \\sqrt{\\inner{\\mathbf{x}}{\\mathbf{x}}}$ (per un segnale in $\\Ltwo$, è la radice dell’energia $\\sqrt{E}$!). E quando $\\inner{\\mathbf{x}_1}{\\mathbf{x}_2} = 0$, diciamo che i due vettori (o segnali) sono <strong>ortogonali</strong> ($\\mathbf{x}_1 \\perp \\mathbf{x}_2$), come le due frecce a $90^\\circ$ sulla lavagna! Se oltre a essere ortogonali hanno anche norma unitaria ($\\|\\mathbf{x}_1\\| = \\|\\mathbf{x}_2\\| = 1$), si dicono <strong>ortonormali</strong>.',
+          speak: 'Una volta che hai il prodotto scalare, ottieni gratis due concetti potentissimi: la lunghezza, detta norma indotta, uguale alla radice del prodotto scalare del vettore con se stesso; e l’ortogonalità! Due segnali si dicono ortogonali quando il loro prodotto scalare è zero, esattamente come due frecce a novanta gradi sul grafico. Se inoltre hanno entrambi lunghezza uno, si chiamano ortonormali. Nel Capitolo due costruiremo intere basi ortonormali di segnali!',
           formula: {
-            tex: '\\|x\\| = \\sqrt{\\inner{x}{x}} = \\sqrt{E_x} \\qquad\\Big|\\qquad x \\perp y \\iff \\inner{x}{y} = 0',
-            meaning: 'Se due segnali sono ortogonali vale il Teorema di Pitagora: $\\|x+y\\|^2 = \\|x\\|^2 + \\|y\\|^2$!'
+            tex: '\\|\\mathbf{x}\\| = \\sqrt{\\inner{\\mathbf{x}}{\\mathbf{x}}}, \\qquad \\mathbf{x}_1 \\perp \\mathbf{x}_2 \\iff \\inner{\\mathbf{x}_1}{\\mathbf{x}_2} = 0',
+            meaning: 'Attenzione al dettaglio da 30 all’orale: in $\\Ltwo(\\R)$ dobbiamo identificare funzioni uguali quasi ovunque affinché $\\|s\\|=0 \\iff s=0$!'
           }
         },
         {
-          label: 'Teorema 3 (Orale) · Disuguaglianza di Schwarz generale',
-          text: 'In ogni spazio con prodotto scalare vale la <strong>Disuguaglianza di Schwarz</strong>: $|\\langle x_1, x_2 \\rangle| \\le \\|x_1\\|\\cdot\\|x_2\\|$. Garbo la dimostra costruendo la norma al quadrato $\\|\\lambda_1 x_1 + \\lambda_2 x_2\\|^2 \\ge 0$ (una forma hermitiana semidefinita positiva $2\\times 2$) e imponendo che il determinante della matrice sia $\\ge 0$!',
-          speak: 'Infine, il terzo teorema d’esame del capitolo: la disuguaglianza di Schwarz per il prodotto scalare. Il modulo del prodotto scalare è sempre minore o uguale al prodotto delle due lunghezze! Nei capitoli successivi questo spazio di Hilbert sarà il motore segreto dietro tutta la Serie e la Trasformata di Fourier.',
+          phase: 2,
+          label: '3 · Teorema 3 (Orale · Parte 1): costruire la forma hermitiana $2 \\times 2$',
+          text: 'Dimostriamo ora il <strong>Teorema 3 (Disuguaglianza di Schwarz per il Prodotto Scalare)</strong>: $|\\inner{\\mathbf{x}_1}{\\mathbf{x}_2}| \\le \\|\\mathbf{x}_1\\|\\cdot\\|\\mathbf{x}_2\\|$ col metodo esatto di Garbo! Prendiamo due numeri complessi arbitrari $k_1, k_2 \\in \\C$ e partiamo dall’assioma di positività: $0 \\le \\inner{k_1\\mathbf{x}_1 + k_2\\mathbf{x}_2}{k_1\\mathbf{x}_1 + k_2\\mathbf{x}_2}$. Espandiamo prima il lato sinistro (lineare: escono $k_1, k_2$) e poi il lato destro (antilineare: escono $k_1^*, k_2^*$)!',
+          speak: 'Chiudiamo la teoria del primo capitolo con il terzo teorema d’orale: la Disuguaglianza di Schwarz generale per il prodotto scalare, dimostrata col metodo elegante del professor Garbo tramite le forme hermitiane. Scegli due numeri complessi qualsiasi k uno e k due, e costruisci la combinazione lineare k uno x uno più k due x due. Per l’assioma di positività, il prodotto scalare di questo vettore con se stesso è sempre maggiore o uguale a zero. Ora espandiamo tutto senza saltare passaggi: dal primo posto a sinistra escono k uno e k due normali; dal secondo posto a destra, per l’antilinearità, escono k uno coniugato e k due coniugato!',
           formula: {
-            tex: '|\\inner{x_1}{x_2}| \\le \\|x_1\\|\\cdot\\|x_2\\| \\quad\\Longleftrightarrow\\quad \\det\\begin{pmatrix} \\|x_1\\|^2 & \\inner{x_1}{x_2} \\\\ \\inner{x_2}{x_1} & \\|x_2\\|^2 \\end{pmatrix} \\ge 0',
-            meaning: 'Trovi tutti i passaggi algebrici della matrice $2\\times 2$ svolti uno per uno nella sezione §1.5b qui sotto!'
+            tex: '0 \\le \\inner{k_1\\mathbf{x}_1 + k_2\\mathbf{x}_2}{k_1\\mathbf{x}_1 + k_2\\mathbf{x}_2} = \\inner{\\mathbf{x}_1}{\\mathbf{x}_1}k_1 k_1^* + \\inner{\\mathbf{x}_1}{\\mathbf{x}_2}k_1 k_2^* + \\inner{\\mathbf{x}_1}{\\mathbf{x}_2}^* k_1^* k_2 + \\inner{\\mathbf{x}_2}{\\mathbf{x}_2}k_2 k_2^*',
+            meaning: 'Nel terzo termine abbiamo sostituito $\\inner{\\mathbf{x}_2}{\\mathbf{x}_1} = \\inner{\\mathbf{x}_1}{\\mathbf{x}_2}^*$ grazie alla simmetria hermitiana (a)!'
+          }
+        },
+        {
+          phase: 2,
+          label: '4 · Teorema 3 (Parte 2): determinante $\\ge 0$ e disuguaglianza triangolare!',
+          text: 'Guarda l’espressione appena ottenuta: è una <strong>forma hermitiana $2 \\times 2$</strong> nelle variabili $(k_1, k_2)$ sempre $\\ge 0$ (semidefinita positiva!), con matrice $A = \\begin{bmatrix} \\inner{\\mathbf{x}_1}{\\mathbf{x}_1} & \\inner{\\mathbf{x}_1}{\\mathbf{x}_2} \\\\ \\inner{\\mathbf{x}_1}{\\mathbf{x}_2}^* & \\inner{\\mathbf{x}_2}{\\mathbf{x}_2} \\end{bmatrix}$. Ma una matrice hermitiana semidefinita positiva ha tutti gli autovalori $\\ge 0$, quindi <strong>$\\det(A) \\ge 0$</strong>! Calcolando $\\det(A) = \\inner{\\mathbf{x}_1}{\\mathbf{x}_1}\\inner{\\mathbf{x}_2}{\\mathbf{x}_2} - |\\inner{\\mathbf{x}_1}{\\mathbf{x}_2}|^2 \\ge 0$, spostando il termine negativo a destra ed estraendo la radice, otteniamo esattamente Schwarz! (E da Schwarz segue subito anche la disuguaglianza triangolare $\\|\\mathbf{x}_1+\\mathbf{x}_2\\| \\le \\|\\mathbf{x}_1\\|+\\|\\mathbf{x}_2\\|$!)',
+          speak: 'Guarda la formula che abbiamo ottenuto: è esattamente una forma hermitiana due per due nelle variabili k uno e k due, e siccome vale sempre maggiore o uguale a zero, è semidefinita positiva! Ma noi sappiamo una proprietà d’oro delle matrici hermitiane semidefinite positive: il loro determinante è sempre maggiore o uguale a zero! Calcoliamo il determinante due per due: prodotto della diagonale principale meno il prodotto dell’altra diagonale, che è il prodotto scalare per il suo coniugato, cioè il suo modulo al quadrato! Spostando il modulo al quadrato a destra e facendo la radice quadrata di tutto, otteniamo esattamente la Disuguaglianza di Schwarz! Dimostrazione finita!',
+          formula: {
+            tex: '\\det\\begin{bmatrix} \\|\\mathbf{x}_1\\|^2 & \\inner{\\mathbf{x}_1}{\\mathbf{x}_2} \\\\ \\inner{\\mathbf{x}_1}{\\mathbf{x}_2}^* & \\|\\mathbf{x}_2\\|^2 \\end{bmatrix} = \\|\\mathbf{x}_1\\|^2\\|\\mathbf{x}_2\\|^2 - |\\inner{\\mathbf{x}_1}{\\mathbf{x}_2}|^2 \\ge 0 \\implies |\\inner{\\mathbf{x}_1}{\\mathbf{x}_2}| \\le \\|\\mathbf{x}_1\\|\\cdot\\|\\mathbf{x}_2\\|',
+            meaning: 'Vale l’uguaglianza se e solo se uno dei due vettori è nullo oppure sono proporzionali ($\\mathbf{x}_1 = k\\,\\mathbf{x}_2$).'
           }
         }
       ],
@@ -532,30 +666,32 @@
     },
     {
       id: 'riepilogo-finale',
-      topic: '1.7 · Hai finito il Capitolo 1!',
-      title: 'Riepilogo in 30 secondi e prossimi passi',
-      analogy: 'Ora hai la mappa completa: ogni pezzo del Capitolo 1 è al suo posto!',
+      topic: '1.7 · Mappa finale del Capitolo 1',
+      title: 'Riepilogo completo e piano d’attacco per scritto e orale',
+      analogy: 'Ora hai visto ogni singolo mattone del Capitolo 1 senza saltare nulla: mettiamo tutto in ordine nello zaino!',
       canvasTag: 'Mappa mentale del Capitolo 01',
       jumpHref: '#sec-esercizi',
       jumpLabel: 'Inizia subito gli 8 Esercizi Svolti ↓',
-      tip: '<strong>Consiglio di studio:</strong> adesso scorri qui sotto, prova a fare gli <strong>8 esercizi svolti</strong> aprendo la soluzione solo dopo aver provato, e poi spunta le 9 caselle della <strong>Checklist d’Esame</strong>!',
+      tip: '<strong>Come proseguire adesso:</strong> gioca con i 4 <strong>Laboratori Interattivi</strong> nella pagina, prova gli <strong>8 esercizi svolti</strong> aprendo la soluzione solo dopo aver provato su carta, e poi spunta la <strong>Checklist Orale</strong>!',
       beats: [
         {
-          label: 'Le 3 idee pratiche per lo scritto',
-          text: '1) Distingui subito <strong>Energia</strong> (secchio finito, $P=0$) da <strong>Potenza</strong> (rubinetto infinito, $E=\\infty$). 2) Usa sempre la formula d’oro $\\Pi\\!\\left(\\frac{t-t_0}{T}\\right)$ raccogliendo il coefficiente di $t$. 3) Spezza i grafici in pezzi disgiunti e somma le loro energie!',
-          speak: 'Complimenti, hai completato tutta la videolezione del Capitolo uno! Ricapitoliamo in trenta secondi quello che ti serve davvero. Per lo scritto ricorda tre cose: energia contro potenza, la formula d’oro del rettangolo raccogliendo il coefficiente di t, e il trucco di sommare le energie dei pezzi separati.',
+          phase: 0,
+          label: '1 · Le 4 armi pratiche per lo scritto',
+          text: '1) Classifica subito <strong>Energia</strong> (secchio finito, $P=0$) vs <strong>Potenza</strong> (rubinetto sempre aperto, $E=\\infty$) vs <strong>né uno né l’altro</strong> ($e^{-\\alpha|t|}$ con $\\alpha<0$). 2) Raccogli sempre il coefficiente di $t$ dentro $\\Pi\\!\\left(\\frac{t - t_0}{T}\\right)$ per leggere centro e larghezza senza trappole. 3) Spezza i grafici in tratti disgiunti e somma le energie $E_{\\text{tot}} = E_1 + E_2 + \\dots$. 4) Sfrutta sempre la parità ($2\\int_0^a$) per eliminare $|t|$!',
+          speak: 'Complimenti davvero! Hai completato tutta la videolezione approfondita del primo capitolo. Mettiamo in ordine nello zaino quello che ti serve per lo scritto: prima cosa, distingui sempre energia finita, potenza finita e segnali divergenti; seconda cosa, porta sempre il rettangolo nella forma t meno t con zero tutto diviso T raccogliendo il numero davanti a t; terza cosa, spezza i grafici in pezzi disgiunti così sommi le energie senza fare doppi prodotti; quarta cosa, sfrutta la parità per togliere il valore assoluto.',
           formula: {
-            tex: 'E = \\int |s(t)|^2\\dd t \\qquad\\big|\\qquad \\Pi\\!\\left(\\frac{t - t_0}{T}\\right) \\qquad\\big|\\qquad E_{\\text{tot}} = E_1 + E_2',
-            meaning: 'Con queste tre formule in tasca affronti già con sicurezza tutta la prima esercitazione!'
+            tex: 'E = \\int_{-\\infty}^{+\\infty} |s(t)|^2\\dd t \\qquad\\big|\\qquad \\Pi\\!\\left(\\frac{t - t_0}{T}\\right) \\qquad\\big|\\qquad E_{\\text{tot}} = E_1 + E_2',
+            meaning: 'Con queste regole affronti con tranquillità l’intera Esercitazione 1 di Comitini e Mangione!'
           }
         },
         {
-          label: 'Le 3 idee teoriche per l’orale',
-          text: '4) <strong>Lebesgue</strong> taglia in orizzontale (fasce su $y$); i punti isolati hanno misura $0$ ($f=g$ q.o.); $\\sinc \\notin \\Lone$ ma $\\sinc \\in \\Ltwo$. 5) Dimostrazioni chiave: chiusura somma in $\\Ltwo$ (da $(|f|-|g|)^2 \\ge 0$) e Schwarz. 6) <strong>Hilbert</strong> = completo + prodotto scalare $\\int x(t)y^*(t)\\dd t$!',
-          speak: 'Per l’orale invece tieni a mente: Lebesgue che ragiona a fasce orizzontali e i segnali uguali quasi ovunque; l’esempio della sinc che sta in elle due ma non in elle uno; le dimostrazioni di chiusura di elle due e di Schwarz; e lo spazio di Hilbert che ci fa trattare i segnali come frecce.',
+          phase: 1,
+          label: '2 · I 4 pilastri teorici per fare un grande Orale',
+          text: '1) <strong>Lebesgue</strong> partiziona l’asse $y$, $\\mu(\\{c\\}) = 0$, funzione di Dirichlet e uguaglianza <strong>quasi ovunque (q.o.)</strong>. 2) $\\sinc(t) \\in \\Ltwo(\\R)$ ma $\\sinc(t) \\notin \\Lone(\\R)$ (dimostrazione coi triangoli inscritti e rettangoli circoscritti). 3) <strong>Teoremi 1, 2 e 3</strong>: chiusura di $\\Ltwo(E)$ da $|f_1(x)-f_2(x)|^2 \\ge 0$, Schwarz integrale da $ab \\le \\frac{a^2}{2}+\\frac{b^2}{2}$ con la variabile muta $\\nu$, e Schwarz vettoriale dalla forma hermitiana $2\\times 2$. 4) <strong>Scala degli spazi</strong> fino allo Spazio di Hilbert $\\Ltwo(\\R)$ (con l’esempio 1.2 dei trapezi continui)!',
+          speak: 'E per l’orale porta con te quattro pilastri solidissimi: l’integrale di Lebesgue con i punti di misura nulla e la funzione di Dirichlet; la dimostrazione grafica che sinc di t sta in elle due ma non in elle uno; i tre grandi teoremi, cioè chiusura di elle due, Schwarz integrale e Schwarz per prodotto scalare; e la scala degli spazi fino allo Spazio di Hilbert con i trapezi di Garbo. Ora sei prontissimo per fare pratica con i laboratori e gli otto esercizi svolti qui sotto, e poi passare al Capitolo due!',
           formula: {
-            tex: '\\sinc \\in \\Ltwo \\setminus \\Lone \\qquad\\Big|\\qquad \\inner{x}{y} = \\int x(t)y^*(t)\\dd t \\qquad\\Big|\\qquad |\\inner{x}{y}| \\le \\|x\\|\\|y\\|',
-            meaning: 'Sei pronto per mettere alla prova quello che hai capito con i laboratori interattivi e gli 8 esercizi svolti qui sotto!'
+            tex: '\\sinc(t) \\in \\Ltwo \\setminus \\Lone \\qquad\\Big|\\qquad \\inner{s_1}{s_2} = \\int_{-\\infty}^{+\\infty} s_1(t)s_2^*(t)\\dd t \\qquad\\Big|\\qquad |\\inner{\\mathbf{x}_1}{\\mathbf{x}_2}| \\le \\|\\mathbf{x}_1\\|\\|\\mathbf{x}_2\\|',
+            meaning: 'Nel Capitolo 2 useremo proprio questo Spazio di Hilbert per trasformare i segnali in frecce con Gram, Proiezione e Gram-Schmidt!'
           }
         }
       ],
@@ -1725,7 +1861,7 @@
       // Barra prodotto misto |<f,g>|
       const y2 = H * 0.63;
       ctx.fillStyle = COL.violet;
-      ctx.fillText(`Prodotto misto |∫ f·g* dx| = ${Math.round(corr * 100)}% (sempre ≤ limite!)`, barX, y2 - 10);
+      ctx.fillText(`Prodotto misto |∫ f(x)g*(x) dx| = ${Math.round(corr * 100)}% (sempre ≤ limite!)`, barX, y2 - 10);
       ctx.fillStyle = 'rgba(30, 41, 59, 0.7)';
       ctx.strokeStyle = 'rgba(148,163,184,0.3)';
       ctx.beginPath();
@@ -1995,781 +2131,10 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. MOTORE DELLA VIDEOLEZIONE (Stato, KaTeX, Web Speech API, Loop Canvas)
+    /* ------------------------------------------------------------------------
+     4. AVVIO TRAMITE MOTORE CONDIVISO (videolezione-engine.js)
      ------------------------------------------------------------------------ */
-  function initVideoLesson() {
-    const player = document.getElementById('vlPlayer');
-    if (!player) return;
-
-    const canvas = document.getElementById('vlCanvas');
-    const ctx = canvas.getContext('2d');
-    const stepDotsEl = document.getElementById('vlStepDots');
-    const progressFill = document.getElementById('vlProgressFill');
-    const stepCounterEl = document.getElementById('vlStepCounter');
-    const topicChipEl = document.getElementById('vlTopicChip');
-    const canvasTagEl = document.getElementById('vlCanvasTag');
-    const captionTextEl = document.getElementById('vlCaptionText');
-    const captionBeatEl = document.getElementById('vlCaptionBeat');
-    const jumpLinkEl = document.getElementById('vlJumpLink');
-
-    const stepTitleEl = document.getElementById('vlStepTitle');
-    const stepAnalogyEl = document.getElementById('vlStepAnalogy');
-    const beatsListEl = document.getElementById('vlBeatsList');
-    const tipSlotEl = document.getElementById('vlTipSlot');
-
-    const playBtn = document.getElementById('vlPlayBtn');
-    const prevBtn = document.getElementById('vlPrevBtn');
-    const nextBtn = document.getElementById('vlNextBtn');
-    const backBeatBtn = document.getElementById('vlBackBeatBtn');
-    const fwdBeatBtn = document.getElementById('vlFwdBeatBtn');
-    const replayBtn = document.getElementById('vlReplayBtn');
-    const revealAllBtn = document.getElementById('vlRevealAllBtn');
-    const voiceToggleBtn = document.getElementById('vlVoiceToggle');
-    const rateSelect = document.getElementById('vlRateSelect');
-    const voiceSelect = document.getElementById('vlVoiceSelect');
-    const autoNextCheck = document.getElementById('vlAutoNext');
-    const cinemaBtn = document.getElementById('vlCinemaBtn');
-    const speechPill = document.getElementById('vlSpeechPill');
-    const speechLabel = document.getElementById('vlSpeechLabel');
-    const heroStartBtn = document.getElementById('vlHeroStart');
-
-    const scrubberWrap = document.getElementById('vlScrubberWrap');
-    const scrubberInput = document.getElementById('vlScrubber');
-    const scrubberFill = document.getElementById('vlScrubberFill');
-    const scrubberChapters = document.getElementById('vlScrubberChapters');
-    const scrubberTooltip = document.getElementById('vlScrubberTooltip');
-    const timeCurEl = document.getElementById('vlTimeCur');
-    const timeTotalEl = document.getElementById('vlTimeTotal');
-
-    const hasSpeech = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
-
-    const state = {
-      stepIdx: 0,
-      beatIdx: 0,
-      maxRevealedBeat: 0,
-      isPlaying: false,
-      voiceEnabled: hasSpeech,
-      rate: 1.0,
-      autoNext: true,
-      selectedVoiceURI: '',
-      voices: [],
-      visited: new Set([0]),
-      playbackToken: 0,
-      timerId: null,
-      safetyTimerId: null,
-      // Clock per animazioni fluide su Canvas e barra temporale YouTube
-      animTime: 0,
-      stepElapsed: 0,
-      beatElapsed: 0,
-      beatSpeechSec: 0,
-      isScrubbing: false,
-      wasPlayingBeforeScrub: false,
-      lastFrameTs: performance.now(),
-      W: 640,
-      H: 400
-    };
-
-    /* --- Timeline continua stile YouTube (tutti i beat mappati in secondi) --- */
-    const timelineSegs = [];
-    const stepStartTimes = [];
-    let totalBaseSec = 0;
-
-    function stripPlainText(htmlStr) {
-      return String(htmlStr || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.round(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-    }
-
-    function buildScrubberTimeline() {
-      timelineSegs.length = 0;
-      stepStartTimes.length = 0;
-      let cursor = 0;
-      STEPS.forEach((step, sIdx) => {
-        stepStartTimes.push(cursor);
-        step.beats.forEach((b, bIdx) => {
-          const spoken = b.speak || stripPlainText(b.text);
-          const dur = Math.max(4.0, spoken.length / 14.2 + 0.6);
-          timelineSegs.push({
-            stepIdx: sIdx,
-            beatIdx: bIdx,
-            start: cursor,
-            end: cursor + dur,
-            dur,
-            stepTitle: stripPlainText(step.title),
-            beatLabel: b.label
-          });
-          cursor += dur;
-        });
-      });
-      totalBaseSec = Math.max(1, cursor);
-
-      if (scrubberChapters) {
-        scrubberChapters.innerHTML = '';
-        stepStartTimes.forEach((t, idx) => {
-          if (idx === 0) return;
-          const notch = document.createElement('span');
-          notch.className = 'vl-scrubber-notch';
-          notch.style.left = `${((t / totalBaseSec) * 100).toFixed(2)}%`;
-          scrubberChapters.appendChild(notch);
-        });
-      }
-      if (timeTotalEl) {
-        timeTotalEl.textContent = formatTime(totalBaseSec / state.rate);
-      }
-    }
-
-    function getFlatIndex(sIdx, bIdx) {
-      return timelineSegs.findIndex((seg) => seg.stepIdx === sIdx && seg.beatIdx === bIdx);
-    }
-
-    function findSegmentAtFraction(frac) {
-      const targetSec = clamp(frac, 0, 0.9999) * totalBaseSec;
-      for (let i = 0; i < timelineSegs.length; i++) {
-        if (targetSec <= timelineSegs[i].end || i === timelineSegs.length - 1) {
-          return { seg: timelineSegs[i], targetSec };
-        }
-      }
-      return { seg: timelineSegs[0], targetSec: 0 };
-    }
-
-    function syncScrubberUI() {
-      if (!timelineSegs.length) return;
-      const flatIdx = getFlatIndex(state.stepIdx, state.beatIdx);
-      const seg = timelineSegs[flatIdx >= 0 ? flatIdx : 0];
-      const inner = Math.min(seg.dur * 0.96, state.beatSpeechSec * state.rate);
-      const curBaseSec = seg.start + inner;
-      const frac = clamp(curBaseSec / totalBaseSec, 0, 1);
-
-      if (scrubberFill) scrubberFill.style.width = `${(frac * 100).toFixed(2)}%`;
-      if (progressFill) progressFill.style.width = `${(frac * 100).toFixed(2)}%`;
-      if (scrubberInput && !state.isScrubbing) {
-        scrubberInput.value = String(Math.round(frac * 1000));
-      }
-      if (timeCurEl) timeCurEl.textContent = formatTime(curBaseSec / state.rate);
-      if (timeTotalEl) timeTotalEl.textContent = formatTime(totalBaseSec / state.rate);
-    }
-
-    /* --- Rendering KaTeX sicuro (inline e display) --- */
-    function renderMathSafe(el, attempt = 0) {
-      if (!el) return;
-      if (typeof window.renderMathInElement === 'function' && typeof window.renderTDSMath === 'function') {
-        window.renderTDSMath(el);
-        return;
-      }
-      if (attempt < 15) {
-        setTimeout(() => renderMathSafe(el, attempt + 1), 180);
-      }
-    }
-
-    function renderFormulaTex(container, tex) {
-      if (!container) return;
-      if (typeof window.katex !== 'undefined' && typeof window.katex.render === 'function') {
-        try {
-          window.katex.render(tex, container, {
-            displayMode: true,
-            macros: (window.TDS_MATH_CONFIG && window.TDS_MATH_CONFIG.macros) || {},
-            throwOnError: false,
-            strict: 'ignore'
-          });
-          return;
-        } catch (_) {}
-      }
-      container.textContent = `$$${tex}$$`;
-      renderMathSafe(container);
-    }
-
-    /* --- Gestione Voci Italiane Web Speech API --- */
-    function loadItalianVoices() {
-      if (!hasSpeech) {
-        if (voiceSelect) {
-          voiceSelect.innerHTML = '<option value="">Sintesi vocale non disponibile</option>';
-          voiceSelect.disabled = true;
-        }
-        return;
-      }
-      const all = window.speechSynthesis.getVoices() || [];
-      const italian = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith('it'));
-      state.voices = italian.length ? italian : all;
-
-      if (voiceSelect) {
-        voiceSelect.innerHTML = '';
-        if (italian.length === 0) {
-          const opt = document.createElement('option');
-          opt.value = '';
-          opt.textContent = 'Voce italiana di default (it-IT)';
-          voiceSelect.appendChild(opt);
-        } else {
-          // Ordina preferendo voci Google / Microsoft Natural italiane
-          italian.sort((a, b) => {
-            const score = (v) =>
-              (/natural|google|elsa|diego|alice|federica/i.test(v.name) ? 2 : 0) +
-              (v.lang.toLowerCase() === 'it-it' ? 1 : 0);
-            return score(b) - score(a);
-          });
-          italian.forEach((v) => {
-            const opt = document.createElement('option');
-            opt.value = v.voiceURI;
-            opt.textContent = `${v.name.replace(/Microsoft |Google /g, '')} (${v.lang})`;
-            voiceSelect.appendChild(opt);
-          });
-          if (!state.selectedVoiceURI && italian[0]) {
-            state.selectedVoiceURI = italian[0].voiceURI;
-          }
-          voiceSelect.value = state.selectedVoiceURI;
-        }
-      }
-    }
-
-    if (hasSpeech) {
-      loadItalianVoices();
-      window.speechSynthesis.onvoiceschanged = loadItalianVoices;
-    }
-
-    function setSpeechPill(mode, text) {
-      if (!speechPill || !speechLabel) return;
-      speechPill.classList.toggle('is-speaking', mode === 'speaking');
-      speechLabel.textContent = text;
-    }
-
-    function clearTimersAndSpeech() {
-      state.playbackToken += 1;
-      if (state.timerId) {
-        clearTimeout(state.timerId);
-        state.timerId = null;
-      }
-      if (state.safetyTimerId) {
-        clearTimeout(state.safetyTimerId);
-        state.safetyTimerId = null;
-      }
-      if (hasSpeech) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (_) {}
-      }
-    }
-
-    /* --- Timeline dei 14 Step --- */
-    function buildTimeline() {
-      stepDotsEl.innerHTML = '';
-      STEPS.forEach((step, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'vl-step-dot';
-        btn.textContent = String(idx + 1).padStart(2, '0');
-        btn.title = `Step ${idx + 1}: ${step.title}`;
-        btn.addEventListener('click', () => {
-          const keepPlaying = state.isPlaying;
-          goToStep(idx, keepPlaying);
-        });
-        stepDotsEl.appendChild(btn);
-      });
-    }
-
-    function updateChrome() {
-      const step = STEPS[state.stepIdx];
-      stepCounterEl.textContent = `Step ${state.stepIdx + 1} / ${STEPS.length}`;
-      topicChipEl.textContent = step.topic;
-      canvasTagEl.textContent = step.canvasTag;
-      if (jumpLinkEl) {
-        jumpLinkEl.href = step.jumpHref;
-        jumpLinkEl.textContent = step.jumpLabel;
-      }
-
-      // Barra avanzamento complessiva (step + frazione beat)
-      const beatFrac = (state.beatIdx + 1) / step.beats.length;
-      const pct = ((state.stepIdx + beatFrac) / STEPS.length) * 100;
-      progressFill.style.width = `${pct.toFixed(1)}%`;
-
-      // Pallini timeline
-      const dots = stepDotsEl.querySelectorAll('.vl-step-dot');
-      dots.forEach((d, idx) => {
-        d.classList.toggle('is-active', idx === state.stepIdx);
-        d.classList.toggle('is-visited', idx !== state.stepIdx && state.visited.has(idx));
-      });
-
-      // Pulsanti trasporto
-      prevBtn.disabled = state.stepIdx === 0;
-      nextBtn.disabled = state.stepIdx === STEPS.length - 1;
-      const flatNow = getFlatIndex(state.stepIdx, state.beatIdx);
-      if (backBeatBtn) backBeatBtn.disabled = flatNow <= 0;
-      if (fwdBeatBtn) fwdBeatBtn.disabled = flatNow >= timelineSegs.length - 1;
-      playBtn.classList.toggle('is-playing', state.isPlaying);
-      playBtn.textContent = state.isPlaying ? '⏸ Pausa' : '▶ Play';
-
-      voiceToggleBtn.textContent = state.voiceEnabled ? '🔊 Voce ON' : '🔇 Voce OFF';
-      syncScrubberUI();
-    }
-
-    /* --- Rendering dello Step e comparsa progressiva dei Beat + KaTeX --- */
-    function renderStepHeader() {
-      const step = STEPS[state.stepIdx];
-      stepTitleEl.innerHTML = step.title;
-      stepAnalogyEl.innerHTML = `<strong>Analogia facile:</strong> ${step.analogy}`;
-      renderMathSafe(stepTitleEl);
-      renderMathSafe(stepAnalogyEl);
-    }
-
-    function renderBeats(animateNewest) {
-      const step = STEPS[state.stepIdx];
-      beatsListEl.innerHTML = '';
-
-      for (let i = 0; i <= state.maxRevealedBeat && i < step.beats.length; i++) {
-        const b = step.beats[i];
-        const card = document.createElement('div');
-        card.className = 'vl-beat-card';
-        if (i === state.beatIdx) card.classList.add('is-current');
-        else if (i < state.beatIdx) card.classList.add('is-done');
-        if (!animateNewest || i < state.maxRevealedBeat) {
-          card.style.animation = 'none';
-        }
-
-        const head = document.createElement('div');
-        head.className = 'vl-beat-head';
-        head.innerHTML = `<span class="vl-beat-num">${i + 1}</span><span class="vl-beat-label">${b.label}</span>`;
-        card.appendChild(head);
-
-        const p = document.createElement('p');
-        p.className = 'vl-beat-text';
-        p.innerHTML = b.text;
-        card.appendChild(p);
-
-        if (b.formula) {
-          const fBox = document.createElement('div');
-          fBox.className = 'vl-formula-box';
-          if (!animateNewest || i < state.maxRevealedBeat) {
-            fBox.style.animation = 'none';
-          }
-          const fMath = document.createElement('div');
-          fMath.className = 'vl-formula-math';
-          fBox.appendChild(fMath);
-          renderFormulaTex(fMath, b.formula.tex);
-
-          if (b.formula.meaning) {
-            const fMean = document.createElement('div');
-            fMean.className = 'vl-formula-meaning';
-            fMean.innerHTML = `💡 ${b.formula.meaning}`;
-            fBox.appendChild(fMean);
-          }
-          card.appendChild(fBox);
-        }
-
-        // Cliccare su un blocco già visibile permette di riascoltarlo subito!
-        card.addEventListener('click', () => {
-          state.beatIdx = i;
-          state.beatElapsed = 0;
-          state.beatSpeechSec = 0;
-          updateBeatHighlightAndCaption();
-          if (state.isPlaying) {
-            speakCurrentBeat();
-          }
-        });
-
-        beatsListEl.appendChild(card);
-        renderMathSafe(card);
-      }
-
-      // Tip finale quando si raggiunge l'ultimo beat dello step
-      tipSlotEl.innerHTML = '';
-      if (state.maxRevealedBeat >= step.beats.length - 1 && step.tip) {
-        const tipEl = document.createElement('div');
-        tipEl.className = 'vl-tip-card';
-        tipEl.innerHTML = `🎯 ${step.tip}`;
-        tipSlotEl.appendChild(tipEl);
-        renderMathSafe(tipEl);
-      }
-
-      updateBeatHighlightAndCaption();
-
-      // Scorri dolcemente fino all'ultimo blocco comparso
-      const activeCard = beatsListEl.querySelector('.vl-beat-card.is-current');
-      if (activeCard && typeof activeCard.scrollIntoView === 'function') {
-        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    function updateBeatHighlightAndCaption() {
-      const step = STEPS[state.stepIdx];
-      const beat = step.beats[state.beatIdx];
-      const cards = beatsListEl.querySelectorAll('.vl-beat-card');
-      cards.forEach((c, idx) => {
-        c.classList.toggle('is-current', idx === state.beatIdx);
-        c.classList.toggle('is-done', idx < state.beatIdx);
-      });
-
-      if (captionBeatEl) {
-        captionBeatEl.textContent = `Passaggio ${state.beatIdx + 1} di ${step.beats.length} · ${beat.label}`;
-      }
-      if (captionTextEl) {
-        captionTextEl.innerHTML = beat.text;
-        renderMathSafe(captionTextEl);
-      }
-      updateChrome();
-    }
-
-    /* --- Controllo Voce + Avanzamento Sequenziale --- */
-    function onBeatFinished(token) {
-      if (token !== state.playbackToken || !state.isPlaying) return;
-      const step = STEPS[state.stepIdx];
-
-      if (state.beatIdx < step.beats.length - 1) {
-        // Piccola pausa naturale tra una battuta e la successiva
-        state.timerId = setTimeout(() => {
-          if (token !== state.playbackToken || !state.isPlaying) return;
-          state.beatIdx += 1;
-          state.beatElapsed = 0;
-          state.beatSpeechSec = 0;
-          const isNewReveal = state.beatIdx > state.maxRevealedBeat;
-          if (isNewReveal) state.maxRevealedBeat = state.beatIdx;
-          renderBeats(isNewReveal);
-          speakCurrentBeat();
-        }, 480);
-      } else if (state.autoNext && state.stepIdx < STEPS.length - 1) {
-        // Pausa breve e passa automaticamente allo step successivo
-        setSpeechPill('idle', 'Passo allo step successivo…');
-        state.timerId = setTimeout(() => {
-          if (token !== state.playbackToken || !state.isPlaying) return;
-          goToStep(state.stepIdx + 1, true);
-        }, 1250);
-      } else {
-        // Fine della videolezione (o fine step senza auto-avanza)
-        state.isPlaying = false;
-        setSpeechPill('idle', state.stepIdx === STEPS.length - 1 ? 'Videolezione completata!' : 'Step completato');
-        updateChrome();
-      }
-    }
-
-    function speakCurrentBeat() {
-      clearTimersAndSpeech();
-      if (!state.isPlaying) return;
-
-      const token = state.playbackToken;
-      const step = STEPS[state.stepIdx];
-      const beat = step.beats[state.beatIdx];
-      const spokenText = beat.speak || beat.text.replace(/<[^>]+>/g, '');
-
-      // Modalità solo visiva (Voce OFF o browser senza Web Speech API)
-      if (!state.voiceEnabled || !hasSpeech) {
-        setSpeechPill('idle', 'Modalità muta (auto-avanza)');
-        const ms = Math.max(3600, Math.round((spokenText.length * 56) / state.rate));
-        state.timerId = setTimeout(() => onBeatFinished(token), ms);
-        return;
-      }
-
-      try {
-        const utter = new SpeechSynthesisUtterance(spokenText);
-        utter.lang = 'it-IT';
-        utter.rate = state.rate;
-        utter.pitch = 1.0;
-
-        if (state.selectedVoiceURI && state.voices.length) {
-          const found = state.voices.find((v) => v.voiceURI === state.selectedVoiceURI);
-          if (found) utter.voice = found;
-        }
-
-        utter.onstart = () => {
-          if (token !== state.playbackToken) return;
-          setSpeechPill('speaking', 'Voce IT attiva…');
-        };
-
-        utter.onend = () => {
-          if (token !== state.playbackToken) return;
-          if (state.safetyTimerId) {
-            clearTimeout(state.safetyTimerId);
-            state.safetyTimerId = null;
-          }
-          onBeatFinished(token);
-        };
-
-        utter.onerror = (ev) => {
-          if (token !== state.playbackToken) return;
-          // Se interrotto manualmente non fa nulla; altrimenti usa timer fallback
-          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-          setSpeechPill('idle', 'Voce non disponibile · proseguo con timer');
-          const ms = Math.max(3500, Math.round((spokenText.length * 55) / state.rate));
-          state.timerId = setTimeout(() => onBeatFinished(token), ms);
-        };
-
-        setSpeechPill('speaking', 'Voce IT attiva…');
-        window.speechSynthesis.speak(utter);
-
-        // Rete di sicurezza nel caso un browser blocchi onend
-        const safetyMs = Math.max(15000, Math.round((spokenText.length * 145) / state.rate));
-        state.safetyTimerId = setTimeout(() => {
-          if (token !== state.playbackToken || !state.isPlaying) return;
-          try { window.speechSynthesis.cancel(); } catch (_) {}
-          onBeatFinished(token);
-        }, safetyMs);
-      } catch (_) {
-        setSpeechPill('idle', 'Timer automatico attivo');
-        const ms = Math.max(3600, Math.round((spokenText.length * 56) / state.rate));
-        state.timerId = setTimeout(() => onBeatFinished(token), ms);
-      }
-    }
-
-    function play() {
-      if (state.isPlaying) return;
-      state.isPlaying = true;
-      updateChrome();
-      speakCurrentBeat();
-    }
-
-    function pause() {
-      state.isPlaying = false;
-      clearTimersAndSpeech();
-      setSpeechPill('idle', 'In pausa');
-      updateChrome();
-    }
-
-    function togglePlay() {
-      if (state.isPlaying) pause();
-      else play();
-    }
-
-    function goToStep(idx, autoStart, targetBeat = 0, animate = true) {
-      const target = clamp(idx, 0, STEPS.length - 1);
-      const bTarget = clamp(targetBeat, 0, STEPS[target].beats.length - 1);
-      const stepChanged = target !== state.stepIdx || state.stepElapsed === 0;
-      clearTimersAndSpeech();
-      state.stepIdx = target;
-      state.beatIdx = bTarget;
-      state.maxRevealedBeat = stepChanged ? bTarget : Math.max(state.maxRevealedBeat, bTarget);
-      if (stepChanged) state.stepElapsed = 0;
-      state.beatElapsed = 0;
-      state.beatSpeechSec = 0;
-      state.visited.add(target);
-      state.isPlaying = Boolean(autoStart);
-
-      renderStepHeader();
-      renderBeats(animate);
-      updateChrome();
-
-      if (state.isPlaying) {
-        speakCurrentBeat();
-      } else {
-        setSpeechPill('idle', 'Premi Play per ascoltare');
-      }
-    }
-
-    function stepBeatDelta(delta) {
-      const curFlat = getFlatIndex(state.stepIdx, state.beatIdx);
-      const nextFlat = clamp(curFlat + delta, 0, timelineSegs.length - 1);
-      if (nextFlat === curFlat) return;
-      const seg = timelineSegs[nextFlat];
-      goToStep(seg.stepIdx, state.isPlaying, seg.beatIdx, false);
-    }
-
-    function showScrubberTooltip(frac) {
-      if (!scrubberTooltip || !scrubberWrap || !timelineSegs.length) return;
-      const { seg, targetSec } = findSegmentAtFraction(frac);
-      const w = scrubberWrap.clientWidth || 300;
-      const px = clamp(frac * w, 86, Math.max(86, w - 86));
-      scrubberTooltip.style.left = `${px.toFixed(1)}px`;
-      scrubberTooltip.innerHTML = `<strong>${formatTime(targetSec / state.rate)}</strong>Step ${seg.stepIdx + 1} · ${seg.beatLabel}`;
-      scrubberTooltip.classList.add('is-visible');
-    }
-
-    function hideScrubberTooltip() {
-      if (scrubberTooltip) scrubberTooltip.classList.remove('is-visible');
-    }
-
-    /* --- Canvas HiDPI Resize & Loop 60fps --- */
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      state.W = rect.width;
-      state.H = rect.height;
-    }
-
-    if (typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(resizeCanvas).observe(canvas);
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function animationLoop(ts) {
-      const dt = Math.min(0.08, (ts - state.lastFrameTs) / 1000);
-      state.lastFrameTs = ts;
-
-      // Anima dolcemente sempre durante il Play (e mantiene un movimento leggero anche in pausa sul beat corrente)
-      const speedMul = state.isPlaying ? 1.0 : 0.35;
-      state.animTime += dt * speedMul;
-      state.stepElapsed += dt;
-      state.beatElapsed += dt;
-      if (state.isPlaying && !state.isScrubbing) {
-        state.beatSpeechSec += dt;
-        syncScrubberUI();
-      }
-
-      const step = STEPS[state.stepIdx];
-      if (step && typeof step.draw === 'function' && state.W > 20 && state.H > 20) {
-        step.draw(ctx, state.W, state.H, {
-          beat: state.beatIdx,
-          time: state.animTime,
-          stepElapsed: state.stepElapsed,
-          beatElapsed: state.beatElapsed,
-          isPlaying: state.isPlaying
-        });
-      }
-      requestAnimationFrame(animationLoop);
-    }
-
-    /* --- Event Listeners dei controlli --- */
-    playBtn.addEventListener('click', togglePlay);
-    prevBtn.addEventListener('click', () => goToStep(state.stepIdx - 1, state.isPlaying));
-    nextBtn.addEventListener('click', () => goToStep(state.stepIdx + 1, state.isPlaying));
-    if (backBeatBtn) backBeatBtn.addEventListener('click', () => stepBeatDelta(-1));
-    if (fwdBeatBtn) fwdBeatBtn.addEventListener('click', () => stepBeatDelta(1));
-    replayBtn.addEventListener('click', () => goToStep(state.stepIdx, true));
-
-    if (scrubberWrap && scrubberInput) {
-      scrubberWrap.addEventListener('mousemove', (ev) => {
-        const rect = scrubberWrap.getBoundingClientRect();
-        if (rect.width <= 0) return;
-        const frac = clamp((ev.clientX - rect.left) / rect.width, 0, 1);
-        showScrubberTooltip(frac);
-      });
-      scrubberWrap.addEventListener('mouseleave', () => {
-        if (!state.isScrubbing) hideScrubberTooltip();
-      });
-
-      scrubberInput.addEventListener('input', () => {
-        if (!state.isScrubbing) {
-          state.isScrubbing = true;
-          state.wasPlayingBeforeScrub = state.isPlaying;
-          scrubberWrap.classList.add('is-dragging');
-          if (state.isPlaying) {
-            state.isPlaying = false;
-            clearTimersAndSpeech();
-          }
-        }
-        const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
-        const { seg, targetSec } = findSegmentAtFraction(frac);
-        if (scrubberFill) scrubberFill.style.width = `${(frac * 100).toFixed(2)}%`;
-        if (progressFill) progressFill.style.width = `${(frac * 100).toFixed(2)}%`;
-        if (timeCurEl) timeCurEl.textContent = formatTime(targetSec / state.rate);
-        showScrubberTooltip(frac);
-
-        if (seg.stepIdx !== state.stepIdx || seg.beatIdx !== state.beatIdx) {
-          goToStep(seg.stepIdx, false, seg.beatIdx, false);
-        }
-      });
-
-      const commitScrub = () => {
-        if (!state.isScrubbing) return;
-        const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
-        const { seg } = findSegmentAtFraction(frac);
-        const resume = state.wasPlayingBeforeScrub;
-        state.isScrubbing = false;
-        state.wasPlayingBeforeScrub = false;
-        scrubberWrap.classList.remove('is-dragging');
-        hideScrubberTooltip();
-        goToStep(seg.stepIdx, resume, seg.beatIdx, false);
-      };
-
-      scrubberInput.addEventListener('change', commitScrub);
-      scrubberInput.addEventListener('pointerup', commitScrub);
-    }
-
-    if (revealAllBtn) {
-      revealAllBtn.addEventListener('click', () => {
-        const step = STEPS[state.stepIdx];
-        state.maxRevealedBeat = step.beats.length - 1;
-        renderBeats(false);
-      });
-    }
-
-    voiceToggleBtn.addEventListener('click', () => {
-      state.voiceEnabled = !state.voiceEnabled;
-      updateChrome();
-      if (state.isPlaying) {
-        speakCurrentBeat();
-      } else {
-        setSpeechPill('idle', state.voiceEnabled ? 'Voce IT pronta' : 'Audio disattivato');
-      }
-    });
-
-    if (rateSelect) {
-      rateSelect.addEventListener('change', () => {
-        state.rate = parseFloat(rateSelect.value) || 1.0;
-        syncScrubberUI();
-        if (state.isPlaying) speakCurrentBeat();
-      });
-    }
-
-    if (voiceSelect) {
-      voiceSelect.addEventListener('change', () => {
-        state.selectedVoiceURI = voiceSelect.value;
-        if (state.isPlaying) speakCurrentBeat();
-      });
-    }
-
-    if (autoNextCheck) {
-      autoNextCheck.addEventListener('change', () => {
-        state.autoNext = autoNextCheck.checked;
-      });
-    }
-
-    if (cinemaBtn) {
-      cinemaBtn.addEventListener('click', () => {
-        const active = player.classList.toggle('is-cinema');
-        cinemaBtn.textContent = active ? '✕ Esci da Cinema' : '⛶ Modalità Cinema';
-        document.body.style.overflow = active ? 'hidden' : '';
-        setTimeout(resizeCanvas, 60);
-      });
-    }
-
-    if (heroStartBtn) {
-      heroStartBtn.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        const sec = document.getElementById('sec-videolezione');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => {
-          if (!state.isPlaying) play();
-        }, 350);
-      });
-    }
-
-    // Scorciatoie tastiera (Spazio = Play/Pausa, Frecce = Avanti/Indietro, Esc = esci da Cinema)
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && player.classList.contains('is-cinema')) {
-        player.classList.remove('is-cinema');
-        if (cinemaBtn) cinemaBtn.textContent = '⛶ Modalità Cinema';
-        document.body.style.overflow = '';
-        setTimeout(resizeCanvas, 60);
-        return;
-      }
-      const tag = (ev.target && ev.target.tagName) || '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
-      if (player.classList.contains('is-cinema')) {
-        if (ev.code === 'Space') { ev.preventDefault(); togglePlay(); }
-        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepBeatDelta(-1); }
-        else if (ev.key === 'ArrowRight') { ev.preventDefault(); stepBeatDelta(1); }
-      }
-    });
-
-    // Ferma la sintesi vocale se si chiude o cambia pagina
-    window.addEventListener('beforeunload', () => {
-      if (hasSpeech) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
-    });
-
-    /* --- Avvio iniziale --- */
-    buildTimeline();
-    buildScrubberTimeline();
-    goToStep(0, false);
-    requestAnimationFrame(animationLoop);
+  if (window.TDSVideoLesson && typeof window.TDSVideoLesson.mount === 'function') {
+    window.TDSVideoLesson.mount(STEPS);
   }
-
-  document.addEventListener('DOMContentLoaded', initVideoLesson);
 })();

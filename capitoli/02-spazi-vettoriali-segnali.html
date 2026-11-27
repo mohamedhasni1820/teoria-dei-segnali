@@ -19,6 +19,7 @@
   <!-- Stili e motori globali del sito + Videolezione Cap. 02 -->
   <link rel="stylesheet" href="../style.css">
   <script defer src="../app.js"></script>
+  <script defer src="videolezione-engine.js"></script>
   <script defer src="videolezione-02.js"></script>
 </head>
 <body>
@@ -110,9 +111,9 @@
           </p>
 
           <div class="hero-formulas" aria-label="Formule cardine del Capitolo 2">
-            <span class="formula-chip">$\det G = 0 \iff \text{dip. lin.}$</span>
-            <span class="formula-chip">$\tilde{s}_n = \sum_{i=1}^{n}\inner{s}{u_i}u_i$</span>
-            <span class="formula-chip">$e_i = s_i - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j$</span>
+            <span class="formula-chip">$\det G = 0 \iff \text{dipendenti}$</span>
+            <span class="formula-chip">$\tilde{s}_n(t) = \sum_{i=1}^{n}\inner{s}{u_i}u_i(t)$</span>
+            <span class="formula-chip">$e_i(t) = s_i(t) - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j(t)$</span>
             <span class="formula-chip">$\norm{s}^2 = \sum_{i=1}^{\infty}\abs{\inner{s}{u_i}}^2$</span>
           </div>
 
@@ -218,9 +219,7 @@
                   <option value="1.15">1.15× (Vivace)</option>
                   <option value="1.3">1.3× (Veloce)</option>
                 </select>
-                <select id="vlVoiceSelect" class="vl-select" aria-label="Seleziona voce italiana">
-                  <option value="">Caricamento voci IT…</option>
-                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge" title="Voce tutor italiana selezionata automaticamente">🎙️ Caricamento voce IT…</span>
                 <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
                   <input id="vlAutoNext" type="checkbox" checked>
                   <span>Auto-avanza</span>
@@ -238,7 +237,7 @@
           </p>
           <ol>
             <li><strong>Teorema di Gram</strong> ($\det G = 0 \iff$ linearmente dipendenti — dimostrazione cortissima di 4 righe!).</li>
-            <li><strong>Teorema della Proiezione</strong> (migliore approssimazione in $S_n$ — il trucco di sommare e sottrarre $\sum |\inner{s}{u_i}|^2$!).</li>
+            <li><strong>Teorema della Proiezione</strong> (migliore approssimazione in $S_n$ — il trucco di sommare e sottrarre $\sum_{i=1}^{n} |\inner{s}{u_i}|^2$!).</li>
             <li><strong>Procedimento di Gram-Schmidt</strong> (costruire una base ortonormale togliendo le "ombre" sui versori precedenti).</li>
           </ol>
           <p style="margin-bottom:0">
@@ -262,13 +261,22 @@
             </p>
           </div>
 
+          <div class="warning-box">
+            <div class="callout-title">🔍 Occhio alla notazione! Quando scriviamo $s(t)$ e quando scriviamo $s$?</div>
+            <p style="margin-bottom:0">
+              In questo capitolo lavoriamo coi segnali come fossero vettori, e negli appunti stampati spesso vedrai sparire $(t)$ all'improvviso! Ecco la regola chiarissima per non confonderti mai:<br>
+              • Quando sommiamo segnali o costruiamo una funzione nel tempo, scriviamo <strong>sempre esplicitamente $(t)$</strong>: $s(t)$, $s_1(t)$, $u_i(t)$, $e(t) = s(t) - \tilde{s}_n(t)$.<br>
+              • L'<strong>unico caso</strong> in cui $(t)$ sparisce di proposito è dentro un simbolo che restituisce un <strong>singolo numero</strong> — come il prodotto scalare $\inner{s_1}{s_2}$, la norma $\norm{s}$ o la distanza $d(s_1, s_2)$ — perché lì la variabile $t$ è stata <strong>integrata via</strong> da $-\infty$ a $+\infty$!
+            </p>
+          </div>
+
           <h3>Il dizionario Geometria 2D/3D ↔ Teoria dei Segnali ($\Ltwo$)</h3>
           <table class="info-table">
             <thead>
               <tr>
                 <th>Concetto geometrico</th>
                 <th>Frecce in $\C^n$ ($\mathbf{x}, \mathbf{y}$)</th>
-                <th>Segnali di energia in $\Ltwo$ ($s_1, s_2$)</th>
+                <th>Segnali di energia in $\Ltwo$ ($s_1(t), s_2(t)$)</th>
                 <th>Significato "in parole povere"</th>
               </tr>
             </thead>
@@ -281,7 +289,7 @@
               </tr>
               <tr>
                 <td><strong>Norma (lunghezza)</strong></td>
-                <td>$\sqrt{\sum |x_k|^2}$</td>
+                <td>$\sqrt{\sum_{k=1}^{n} |x_k|^2}$</td>
                 <td>$\norm{s} = \sqrt{\inner{s}{s}} = \sqrt{\int_{-\infty}^{+\infty} |s(t)|^2\dd t} = \sqrt{E_s}$</td>
                 <td>La "taglia" del segnale: è la <strong>radice della sua energia</strong>!</td>
               </tr>
@@ -299,8 +307,8 @@
               </tr>
               <tr>
                 <td><strong>Uguaglianza</strong></td>
-                <td>$x_k = y_k \; \forall k$</td>
-                <td>$d(s_1, s_2) = 0 \iff s_1(t) = s_2(t) \text{ q.o.}$</td>
+                <td>$x_k = y_k$ per ogni $k = 1, \dots, n$</td>
+                <td>$d(s_1, s_2) = 0 \iff s_1(t) = s_2(t)$ quasi ovunque (q.o.)</td>
                 <td>Segnali uguali <strong>quasi ovunque</strong> sono la <em>stessa</em> freccia in $\Ltwo$!</td>
               </tr>
             </tbody>
@@ -330,9 +338,9 @@
               Immagina di avere nel portafoglio una banconota da <strong>5€</strong>, una da <strong>10€</strong> e un buono da <strong>15€</strong>. Il buono da 15€ è un <em>doppione</em>: puoi ottenerlo sommando 5€ + 10€!
             </p>
             <p style="margin-bottom:0">
-              Con i segnali è uguale: $n$ segnali $\{s_1, \dots, s_n\}$ sono <strong>linearmente dipendenti</strong> se almeno uno di loro può essere fabbricato combinando gli altri (es. $s_3 = 2s_1 - s_2$). Formalmente, esistono $n$ costanti $c_1, \dots, c_n$ <strong>non tutte nulle</strong> tali che:
+              Con i segnali è uguale: $n$ segnali $\{s_1(t), \dots, s_n(t)\}$ sono <strong>linearmente dipendenti</strong> se almeno uno di loro può essere fabbricato combinando gli altri (es. $s_3(t) = 2s_1(t) - s_2(t)$). Formalmente, esistono $n$ costanti $c_1, \dots, c_n$ <strong>non tutte nulle</strong> tali che:
               $$\sum_{i=1}^{n} c_i s_i(t) = 0 \quad (\text{quasi ovunque})$$
-              Se invece l'<em>unico</em> modo per ottenere zero è mettere $c_1 = c_2 = \dots = c_n = 0$, allora sono <strong>linearmente indipendenti</strong> (nessun doppione!).
+              Se invece l'<em>unico</em> modo per ottenere il segnale nullo è mettere $c_1 = c_2 = \dots = c_n = 0$, allora sono <strong>linearmente indipendenti</strong> (nessun doppione!).
             </p>
           </div>
 
@@ -369,18 +377,25 @@
             <h4>Parte 1 — Condizione Necessaria ($\text{dipendenti} \implies \det G = 0$)</h4>
             <ol class="step-list">
               <li>
-                <strong>Partiamo dalla definizione di dipendenza lineare:</strong> poiché $\{s_i\}_{i=1}^n$ sono linearmente dipendenti, esistono $n$ costanti $\{c_i\}_{i=1}^n$ <strong>non tutte nulle</strong> tali che:
-                $$\sum_{i=1}^{n} c_i s_i = \mathbf{0} \quad (\text{vettore/segnale nullo})$$
+                <strong>Partiamo dalla definizione di dipendenza lineare:</strong> poiché $\{s_1(t), \dots, s_n(t)\}$ sono linearmente dipendenti, esistono $n$ costanti $\{c_1, \dots, c_n\}$ <strong>non tutte nulle</strong> tali che:
+                $$\sum_{i=1}^{n} c_i s_i(t) = 0 \quad (\text{segnale nullo quasi ovunque})$$
               </li>
               <li>
-                <strong>Facciamo il prodotto scalare con ogni segnale $s_j$ ($j = 1, 2, \dots, n$):</strong>
-                $$\inner{\sum_{i=1}^{n} c_i s_i}{s_j} = \inner{\mathbf{0}}{s_j} = 0$$
+                <strong>Facciamo il prodotto scalare di entrambi i lati con ogni segnale $s_j(t)$ (per $j = 1, 2, \dots, n$):</strong>
+                $$\inner{\sum_{i=1}^{n} c_i s_i}{s_j} = \inner{0}{s_j} = 0$$
                 Per la <strong>linearità sul primo argomento</strong> del prodotto scalare, portiamo fuori somma e costanti $c_i$:
-                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad j = 1, 2, \dots, n$$
-                <span class="step-why">Guarda bene cosa abbiamo scritto: è un <strong>sistema lineare omogeneo</strong> di $n$ equazioni nelle $n$ incognite $(c_1, \dots, c_n)$! La matrice dei coefficienti è $G^T$ (che ha lo <em>stesso</em> determinante di $G$: $\det G^T = \det G$).</span>
+                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad \text{per } j = 1, 2, \dots, n$$
+                Scriviamolo esplicitamente riga per riga così vedi subito qual è la matrice dei coefficienti:
+                $$\begin{cases}
+                  j=1: & c_1\inner{s_1}{s_1} + c_2\inner{s_2}{s_1} + \dots + c_n\inner{s_n}{s_1} = 0 \\
+                  j=2: & c_1\inner{s_1}{s_2} + c_2\inner{s_2}{s_2} + \dots + c_n\inner{s_n}{s_2} = 0 \\
+                  \;\vdots & \\
+                  j=n: & c_1\inner{s_1}{s_n} + c_2\inner{s_2}{s_n} + \dots + c_n\inner{s_n}{s_n} = 0
+                \end{cases}$$
+                <span class="step-why">Guarda i coefficienti della prima riga: $\inner{s_1}{s_1}, \inner{s_2}{s_1}, \dots, \inner{s_n}{s_1}$ sono esattamente la <strong>prima colonna di $G$</strong>! Ecco perché la matrice dei coefficienti del sistema è la trasposta $G^T$ (che per algebra lineare ha sempre lo <em>stesso identico determinante</em> di $G$: $\det G^T = \det G$).</span>
               </li>
               <li>
-                <strong>Applichiamo il Teorema di Cramer:</strong> sappiamo che questo sistema omogeneo ammette almeno una soluzione <strong>non banale</strong> (le nostre costanti $\{c_i\}$ non tutte nulle!). Ma per Cramer, se la matrice avesse determinante $\neq 0$, l'unica soluzione sarebbe quella nulla $(0, \dots, 0)$. Dunque la matrice è singolare:
+                <strong>Applichiamo il Teorema di Cramer:</strong> sappiamo che questo sistema lineare omogeneo $G^T \mathbf{c} = \mathbf{0}$ ammette almeno una soluzione <strong>non banale</strong> (le nostre costanti $(c_1, \dots, c_n)$ non tutte nulle!). Ma per Cramer, se $\det G^T \neq 0$, l'unica soluzione sarebbe quella nulla $(0, \dots, 0)$. Dunque la matrice deve avere determinante zero:
                 $$\det G^T = \det G = 0 \quad \checkmark$$
               </li>
             </ol>
@@ -388,23 +403,27 @@
             <h4>Parte 2 — Condizione Sufficiente ($\det G = 0 \implies \text{dipendenti}$)</h4>
             <ol class="step-list">
               <li>
-                <strong>Partiamo dall'ipotesi $\det G = 0$:</strong> allora anche $\det G^T = 0$. Per il <strong>Teorema di Rouché-Capelli</strong>, il sistema lineare omogeneo:
-                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad j = 1, 2, \dots, n$$
-                ammette certamente una soluzione <strong>non banale</strong> (non tutta nulla), che chiamiamo $\{\lambda_1, \lambda_2, \dots, \lambda_n\}$.
+                <strong>Partiamo dall'ipotesi $\det G = 0$:</strong> allora anche $\det G^T = 0$. Per il <strong>Teorema di Rouché-Capelli</strong>, il sistema lineare omogeneo $G^T \mathbf{c} = \mathbf{0}$:
+                $$\sum_{i=1}^{n} c_i \inner{s_i}{s_j} = 0, \qquad \text{per } j = 1, 2, \dots, n$$
+                ammette certamente una soluzione <strong>non banale</strong> (non tutta nulla), che chiamiamo $(\lambda_1, \lambda_2, \dots, \lambda_n)$. Cioè $\sum_{i=1}^{n} \lambda_i \inner{s_i}{s_j} = 0$ per ogni $j = 1, \dots, n$.
               </li>
               <li>
                 <strong>Costruiamo il segnale combinazione lineare con quei pesi:</strong>
-                $$s \;=\; \sum_{i=1}^{n} \lambda_i s_i$$
-                <span class="step-why">Per dimostrare che $\{s_i\}$ sono dipendenti, ci basta dimostrare che questo segnale $s$ è il <strong>segnale nullo</strong> (cioè $\norm{s}^2 = 0$)!</span>
+                $$s(t) \;=\; \sum_{i=1}^{n} \lambda_i s_i(t)$$
+                <span class="step-why">Per dimostrare che $\{s_1(t), \dots, s_n(t)\}$ sono dipendenti, ci basta dimostrare che questo segnale $s(t)$ è il <strong>segnale nullo</strong> (cioè che la sua energia $\norm{s}^2 = 0$)!</span>
               </li>
               <li>
-                <strong>Calcoliamo $\norm{s}^2 = \inner{s}{s}$ senza saltare un passaggio:</strong>
-                $$\norm{s}^2 = \inner{\sum_{i=1}^{n} \lambda_i s_i}{\sum_{j=1}^{n} \lambda_j s_j}$$
-                Usando linearità a sinistra ($\lambda_i$) e <strong>antilinearità a destra</strong> ($\lambda_j^*$):
-                $$\norm{s}^2 = \sum_{i=1}^{n}\sum_{j=1}^{n} \lambda_i \lambda_j^* \inner{s_i}{s_j} = \sum_{j=1}^{n} \lambda_j^* \underbrace{\left(\sum_{i=1}^{n} \lambda_i \inner{s_i}{s_j}\right)}_{=\,0 \text{ per il sistema!}} = 0$$
+                <strong>Calcoliamo $\norm{s}^2 = \inner{s}{s}$ senza saltare nemmeno un passaggio:</strong>
+                $$\begin{aligned}
+                  \norm{s}^2 &= \inner{\sum_{i=1}^{n} \lambda_i s_i}{\sum_{j=1}^{n} \lambda_j s_j} \\
+                  &= \sum_{i=1}^{n} \lambda_i \inner{s_i}{\sum_{j=1}^{n} \lambda_j s_j} &&\text{(linearità a sinistra)} \\
+                  &= \sum_{i=1}^{n} \lambda_i \left(\sum_{j=1}^{n} \lambda_j^* \inner{s_i}{s_j}\right) &&\text{(antilinearità a destra: esce } \lambda_j^*\text{!)} \\
+                  &= \sum_{j=1}^{n} \lambda_j^* \underbrace{\left(\sum_{i=1}^{n} \lambda_i \inner{s_i}{s_j}\right)}_{=\,0 \text{ per il sistema del passo 1!}} = \sum_{j=1}^{n} \lambda_j^* \cdot 0 = 0
+                \end{aligned}$$
+                <span class="step-why">Nell'ultimo passaggio abbiamo scambiato l'ordine delle due somme finite e raccolto $\lambda_j^*$ fuori dalla somma su $i$ (perché $\lambda_j^*$ non dipende da $i$!).</span>
               </li>
               <li>
-                <strong>Conclusione:</strong> poiché $\norm{s}^2 = 0$, per l'assioma di positività della norma segue $s = \sum_{i=1}^n \lambda_i s_i = \mathbf{0}$ (q.o.) con i coefficienti $\{\lambda_i\}$ non tutti nulli. Dunque i segnali sono <strong>linearmente dipendenti</strong>! $\blacksquare$
+                <strong>Conclusione:</strong> poiché $\norm{s}^2 = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = 0$, per l'assioma di positività della norma segue $s(t) = \sum_{i=1}^{n} \lambda_i s_i(t) = 0$ quasi ovunque, con coefficienti $(\lambda_1, \dots, \lambda_n)$ non tutti nulli. Dunque i segnali sono <strong>linearmente dipendenti</strong>! $\blacksquare$
               </li>
             </ol>
           </div>
@@ -457,16 +476,16 @@
 
           <div class="compare-grid">
             <div class="compare-card">
-              <h4>📐 Caso A · Base Generica $\{s_1, \dots, s_n\}$ (storta)</h4>
-              <p>Facendo il prodotto scalare di $s = \sum_{i=1}^n \alpha_i s_i$ con ciascun $s_j$ ($j=1,\dots,n$):</p>
+              <h4>📐 Caso A · Base Generica $\{s_1(t), \dots, s_n(t)\}$ (storta)</h4>
+              <p>Facendo il prodotto scalare di $s(t) = \sum_{i=1}^{n} \alpha_i s_i(t)$ con ciascun $s_j(t)$ ($j=1,\dots,n$):</p>
               $$\sum_{i=1}^{n} \alpha_i \inner{s_i}{s_j} = \inner{s}{s_j}$$
               <p>In forma matriciale, devi risolvere il <strong>sistema lineare</strong>:</p>
               $$G^T \begin{bmatrix}\alpha_1 \\ \vdots \\ \alpha_n\end{bmatrix} = \begin{bmatrix}\inner{s}{s_1} \\ \vdots \\ \inner{s}{s_n}\end{bmatrix}$$
-              <p style="margin-bottom:0"><em>Nota:</em> siccome $\{s_i\}$ sono indipendenti, $\det G^T = \det G \neq 0$, quindi il sistema ha <strong>sempre una e una sola soluzione</strong>!</p>
+              <p style="margin-bottom:0"><em>Nota:</em> siccome $\{s_1(t), \dots, s_n(t)\}$ sono indipendenti, $\det G^T = \det G \neq 0$, quindi il sistema ha <strong>sempre una e una sola soluzione</strong>!</p>
             </div>
 
             <div class="compare-card">
-              <h4>✨ Caso B · Base Ortonormale $\{u_1, \dots, u_n\}$ (dritta e lunga 1!)</h4>
+              <h4>✨ Caso B · Base Ortonormale $\{u_1(t), \dots, u_n(t)\}$ (dritta e lunga 1!)</h4>
               <p>I segnali della base soddisfano il <strong>delta di Kronecker</strong>:</p>
               $$\inner{u_i}{u_j} = \delta_{ij} = \begin{cases} 1 & \text{se } i = j \\ 0 & \text{se } i \neq j \end{cases}$$
               <p>Allora la matrice di Gram è $G = I$ (identità!) e il sistema si risolve <strong>a vista in 1 secondo</strong>:</p>
@@ -475,26 +494,30 @@
             </div>
           </div>
 
-          <h3>Il trucco della Base Reciproca $\{r_1, \dots, r_n\}$</h3>
+          <h3>Il trucco della Base Reciproca $\{r_1(t), \dots, r_n(t)\}$</h3>
           <p>
-            E se hai una base <strong>generica</strong> $\{s_1, \dots, s_n\}$ (non ortogonale), ma vuoi comunque calcolare le coordinate $\alpha_j$ di tanti segnali $s$ facendo un solo prodotto scalare? Si costruisce la <strong>base reciproca</strong> $\{r_1, \dots, r_n\} \subset S_n$, definita dalla condizione di <em>bi-ortogonalità</em>:
+            E se hai una base <strong>generica</strong> $\{s_1(t), \dots, s_n(t)\}$ (non ortogonale), ma vuoi comunque calcolare le coordinate $\alpha_j$ di tanti segnali $s(t)$ facendo un solo prodotto scalare? Si costruisce la <strong>base reciproca</strong> $\{r_1(t), \dots, r_n(t)\} \subset S_n$, definita dalla condizione di <em>bi-ortogonalità</em>:
           </p>
           <div class="formula-box">
             $$\inner{s_i}{r_j} = \delta_{ij} \quad \text{(oppure equivalentemente } \inner{r_j}{s_i} = \delta_{ij}\text{)} \quad\Longrightarrow\quad \alpha_j = \inner{s}{r_j}$$
           </div>
           <p>
-            <strong>Perché funziona?</strong> Fai la verifica in una riga! Se $s = \sum_{i=1}^n \alpha_i s_i$:
-            $$\inner{s}{r_j} = \inner{\sum_{i=1}^n \alpha_i s_i}{r_j} = \sum_{i=1}^n \alpha_i \underbrace{\inner{s_i}{r_j}}_{\delta_{ij}} = \alpha_j \quad \checkmark$$
+            <strong>Perché funziona?</strong> Fai la verifica in una riga! Sostituendo $s(t) = \sum_{i=1}^{n} \alpha_i s_i(t)$ dentro $\inner{s}{r_j}$:
+            $$\inner{s}{r_j} = \inner{\sum_{i=1}^{n} \alpha_i s_i}{r_j} = \sum_{i=1}^{n} \alpha_i \underbrace{\inner{s_i}{r_j}}_{=\,\delta_{ij}} = \alpha_j \quad \checkmark$$
           </p>
 
           <div class="callout callout-tip">
             <div class="callout-title">🔑 Formula Operativa per trovare la Base Reciproca allo scritto (Mangione Es. 2.3)</div>
             <p>
-              Poiché ogni vettore reciproco $r_k \in S_n$ si può scrivere come combinazione lineare dei segnali di partenza $r_k = \sum_{m=1}^n c_{mk} s_m$, imponendo $\inner{r_k}{s_j} = \delta_{kj}$ per ogni $k$ e ogni $j$ otteniamo un'unica equazione matriciale:
+              Poiché ogni vettore reciproco $r_k(t)$ appartiene a $S_n$, possiamo scriverlo come combinazione lineare dei segnali di partenza:
+              $$r_k(t) = \sum_{m=1}^{n} c_{mk}\,s_m(t)$$
+              dove i numeri incogniti $c_{1k}, c_{2k}, \dots, c_{nk}$ formano la colonna $k$-esima di una matrice $C$. Imponiamo ora $\inner{r_k}{s_j} = \delta_{kj}$ sostituendo $r_k(t)$:
+              $$\inner{\sum_{m=1}^{n} c_{mk}\,s_m}{s_j} = \sum_{m=1}^{n} \underbrace{\inner{s_m}{s_j}}_{=\,G_{mj}\,=\,(G^T)_{jm}} c_{mk} = \delta_{kj}$$
+              Guarda bene la somma al centro: è esattamente il prodotto riga-per-colonna tra la riga $j$ di $G^T$ e la colonna $k$ di $C$, posto uguale all'elemento $(j,k)$ della matrice identità $I$! Quindi in forma matriciale:
             </p>
             $$G^T \cdot C = I \quad\Longrightarrow\quad C = (G^T)^{-1}$$
             <p style="margin-bottom:0">
-              <strong>Traduzione facilissima:</strong> calcola l'inversa di $G^T$ (per segnali reali $G^T = G$, quindi basta $G^{-1}$!). La <strong>colonna $k$-esima</strong> di $(G^T)^{-1}$ contiene esattamente i coefficienti per scrivere $r_k$ come combinazione di $s_1, \dots, s_n$! (Vedi l'<strong>Esercizio 2</strong> svolto per intero qui sotto.)
+              <strong>Traduzione facilissima:</strong> calcola l'inversa di $G^T$ (per segnali reali $G^T = G$, quindi basta $G^{-1}$!). La <strong>colonna $k$-esima</strong> di $(G^T)^{-1}$ contiene esattamente i coefficienti per scrivere $r_k(t)$ come combinazione di $s_1(t), \dots, s_n(t)$! (Vedi l'<strong>Esercizio 2</strong> svolto per intero qui sotto.)
             </p>
           </div>
         </section>
@@ -556,53 +579,57 @@
               <span class="oral-pill">★ DIMOSTRAZIONE ORALE</span>
             </div>
             <p>
-              <strong>Ipotesi:</strong> sia $S_n \subset \Ltwo$ un sottospazio di dimensione $n$, sia $s \in \Ltwo$ un segnale qualsiasi e sia $\tilde{s}_n \in S_n$ la migliore approssimazione di $s$ in $S_n$ (cioè che minimizza $\norm{e}^2 = \norm{s - s_n}^2$).<br>
-              <strong>Tesi:</strong> il segnale errore $e = s - \tilde{s}_n$ è <strong>ortogonale a tutto $S_n$</strong> (ovvero $\inner{s - \tilde{s}_n}{u_i} = 0$ per ogni elemento $u_i$ di una base di $S_n$), e rispetto a una base ortonormale $\{u_i\}_{i=1}^n$ risulta $\tilde{s}_n = \sum_{i=1}^n \inner{s}{u_i} u_i$.
+              <strong>Ipotesi:</strong> sia $S_n \subset \Ltwo$ un sottospazio di dimensione $n$, sia $s(t) \in \Ltwo$ un segnale qualsiasi e sia $\tilde{s}_n(t) \in S_n$ la migliore approssimazione di $s(t)$ in $S_n$ (cioè quella che minimizza l'energia dell'errore $\norm{e}^2 = \norm{s - s_n}^2$).<br>
+              <strong>Tesi:</strong> il segnale errore $e(t) = s(t) - \tilde{s}_n(t)$ è <strong>ortogonale a tutto $S_n$</strong> (ovvero $\inner{s - \tilde{s}_n}{u_j} = 0$ per ogni elemento $u_j(t)$ di una base di $S_n$), e rispetto a una base ortonormale $\{u_1(t), \dots, u_n(t)\}$ risulta $\tilde{s}_n(t) = \sum_{i=1}^{n} \inner{s}{u_i} u_i(t)$.
             </p>
 
             <ol class="step-list">
               <li>
-                <strong>Esprimiamo un generico segnale $s_n \in S_n$ in una base ortonormale $\{u_i\}_{i=1}^n$ di $S_n$:</strong>
-                $$s_n = \sum_{i=1}^{n} \alpha_i u_i \qquad \text{con } \inner{u_i}{u_j} = \delta_{ij}$$
-                <span class="step-why">Cerchiamo la $n$-upla di coefficienti complessi $\{\alpha_1, \dots, \alpha_n\}$ che rende minimo il quadrato della distanza $\norm{e}^2 = \norm{s - s_n}^2$.</span>
+                <strong>Esprimiamo una generica approssimazione $s_n(t) \in S_n$ in una base ortonormale $\{u_1(t), \dots, u_n(t)\}$ di $S_n$:</strong>
+                $$s_n(t) = \sum_{i=1}^{n} \alpha_i u_i(t) \qquad \text{con } \inner{u_i}{u_j} = \delta_{ij}$$
+                <span class="step-why">Cerchiamo la $n$-upla di coefficienti complessi $(\alpha_1, \dots, \alpha_n)$ che rende minimo il quadrato della distanza $\norm{e}^2 = \norm{s - s_n}^2$.</span>
               </li>
               <li>
-                <strong>Sviluppiamo $\norm{e}^2 = \inner{s - s_n}{s - s_n}$ passaggio per passaggio:</strong>
+                <strong>Sviluppiamo $\norm{e}^2 = \inner{s - s_n}{s - s_n}$ senza saltare un solo conto:</strong>
                 $$\begin{aligned}
                 \norm{e}^2 &= \inner{s - s_n}{s - s_n} \\
                 &= \inner{s}{s} - \inner{s}{s_n} - \inner{s_n}{s} + \inner{s_n}{s_n} \\
                 &= \norm{s}^2 - \inner{s}{s_n} - \inner{s}{s_n}^* + \norm{s_n}^2
                 \end{aligned}$$
-                Sostituiamo $s_n = \sum_{i=1}^n \alpha_i u_i$ ricordando l'antilinearità sul secondo argomento ($\inner{s}{\alpha_i u_i} = \alpha_i^*\inner{s}{u_i}$) e l'ortonormalità ($\norm{s_n}^2 = \sum_{i=1}^n |\alpha_i|^2$):
+                <span class="step-why">Nel terzo termine abbiamo usato la simmetria hermitiana $\inner{s_n}{s} = \inner{s}{s_n}^*$. Ora calcoliamo separatamente $\inner{s}{s_n}$ e $\norm{s_n}^2$ sostituendo $s_n(t) = \sum_{i=1}^{n} \alpha_i u_i(t)$:</span>
+                $$\inner{s}{s_n} = \inner{s}{\sum_{i=1}^{n} \alpha_i u_i} = \sum_{i=1}^{n} \alpha_i^* \inner{s}{u_i} \qquad\text{(antilinearità a destra: esce } \alpha_i^*\text{!)}$$
+                $$\norm{s_n}^2 = \inner{\sum_{i=1}^{n} \alpha_i u_i}{\sum_{j=1}^{n} \alpha_j u_j} = \sum_{i=1}^{n}\sum_{j=1}^{n} \alpha_i \alpha_j^* \underbrace{\inner{u_i}{u_j}}_{=\,\delta_{ij}} = \sum_{i=1}^{n} \alpha_i \alpha_i^* = \sum_{i=1}^{n} |\alpha_i|^2$$
+                <span class="step-why">Nella doppia somma sopravvivono solo i termini con $j = i$ (dove $\delta_{ii} = 1$), lasciando $\alpha_i \alpha_i^* = |\alpha_i|^2$!</span>
+                Sostituendo tutto dentro $\norm{e}^2$ otteniamo:
                 $$\norm{e}^2 = \norm{s}^2 - \sum_{i=1}^{n} \alpha_i^* \inner{s}{u_i} - \sum_{i=1}^{n} \alpha_i \inner{s}{u_i}^* + \sum_{i=1}^{n} |\alpha_i|^2$$
               </li>
               <li>
-                <strong>LA MOSSA CHIAVE (completamento del quadrato!):</strong> sommiamo e sottraiamo la quantità $\sum_{i=1}^{n} |\inner{s}{u_i}|^2$:
+                <strong>LA MOSSA CHIAVE (completamento del quadrato!):</strong> sommiamo e sottraiamo la stessa quantità $\sum_{i=1}^{n} |\inner{s}{u_i}|^2$ (stiamo aggiungendo zero, quindi non cambia nulla!):
                 $$\norm{e}^2 = \norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2 + \sum_{i=1}^{n} \Big(\underbrace{|\alpha_i|^2 - \alpha_i^* \inner{s}{u_i} - \alpha_i \inner{s}{u_i}^* + |\inner{s}{u_i}|^2}_{=\;\abs{\alpha_i - \inner{s}{u_i}}^2}\Big)$$
                 Quindi otteniamo l'identità fondamentale:
-                $$\norm{e}^2 \;=\; \underbrace{\norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2}_{\text{non dipende dagli } \alpha_i} \;+\; \underbrace{\sum_{i=1}^{n} \abs{\alpha_i - \inner{s}{u_i}}^2}_{\ge\, 0}$$
-                <span class="step-why">Controlla il quadrato complesso: $|\alpha - c|^2 = (\alpha - c)(\alpha^* - c^*) = |\alpha|^2 - \alpha c^* - \alpha^* c + |c|^2$. Combacia al millimetro!</span>
+                $$\norm{e}^2 \;=\; \underbrace{\norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2}_{\text{numero fisso, non dipende dagli } \alpha_i} \;+\; \underbrace{\sum_{i=1}^{n} \abs{\alpha_i - \inner{s}{u_i}}^2}_{\ge\, 0}$$
+                <span class="step-why"><strong>Verifica esplicita del quadrato complesso:</strong> $\abs{\alpha_i - \inner{s}{u_i}}^2 = \big(\alpha_i - \inner{s}{u_i}\big)\big(\alpha_i^* - \inner{s}{u_i}^*\big) = \alpha_i\alpha_i^* - \alpha_i\inner{s}{u_i}^* - \alpha_i^*\inner{s}{u_i} + \inner{s}{u_i}\inner{s}{u_i}^* = |\alpha_i|^2 - \alpha_i\inner{s}{u_i}^* - \alpha_i^*\inner{s}{u_i} + |\inner{s}{u_i}|^2$. Combacia al millimetro!</span>
               </li>
               <li>
                 <strong>Troviamo il minimo assoluto:</strong> poiché l'ultima somma è fatta di moduli al quadrato (tutti $\ge 0$), il valore minimo di $\norm{e}^2$ si ha quando <strong>ogni addendo si annulla</strong>, cioè esattamente per:
-                $$\alpha_i = \inner{s}{u_i}, \qquad i = 1, 2, \dots, n \quad\Longrightarrow\quad \tilde{s}_n = \sum_{i=1}^{n} \inner{s}{u_i}\, u_i$$
+                $$\alpha_i = \inner{s}{u_i}, \qquad i = 1, 2, \dots, n \quad\Longrightarrow\quad \tilde{s}_n(t) = \sum_{i=1}^{n} \inner{s}{u_i}\, u_i(t)$$
                 E in corrispondenza di questa scelta l'energia dell'errore minimo vale:
                 $$\norm{e_{\min}}^2 = \norm{s - \tilde{s}_n}^2 = \norm{s}^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2$$
               </li>
               <li>
-                <strong>Dimostriamo infine che $e = s - \tilde{s}_n$ è ortogonale a tutto $S_n$:</strong> basta verificarlo su ogni elemento $u_j$ della base ortonormale di $S_n$:
-                $$\inner{s - \tilde{s}_n}{u_j} = \inner{s}{u_j} - \inner{\sum_{i=1}^{n}\inner{s}{u_i}u_i}{u_j} = \inner{s}{u_j} - \sum_{i=1}^{n} \inner{s}{u_i}\underbrace{\inner{u_i}{u_j}}_{\delta_{ij}} = \inner{s}{u_j} - \inner{s}{u_j} = 0$$
-                Poiché $s - \tilde{s}_n$ è ortogonale a tutti gli elementi di una base di $S_n$, è ortogonale a <strong>ogni</strong> vettore di $S_n$! $\blacksquare$
+                <strong>Dimostriamo infine che $e(t) = s(t) - \tilde{s}_n(t)$ è ortogonale a tutto $S_n$:</strong> basta verificarlo su ogni elemento $u_j(t)$ della base ortonormale di $S_n$:
+                $$\inner{s - \tilde{s}_n}{u_j} = \inner{s}{u_j} - \inner{\sum_{i=1}^{n}\inner{s}{u_i}u_i}{u_j} = \inner{s}{u_j} - \sum_{i=1}^{n} \inner{s}{u_i}\underbrace{\inner{u_i}{u_j}}_{=\,\delta_{ij}} = \inner{s}{u_j} - \inner{s}{u_j} = 0$$
+                Poiché $e(t) = s(t) - \tilde{s}_n(t)$ è ortogonale a tutti gli elementi di una base di $S_n$, per linearità è ortogonale a <strong>ogni</strong> combinazione lineare in $S_n$! $\blacksquare$
               </li>
             </ol>
           </div>
 
           <div class="callout callout-tip">
-            <div class="callout-title">⚡ Come proiettare quando la base $\{s_1, \dots, s_n\}$ NON è ortonormale?</div>
+            <div class="callout-title">⚡ Come proiettare quando la base $\{s_1(t), \dots, s_n(t)\}$ NON è ortonormale?</div>
             <p>
-              Negli esercizi di Comitini (Lez. 03 e Es. 03) spesso hai una base $\{s_1, \dots, s_n\}$ che <strong>non</strong> è ancora ortonormalizzata. Non serve per forza fare Gram-Schmidt prima! Basta imporre direttamente la condizione del Teorema della Proiezione $\inner{s - \tilde{s}}{s_j} = 0$ con $\tilde{s} = \sum_{i=1}^n \alpha_i s_i$:
+              Negli esercizi di Comitini (Lez. 03 e Es. 03) spesso hai una base $\{s_1(t), \dots, s_n(t)\}$ che <strong>non</strong> è ancora ortonormalizzata. Non serve per forza fare Gram-Schmidt prima! Basta scrivere $\tilde{s}(t) = \sum_{i=1}^{n} \alpha_i s_i(t)$ e imporre direttamente la condizione del Teorema della Proiezione $\inner{s - \tilde{s}}{s_j} = 0$ per ogni $j = 1, \dots, n$:
             </p>
-            $$\inner{s - \sum_{i=1}^n \alpha_i s_i}{s_j} = 0 \;\Longleftrightarrow\; \sum_{i=1}^n \alpha_i \inner{s_i}{s_j} = \inner{s}{s_j} \;\Longleftrightarrow\; G^T \boldsymbol{\alpha} = \begin{bmatrix}\inner{s}{s_1} \\ \vdots \\ \inner{s}{s_n}\end{bmatrix}$$
+            $$\inner{s - \sum_{i=1}^{n} \alpha_i s_i}{s_j} = 0 \;\Longleftrightarrow\; \sum_{i=1}^{n} \alpha_i \inner{s_i}{s_j} = \inner{s}{s_j} \;\Longleftrightarrow\; G^T \boldsymbol{\alpha} = \begin{bmatrix}\inner{s}{s_1} \\ \vdots \\ \inner{s}{s_n}\end{bmatrix}$$
           </div>
 
           <!-- LABORATORIO 2: TEOREMA DELLA PROIEZIONE LIVE -->
@@ -661,29 +688,31 @@
               <span class="oral-pill">★ PROCEDURA ORALE</span>
             </div>
             <p>
-              Dato un insieme di segnali $\{s_i\}_{i=1}^n$ (non necessariamente indipendenti), generiamo ricorsivamente sottospazi annidati $S_1 \subset S_2 \subset \dots$ di dimensione crescente:
+              Dato un insieme di segnali $\{s_1(t), \dots, s_n(t)\}$ (non necessariamente indipendenti), generiamo ricorsivamente sottospazi annidati $S_1 \subset S_2 \subset \dots$ di dimensione crescente:
             </p>
             <ol class="step-list">
               <li>
-                <strong>Passo 1 (primo versore):</strong> prendiamo $s_1$ (supposto non nullo) e lo normalizziamo:
-                $$u_1 = \frac{s_1}{\norm{s_1}}$$
-                <span class="step-why">$u_1$ ha norma $1$ e genera il primo sottospazio $S_1$ di dimensione $1$.</span>
+                <strong>Passo 1 (primo versore):</strong> prendiamo $s_1(t)$ (supposto non nullo) e lo normalizziamo dividendo per la sua norma $\norm{s_1}$:
+                $$u_1(t) = \frac{s_1(t)}{\norm{s_1}}$$
+                <span class="step-why">$u_1(t)$ ha norma $\norm{u_1} = \frac{\norm{s_1}}{\norm{s_1}} = 1$ e genera il primo sottospazio $S_1$ di dimensione $1$.</span>
               </li>
               <li>
-                <strong>Passo 2 (secondo versore):</strong> consideriamo $s_2$ e gli sottraiamo la sua proiezione su $S_1$:
-                $$e_2 = s_2 - \inner{s_2}{u_1} u_1$$
+                <strong>Passo 2 (secondo versore):</strong> consideriamo $s_2(t)$ e gli sottraiamo la sua proiezione (ombra) su $S_1$:
+                $$e_2(t) = s_2(t) - \inner{s_2}{u_1} u_1(t)$$
                 <ul>
-                  <li><strong>Se $e_2 = \mathbf{0}$ (q.o.):</strong> allora $s_2$ apparteneva già a $S_1$ (era linearmente dipendente da $s_1$!). Lo <strong>scartiamo</strong> e passiamo al segnale successivo!</li>
-                  <li><strong>Se $e_2 \neq \mathbf{0}$:</strong> per il Teorema della Proiezione, $e_2 \perp S_1$ (cioè $\inner{e_2}{u_1} = 0$). Lo normalizziamo:
-                    $$u_2 = \frac{e_2}{\norm{e_2}}$$
-                    Ora $\{u_1, u_2\}$ è una base ortonormale per $S_2$ (che contiene $S_1$).
+                  <li><strong>Se $e_2(t) = 0$ quasi ovunque:</strong> allora $s_2(t) = \inner{s_2}{u_1} u_1(t)$ apparteneva già a $S_1$ (era linearmente dipendente da $s_1(t)$!). Lo <strong>scartiamo</strong> e passiamo al segnale successivo!</li>
+                  <li><strong>Se $e_2(t) \neq 0$:</strong> controlliamo subito che è ortogonale a $u_1(t)$:
+                    $$\inner{e_2}{u_1} = \inner{s_2 - \inner{s_2}{u_1}u_1}{u_1} = \inner{s_2}{u_1} - \inner{s_2}{u_1}\underbrace{\inner{u_1}{u_1}}_{=\,1} = 0 \quad \checkmark$$
+                    Poi lo normalizziamo per farlo lungo $1$:
+                    $$u_2(t) = \frac{e_2(t)}{\norm{e_2}}$$
+                    Ora $\{u_1(t), u_2(t)\}$ è una base ortonormale per $S_2$ (che contiene $S_1$).
                   </li>
                 </ul>
               </li>
               <li>
-                <strong>Passo generico $i$:</strong> supposti già costruiti i versori precedenti $\{u_1, \dots, u_{k}\}$, togliamo a $s_i$ la sua proiezione su tutti i versori già pronti:
-                $$e_i = s_i - \sum_{j=1}^{k} \inner{s_i}{u_j}\, u_j, \qquad \text{se } e_i \neq \mathbf{0} \implies u_{k+1} = \frac{e_i}{\norm{e_i}}$$
-                <span class="step-why">Alla fine otteniamo la base ortonormale $\mathcal{B} = \{u_1, u_2, \dots, u_m\}$ dove $m \le n$ è la vera dimensione del sottospazio (i segnali dipendenti vengono eliminati automaticamente!).</span>
+                <strong>Passo generico $i$:</strong> supposti già costruiti i versori precedenti $\{u_1(t), \dots, u_k(t)\}$, togliamo a $s_i(t)$ la sua proiezione su tutti i versori già pronti:
+                $$e_i(t) = s_i(t) - \sum_{j=1}^{k} \inner{s_i}{u_j}\, u_j(t), \qquad \text{se } e_i(t) \neq 0 \implies u_{k+1}(t) = \frac{e_i(t)}{\norm{e_i}}$$
+                <span class="step-why">Alla fine otteniamo la base ortonormale $\mathcal{B} = \{u_1(t), u_2(t), \dots, u_m(t)\}$ dove $m \le n$ è la vera dimensione del sottospazio (i segnali dipendenti vengono eliminati automaticamente!).</span>
               </li>
             </ol>
           </div>
@@ -755,13 +784,13 @@
             </p>
           </div>
           <p>
-            Un sistema ortonormale infinito $\{u_i\}_{i=1}^{\infty}$ si dice <strong>completo</strong> (o <em>chiuso</em>) rispetto a una classe di segnali $\mathcal{S} \subseteq \Ltwo$ se, per ogni $s \in \mathcal{S}$, l'energia dell'errore di approssimazione tende a zero al crescere di $n$ (si parla di <strong>convergenza in media quadratica</strong>):
+            Un sistema ortonormale infinito $\{u_i(t)\}_{i=1}^{\infty}$ si dice <strong>completo</strong> (o <em>chiuso</em>) rispetto a una classe di segnali $\mathcal{S} \subseteq \Ltwo$ se, per ogni $s(t) \in \mathcal{S}$, l'energia dell'errore di approssimazione tende a zero al crescere di $n$ (si parla di <strong>convergenza in media quadratica</strong>):
           </p>
           <div class="formula-box">
-            $$\lim_{n \to \infty} \norm{s - \sum_{i=1}^{n} \inner{s}{u_i}\, u_i}^2 = 0 \quad\Longleftrightarrow\quad s = \sum_{i=1}^{\infty} \inner{s}{u_i}\, u_i \;\text{ (in media quadratica)}$$
+            $$\lim_{n \to \infty} \norm{s - \sum_{i=1}^{n} \inner{s}{u_i}\, u_i}^2 = 0 \quad\Longleftrightarrow\quad s(t) = \sum_{i=1}^{\infty} \inner{s}{u_i}\, u_i(t) \;\text{ (in media quadratica)}$$
           </div>
           <p>
-            E quando $\lim_{n\to\infty}\norm{e_n}^2 = 0$, la Disuguaglianza di Bessel diventa un'<strong>uguaglianza esatta</strong> — il Teorema di Pitagora a infinite dimensioni, chiamato <strong>Uguaglianza di Parseval</strong>:
+            E quando $\lim_{n\to\infty}\norm{e_n}^2 = 0$, la Disuguaglianza di Bessel diventa un'<strong>uguaglianza esatta</strong> — il Teorema di Pitagora a infinite dimensioni, chiamato <strong>Uguaglianza di Parseval</strong> (dove indichiamo con $\alpha_i = \inner{s_1}{u_i}$ le coordinate di $s_1(t)$ e con $\beta_i = \inner{s_2}{u_i}$ le coordinate di $s_2(t)$):
           </p>
           <div class="formula-box">
             $$\norm{s}^2 = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \sum_{i=1}^{\infty} \abs{\inner{s}{u_i}}^2 \qquad\text{e in generale}\qquad \inner{s_1}{s_2} = \sum_{i=1}^{\infty} \alpha_i \beta_i^*$$
@@ -851,23 +880,24 @@
               <div class="solution-body">
                 <ol class="step-list">
                   <li>
-                    <strong>Matrice di Gram $G$:</strong> ciascun rettangolo ha altezza $1$ e base $T$, quindi $\inner{s_1}{s_1} = \inner{s_2}{s_2} = \inner{s_3}{s_3} = T$. Guardiamo le sovrapposizioni:
+                    <strong>Matrice di Gram $G$:</strong> ciascun rettangolo ha altezza $1$ e base $T$, quindi $\inner{s_1}{s_1} = \inner{s_2}{s_2} = \inner{s_3}{s_3} = \int 1^2\dd t = T$. Guardiamo dove si sovrappongono i supporti (intervalli dove il segnale è acceso):
                     <ul>
-                      <li>$s_1 \cap s_2 = [T/2, T]$ (largo $T/2$) $\implies \inner{s_1}{s_2} = T/2$.</li>
-                      <li>$s_1 \cap s_3 = [T, 3T/2]$ (largo $T/2$) $\implies \inner{s_1}{s_3} = T/2$.</li>
-                      <li>$s_2 \cap s_3 = \emptyset$ (si toccano solo nel punto $T$, misura zero!) $\implies \inner{s_2}{s_3} = 0$!</li>
+                      <li>$\operatorname{supp} s_1 \cap \operatorname{supp} s_2 = [T/2, T]$ (largo $T/2$) $\implies \inner{s_1}{s_2} = \int_{T/2}^{T} 1\cdot 1\dd t = \frac{T}{2}$.</li>
+                      <li>$\operatorname{supp} s_1 \cap \operatorname{supp} s_3 = [T, 3T/2]$ (largo $T/2$) $\implies \inner{s_1}{s_3} = \int_{T}^{3T/2} 1\cdot 1\dd t = \frac{T}{2}$.</li>
+                      <li>$\operatorname{supp} s_2 \cap \operatorname{supp} s_3 = \{T\}$ (si toccano solo in un punto isolato, misura zero!) $\implies \inner{s_2}{s_3} = 0$!</li>
                     </ul>
                     $$G = \begin{bmatrix} T & T/2 & T/2 \\ T/2 & T & 0 \\ T/2 & 0 & T \end{bmatrix} = \frac{T}{2}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}$$
-                    Determinante: $\det G = \left(\frac{T}{2}\right)^3 [2(4-0) - 1(2-0) + 1(0-2)] = \frac{T^3}{8}(8 - 2 - 2) = \frac{T^3}{2} \neq 0 \implies$ <strong>linearmente indipendenti!</strong>
+                    <span class="step-why"><strong>Attenzione al determinante con una costante raccolta:</strong> siccome $G$ è una matrice $3\times 3$, il fattore $\frac{T}{2}$ esce <em>una volta per ciascuna delle 3 righe</em>, quindi diventa $\left(\frac{T}{2}\right)^3$! Sviluppando lungo la prima riga:</span>
+                    $$\det G = \left(\frac{T}{2}\right)^3 \Big[2(2\cdot 2 - 0\cdot 0) - 1(1\cdot 2 - 0\cdot 1) + 1(1\cdot 0 - 2\cdot 1)\Big] = \frac{T^3}{8}(8 - 2 - 2) = \frac{T^3}{2} \neq 0 \implies \textbf{indipendenti!}$$
                   </li>
                   <li>
-                    <strong>Base ortonormale con il trucco dell'ordine furbo:</strong> siccome $s_2$ e $s_3$ sono già ortogonali ($\inner{s_2}{s_3}=0$), partiamo da loro!
+                    <strong>Base ortonormale con il trucco dell'ordine furbo:</strong> siccome $s_2(t)$ e $s_3(t)$ sono già ortogonali ($\inner{s_2}{s_3}=0$), partiamo da loro! Poiché $\norm{s_2} = \norm{s_3} = \sqrt{T}$:
                     $$u_1(t) = \frac{s_2(t)}{\norm{s_2}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - T/2}{T}\right), \qquad u_2(t) = \frac{s_3(t)}{\norm{s_3}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - 3T/2}{T}\right)$$
                   </li>
                   <li>
-                    <strong>Terzo versore da $s_1$:</strong> togliamo a $s_1$ le sue proiezioni su $u_1$ e $u_2$:
-                    $$\inner{s_1}{u_1} = \frac{1}{\sqrt{T}}\cdot\frac{T}{2} = \frac{\sqrt{T}}{2}, \qquad \inner{s_1}{u_2} = \frac{\sqrt{T}}{2}$$
-                    $$e_3(t) = s_1(t) - \frac{\sqrt{T}}{2}\frac{s_2(t)}{\sqrt{T}} - \frac{\sqrt{T}}{2}\frac{s_3(t)}{\sqrt{T}} = s_1(t) - \frac{1}{2}s_2(t) - \frac{1}{2}s_3(t)$$
+                    <strong>Terzo versore da $s_1(t)$:</strong> togliamo a $s_1(t)$ le sue proiezioni su $u_1(t)$ e $u_2(t)$. I prodotti scalari vengono subito dai valori della matrice $G$:
+                    $$\inner{s_1}{u_1} = \inner{s_1}{\frac{s_2}{\sqrt{T}}} = \frac{1}{\sqrt{T}}\inner{s_1}{s_2} = \frac{1}{\sqrt{T}}\cdot\frac{T}{2} = \frac{\sqrt{T}}{2}, \qquad \inner{s_1}{u_2} = \frac{1}{\sqrt{T}}\inner{s_1}{s_3} = \frac{\sqrt{T}}{2}$$
+                    $$e_3(t) = s_1(t) - \inner{s_1}{u_1}u_1(t) - \inner{s_1}{u_2}u_2(t) = s_1(t) - \frac{\sqrt{T}}{2}\frac{s_2(t)}{\sqrt{T}} - \frac{\sqrt{T}}{2}\frac{s_3(t)}{\sqrt{T}} = s_1(t) - \frac{1}{2}s_2(t) - \frac{1}{2}s_3(t)$$
                     Calcoliamo quanto vale $e_3(t)$ pezzo per pezzo su $[0, 2T]$:
                     <ul>
                       <li>su $[0, T/2]$: $0 - \frac{1}{2} - 0 = -\frac{1}{2}$</li>
@@ -894,15 +924,23 @@
               <div class="solution-body">
                 <ol class="step-list">
                   <li>
-                    <strong>Impostiamo il sistema matriciale $G^T C = I$:</strong> poiché i segnali sono reali, $G^T = G$. Cerchiamo $C = G^{-1}$:
-                    $$G = \frac{T}{2}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}, \qquad \det\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix} = 4$$
+                    <strong>Impostiamo il sistema matriciale $G^T C = I$:</strong> poiché i segnali sono reali, $G^T = G$. Chiamiamo $M$ la matrice di numeri puri così $G = \frac{T}{2} M$, e ricordiamo che per l'inversa di una costante per una matrice vale $(kM)^{-1} = \frac{1}{k}M^{-1}$ (quindi $\frac{T}{2}$ si ribalta in $\frac{2}{T}$!):
+                    $$G = \frac{T}{2}\underbrace{\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}}_{M}, \qquad \det(M) = 4, \qquad G^{-1} = \frac{2}{T}\,M^{-1} = \frac{2}{T}\cdot\frac{1}{\det(M)}\big(\operatorname{cof}(M)\big)^T$$
                   </li>
                   <li>
-                    <strong>Calcoliamo la matrice dei cofattori (simmetrica!) e dividiamo per $4$:</strong>
-                    $$\operatorname{cof}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix} = \begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} \implies G^{-1} = \frac{2}{T}\cdot\frac{1}{4}\begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} = \frac{1}{T}\begin{bmatrix} 2 & -1 & -1 \\ -1 & 3/2 & 1/2 \\ -1 & 1/2 & 3/2 \end{bmatrix}$$
+                    <strong>Calcoliamo ogni singolo cofattore $C_{ij} = (-1)^{i+j}\det(M_{ij})$ di $M$ (essendo $M$ simmetrica, anche $\operatorname{cof}(M)$ è simmetrica!):</strong>
+                    <ul>
+                      <li>$C_{11} = +(2\cdot 2 - 0\cdot 0) = +4$</li>
+                      <li>$C_{12} = -(1\cdot 2 - 0\cdot 1) = -2$ (e per simmetria $C_{21} = -2$)</li>
+                      <li>$C_{13} = +(1\cdot 0 - 2\cdot 1) = -2$ (e per simmetria $C_{31} = -2$)</li>
+                      <li>$C_{22} = +(2\cdot 2 - 1\cdot 1) = +3$</li>
+                      <li>$C_{23} = -(2\cdot 0 - 1\cdot 1) = +1$ (e per simmetria $C_{32} = +1$)</li>
+                      <li>$C_{33} = +(2\cdot 2 - 1\cdot 1) = +3$</li>
+                    </ul>
+                    $$\operatorname{cof}(M) = \begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} \implies G^{-1} = \frac{2}{T}\cdot\frac{1}{4}\begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} = \frac{1}{T}\begin{bmatrix} 2 & -1 & -1 \\ -1 & 3/2 & 1/2 \\ -1 & 1/2 & 3/2 \end{bmatrix}$$
                   </li>
                   <li>
-                    <strong>Leggiamo le 3 colonne per scrivere $r_1, r_2, r_3$:</strong>
+                    <strong>Leggiamo le 3 colonne di $G^{-1}$ per scrivere $r_1(t), r_2(t), r_3(t)$:</strong>
                     $$r_1(t) = \frac{2}{T}s_1(t) - \frac{1}{T}s_2(t) - \frac{1}{T}s_3(t)$$
                     $$r_2(t) = -\frac{1}{T}s_1(t) + \frac{3}{2T}s_2(t) + \frac{1}{2T}s_3(t)$$
                     $$r_3(t) = -\frac{1}{T}s_1(t) + \frac{1}{2T}s_2(t) + \frac{3}{2T}s_3(t)$$
@@ -963,16 +1001,24 @@
                     $$G_1 = \begin{bmatrix} T & 0 & -T/2 \\ 0 & T & 0 \\ -T/2 & 0 & T \end{bmatrix}, \qquad \det G_1 = T\left(T^2 - \frac{T^2}{4}\right) = \frac{3}{4}T^3 \neq 0 \implies \text{indipendenti!}$$
                   </li>
                   <li>
-                    <strong>Base ortonormale per $S_1$ (partiamo dai disgiunti $s_2$ e $s_3$):</strong>
-                    $$u_1 = \frac{s_2}{\sqrt{T}}, \qquad u_2 = \frac{s_3}{\sqrt{T}}, \qquad e_3 = s_1 - \inner{s_1}{u_2}u_2 = s_1 - \left(-\frac{\sqrt{T}}{2}\right)\frac{s_3}{\sqrt{T}} = s_1 + \frac{1}{2}s_3$$
-                    Su $[-T/2, 0]$ vale $1$; su $[0, T/2]$ vale $-\frac{1}{2}$; su $[T/2, T]$ vale $+\frac{1}{2}$. Quindi $\norm{e_3}^2 = 1\cdot\frac{T}{2} + \frac{1}{4}\cdot\frac{T}{2} + \frac{1}{4}\cdot\frac{T}{2} = \frac{3T}{4} \implies u_3 = \frac{2}{\sqrt{3T}}\left(s_1 + \frac{1}{2}s_3\right)$.
+                    <strong>Base ortonormale per $S_1$ (partiamo dai disgiunti $s_2(t)$ e $s_3(t)$):</strong>
+                    $$u_1(t) = \frac{s_2(t)}{\sqrt{T}}, \qquad u_2(t) = \frac{s_3(t)}{\sqrt{T}}$$
+                    Poiché $\inner{s_1}{u_1} = 0$ e $\inner{s_1}{u_2} = \frac{1}{\sqrt{T}}\inner{s_1}{s_3} = -\frac{\sqrt{T}}{2}$:
+                    $$e_3(t) = s_1(t) - \inner{s_1}{u_1}u_1(t) - \inner{s_1}{u_2}u_2(t) = s_1(t) - \left(-\frac{\sqrt{T}}{2}\right)\frac{s_3(t)}{\sqrt{T}} = s_1(t) + \frac{1}{2}s_3(t)$$
+                    Su $[-T/2, 0]$ vale $1$; su $[0, T/2]$ vale $-1 + \frac{1}{2} = -\frac{1}{2}$; su $[T/2, T]$ vale $0 + \frac{1}{2} = +\frac{1}{2}$. Quindi $\norm{e_3}^2 = 1^2\cdot\frac{T}{2} + \left(-\frac{1}{2}\right)^2\cdot\frac{T}{2} + \left(\frac{1}{2}\right)^2\cdot\frac{T}{2} = \frac{3T}{4} \implies u_3(t) = \frac{2}{\sqrt{3T}}\left(s_1(t) + \frac{1}{2}s_3(t)\right)$.
                   </li>
                   <li>
-                    <strong>Migliore approssimazione di $s(t)$ in $S_1$:</strong> la retta per $(-T, A)$ e $(T/2, 0)$ è $s(t) = A\left(\frac{1}{3} - \frac{2t}{3T}\right)$ su $[-T, T/2]$ (vale $A$ in $-T$, $\frac{2A}{3}$ in $-T/2$, $\frac{A}{3}$ in $0$, $0$ in $T/2$). Calcoliamo i prodotti scalari con aree di trapezi/triangoli:
-                    $$\inner{s}{s_2} = \int_{-T}^{-T/2} s(t)\dd t = \frac{A + \frac{2}{3}A}{2}\cdot\frac{T}{2} = \frac{5AT}{12}$$
-                    $$\inner{s}{s_1} = \int_{-T/2}^{0} s(t)\dd t - \int_{0}^{T/2} s(t)\dd t = \frac{AT}{4} - \frac{AT}{12} = \frac{AT}{6}, \qquad \inner{s}{s_3} = \int_{0}^{T/2} s(t)\dd t = \frac{AT}{12}$$
-                    Risolviamo $G_1^T\boldsymbol{\alpha} = \mathbf{b}$:
-                    $$\begin{cases} T\alpha_2 = \frac{5AT}{12} \implies \alpha_2 = \frac{5A}{12} \\ T\alpha_1 - \frac{T}{2}\alpha_3 = \frac{AT}{6} \\ -\frac{T}{2}\alpha_1 + T\alpha_3 = \frac{AT}{12} \end{cases} \implies \alpha_1 = \frac{5A}{18},\quad \alpha_2 = \frac{5A}{12},\quad \alpha_3 = \frac{2A}{9}$$
+                    <strong>Migliore approssimazione di $s(t)$ in $S_1$:</strong> troviamo prima la formula della retta che passa per $(-T, A)$ e $(T/2, 0)$:
+                    $$m = \frac{0 - A}{\frac{T}{2} - (-T)} = \frac{-A}{\frac{3T}{2}} = -\frac{2A}{3T} \implies s(t) = 0 - \frac{2A}{3T}\left(t - \frac{T}{2}\right) = A\left(\frac{1}{3} - \frac{2t}{3T}\right)$$
+                    Controlliamo subito i 4 valori chiave lungo $[-T, T/2]$: $s(-T)=A$, $s(-T/2)=\frac{2A}{3}$, $s(0)=\frac{A}{3}$, $s(T/2)=0$. Ora calcoliamo i prodotti scalari come semplici aree di trapezi $\left(\frac{B+b}{2}\cdot h\right)$ e triangoli $\left(\frac{b\cdot h}{2}\right)$:
+                    $$\inner{s}{s_2} = \int_{-T}^{-T/2} s(t)\cdot 1\dd t = \frac{A + \frac{2}{3}A}{2}\cdot\frac{T}{2} = \frac{5AT}{12}$$
+                    $$\int_{-T/2}^{0} s(t)\dd t = \frac{\frac{2}{3}A + \frac{1}{3}A}{2}\cdot\frac{T}{2} = \frac{AT}{4}, \qquad \inner{s}{s_3} = \int_{0}^{T/2} s(t)\dd t = \frac{\frac{1}{3}A \cdot \frac{T}{2}}{2} = \frac{AT}{12}$$
+                    $$\inner{s}{s_1} = \int_{-T/2}^{0} s(t)\cdot (+1)\dd t + \int_{0}^{T/2} s(t)\cdot (-1)\dd t = \frac{AT}{4} - \frac{AT}{12} = \frac{AT}{6}$$
+                    Impostiamo $G_1^T\boldsymbol{\alpha} = \mathbf{b}$ e risolviamo passo-passo:
+                    $$\begin{cases} T\alpha_2 = \frac{5AT}{12} \implies \alpha_2 = \frac{5A}{12} \\ T\alpha_1 - \frac{T}{2}\alpha_3 = \frac{AT}{6} \;\xrightarrow{\div T}\; \alpha_1 - \frac{1}{2}\alpha_3 = \frac{A}{6} \\ -\frac{T}{2}\alpha_1 + T\alpha_3 = \frac{AT}{12} \;\xrightarrow{\div T}\; -\frac{1}{2}\alpha_1 + \alpha_3 = \frac{A}{12} \end{cases}$$
+                    Dalla terza ricaviamo $\alpha_3 = \frac{A}{12} + \frac{1}{2}\alpha_1$ e sostituiamo nella seconda:
+                    $$\alpha_1 - \frac{1}{2}\left(\frac{A}{12} + \frac{1}{2}\alpha_1\right) = \frac{A}{6} \implies \frac{3}{4}\alpha_1 = \frac{A}{6} + \frac{A}{24} = \frac{5A}{24} \implies \alpha_1 = \frac{4}{3}\cdot\frac{5A}{24} = \frac{5A}{18}$$
+                    E sostituendo $\alpha_1$ indietro: $\alpha_3 = \frac{A}{12} + \frac{5A}{36} = \frac{3A + 5A}{36} = \frac{8A}{36} = \frac{2A}{9}$! Dunque:
                     $$\tilde{s}_1(t) = \frac{5A}{18}s_1(t) + \frac{5A}{12}s_2(t) + \frac{2A}{9}s_3(t)$$
                   </li>
                 </ol>
@@ -992,18 +1038,21 @@
                 <ol class="step-list">
                   <li>
                     <strong>Matrice di Gram $G_2$:</strong> $\norm{s_1}^2 = T$, $\norm{s_2}^2 = \frac{3T}{2}$, $\norm{s_3}^2 = \frac{T}{2}$; $\inner{s_1}{s_2} = T$, $\inner{s_1}{s_3} = 0$, $\inner{s_2}{s_3} = -\frac{T}{2}$:
-                    $$G_2 = \begin{bmatrix} T & T & 0 \\ T & 3T/2 & -T/2 \\ 0 & -T/2 & T/2 \end{bmatrix} \implies \det G_2 = T\left(\frac{3T^2}{4} - \frac{T^2}{4}\right) - T\left(\frac{T^2}{2}\right) = \frac{T^3}{2} - \frac{T^3}{2} = 0$$
-                    <span class="step-why">Infatti a colpo d'occhio $s_2(t) = s_1(t) - s_3(t)$! Quindi $s_2$ è un doppione: lo scartiamo e resta $S_2 = \operatorname{span}\{s_1, s_3\}$ (dimensione $2$).</span>
+                    $$G_2 = \begin{bmatrix} T & T & 0 \\ T & 3T/2 & -T/2 \\ 0 & -T/2 & T/2 \end{bmatrix}$$
+                    Sviluppando il determinante lungo la prima riga:
+                    $$\det G_2 = T\left(\frac{3T}{2}\cdot\frac{T}{2} - \left(-\frac{T}{2}\right)\left(-\frac{T}{2}\right)\right) - T\left(T\cdot\frac{T}{2} - 0\right) + 0 = T\left(\frac{3T^2}{4} - \frac{T^2}{4}\right) - \frac{T^3}{2} = \frac{T^3}{2} - \frac{T^3}{2} = 0$$
+                    <span class="step-why">Infatti a colpo d'occhio $s_2(t) = s_1(t) - s_3(t)$! Quindi $s_2(t)$ è un doppione: lo scartiamo e resta $S_2 = \operatorname{span}\{s_1(t), s_3(t)\}$ (dimensione $2$).</span>
                   </li>
                   <li>
-                    <strong>Base ortonormale per $S_2$:</strong> $s_1$ e $s_3$ sono già disgiunti ($\inner{s_1}{s_3}=0$), quindi basta normalizzarli!
+                    <strong>Base ortonormale per $S_2$:</strong> $s_1(t)$ e $s_3(t)$ sono già disgiunti ($\inner{s_1}{s_3}=0$), quindi basta normalizzarli!
                     $$u_1(t) = \frac{1}{\sqrt{T}}s_1(t), \qquad u_2(t) = \sqrt{\frac{2}{T}}s_3(t)$$
                   </li>
                   <li>
-                    <strong>Migliore approssimazione di $s(t)$ in $S_2$ (istantanea con $\{u_1, u_2\}$!):</strong>
-                    $$\inner{s}{u_1} = \frac{1}{\sqrt{T}}\int_0^{T/2} s(t)\dd t = \frac{A\sqrt{T}}{12}, \qquad \inner{s}{u_2} = \sqrt{\frac{2}{T}}\int_{-T/2}^{0}(-1)s(t)\dd t = -\frac{A\sqrt{2T}}{4}$$
-                    $$\tilde{s}_2(t) = \inner{s}{u_1}u_1(t) + \inner{s}{u_2}u_2(t) = \frac{A}{12}s_1(t) - \frac{A}{2}s_3(t)$$
-                    <span class="step-why">Controllo geniale: su $[-T/2, 0]$ vale $+\frac{A}{2}$ (la media esatta della rampa su $[-T/2, 0]$!) e su $[0, T]$ vale $+\frac{A}{12}$ (la media esatta della rampa su $[0, T]$!).</span>
+                    <strong>Migliore approssimazione di $s(t)$ in $S_2$ (istantanea con $\{u_1(t), u_2(t)\}$!):</strong> usando le aree già trovate nell'Esercizio 3 ($\int_0^{T/2} s(t)\dd t = \frac{AT}{12}$ e $\int_{-T/2}^0 s(t)\dd t = \frac{AT}{4}$):
+                    $$\inner{s}{u_1} = \frac{1}{\sqrt{T}}\int_0^{T/2} s(t)\dd t = \frac{1}{\sqrt{T}}\cdot\frac{AT}{12} = \frac{A\sqrt{T}}{12}, \qquad \inner{s}{u_2} = \sqrt{\frac{2}{T}}\int_{-T/2}^{0}(-1)s(t)\dd t = -\sqrt{\frac{2}{T}}\cdot\frac{AT}{4} = -\frac{A\sqrt{2T}}{4}$$
+                    Sostituendo $u_1(t)$ e $u_2(t)$ le radici $\sqrt{T}$ si semplificano perfettamente:
+                    $$\tilde{s}_2(t) = \inner{s}{u_1}u_1(t) + \inner{s}{u_2}u_2(t) = \frac{A\cancel{\sqrt{T}}}{12}\cdot\frac{s_1(t)}{\cancel{\sqrt{T}}} - \frac{A\sqrt{2}\cancel{\sqrt{T}}}{4}\cdot\frac{\sqrt{2}\,s_3(t)}{\cancel{\sqrt{T}}} = \frac{A}{12}s_1(t) - \frac{A}{2}s_3(t)$$
+                    <span class="step-why">Controllo geniale: su $[-T/2, 0]$ il segnale $s_3(t)=-1$, quindi $-\frac{A}{2}s_3(t) = +\frac{A}{2}$ (la media esatta della rampa su $[-T/2, 0]$!); su $[0, T]$ vale $+\frac{A}{12}$ (la media esatta della rampa su $[0, T]$!).</span>
                   </li>
                 </ol>
               </div>
@@ -1024,9 +1073,9 @@
                     <strong>Matrice di Gram di $\{s_1, s_2\}$:</strong> supporti disgiunti $[-T, 0]$ e $[0, T]$, quindi $G = \begin{bmatrix} A^2 T & 0 \\ 0 & A^2 T \end{bmatrix}$ (diagonale!).
                   </li>
                   <li>
-                    <strong>Prodotti scalari $\inner{s}{s_1}$ e $\inner{s}{s_2}$:</strong>
-                    $$\inner{s}{s_1} = A^2 \int_{-T}^{0} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{-T}^{0} = \frac{A^2 T}{2}$$
-                    $$\inner{s}{s_2} = A^2 \int_{0}^{T} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{0}^{T} = \frac{3A^2 T}{2}$$
+                    <strong>Prodotti scalari $\inner{s}{s_1}$ e $\inner{s}{s_2}$ (con sostituzione esplicita degli estremi):</strong>
+                    $$\inner{s}{s_1} = A^2 \int_{-T}^{0} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{-T}^{0} = A^2\left[(0 + 0) - \left(\frac{(-T)^2}{2T} - T\right)\right] = A^2\left(-\frac{T}{2} + T\right) = \frac{A^2 T}{2}$$
+                    $$\inner{s}{s_2} = A^2 \int_{0}^{T} \left(\frac{t}{T}+1\right)\dd t = A^2 \left[\frac{t^2}{2T} + t\right]_{0}^{T} = A^2\left[\left(\frac{T^2}{2T} + T\right) - 0\right] = A^2\left(\frac{T}{2} + T\right) = \frac{3A^2 T}{2}$$
                   </li>
                   <li>
                     <strong>Soluzione immediata di $G^T \boldsymbol{\alpha} = \mathbf{b}$:</strong>
@@ -1050,14 +1099,18 @@
               <div class="solution-body">
                 <ol class="step-list">
                   <li>
+                    <strong>Premessa utilissima (integrale di un coseno con un numero intero $p \neq 0$ di periodi su $[-T/2, T/2]$):</strong>
+                    $$\int_{-T/2}^{T/2} \cos\!\left(\frac{2\pi p t}{T}\right)\dd t = \left[\frac{T}{2\pi p}\sin\!\left(\frac{2\pi p t}{T}\right)\right]_{-T/2}^{T/2} = \frac{T}{2\pi p}\Big(\sin(\pi p) - \sin(-\pi p)\Big) = \frac{T}{2\pi p}(0 - 0) = 0$$
+                  </li>
+                  <li>
                     <strong>Caso $k = m$ (normalizzazione: dobbiamo ottenere $1$):</strong> usiamo la formula di bisezione $\sin^2 x = \frac{1 - \cos(2x)}{2}$:
-                    $$\inner{u_k}{u_k} = \frac{2}{T}\int_{-T/2}^{T/2} \sin^2\!\left(\frac{2\pi k t}{T}\right)\dd t = \frac{1}{T}\int_{-T/2}^{T/2}\left[1 - \cos\!\left(\frac{4\pi k t}{T}\right)\right]\dd t = \frac{1}{T}(T - 0) = 1 \quad \checkmark$$
-                    <span class="step-why">Il coseno compie $2k$ periodi interi su $[-T/2, T/2]$, quindi il suo integrale è esattamente $0$!</span>
+                    $$\inner{u_k}{u_k} = \frac{2}{T}\int_{-T/2}^{T/2} \sin^2\!\left(\frac{2\pi k t}{T}\right)\dd t = \frac{1}{T}\int_{-T/2}^{T/2}\left[1 - \cos\!\left(\frac{4\pi k t}{T}\right)\right]\dd t = \frac{1}{T}\big(T - 0\big) = 1 \quad \checkmark$$
+                    <span class="step-why">Qui $p = 2k \neq 0$ è un intero, quindi per la premessa l'integrale del coseno è esattamente $0$!</span>
                   </li>
                   <li>
                     <strong>Caso $k \neq m$ (ortogonalità: dobbiamo ottenere $0$):</strong> usiamo la formula di Werner $\sin\alpha\sin\beta = \frac{1}{2}[\cos(\alpha-\beta) - \cos(\alpha+\beta)]$:
                     $$\inner{u_k}{u_m} = \frac{1}{T}\int_{-T/2}^{T/2} \left[\cos\!\left(\frac{2\pi(k-m)t}{T}\right) - \cos\!\left(\frac{2\pi(k+m)t}{T}\right)\right]\dd t = 0 - 0 = 0 \quad \checkmark$$
-                    <span class="step-why">Poiché $k \neq m$ e $k, m \ge 1$, sia $(k-m)$ sia $(k+m)$ sono interi non nulli: entrambi i coseni compiono un numero intero di oscillazioni su $[-T/2, T/2]$ e quindi si annullano!</span>
+                    <span class="step-why">Poiché $k \neq m$ e $k, m \ge 1$, sia $p_1 = k-m$ sia $p_2 = k+m$ sono interi non nulli: entrambi gli integrali fanno esattamente $0$ per la premessa!</span>
                   </li>
                   <li>
                     <strong>Classe di completezza:</strong> i segnali $u_k(t)$ sono tutte funzioni <strong>dispari</strong> su $[-T/2, T/2]$. Come vedremo nella Serie di Fourier (Capitolo 3), qualsiasi segnale reale <strong>dispari</strong> a quadrato sommabile su $[-T/2, T/2]$ ha valor medio $a_0 = 0$ e coefficienti dei coseni $a_k = 0$: si scrive interamente come serie dei soli seni! Dunque $\{u_k\}_{k=1}^\infty$ è completo rispetto alla classe dei <strong>segnali reali dispari in $\mathcal{L}^2([-T/2, T/2])$</strong> (e analogamente i segnali periodici reali dispari di periodo $T$!).
@@ -1078,12 +1131,12 @@
           </p>
 
           <ul class="checklist-list" id="cap02Checklist">
-            <li><label><input type="checkbox" data-key="c2_1"><span>So tradurre in $\Ltwo$ prodotto scalare $\inner{s_1}{s_2}$, norma $\norm{s}=\sqrt{E_s}$, distanza euclidea $d(s_1,s_2)$ e ricordo che è lineare a sx / antilineare a dx.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_1"><span>So tradurre in $\Ltwo$ prodotto scalare $\inner{s_1}{s_2}$, norma $\norm{s}=\sqrt{E_s}$, distanza euclidea $d(s_1,s_2)$ e ricordo che è lineare a sinistra e antilineare a destra.</span></label></li>
             <li><label><input type="checkbox" data-key="c2_2"><span>So costruire la <strong>Matrice di Gram $G$</strong> sfruttando la simmetria ($G_{ji}=G_{ij}^*$) e i supporti disgiunti ($\inner{s_i}{s_j}=0$).</span></label></li>
             <li><label><input type="checkbox" data-key="c2_3"><span><strong>ORALE Th. 4:</strong> So dimostrare il <strong>Teorema di Gram</strong> ($\det G = 0 \iff$ linearmente dipendenti) sia all'andata (Cramer) sia al ritorno (Rouché-Capelli + $\norm{s}^2 = 0$).</span></label></li>
             <li><label><input type="checkbox" data-key="c2_4"><span>So trovare le coordinate in una base generica ($G^T\boldsymbol{\alpha}=\mathbf{b}$), in una base ortonormale ($\alpha_i=\inner{s}{u_i}$) e so costruire la <strong>base reciproca</strong> invertendo $G^T$.</span></label></li>
-            <li><label><input type="checkbox" data-key="c2_5"><span><strong>ORALE Th. 5:</strong> So dimostrare il <strong>Teorema della Proiezione</strong> completando il quadrato (somma e sottrai $\sum|\inner{s}{u_i}|^2$), ricavare $\alpha_i=\inner{s}{u_i}$ e dimostrare $\inner{s-\tilde{s}_n}{u_j}=0$.</span></label></li>
-            <li><label><input type="checkbox" data-key="c2_6"><span><strong>ORALE Gram-Schmidt:</strong> So esporre il procedimento ricorsivo $e_i = s_i - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j$, $u_i = e_i/\norm{e_i}$ e spiegare cosa succede se $e_i=0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_5"><span><strong>ORALE Th. 5:</strong> So dimostrare il <strong>Teorema della Proiezione</strong> completando il quadrato (somma e sottrai $\sum_{i=1}^{n}|\inner{s}{u_i}|^2$), ricavare $\alpha_i=\inner{s}{u_i}$ e dimostrare $\inner{s-\tilde{s}_n}{u_j}=0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c2_6"><span><strong>ORALE Gram-Schmidt:</strong> So esporre il procedimento ricorsivo $e_i(t) = s_i(t) - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j(t)$, $u_i(t) = e_i(t)/\norm{e_i}$ e spiegare cosa succede se $e_i(t)=0$.</span></label></li>
             <li><label><input type="checkbox" data-key="c2_7"><span>So ricavare la <strong>Disuguaglianza di Bessel</strong> in una riga, definire la <strong>completezza</strong> (convergenza in media quadratica) e scrivere l'<strong>Uguaglianza di Parseval</strong>.</span></label></li>
           </ul>
         </section>

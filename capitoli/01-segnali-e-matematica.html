@@ -19,6 +19,7 @@
   <!-- Stili e motore globale del sito -->
   <link rel="stylesheet" href="../style.css">
   <script defer src="../app.js"></script>
+  <script defer src="videolezione-engine.js"></script>
   <script defer src="videolezione-01.js"></script>
 </head>
 <body>
@@ -224,9 +225,7 @@
                   <option value="1.15">1.15× (Vivace)</option>
                   <option value="1.3">1.3× (Veloce)</option>
                 </select>
-                <select id="vlVoiceSelect" class="vl-select" aria-label="Seleziona voce italiana">
-                  <option value="">Caricamento voci IT…</option>
-                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge" title="Voce tutor italiana selezionata automaticamente">🎙️ Caricamento voce IT…</span>
                 <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
                   <input id="vlAutoNext" type="checkbox" checked>
                   <span>Auto-avanza</span>
@@ -244,13 +243,21 @@
           </p>
           <ol>
             <li><strong>Capire i segnali e classificarli</strong> (soprattutto: <em>ha energia finita oppure potenza finita?</em>).</li>
-            <li><strong>Saper scrivere un segnale a partire dal disegno</strong> usando i mattoncini base ($\Pi$, gradino $u$, rette, parabole, sinusoidi).</li>
+            <li><strong>Saper scrivere un segnale a partire dal disegno</strong> usando i mattoncini base (rettangolo $\Pi(t)$, gradino $u(t)$, rette, parabole, sinusoidi).</li>
             <li><strong>Capire l'integrale di Lebesgue</strong> senza spaventarti: serve solo a far funzionare la matematica anche su segnali "spigolosi" o con buchi.</li>
             <li><strong>Dimostrare i 3 Teoremi d'Orale</strong> del capitolo (chiusura di $\Ltwo$, Schwarz integrale, Schwarz per prodotto scalare).</li>
             <li><strong>Orientarti nella "scala degli spazi"</strong> fino allo <strong>Spazio di Hilbert</strong>, che nel Capitolo 2 ci permetterà di trattare i segnali come se fossero semplici frecce (vettori!).</li>
           </ol>
           <p style="margin-bottom:0">
             <strong>Consiglio pratico:</strong> gioca con i 4 <strong>Laboratori Interattivi</strong> lungo la pagina prima di rileggere le formule — vedere la curva che si muove mentre trascini uno slider fissa l'intuizione in pochi secondi.
+          </p>
+        </div>
+
+        <div class="warning-box">
+          <div class="callout-title">🔍 Occhio alla notazione! Come leggere $f(x)$ vs $f$ (senza farti fregare dalle abbreviazioni degli appunti)</div>
+          <p style="margin-bottom:0">
+            Sui libri e negli appunti presi a lezione capita spesso che, per fare prima a scrivere alla lavagna, il professore passi all'improvviso da $f(x)$ a $f$, oppure da $s(t)$ a $s$, lasciando sottintesa la variabile $(x)$ o $(t)$. <strong>Per chi parte da zero questo crea solo confusione!</strong><br>
+            Perciò in tutto questo sito seguiremo una regola chiarissima: <strong>scriveremo sempre esplicitamente $f(x)$, $s(t)$, $f_1(x)$, $f_2(x)$</strong> in ogni passaggio algebrico e in ogni dimostrazione, senza mai saltare un conto né gli estremi di somme e integrali. L'<em>unico</em> caso in cui la variabile $(t)$ non si scrive di proposito è dentro simboli che rappresentano un <strong>numero unico globale</strong> (come il prodotto scalare $\inner{s_1}{s_2}$ o la norma $\|s\|$), perché lì la $t$ è già stata "mangiata" dall'integrale da $-\infty$ a $+\infty$ — e te lo ricorderemo ogni volta!
           </p>
         </div>
 
@@ -522,9 +529,12 @@
                 $$E = \int_{-\infty}^{+\infty} 1 \dd t = \infty, \qquad P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} 1 \dd t = 1 \quad\implies\quad \text{Segnale a POTENZA FINITA.}$$
               </li>
               <li>
-                <strong>Caso $\alpha < 0$ (esponenziale crescente che esplode ai lati):</strong> poniamo $\beta = -\alpha > 0$, così $e^{-2\alpha |t|} = e^{2\beta |t|}$. Allora:
-                $$P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} e^{2\beta|t|}\dd t = \lim_{T\to\infty}\frac{2}{T}\int_{0}^{T/2} e^{2\beta t}\dd t = \lim_{T\to\infty}\frac{e^{\beta T} - 1}{\beta T} = +\infty$$
-                <span class="step-why">L'esponenziale $e^{\beta T}$ al numeratore cresce infinitamente più veloce di $T$ al denominatore (anche con de l'Hôpital: $\lim \frac{\beta e^{\beta T}}{\beta} = +\infty$). Quindi $E = \infty$ e $P = \infty$: <strong>né energia finita, né potenza finita!</strong></span>
+                <strong>Caso $\alpha < 0$ (esponenziale crescente che esplode ai lati):</strong> per non confonderci col segno meno, chiamiamo $\beta = -\alpha$ (così $\beta$ è un numero <strong>positivo</strong>, $\beta > 0$, e $-2\alpha |t| = +2\beta |t|$). Calcoliamo la potenza media sfruttando la parità della funzione (integrare su $[-T/2, T/2]$ è uguale a $2$ volte l'integrale su $[0, T/2]$, dove $|t| = t$):
+                $$\begin{aligned}
+                  P &= \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} e^{2\beta|t|}\dd t = \lim_{T\to\infty}\frac{2}{T}\int_{0}^{T/2} e^{2\beta t}\dd t \\
+                    &= \lim_{T\to\infty}\frac{2}{T}\left[\frac{e^{2\beta t}}{2\beta}\right]_{0}^{T/2} = \lim_{T\to\infty}\frac{\cancel{2}}{\cancel{2}\beta T}\Big(e^{2\beta\cdot(T/2)} - e^{0}\Big) = \lim_{T\to\infty}\frac{e^{\beta T} - 1}{\beta T} = +\infty
+                \end{aligned}$$
+                <span class="step-why">Ogni singolo passaggio è trasparente: la primitiva di $e^{2\beta t}$ è $\frac{e^{2\beta t}}{2\beta}$; il $2$ sopra e il $2$ sotto si semplificano; nell'esponente $2\beta \cdot \frac{T}{2} = \beta T$; e $e^0 = 1$. Infine $e^{\beta T}$ cresce infinitamente più veloce di $\beta T$ (anche con de l'Hôpital: $\lim_{T\to\infty}\frac{\beta e^{\beta T}}{\beta} = +\infty$). Dunque $E = \infty$ e $P = \infty$: <strong>né energia finita, né potenza finita!</strong></span>
               </li>
             </ol>
           </div>
@@ -836,12 +846,12 @@
           <div class="example-box">
             <div class="callout-title">⚡ Trucco fondamentale di calcolo: Energia di segnali a tratti disgiunti (Comitini Lez. 01)</div>
             <p>
-              Supponi che un segnale sia composto da due (o più) pezzi su <strong>intervalli che non si sovrappongono</strong>, per esempio $s(t) = s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)$ dove $\Pi_1$ e $\Pi_2$ non si sovrappongono mai. Quando calcoli l'energia devi fare il quadrato:
+              Supponi che un segnale sia composto da due (o più) pezzi su <strong>intervalli che non si sovrappongono</strong>, per esempio $s(t) = s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)$ dove le finestre rettangolari $\Pi_1(t)$ e $\Pi_2(t)$ non sono mai accese nello stesso istante (cioè $\Pi_1(t)\cdot\Pi_2(t) = 0$ per ogni $t$). Quando calcoli l'energia devi fare il modulo al quadrato (ricordando che $|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2\operatorname{Re}[z_1 z_2^*]$):
             </p>
-            $$|s(t)|^2 = \Big(s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)\Big)^2 = |s_1(t)|^2\,\Pi_1^2(t) + |s_2(t)|^2\,\Pi_2^2(t) + \underbrace{2\operatorname{Re}[s_1 s_2^*]\,\Pi_1(t)\Pi_2(t)}_{=\,0\text{ perché disgiunti!}}$$
+            $$|s(t)|^2 = \Big|s_1(t)\Pi_1(t) + s_2(t)\Pi_2(t)\Big|^2 = |s_1(t)|^2\,\Pi_1^2(t) + |s_2(t)|^2\,\Pi_2^2(t) + \underbrace{2\operatorname{Re}\!\left[s_1(t)\,s_2^*(t)\right]\,\Pi_1(t)\,\Pi_2(t)}_{=\,0\text{ perché } \Pi_1(t)\Pi_2(t)=0\text{ ovunque!}}$$
             <p style="margin-bottom:0">
-              Inoltre $\Pi_k^2(t) = \Pi_k(t)$ (perché $0^2 = 0$ e $1^2 = 1$!). Quindi l'energia totale è semplicemente la <strong>somma delle energie dei singoli pezzi</strong>:
-              $$E[s] = E[s_1\Pi_1] + E[s_2\Pi_2]$$
+              Inoltre $\Pi_1^2(t) = \Pi_1(t)$ e $\Pi_2^2(t) = \Pi_2(t)$ (perché un rettangolo vale solo $0$ o $1$, e $0^2 = 0$, $1^2 = 1$!). Integrando da $-\infty$ a $+\infty$, l'energia totale è semplicemente la <strong>somma delle energie dei singoli pezzi</strong>:
+              $$E[s(t)] = E\big[s_1(t)\Pi_1(t)\big] + E\big[s_2(t)\Pi_2(t)\big]$$
             </p>
           </div>
 
@@ -971,16 +981,16 @@
           <ol class="step-list">
             <li>
               <strong>Dalle somme di Riemann a quelle di Lebesgue:</strong>
-              Sia $f: [a,b] \to [m, M]$ non negativa e limitata.
+              Sia $f(x)$ una funzione definita su $[a,b]$ a valori in $[m, M]$ (non negativa e limitata).
               <ul>
-                <li><strong>Riemann</strong> divide $[a,b]$ in $a = x_0 < x_1 < \dots < x_N = b$ e costruisce le somme di Darboux:
+                <li><strong>Riemann</strong> divide l'asse orizzontale $[a,b]$ in $a = x_0 < x_1 < \dots < x_N = b$, chiama $m_i$ il valore minimo e $M_i$ il valore massimo di $f(x)$ nell'intervallino $[x_{i-1}, x_i]$, e costruisce le somme di Darboux:
                   $$s_R = \sum_{i=1}^{N} m_i (x_i - x_{i-1}), \qquad S_R = \sum_{i=1}^{N} M_i (x_i - x_{i-1})$$
                 </li>
-                <li><strong>Lebesgue</strong> divide $[m, M]$ in $m = y_0 < y_1 < \dots < y_N = M$ con fasce $I_i = ]y_{i-1}, y_i]$. L'insieme dei punti $x$ in cui $y_{i-1} < f(x) \le y_i$ è la controimmagine $f^{-1}(I_i)$. Chiamando $\mu(f^{-1}(I_i))$ la sua <strong>misura</strong> (nel caso semplice, la somma delle lunghezze $h_{i,j}$ dei suoi intervallini), definisce:
+                <li><strong>Lebesgue</strong> divide l'asse verticale $[m, M]$ in $m = y_0 < y_1 < \dots < y_N = M$ con fasce orizzontali $I_i = ]y_{i-1}, y_i]$. L'insieme dei punti $x$ in cui $y_{i-1} < f(x) \le y_i$ si indica con la controimmagine $f^{-1}(I_i)$. Chiamando $\mu(f^{-1}(I_i))$ la sua <strong>misura</strong> (nel caso semplice, la somma delle lunghezze $h_{i,j}$ dei suoi intervallini), definisce:
                   $$s_L = \sum_{i=1}^{N} y_{i-1}\,\mu\!\left(f^{-1}(I_i)\right), \qquad S_L = \sum_{i=1}^{N} y_i\,\mu\!\left(f^{-1}(I_i)\right)$$
                 </li>
               </ul>
-              <span class="step-why">Se scegliamo le fasce abbastanza sottili ($\max_i(y_i - y_{i-1}) < \varepsilon$), la differenza $S_L - s_L = \sum (y_i - y_{i-1})\mu(f^{-1}(I_i)) < \varepsilon(b-a)$ diventa piccola quanto vogliamo! Le due classi $\{s_L\}$ e $\{S_L\}$ sono contigue e il loro elemento separatore è l'<strong>integrale alla Lebesgue</strong>.</span>
+              <span class="step-why">Se scegliamo le fasce abbastanza sottili (cioè ogni altezza $y_i - y_{i-1} < \varepsilon$), allora la differenza è $S_L - s_L = \sum_{i=1}^{N} (y_i - y_{i-1})\,\mu\!\left(f^{-1}(I_i)\right) < \varepsilon \sum_{i=1}^{N} \mu\!\left(f^{-1}(I_i)\right) = \varepsilon(b - a)$, che diventa piccola quanto vogliamo! Le due classi $\{s_L\}$ e $\{S_L\}$ sono contigue e il loro elemento separatore è l'<strong>integrale alla Lebesgue</strong>.</span>
             </li>
 
             <li>
@@ -1032,14 +1042,14 @@
           <div class="definition-box">
             <div class="callout-title">📘 Funzione Misurabile &amp; Integrale di Segno Misto (Garbo §1.7)</div>
             <p>
-              • Una funzione $f: A \subseteq \R^N \to \R$ si dice <strong>misurabile</strong> se per ogni $y \in \R$ la controimmagine della semiretta $]-\infty, y]$, cioè $f^{-1}(]-\infty, y])$, è un insieme misurabile.<br>
-              • Se $f$ assume <strong>sia valori positivi sia negativi</strong>, dividiamo il dominio in $A_1 = \{x \in A : f(x) \ge 0\}$ e $A_2 = \{x \in A : f(x) < 0\}$ e definiamo:
+              • Una funzione $f(x)$ (definita su un dominio $A \subseteq \R^N$ a valori in $\R$) si dice <strong>misurabile</strong> se per ogni numero reale $y \in \R$ la controimmagine della semiretta $]-\infty, y]$, cioè l'insieme $\{x \in A : f(x) \le y\}$ (scritto $f^{-1}(]-\infty, y])$), è un insieme misurabile.<br>
+              • Se $f(x)$ assume <strong>sia valori positivi sia negativi</strong>, dividiamo il dominio in due zone: $A_1 = \{x \in A : f(x) \ge 0\}$ (dove la curva sta sopra l'asse $x$) e $A_2 = \{x \in A : f(x) < 0\}$ (dove la curva sta sotto l'asse $x$), e definiamo:
             </p>
             <div class="formula-card">
               $$\int_A f(x)\dd x \;=\; \int_{A_1} f(x)\dd x \;-\; \int_{A_2} |f(x)|\dd x$$
             </div>
             <p style="margin-bottom:0">
-              <strong>CONDIZIONE FONDAMENTALE:</strong> perché l'integrale di Lebesgue esista finito, <strong>ENTRAMBI gli integrali a destra devono essere finiti</strong> (non è ammesso $+\infty - \infty$)! Questo equivale esattamente a chiedere che $f$ sia <strong>sommabile</strong>, cioè $f \in \Lone(A)$:
+              <strong>CONDIZIONE FONDAMENTALE:</strong> perché l'integrale di Lebesgue esista finito, <strong>ENTRAMBI gli integrali a destra devono essere finiti</strong> (non è ammesso $+\infty - \infty$)! Questo equivale esattamente a chiedere che $f(x)$ sia <strong>sommabile</strong>, cioè $f(x) \in \Lone(A)$:
               $$\int_A |f(x)|\dd x = \int_{A_1} f(x)\dd x + \int_{A_2} |f(x)|\dd x < \infty$$
             </p>
           </div>
@@ -1049,11 +1059,11 @@
           <div class="example-box">
             <div class="callout-title">1️⃣ La Funzione di Dirichlet — Lebesgue vince dove Riemann fallisce</div>
             <p>
-              Consideriamo su $[0, 1]$ la funzione che vale $0$ sui numeri razionali $\mathbb{Q}$ e $1$ sugli irrazionali:
+              Consideriamo su $[0, 1]$ la funzione che vale $0$ sui numeri razionali $\mathbb{Q}$ (tutte le frazioni) e $1$ sugli irrazionali ($\R - \mathbb{Q}$):
               $$h(x) = \begin{cases} 0, & x \in \mathbb{Q} \cap [0,1] \\ 1, & x \in (\R - \mathbb{Q}) \cap [0,1] \end{cases}$$
             </p>
             <ul>
-              <li><strong>Secondo Riemann:</strong> in <em>qualunque</em> intervallino $[x_{i-1}, x_i]$, per quanto minuscolo, cadono sia razionali (dove $h=0 \implies m_i = 0$) sia irrazionali (dove $h=1 \implies M_i = 1$). Quindi $s_R = 0$ e $S_R = 1$ sempre! Non coincidono mai $\implies$ <strong>NON integrabile alla Riemann</strong>.</li>
+              <li><strong>Secondo Riemann:</strong> in <em>qualunque</em> intervallino $[x_{i-1}, x_i]$, per quanto minuscolo, cadono sempre sia numeri razionali (dove $h(x) = 0 \implies$ minimo $m_i = 0$) sia numeri irrazionali (dove $h(x) = 1 \implies$ massimo $M_i = 1$). Quindi $s_R = 0$ e $S_R = 1$ sempre! Non coincidono mai $\implies$ <strong>NON integrabile alla Riemann</strong>.</li>
               <li><strong>Secondo Lebesgue:</strong> $h(x)$ assume solo due valori ($0$ e $1$). I razionali $\mathbb{Q}$ sono numerabili, quindi $\mu(\mathbb{Q}\cap[0,1]) = 0$. Gli irrazionali su $[0,1]$ hanno misura $\mu([0,1]) - 0 = 1$. Quindi:
                 $$\int_{[0,1]} h(x)\dd x \;=\; 0\cdot \mu(\mathbb{Q}\cap[0,1]) + 1\cdot \mu((\R-\mathbb{Q})\cap[0,1]) \;=\; 0\cdot 0 + 1\cdot 1 \;=\; \mathbf{1}$$
               </li>
@@ -1063,8 +1073,8 @@
           <div class="definition-box">
             <div class="callout-title">2️⃣ Funzioni uguali "quasi ovunque" (q.o.) — Perché i singoli punti non contano</div>
             <p style="margin-bottom:0">
-              Due funzioni misurabili $f$ e $g$ su $E$ si dicono <strong>uguali quasi ovunque (q.o.)</strong> se l'insieme dei punti in cui sono diverse, $\{x \in E : f(x) \ne g(x)\}$, ha <strong>misura di Lebesgue nulla</strong>.
-              <br><strong>Proprietà chiave:</strong> due funzioni uguali q.o. hanno <strong>lo stesso identico integrale di Lebesgue</strong> (e la stessa energia!). Ecco perché per noi scrivere $\Pi(t) = 1$ per $|t| \le 1/2$ oppure $|t| < 1/2$ cambia solo in due punti (misura zero) e non cambia mai alcun integrale!
+              Due funzioni misurabili $f(x)$ e $g(x)$ su $E$ si dicono <strong>uguali quasi ovunque (abbreviato: q.o.)</strong> se l'insieme dei punti in cui sono diverse, $\{x \in E : f(x) \ne g(x)\}$, ha <strong>misura di Lebesgue nulla</strong>.
+              <br><strong>Proprietà chiave:</strong> due funzioni uguali quasi ovunque hanno <strong>lo stesso identico integrale di Lebesgue</strong> (e la stessa energia!). Ecco perché per noi scrivere $\Pi(t) = 1$ per $|t| \le 1/2$ oppure $|t| < 1/2$ cambia solo in due punti isolati (misura zero) e non cambia mai alcun integrale!
             </p>
           </div>
 
@@ -1140,12 +1150,12 @@
               <li>
                 <strong>Perché $\sinc(t) \notin \Lone(\R)$:</strong> in ogni intervallo $[n, n+1]$ ($n \ge 1$), al punto medio $t = n + \frac{1}{2}$ si ha $|\sin(\pi(n+1/2))| = 1$, quindi l'altezza del lobo è $\frac{1}{\pi(n+1/2)}$. Inscrivendo un triangolo di base $1$ e altezza $\frac{1}{\pi(n+1/2)}$, la sua area è $\frac{1}{2\pi(n+1/2)}$. Sommando su tutti gli $n \ge 1$:
                 $$\int_0^{+\infty} |\sinc(t)|\dd t \;\ge\; \sum_{n=1}^{\infty} \frac{1}{2\pi(n + 1/2)} \;=\; +\infty$$
-                <span class="step-why">La serie diverge come la serie armonica $\sum \frac{1}{n}$! Dunque $|\sinc|$ non ha area finita $\implies \sinc \notin \Lone(\R)$.</span>
+                <span class="step-why">La serie diverge come la serie armonica $\sum_{n=1}^{\infty} \frac{1}{n} = +\infty$! Dunque $|\sinc(t)|$ non ha area finita $\implies \sinc(t) \notin \Lone(\R)$.</span>
               </li>
               <li>
                 <strong>Perché $\sinc(t) \in \Ltwo(\R)$:</strong> in $[0,1]$ vale $\sinc^2(t) \le 1$; in ogni intervallo $[n, n+1]$ ($n \ge 1$) si ha $|\sin(\pi t)| \le 1$ e $t \ge n$, quindi $\sinc^2(t) = \frac{\sin^2(\pi t)}{\pi^2 t^2} \le \frac{1}{\pi^2 n^2}$. Circoscrivendo rettangoli di base $1$ e altezza $\frac{1}{\pi^2 n^2}$ (e moltiplicando per $2$ per parità):
                 $$\int_{-\infty}^{+\infty} \sinc^2(t)\dd t \;\le\; 2\left(1 + \frac{1}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2}\right) \;<\; \infty$$
-                <span class="step-why">La serie armonica generalizzata $\sum \frac{1}{n^2}$ converge (vale $\pi^2/6$, e con Parseval nel Cap. 5 scopriremo che l'integrale esatto fa proprio $1$!). Dunque $\sinc(t) \in \Ltwo(\R)$ è un <strong>segnale ad energia finita</strong>!</span>
+                <span class="step-why">La serie armonica generalizzata $\sum_{n=1}^{\infty} \frac{1}{n^2}$ converge (vale $\frac{\pi^2}{6}$, e con Parseval nel Cap. 5 scopriremo che l'integrale esatto fa proprio $1$!). Dunque $\sinc(t) \in \Ltwo(\R)$ è un <strong>segnale ad energia finita</strong>!</span>
               </li>
             </ol>
           </div>
@@ -1154,7 +1164,7 @@
             Chiudiamo questa sezione con due strumenti utilissimi per gli integrali in $\Lone(E)$:
           </p>
           <ul>
-            <li><strong>Criterio del confronto:</strong> se $f \in \Lone(E)$ e $|g(x)| \le |f(x)|$ q.o. su $E$, allora anche $g \in \Lone(E)$.</li>
+            <li><strong>Criterio del confronto:</strong> se $f(x) \in \Lone(E)$ e $|g(x)| \le |f(x)|$ quasi ovunque (q.o.) su $E$, allora anche $g(x) \in \Lone(E)$.</li>
             <li><strong>Disuguaglianza triangolare integrale:</strong> $\displaystyle \left|\int_E f(x)\dd x\right| \le \int_E |f(x)|\dd x < \infty$.</li>
           </ul>
         </section>
@@ -1184,35 +1194,48 @@
             <p style="margin-bottom:0">
               <strong>Enunciato:</strong> Se $f_1(x), f_2(x) \in \mathcal{L}^2(E)$ (due segnali ad energia finita), allora anche la loro somma $f_1(x) + f_2(x)$ appartiene a $\mathcal{L}^2(E)$ (ha ancora energia finita), e vale:
               $$\int_E |f_1(x) + f_2(x)|^2 \dd x \;\le\; 2\int_E \Big(|f_1(x)|^2 + |f_2(x)|^2\Big)\dd x \;<\; \infty$$
-              Più in generale, ogni combinazione lineare $\alpha f_1 + \beta f_2$ ($\alpha,\beta \in \C$) appartiene a $\mathcal{L}^2(E)$.
+              Più in generale, ogni combinazione lineare $\alpha f_1(x) + \beta f_2(x)$ (con $\alpha,\beta \in \C$) appartiene ancora a $\mathcal{L}^2(E)$.
             </p>
           </div>
 
           <div class="proof-box">
-            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (senza saltare un solo conto!)</div>
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (senza abbreviare $f_1(x)$ in $f_1$!)</div>
             <p>
-              <strong>Idea chiave:</strong> vogliamo trovare una disuguaglianza che "elimini" i termini incrociati tra $f_1$ e $f_2$. Usiamo il fatto ovvio che un modulo al quadrato è sempre $\ge 0$!
+              <strong>Idea chiave:</strong> fissiamo un generico punto $x \in E$. Vogliamo trovare una disuguaglianza che "elimini" i termini incrociati tra $f_1(x)$ e $f_2(x)$. Usiamo il fatto ovvio che il modulo al quadrato di un numero complesso è sempre $\ge 0$!<br>
+              <em>(Nota utile se guardi i PDF del corso: negli appunti stampati spesso qui scrivono $|f_1 - f_2|^2$ togliendo $(x)$ per pigrizia — ma è sempre il valore delle due funzioni calcolate nello stesso punto $x$! Qui scriviamo $(x)$ dappertutto così non perdi mai il filo.)</em>
             </p>
             <ol class="step-list">
               <li>
-                <strong>Richiamo algebrico su $\C$ (che i PDF danno per scontato):</strong> per due numeri complessi $z_1, z_2$, ricordiamo che $|w|^2 = w \cdot w^*$ e $(z_1 \pm z_2)^* = z_1^* \pm z_2^*$. Sviluppiamo $|f_1 - f_2|^2$:
-                $$0 \le |f_1 - f_2|^2 = (f_1 - f_2)(f_1^* - f_2^*) = f_1 f_1^* - f_1 f_2^* - f_2 f_1^* + f_2 f_2^* = |f_1|^2 + |f_2|^2 - \big(f_1 f_2^* + f_2 f_1^*\big)$$
-                <span class="step-why">Portando a sinistra la parentesi con il segno meno, otteniamo subito la disuguaglianza fondamentale:</span>
-                $$f_1 f_2^* + f_2 f_1^* \;\le\; |f_1|^2 + |f_2|^2$$
-                <span class="step-why">(Nota: poiché $f_2 f_1^* = (f_1 f_2^*)^*$, la somma $f_1 f_2^* + f_2 f_1^*$ è reale e vale $2\operatorname{Re}[f_1 f_2^*]$.)</span>
+                <strong>Richiamo algebrico su $\C$ applicato in un generico punto $x \in E$:</strong> per ogni numero complesso $w$, ricordiamo che $|w|^2 = w \cdot w^*$ e che il coniugato di una somma/differenza è la somma/differenza dei coniugati: $\big(f_1(x) \pm f_2(x)\big)^* = f_1^*(x) \pm f_2^*(x)$. Sviluppiamo $|f_1(x) - f_2(x)|^2$:
+                $$\begin{aligned}
+                  0 \;\le\; |f_1(x) - f_2(x)|^2 &= \big(f_1(x) - f_2(x)\big)\big(f_1^*(x) - f_2^*(x)\big) \\
+                  &= f_1(x)f_1^*(x) - f_1(x)f_2^*(x) - f_2(x)f_1^*(x) + f_2(x)f_2^*(x) \\
+                  &= |f_1(x)|^2 + |f_2(x)|^2 - \Big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\Big)
+                \end{aligned}$$
+                <span class="step-why">Portando a sinistra la parentesi con il segno meno, otteniamo subito la disuguaglianza fondamentale valida per ogni $x \in E$:</span>
+                $$f_1(x)f_2^*(x) + f_2(x)f_1^*(x) \;\le\; |f_1(x)|^2 + |f_2(x)|^2$$
+                <span class="step-why">(Nota: poiché $f_2(x)f_1^*(x) = \big(f_1(x)f_2^*(x)\big)^*$, la somma $f_1(x)f_2^*(x) + f_2(x)f_1^*(x)$ è sempre un numero reale e vale $2\operatorname{Re}\!\left[f_1(x)f_2^*(x)\right]$.)</span>
               </li>
               <li>
-                <strong>Ora sviluppiamo $|f_1 + f_2|^2$ allo stesso modo:</strong>
-                $$|f_1 + f_2|^2 = (f_1 + f_2)(f_1^* + f_2^*) = |f_1|^2 + |f_2|^2 + \underbrace{f_1 f_2^* + f_2 f_1^*}_{\le\; |f_1|^2 + |f_2|^2}$$
+                <strong>Ora sviluppiamo $|f_1(x) + f_2(x)|^2$ esattamente allo stesso modo:</strong>
+                $$\begin{aligned}
+                  |f_1(x) + f_2(x)|^2 &= \big(f_1(x) + f_2(x)\big)\big(f_1^*(x) + f_2^*(x)\big) \\
+                  &= |f_1(x)|^2 + |f_2(x)|^2 + \underbrace{f_1(x)f_2^*(x) + f_2(x)f_1^*(x)}_{\le\; |f_1(x)|^2 + |f_2(x)|^2}
+                \end{aligned}$$
               </li>
               <li>
                 <strong>Sostituiamo la maggiorazione del passo 1:</strong>
-                $$|f_1(x) + f_2(x)|^2 \;\le\; |f_1(x)|^2 + |f_2(x)|^2 + \big(|f_1(x)|^2 + |f_2(x)|^2\big) \;=\; 2\Big(|f_1(x)|^2 + |f_2(x)|^2\Big)$$
+                $$|f_1(x) + f_2(x)|^2 \;\le\; |f_1(x)|^2 + |f_2(x)|^2 + \Big(|f_1(x)|^2 + |f_2(x)|^2\Big) \;=\; 2\Big(|f_1(x)|^2 + |f_2(x)|^2\Big)$$
               </li>
               <li>
-                <strong>Integriamo entrambi i membri sull'insieme $E$:</strong>
+                <strong>Integriamo entrambi i membri rispetto a $x$ sull'insieme $E$:</strong>
                 $$\int_E |f_1(x) + f_2(x)|^2 \dd x \;\le\; 2\left(\int_E |f_1(x)|^2\dd x + \int_E |f_2(x)|^2\dd x\right) \;<\; \infty$$
-                <span class="step-why">Poiché per ipotesi $f_1, f_2 \in \mathcal{L}^2(E)$, i due integrali a destra sono numeri finiti; quindi la loro somma moltiplicata per $2$ è finita. Per il criterio del confronto, anche $|f_1+f_2|^2$ è sommabile, cioè <strong>$f_1 + f_2 \in \mathcal{L}^2(E)$</strong>. Inoltre $|\alpha f_1|^2 = |\alpha|^2|f_1|^2$, quindi anche il prodotto per uno scalare resta in $\mathcal{L}^2(E)$! $\blacksquare$</span>
+                <span class="step-why">Poiché per ipotesi $f_1(x), f_2(x) \in \mathcal{L}^2(E)$, i due integrali a destra sono numeri finiti; quindi la loro somma moltiplicata per $2$ è finita. Per il criterio del confronto, anche $|f_1(x) + f_2(x)|^2$ è sommabile, cioè <strong>$f_1(x) + f_2(x) \in \mathcal{L}^2(E)$</strong>.</span>
+              </li>
+              <li>
+                <strong>Chiusura rispetto al prodotto per uno scalare $\alpha \in \C$:</strong> poiché $|\alpha f_1(x)|^2 = |\alpha|^2\,|f_1(x)|^2$, portando fuori la costante $|\alpha|^2$ dall'integrale abbiamo:
+                $$\int_E |\alpha f_1(x)|^2\dd x = |\alpha|^2 \int_E |f_1(x)|^2\dd x < \infty \implies \alpha f_1(x) \in \mathcal{L}^2(E)$$
+                <span class="step-why">Unendo somma e prodotto per scalare, anche ogni combinazione lineare $\alpha f_1(x) + \beta f_2(x)$ appartiene a $\mathcal{L}^2(E)$! $\blacksquare$</span>
               </li>
             </ol>
           </div>
@@ -1224,9 +1247,9 @@
               <span class="oral-pill">Domanda d'Orale · Th. 2</span>
             </div>
             <p style="margin-bottom:0">
-              <strong>Enunciato:</strong> Se $f, g \in \mathcal{L}^2(E)$, allora la funzione prodotto $f(x)g(x)$ è sommabile ($fg \in \mathcal{L}(E)$) e vale la <strong>Disuguaglianza di Schwarz</strong>:
+              <strong>Enunciato:</strong> Se $f(x), g(x) \in \mathcal{L}^2(E)$, allora la funzione prodotto $f(x)\,g(x)$ è sommabile ($f(x)\,g(x) \in \mathcal{L}(E)$) e vale la <strong>Disuguaglianza di Schwarz</strong>:
               $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!1/2}\left(\int_E |g(x)|^2\dd x\right)^{\!1/2}$$
-              Vale l'uguaglianza se e solo se $f(x) = k\,g(x)$ quasi ovunque (con $k \in \C$, oppure una delle due è nulla q.o.).
+              Vale l'uguaglianza se e solo se $f(x) = k\,g(x)$ quasi ovunque (con $k \in \C$, oppure una delle due è nulla quasi ovunque).
             </p>
           </div>
 
@@ -1234,30 +1257,30 @@
             <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (Teoremi teoria, p. 3 · Garbo p. 11)</div>
             <ol class="step-list">
               <li>
-                <strong>Caso banale (non dimenticarlo all'orale!):</strong> se almeno una tra $f$ e $g$ è nulla quasi ovunque su $E$, allora sia il primo membro sia il secondo membro valgono $0$, quindi $0 \le 0$ è banalmente vera.
+                <strong>Caso banale (non dimenticarlo all'orale!):</strong> se almeno una tra $f(x)$ e $g(x)$ è nulla quasi ovunque su $E$, allora sia l'integrale a sinistra sia il prodotto a destra valgono $0$, quindi $0 \le 0$ è banalmente vera.
               </li>
               <li>
-                <strong>Premessa elementare su due reali non negativi $a, b \ge 0$:</strong>
+                <strong>Premessa elementare su due numeri reali non negativi $a, b \ge 0$:</strong>
                 $$(a - b)^2 \ge 0 \implies a^2 - 2ab + b^2 \ge 0 \implies 2ab \le a^2 + b^2 \implies \mathbf{ab \le \frac{a^2}{2} + \frac{b^2}{2}}$$
               </li>
               <li>
-                <strong>La scelta furba di $a$ e $b$:</strong> poiché né $f$ né $g$ sono nulle q.o., i due numeri positivi $N_f = \left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}$ e $N_g = \left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}$ sono entrambi $> 0$ e finiti (perché $f, g \in \mathcal{L}^2$). Definiamo punto per punto:
+                <strong>La scelta furba di $a$ e $b$:</strong> poiché né $f(x)$ né $g(x)$ sono nulle quasi ovunque, i due numeri reali $N_f = \left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}$ e $N_g = \left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}$ sono entrambi strettamente positivi ($> 0$) e finiti (perché $f(x), g(x) \in \mathcal{L}^2(E)$), quindi possiamo dividere per loro! Fissato un generico $x \in E$, definiamo:
                 $$a = \frac{|f(x)|}{\left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}}, \qquad b = \frac{|g(x)|}{\left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}}$$
-                <span class="step-why"><strong>Perché usiamo la variabile muta $\nu$ al denominatore?</strong> Per non confonderla con la $x$ al numeratore! Il denominatore è una <em>costante</em> (un numero già integrato), quindi uscirà fuori dall'integrale nel passaggio successivo!</span>
+                <span class="step-why"><strong>Perché usiamo la lettera $\nu$ al denominatore invece di $x$?</strong> Perché in un integrale definito la variabile di integrazione è una "variabile muta" (chiamarla $x$, $t$ oppure $\nu$ dà lo <strong>stesso identico numero</strong>: $\int_E |f(x)|^2\dd x = \int_E |f(\nu)|^2\dd\nu$!). Usare $\nu$ ci ricorda che il denominatore è già una <em>costante numerica</em> che NON dipende da $x$, quindi al passo 5 uscirà fuori dall'integrale in $\dd x$!</span>
               </li>
               <li>
                 <strong>Sostituiamo $a$ e $b$ nella disuguaglianza $ab \le \frac{a^2}{2} + \frac{b^2}{2}$:</strong>
                 $$\frac{|f(x)\,g(x)|}{\left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}\left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}} \;\le\; \frac{|f(x)|^2}{2\int_E |f(\nu)|^2\dd\nu} \;+\; \frac{|g(x)|^2}{2\int_E |g(\nu)|^2\dd\nu}$$
               </li>
               <li>
-                <strong>Integriamo membro a membro rispetto a $x$ sull'insieme $E$:</strong> portiamo fuori dagli integrali le costanti ai denominatori:
-                $$\frac{\int_E |f(x)\,g(x)|\dd x}{\left(\int_E |f|^2\right)^{1/2}\left(\int_E |g|^2\right)^{1/2}} \;\le\; \frac{\cancel{\int_E |f(x)|^2\dd x}}{2\,\cancel{\int_E |f(\nu)|^2\dd\nu}} \;+\; \frac{\cancel{\int_E |g(x)|^2\dd x}}{2\,\cancel{\int_E |g(\nu)|^2\dd\nu}} \;=\; \frac{1}{2} + \frac{1}{2} \;=\; 1$$
-                <span class="step-why">Ecco il colpo di genio: numeratore e denominatore si semplificano esattamente a $1/2 + 1/2 = 1$!</span>
+                <strong>Integriamo membro a membro rispetto a $x$ sull'insieme $E$:</strong> poiché tutti i denominatori sono costanti (non dipendono da $x$), escono fuori dagli integrali:
+                $$\frac{\int_E |f(x)\,g(x)|\dd x}{\left(\int_E |f(\nu)|^2\dd\nu\right)^{1/2}\left(\int_E |g(\nu)|^2\dd\nu\right)^{1/2}} \;\le\; \frac{\cancel{\int_E |f(x)|^2\dd x}}{2\,\cancel{\int_E |f(\nu)|^2\dd\nu}} \;+\; \frac{\cancel{\int_E |g(x)|^2\dd x}}{2\,\cancel{\int_E |g(\nu)|^2\dd\nu}} \;=\; \frac{1}{2} + \frac{1}{2} \;=\; 1$$
+                <span class="step-why">Ecco il colpo di genio: siccome $\int_E |f(x)|^2\dd x$ e $\int_E |f(\nu)|^2\dd\nu$ sono esattamente lo stesso numero (cambia solo il nome della variabile muta!), numeratore e denominatore si semplificano a $\frac{1}{2} + \frac{1}{2} = 1$!</span>
               </li>
               <li>
-                <strong>Conclusione:</strong> moltiplicando entrambi i membri per il denominatore positivo di sinistra otteniamo esattamente la Disuguaglianza di Schwarz:
+                <strong>Conclusione:</strong> moltiplicando entrambi i membri per il denominatore positivo di sinistra (e rinominando la variabile muta $\nu$ in $x$) otteniamo esattamente la Disuguaglianza di Schwarz:
                 $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!1/2}\left(\int_E |g(x)|^2\dd x\right)^{\!1/2} \;<\; \infty$$
-                <span class="step-why">Questo dimostra anche che $f\cdot g$ è sommabile ($\in \mathcal{L}(E)$), e quindi garantisce che il prodotto scalare $\int f(t)g^*(t)\dd t$ tra due segnali ad energia finita esiste sempre finito! $\blacksquare$</span>
+                <span class="step-why">Questo dimostra anche che $f(x)\,g(x)$ è sommabile ($\in \mathcal{L}(E)$), e quindi garantisce che il prodotto scalare $\int_{-\infty}^{+\infty} f(t)\,g^*(t)\dd t$ tra due segnali ad energia finita esiste sempre finito! $\blacksquare$</span>
               </li>
             </ol>
           </div>
@@ -1374,7 +1397,7 @@
           </div>
 
           <p>
-            Una volta definita una distanza, possiamo dire che una successione $\{x_n\}$ <strong>converge</strong> ad $x \in A$ se $d(x_n, x) \to 0$. Una successione si dice <strong>di Cauchy</strong> se i suoi termini si avvicinano sempre di più <em>tra loro</em>: $\forall \varepsilon > 0, \exists n_\varepsilon$ tale che per $p, q > n_\varepsilon$ si ha $d(x_p, x_q) < \varepsilon$.
+            Una volta definita una distanza, possiamo dire che una successione $\{x_n\}_{n=1}^{\infty}$ <strong>converge</strong> ad $x \in A$ se $d(x_n, x) \to 0$ per $n \to \infty$. Una successione si dice <strong>di Cauchy</strong> se i suoi termini si avvicinano sempre di più <em>tra loro</em>: per ogni soglia piccola $\varepsilon > 0$ ($\forall \varepsilon > 0$) esiste un indice $n_\varepsilon$ ($\exists n_\varepsilon$) tale che, scegliendo qualsiasi coppia di indici $p, q > n_\varepsilon$, risulta $d(x_p, x_q) < \varepsilon$.
           </p>
           <p>
             <strong>Attenzione alla completezza!</strong> Sui numeri reali $\R$, ogni successione di Cauchy converge a un numero reale. Ma in uno spazio metrico generico può capitare che la successione "punti" verso un limite che <strong>non appartiene allo spazio</strong> (c'è un "buco"!). Uno spazio senza buchi — dove <em>ogni successione di Cauchy converge a un elemento dello spazio stesso</em> — si dice <strong>completo</strong>.
@@ -1388,7 +1411,7 @@
             </div>
             <div class="lab-body">
               <p class="lab-desc">
-                Consideriamo lo spazio $\mathcal{C}$ delle funzioni <strong>continue</strong> dentro $\Lone(\R)$, con distanza $d(f_1, f_2) = \int_{-\infty}^{+\infty} |f_1(x) - f_2(x)|\dd x$ (l'area tra i due grafici!). Osserva la successione di trapezi continui $f_n(x)$ di Garbo al crescere di $n$: ogni $f_n$ è continua, è una successione di Cauchy ($d(f_p, f_q) = \frac{1}{q} - \frac{1}{p} \to 0$), ma il suo limite è il rettangolo $\Pi(x/2)$ che è <strong>DISCONTINUO</strong>! Dunque $\mathcal{C}$ <strong>NON è completo</strong>!
+                Consideriamo lo spazio $\mathcal{C}$ delle funzioni <strong>continue</strong> dentro $\Lone(\R)$, con distanza $d(f_1, f_2) = \int_{-\infty}^{+\infty} |f_1(x) - f_2(x)|\dd x$ (l'area tra i due grafici!). Osserva la successione di trapezi continui $f_n(x)$ di Garbo al crescere di $n$: ogni funzione $f_n(x)$ è continua, ed è una successione di Cauchy ($d(f_p, f_q) = \left|\frac{1}{q} - \frac{1}{p}\right| \to 0$), ma il suo limite è il rettangolo $\Pi(x/2)$ che è <strong>DISCONTINUO</strong>! Dunque $\mathcal{C}$ <strong>NON è completo</strong>!
               </p>
               <div class="lab-canvas-wrap">
                 <canvas id="canvasCauchy" width="840" height="260" aria-label="Successione di Cauchy di funzioni continue a trapezio che tende al rettangolo discontinuo"></canvas>
@@ -1476,9 +1499,12 @@
             </li>
             <li><strong>Proprietà d'oro delle matrici hermitiane:</strong>
               <ol>
-                <li>$Q(\mathbf{x})$ assume <strong>sempre valori reali</strong> per ogni $\mathbf{x}\in\C^n$! (Infatti $Q^*(\mathbf{x}) = \sum a_{ij}^* x_i x_j^* = \sum a_{ji} x_i x_j^* = Q(\mathbf{x})$.)</li>
+                <li>$Q(\mathbf{x})$ assume <strong>sempre valori reali</strong> per ogni $\mathbf{x}\in\C^n$! Verifica in 3 passaggi:
+                  $$Q^*(\mathbf{x}) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}^* x_i x_j^* = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ji} x_i x_j^* \;\underset{\text{scambio nomi } i \leftrightarrow j}{=}\; \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij} x_j x_i^* = Q(\mathbf{x})$$
+                  Poiché $Q^*(\mathbf{x}) = Q(\mathbf{x})$ (un numero complesso uguale al proprio coniugato è per forza reale!), $Q(\mathbf{x}) \in \R$.
+                </li>
                 <li>Tutti gli <strong>autovalori $\lambda_i$</strong> di $A$ sono <strong>reali</strong> e gli autovettori relativi ad autovalori distinti sono <strong>ortogonali</strong> ($\mathbf{v}_i^\dagger \mathbf{v}_j = 0$). Quindi $A$ si diagonalizza sempre in forma canonica: $Q'(\mathbf{z}) = \sum_{i=1}^n \lambda_i |z_i|^2$.</li>
-                <li><strong>Forma hermitiana semidefinita positiva:</strong> $Q(\mathbf{x}) \ge 0\;\forall \mathbf{x}\in\C^n$ (definita positiva se $=0$ solo per $\mathbf{x}=\mathbf{o}$). Ciò equivale a $\lambda_i \ge 0\;\forall i$, che implica $\det(A) = \prod \lambda_i \ge 0$ e, più in generale, che <strong>tutti i determinanti dei minori principali sono $\ge 0$</strong> (condizione necessaria e sufficiente di Sylvester per le forme definite positive; per le semidefinite positive occorre controllare i minori principali non negativi):
+                <li><strong>Forma hermitiana semidefinita positiva:</strong> $Q(\mathbf{x}) \ge 0$ per ogni $\mathbf{x}\in\C^n$ (definita positiva se vale $0$ solo per $\mathbf{x}=\mathbf{o}$). Ciò equivale a $\lambda_i \ge 0$ per ogni $i = 1, \dots, n$, che implica $\det(A) = \prod_{i=1}^{n} \lambda_i \ge 0$ e, più in generale, che <strong>tutti i determinanti dei minori principali sono $\ge 0$</strong> (condizione necessaria e sufficiente di Sylvester per le forme definite positive; per le semidefinite positive occorre controllare i minori principali non negativi):
                   $$a_{11} \ge 0, \qquad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} \ge 0, \qquad \dots, \qquad \det(A) \ge 0$$
                 </li>
               </ol>
@@ -1537,7 +1563,7 @@
             <p style="margin-bottom:0">
               <strong>Nel nostro spazio dei segnali $\Ltwo(\R)$ il prodotto scalare è:</strong>
               $$\inner{s_1}{s_2} = \int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t$$
-              Nota il coniugato sul <strong>secondo</strong> segnale $s_2^*(t)$! Ecco perché se tiri fuori uno scalare $\lambda$ dal secondo posto devi coniugarlo: $\inner{s_1}{\lambda s_2} = \int s_1(t)\,(\lambda s_2(t))^*\dd t = \lambda^*\inner{s_1}{s_2}$.
+              <em>Nota sulla notazione:</em> dentro le parentesi angolari $\inner{s_1}{s_2}$ non scriviamo $(t)$ perché la variabile tempo $t$ viene "integrata via" da $-\infty$ a $+\infty$: il risultato è un <strong>singolo numero</strong>, non più una funzione del tempo! Nota anche il coniugato sul <strong>secondo</strong> segnale $s_2^*(t)$: ecco perché se tiri fuori uno scalare $\lambda$ dal secondo posto devi coniugarlo: $\inner{s_1}{\lambda s_2} = \int_{-\infty}^{+\infty} s_1(t)\,(\lambda s_2(t))^*\dd t = \lambda^*\int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t = \lambda^*\inner{s_1}{s_2}$.
             </p>
           </div>
 
@@ -1569,12 +1595,12 @@
                 $$0 \;\le\; k_1\inner{\mathbf{x}_1}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2} \;+\; k_2\inner{\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$$
               </li>
               <li>
-                <strong>Applichiamo la simmetria hermitiana (a)</strong> ($\inner{u}{v} = \inner{v}{u}^*$) per portare la somma a sinistra, oppure usiamo direttamente l'antilinearità a destra (ogni scalare che esce dal secondo argomento prende il coniugato $*$!):
+                <strong>Espandiamo ora il secondo argomento</strong> usando l'antilinearità a destra (ricavata dall'assioma $(a)$ $\inner{\mathbf{u}}{\mathbf{v}} = \inner{\mathbf{v}}{\mathbf{u}}^*$ e dall'assioma $(c)$: ogni scalare che esce dal secondo argomento prende il coniugato $*$!):
                 $$\begin{aligned}
                   0 &\le k_1\Big(k_1^*\inner{\mathbf{x}_1}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_1}{\mathbf{x}_2}\Big) + k_2\Big(k_1^*\inner{\mathbf{x}_2}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_2}{\mathbf{x}_2}\Big) \\[4pt]
                     &= \inner{\mathbf{x}_1}{\mathbf{x}_1}\,k_1 k_1^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}\,k_1 k_2^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}^*\,k_1^* k_2 \;+\; \inner{\mathbf{x}_2}{\mathbf{x}_2}\,k_2 k_2^*
                 \end{aligned}$$
-                <span class="step-why">Nel terzo termine abbiamo usato l'assioma (a): $\inner{\mathbf{x}_2}{\mathbf{x}_1} = \inner{\mathbf{x}_1}{\mathbf{x}_2}^*$.</span>
+                <span class="step-why">Nel terzo termine abbiamo sostituito $\inner{\mathbf{x}_2}{\mathbf{x}_1}$ con $\inner{\mathbf{x}_1}{\mathbf{x}_2}^*$ grazie alla simmetria hermitiana (assioma $a$), e riscritto $k_2 k_1^* = k_1^* k_2$.</span>
               </li>
               <li>
                 <strong>Riconosciamo la forma hermitiana $2 \times 2$ nelle variabili $k_1, k_2$:</strong>
@@ -1702,8 +1728,9 @@
               <details class="solution-details">
                 <summary>Soluzione guidata passo-passo</summary>
                 <div class="solution-body">
-                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ il segnale resta costante pari ad $A \ne 0$ (i puntini a sinistra indicano che continua all'infinito!). Quindi $E = \infty$. Calcoliamo $P$: su $[-L/2, L/2]$, la coda a sinistra ha lunghezza $\approx L/2$ con altezza $A^2$, mentre il tratto $[-T/2,0]$ ha area finita che divisa per $L\to\infty$ sparisce:
-                    $$P = \lim_{L\to\infty}\frac{1}{L}\int_{-L/2}^{-T/2} A^2\dd t = \frac{A^2}{2} \implies \textbf{Segnale a POTENZA FINITA!}$$
+                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ il segnale resta costante pari ad $A \ne 0$ (i puntini a sinistra indicano che continua all'infinito!). Quindi $E = \infty$. Calcoliamo la potenza media $P$ su una finestra $[-L/2, L/2]$ molto larga ($L > T$): il pezzetto parabolico su $[-T/2, 0]$ ha un'area finita $E_{\text{par}}$, che divisa per $L \to \infty$ va a $0$. Resta solo la coda costante su $[-L/2, -T/2]$:
+                    $$P = \lim_{L\to\infty}\frac{1}{L}\left(\int_{-L/2}^{-T/2} A^2\dd t + E_{\text{par}}\right) = \lim_{L\to\infty}\frac{A^2}{L}\left(-\frac{T}{2} - \left(-\frac{L}{2}\right)\right) + 0 = \lim_{L\to\infty} A^2\left(\frac{1}{2} - \frac{T}{2L}\right) = \frac{A^2}{2}$$
+                    Poiché $0 < P = \frac{A^2}{2} < \infty$, è un <strong>Segnale a POTENZA FINITA!</strong>
                   </p>
                   <p><strong>2. Tratto 1 su $(-\infty, -T/2)$ (costante $A$):</strong> serve un gradino ribaltato che valga $1$ per $t < -T/2$: cioè $-t - \frac{T}{2} > 0 \iff u\!\left(-t - \frac{T}{2}\right)$. Quindi $A\,u\!\left(-t - \frac{T}{2}\right)$.</p>
                   <p><strong>3. Tratto 2 su $[-T/2, 0]$ (arco di parabola):</strong></p>
@@ -1781,7 +1808,9 @@
               <details class="solution-details">
                 <summary>Soluzione guidata passo-passo</summary>
                 <div class="solution-body">
-                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ resta costante pari ad $A$, quindi esattamente come nell'Es. 2 ha $E = \infty$ e $P = \frac{A^2}{2} \implies$ <strong>Segnale a POTENZA FINITA</strong>.</p>
+                  <p><strong>1. Classificazione:</strong> per $t \to -\infty$ resta costante pari ad $A$, quindi $E = \infty$. I tratti finiti su $[-3T/2, 2T]$ hanno energia finita $E_{\text{fin}}$ che divisa per $L \to \infty$ sparisce, lasciando solo la coda costante su $[-L/2, -3T/2]$:
+                    $$P = \lim_{L\to\infty}\frac{1}{L}\left(\int_{-L/2}^{-3T/2} A^2\dd t + E_{\text{fin}}\right) = \lim_{L\to\infty}\frac{A^2}{L}\left(\frac{L}{2} - \frac{3T}{2}\right) = \frac{A^2}{2} \implies \textbf{Segnale a POTENZA FINITA!}$$
+                  </p>
                   <p><strong>2. Tratto 1 su $(-\infty, -3T/2)$:</strong> $A\,u\!\left(-t - \frac{3T}{2}\right)$.</p>
                   <p><strong>3. Tratto 2 su $[-3T/2, 0]$ (retta per $(-3T/2, A)$ e $(0,0)$):</strong></p>
                   <ul>
@@ -1869,8 +1898,18 @@
                 <summary>Soluzione guidata passo-passo</summary>
                 <div class="solution-body">
                   <p><strong>1. Classificazione:</strong> limitato e a supporto finito $[-2T, T]$ $\implies$ <strong>Segnale ad ENERGIA FINITA</strong>.</p>
-                  <p><strong>2. Tratto 1 su $[-2T, -T]$:</strong> parabola con vertice $(-2T, 0)$ passante per $(-T, A)$ $\implies \dfrac{A}{T^2}(t + 2T)^2\,\Pi\!\left(\frac{t + 3T/2}{T}\right)$.</p>
-                  <p><strong>3. Tratto 2 su $[-T, 0]$:</strong> parabola con vertice $(0, 0)$ passante per $(-T, A)$ $\implies \dfrac{A}{T^2}\,t^2\,\Pi\!\left(\frac{t + T/2}{T}\right)$.</p>
+                  <p><strong>2. Tratto 1 su $[-2T, -T]$ (arco di parabola):</strong></p>
+                  <ul>
+                    <li>Vertice in $(-2T, 0) \implies y_1(t) = a(t + 2T)^2$.</li>
+                    <li>Passa per $(-T, A) \implies A = a(-T + 2T)^2 = a T^2 \implies a = \dfrac{A}{T^2}$.</li>
+                    <li>Rettangolo su $[-2T, -T]$: centro $t_0 = \frac{-2T + (-T)}{2} = -\frac{3T}{2}$, larghezza $(-T) - (-2T) = T \implies \Pi\!\left(\frac{t + 3T/2}{T}\right)$.</li>
+                  </ul>
+                  <p><strong>3. Tratto 2 su $[-T, 0]$ (arco di parabola):</strong></p>
+                  <ul>
+                    <li>Vertice in $(0, 0) \implies y_2(t) = a t^2$.</li>
+                    <li>Passa per $(-T, A) \implies A = a(-T)^2 = a T^2 \implies a = \dfrac{A}{T^2}$.</li>
+                    <li>Rettangolo su $[-T, 0]$: centro $t_0 = \frac{-T + 0}{2} = -\frac{T}{2}$, larghezza $T \implies \Pi\!\left(\frac{t + T/2}{T}\right)$.</li>
+                  </ul>
                   <p><strong>4. Tratto 3 su $[0, T]$ (campana con massimo $A$ in $T/2$):</strong></p>
                   <ul>
                     <li>Con tangente orizzontale agli estremi $0$ e $T$ (come nel disegno): coseno rialzato $\dfrac{A}{2}\left(1 - \cos\!\left(\frac{2\pi}{T}t\right)\right) = A\sin^2\!\left(\frac{\pi}{T}t\right)$ moltiplicato per $\Pi\!\left(\frac{t - T/2}{T}\right)$.</li>
@@ -1968,7 +2007,7 @@
             <li><label><input type="checkbox" data-key="c1_3"><span>So ritagliare qualsiasi intervallo $[a,b]$ con $\Pi\!\left(\frac{t - (a+b)/2}{b-a}\right)$ e non cado nella trappola $\Pi(\frac{t-1}{2}) \ne \Pi(\frac{t}{2}-1)$.</span></label></li>
             <li><label><input type="checkbox" data-key="c1_4"><span>So spiegare a parole la differenza tra <strong>Riemann</strong> (partizione del dominio) e <strong>Lebesgue</strong> (partizione del codominio), perché $\mu(\{c\}) = 0$, la <strong>funzione di Dirichlet</strong> e il concetto di <strong>quasi ovunque (q.o.)</strong>.</span></label></li>
             <li><label><input type="checkbox" data-key="c1_5"><span>So spiegare perché $\sinc(t) \notin \Lone(\R)$ ma $\sinc(t) \in \Ltwo(\R)$ e so enunciare il <strong>II Teorema di Lebesgue</strong> (convergenza dominata).</span></label></li>
-            <li><label><input type="checkbox" data-key="c1_6"><span><strong>ORALE Th. 1:</strong> So dimostrare la chiusura di $\mathcal{L}^2(E)$ rispetto alla somma da $|f_1-f_2|^2 \ge 0$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c1_6"><span><strong>ORALE Th. 1:</strong> So dimostrare la chiusura di $\mathcal{L}^2(E)$ rispetto alla somma partendo da $|f_1(x) - f_2(x)|^2 \ge 0$.</span></label></li>
             <li><label><input type="checkbox" data-key="c1_7"><span><strong>ORALE Th. 2:</strong> So dimostrare la Disuguaglianza di Schwarz integrale in $\mathcal{L}^2(E)$ da $ab \le \frac{a^2}{2}+\frac{b^2}{2}$.</span></label></li>
             <li><label><input type="checkbox" data-key="c1_8"><span>So distinguere <strong>Spazio Metrico, Vettoriale, Normato, di Banach e di Hilbert</strong> e so fare l'esempio dei trapezi di Cauchy che dimostra che $\mathcal{C}$ non è completo.</span></label></li>
             <li><label><input type="checkbox" data-key="c1_9"><span><strong>ORALE Th. 3:</strong> So enunciare i 4 assiomi del prodotto scalare (lineare a sinistra, antilineare a destra!) e dimostrare Schwarz $|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \le \|\mathbf{x}_1\|\|\mathbf{x}_2\|$ tramite la forma hermitiana semidefinita positiva $2\times 2$.</span></label></li>
