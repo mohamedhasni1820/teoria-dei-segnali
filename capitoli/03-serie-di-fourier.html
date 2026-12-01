@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitolo 03 — Segnali Periodici e Serie di Fourier | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Capitolo 3 di Teoria dei Segnali (UniPA, Prof. Garbo): segnali periodici, potenza media su un periodo, Serie di Fourier esponenziale e trigonometrica (Teoremi 6 e 7 completi), simmetria hermitiana, fenomeno di Gibbs, 8 proprietà, Parseval ed errore in dB, metodo del segnale generatore, cenni 2D, videolezione vocale approfondita, 4 laboratori Canvas e 7 esercizi ufficiali svolti passo-passo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali del sito + Videolezione Cap. 03 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="videolezione-engine.js"></script>
+  <script defer src="videolezione-03.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice del capitolo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Teoria dei Segnali <span class="brand-sub">· Capitolo 03</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida capitolo">
+      <a href="../index.html">← Indice</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-periodici">Periodici</a>
+      <a href="#sec-esponenziale">Th. 6 Exp</a>
+      <a href="#sec-trigonometrica">Th. 7 Trig</a>
+      <a href="#sec-reali-gibbs">Reali &amp; Gibbs</a>
+      <a href="#sec-proprieta">Proprietà</a>
+      <a href="#sec-parseval-generatore">Parseval &amp; dB</a>
+      <a href="#sec-esercizi">Esercizi</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Capitolo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice del Capitolo 03">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Navigazione</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Torna all'Indice Completo</span></a></li>
+          <li><a class="sidebar-link" href="01-segnali-e-matematica.html"><span class="sidebar-num">01</span><span>Capitolo 01 · Segnali e Matematica</span></a></li>
+          <li><a class="sidebar-link" href="02-spazi-vettoriali-segnali.html"><span class="sidebar-num">02</span><span>Capitolo 02 · Spazi di Hilbert</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Capitolo 03 · Sezioni</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (12 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-periodici"><span class="sidebar-num">3.1</span><span>Segnali Periodici e Potenza Media</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esponenziale"><span class="sidebar-num">3.2</span><span>Serie Esponenziale (Th. 6 Orale)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-trigonometrica"><span class="sidebar-num">3.3</span><span>Forma Trigonometrica (Th. 7 Orale)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-reali-gibbs"><span class="sidebar-num">3.4</span><span>Segnali Reali, Esempi e Gibbs (Lab 1–2)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-proprieta"><span class="sidebar-num">3.5</span><span>Le 8 Proprietà (Dimostrazioni + Tabella)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-parseval-generatore"><span class="sidebar-num">3.6</span><span>Parseval, dB e Generatore (Lab 3)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-fourier-2d"><span class="sidebar-num">3.7</span><span>Serie di Fourier 2D (Lab 4)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">3.8</span><span>Palestra Esercizi Svolti (7)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-checklist"><span class="sidebar-num">3.9</span><span>Checklist Orale &amp; Trappole</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF di Riferimento</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Lezioni TdS (Cap. 3, pp. 35–48)</span></a></li>
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 6–7)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/Lezione%2003_261118_151849.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Lez. 03 (Parte II)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/Lezione%2007_261118_151852.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Lez. 07 (Generatore)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2007_261118_151918.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Esercizi 07</span></a></li>
+          <li><a class="sidebar-link" href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Raccolta Esercitazioni (Es. 3)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni (Es. 3)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Indice del Corso</a>
+          <span class="sep">/</span>
+          <span>Parte I · Analisi dei Segnali Determinati</span>
+          <span class="sep">/</span>
+          <strong>Capitolo 03</strong>
+        </nav>
+
+        <!-- Chapter Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">Capitolo 03 · Parte I · 4 ore (Serie + ponte alla Trasformata)</div>
+          <h1>Segnali Periodici e Serie di Fourier</h1>
+          <p class="hero-subtitle">
+            Tutto spiegato davvero da zero, senza dare per scontato un singolo conto né un solo passaggio nei teoremi: impari come scomporre <strong>qualsiasi onda periodica</strong> (quadra, triangolare, dente di sega…) in una somma di semplici onde sinusoidali, dimostri i <strong>Teoremi 6 e 7</strong> riga per riga, sperimenti dal vivo il <strong>Fenomeno di Gibbs</strong> e <strong>Parseval in dB</strong> con 4 laboratori interattivi, e risolvi 7 esercizi ufficiali d'esame!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Capitolo 3">
+            <span class="formula-chip">$s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j2\pi n f_0 t}$</span>
+            <span class="formula-chip">$S_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(\tau)\,e^{-j2\pi n f_0 \tau}\dd\tau$</span>
+            <span class="formula-chip">$P = \sum_{n=-\infty}^{+\infty} |S_n|^2$</span>
+            <span class="formula-chip">$S_n = \frac{1}{T_0} G\!\left(\frac{n}{T_0}\right)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Guidata (12 Step · Voce Fluida)</a>
+            <a class="vl-cta-secondary" href="#sec-periodici">📖 Vai direttamente agli appunti scritti ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (12 STEP CON VOCE FLUIDA + SCRUBBER)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva del Capitolo 03">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Interattiva</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 12</span>
+                <span id="vlTopicChip" class="vl-topic-chip">3.1 · Segnali periodici e potenza</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi e le formule di questo step">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Espandi la videolezione a tutto schermo (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione vocale passo-passo.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Suggerimento: clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-periodici">Vai agli appunti ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎓 Spiegazione approfondita · livello zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Segnali Periodici e Potenza Media su un Periodo</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube (avanti/indietro libero) -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button" title="Step precedente">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Indietro di 1 passaggio (freccia sinistra)">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button" title="Avvia o metti in pausa la videolezione">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Avanti di 1 passaggio (freccia destra)">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button" title="Step successivo">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Ricomincia questo step dall'inizio">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Attiva o disattiva la lettura vocale in italiano">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge" title="Voce tutor italiana selezionata automaticamente">🎙️ Caricamento voce IT…</span>
+                <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AVVISO NOTAZIONI & REFUSI DEI PDF DEL CORSO -->
+        <div class="warning-box">
+          <div class="callout-title">🔍 Occhio alla notazione! Dizionario Garbo ↔ Comitini (e 4 refusi reali nei PDF!)</div>
+          <p>
+            Se apri i diversi PDF del corso sul Capitolo 3 potresti spaventarti perché cambiano le lettere per le <strong>stesse identiche cose</strong>! Ecco la traduzione istantanea così non perdi nemmeno un minuto:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Significato</th>
+                  <th>Libro Garbo &amp; Mangione (usata qui!)</th>
+                  <th>Appunti Comitini (Lez. 03)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Periodo fondamentale e frequenza</td>
+                  <td>$T_0$, $f_0 = \dfrac{1}{T_0}$ (quindi $2\pi n f_0 t = 2\pi n \dfrac{t}{T_0}$)</td>
+                  <td>$T$, $\omega_0 = \dfrac{2\pi}{T}$ (quindi $n\omega_0 t = 2\pi n \dfrac{t}{T}$)</td>
+                </tr>
+                <tr>
+                  <td>Coefficienti serie <strong>esponenziale</strong></td>
+                  <td>$S_n \in \C$ (senza $(t)$ perché $t$ è stato integrato via!)</td>
+                  <td>$C_n \in \C$</td>
+                </tr>
+                <tr>
+                  <td>Coefficienti serie <strong>trigonometrica</strong></td>
+                  <td>$a_0 = S_0 = \dfrac{A_0}{2}$, $A_n$ (coseni), $B_n$ (seni)</td>
+                  <td>$\dfrac{a_0}{2} = C_0$, $a_n$ (coseni), $b_n$ (seni)</td>
+                </tr>
+                <tr>
+                  <td>Segnale troncato su un periodo</td>
+                  <td>$s_{T_0}(t) = s(t)\,\Pi\!\left(\dfrac{t}{T_0}\right)$</td>
+                  <td>$s_T(t)$ (indica spesso il segnale periodico)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:0">
+            <strong>E ricorda la nostra regola fissa:</strong> scriviamo sempre esplicitamente $(t)$ sulle funzioni ($s(t)$, $s_{T_0}(t)$, $u_n(t)$), usiamo la variabile muta $\tau$ dentro gli integrali quando fuori compare $t$, e lungo la pagina ti segnaleremo in giallo i <strong>4 refusi reali</strong> presenti nei PDF studenteschi e nelle slide così non ci caschi all'esame!
+          </p>
+        </div>
+
+        <!-- ================================================================
+             SEZIONE 3.1 — SEGNALI PERIODICI E POTENZA MEDIA SU UN PERIODO
+             ================================================================ -->
+        <section class="lesson-section" id="sec-periodici">
+          <h2><span class="section-num">3.1</span> Segnali Periodici, Periodo Principale e Potenza Media su un Periodo</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Prima l'intuizione (zero matematica!)</div>
+            <p style="margin-bottom:0">
+              Pensa a un <strong>metronomo</strong> o al <strong>battito regolare di un cuore</strong>: disegna sempre la stessa identica forma d'onda, all'infinito, ogni $T_0$ secondi. Siccome non si spegne mai (ricordi l'analogia del rubinetto del Capitolo 1?), la sua energia totale è <strong>infinita</strong> ($E = \infty$), quindi è un <strong>segnale a potenza finita</strong>. La buona notizia è che, ripetendosi identico all'infinito, per conoscere la sua potenza media non serve guardare tutta l'eternità: basta calcolare la media su <strong>un solo periodo</strong>! Adesso lo dimostriamo rigorosamente senza saltare un solo conto.
+            </p>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Definizione di Segnale Periodico e Periodo Principale (Garbo §3.1, Eq. 3.1.1)</div>
+            <p>
+              Una funzione reale o complessa $s(t)$ si dice <strong>periodica</strong> se esiste un numero positivo $T > 0$ tale che:
+              $$s(t) = s(t + T) \qquad \text{per ogni } t \in \R \text{ (eccetto al più un insieme di misura nulla)}$$
+              Se $T_0$ soddisfa questa identità, allora la soddisfano anche tutti i suoi multipli interi ($2T_0, 3T_0, \dots$, e $-T_0, -2T_0, \dots$). Il <strong>più piccolo</strong> numero positivo $T_0 > 0$ che soddisfa $s(t) = s(t + T_0)$ si chiama <strong>periodo principale</strong> (o semplicemente <strong>periodo</strong>). Il suo inverso si chiama <strong>frequenza fondamentale</strong>:
+              $$f_0 = \frac{1}{T_0} \quad [\text{Hz}], \qquad \omega_0 = 2\pi f_0 = \frac{2\pi}{T_0} \quad [\text{rad/s}]$$
+            </p>
+            <p style="margin-bottom:0">
+              <strong>Regola preziosa per gli esercizi (somma di due segnali periodici):</strong> se sommi due segnali di periodi $T_1$ e $T_2$, la loro somma $s_1(t) + s_2(t)$ è ancora periodica <strong>se e solo se</strong> il rapporto $\frac{T_1}{T_2}$ è un <strong>numero razionale</strong> (una frazione!). In tal caso il periodo fondamentale della somma è il minimo comune multiplo $T_0 = \operatorname{mcm}(T_1, T_2)$. Per due frazioni ridotte ai minimi termini $\frac{a}{b}$ e $\frac{c}{d}$ vale la formula comodissima:
+              $$\operatorname{mcm}\!\left(\frac{a}{b},\, \frac{c}{d}\right) = \frac{\operatorname{mcm}(a, c)}{\operatorname{MCD}(b, d)}$$
+              <em>(Esempio: $\cos(t) + \cos(\sqrt{2}\,t)$ NON è periodico perché $\frac{2\pi}{2\pi/\sqrt{2}} = \sqrt{2} \notin \mathbb{Q}$!)</em>
+            </p>
+          </div>
+
+          <!-- DIMOSTRAZIONE POTENZA SU UN PERIODO (Garbo §3.1) -->
+          <div class="theorem-box" id="th-potenza-periodico">
+            <div class="callout-title">
+              <span>📜 Teorema — Potenza Specifica Media di un Segnale Periodico (Garbo §3.1, Eq. 3.1.2–3.1.5)</span>
+              <span class="oral-pill">Dimostrazione Garbo §3.1</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> Se $s(t)$ è un segnale periodico di periodo $T_0$ con energia finita e positiva in un periodo ($0 < \int_{T_0} |s(t)|^2\dd t < \infty$), allora la sua potenza specifica media su tutto l'asse reale coincide esattamente con la potenza media calcolata su <strong>un solo periodo</strong>:
+              $$P = \lim_{T\to\infty} \frac{1}{T} \int_{-T/2}^{T/2} |s(t)|^2\dd t \;=\; \frac{1}{T_0} \int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t \;=\; \frac{1}{T_0}\int_{T_0} |s(t)|^2\dd t$$
+              <em>(Dove la scrittura $\int_{T_0}$ indica l'integrale su un qualunque intervallo di durata $T_0$, ad esempio $[0, T_0]$ oppure $[-T_0/2, T_0/2]$!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (senza saltare un solo conto!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Scriviamo la finestra grande $T$ come multiplo intero di $T_0$ più un "resto":</strong><br>
+                Prendiamo un intervallo grande $T > 0$ qualsiasi e dividiamolo per $T_0$ (proprio come la divisione con resto delle elementari!). Chiamiamo $k = \left\lfloor \frac{T}{T_0} \right\rfloor$ il numero intero di periodi completi contenuti dentro $T$, e chiamiamo $T' = T - k T_0$ il pezzetto di resto che avanza:
+                $$T = k T_0 + T' \qquad \text{con } k \in \N,\quad 0 \le T' < T_0$$
+                <span class="step-why">Quando $T \to +\infty$, il numero di periodi $k \to +\infty$, mentre il resto $T'$ rimane sempre intrappolato tra $0$ e $T_0$!</span>
+              </li>
+              <li>
+                <strong>Sostituiamo $T = k T_0 + T'$ nella definizione di potenza media:</strong>
+                $$P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2\dd t = \lim_{k\to\infty}\frac{1}{k T_0 + T'}\int_{-\frac{k T_0 + T'}{2}}^{\frac{k T_0 + T'}{2}} |s(t)|^2\dd t$$
+              </li>
+              <li>
+                <strong>Spezziamo l'intervallo di integrazione in 3 pezzi (blocco centrale di $k$ periodi + due codine):</strong>
+                $$\left[-\frac{k T_0 + T'}{2},\; \frac{k T_0 + T'}{2}\right] = \underbrace{\left[-\frac{k T_0 + T'}{2},\; -k\frac{T_0}{2}\right]}_{\text{codina sinistra (lunga } T'/2\text{)}} \;\cup\; \underbrace{\left[-k\frac{T_0}{2},\; k\frac{T_0}{2}\right]}_{\text{esattamente } k \text{ periodi!}} \;\cup\; \underbrace{\left[k\frac{T_0}{2},\; \frac{k T_0 + T'}{2}\right]}_{\text{codina destra (lunga } T'/2\text{)}}$$
+                Quindi l'integrale si spezza in:
+                $$P = \lim_{k\to\infty}\frac{1}{k T_0 + T'}\left(\int_{-k T_0/2}^{k T_0/2} |s(t)|^2\dd t + \int_{-\frac{k T_0 + T'}{2}}^{-k T_0/2} |s(t)|^2\dd t + \int_{k T_0/2}^{\frac{k T_0 + T'}{2}} |s(t)|^2\dd t\right)$$
+              </li>
+              <li>
+                <strong>Semplifichiamo il blocco centrale e schiacciamo le due codine a zero:</strong>
+                <ul>
+                  <li>Poiché $s(t)$ è periodico di periodo $T_0$, anche $|s(t)|^2$ si ripete identico in ogni periodo! Quindi l'integrale su $k$ periodi interi vale esattamente $k$ volte l'integrale su un solo periodo:
+                    $$\int_{-k T_0/2}^{k T_0/2} |s(t)|^2\dd t = k \int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t$$
+                  </li>
+                  <li>Ciascuna delle due codine è lunga $\frac{T'}{2} < \frac{T_0}{2} < T_0$, quindi il suo integrale è positivo ma <strong>limitato</strong> al massimo dall'energia di un singolo periodo $E_{T_0} = \int_{T_0} |s(t)|^2\dd t < \infty$. Dunque la somma delle due codine è al massimo $2 E_{T_0}$ (un numero finito fisso!). Quando dividiamo un numero finito per $k T_0 + T' \to +\infty$, questo secondo pezzo va a <strong>ZERO</strong>!</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Calcoliamo il limite finale raccogliendo $k$ al denominatore:</strong>
+                $$P = \lim_{k\to\infty}\frac{k}{k\left(T_0 + \dfrac{T'}{k}\right)}\int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t + 0 = \lim_{k\to\infty}\frac{1}{T_0 + \underbrace{T'/k}_{\to\, 0}}\int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t \qquad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.2 — SERIE DI FOURIER ESPONENZIALE (TEOREMA 6 ORALE)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-esponenziale">
+          <h2><span class="section-num">3.2</span> Serie di Fourier in Forma Esponenziale (Teorema d'Orale #6)</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Il ponte geniale tra Capitolo 2 e Capitolo 3!</div>
+            <p style="margin-bottom:0">
+              Nel Capitolo 2 abbiamo costruito uno strumento potentissimo — lo sviluppo di un segnale su una <strong>base ortonormale completa $\{u_n(t)\}$</strong> — ma funzionava <strong>solo per segnali ad energia finita</strong> in $\Ltwo$. Un segnale periodico $s(t)$ ha energia <em>infinita</em> ($s(t) \notin \Ltwo$)! Come facciamo a usare comunque gli strumenti del Capitolo 2?<br>
+              <strong>Trucco semplicissimo in 3 mosse:</strong> (1) <strong>Tagliamo via un solo periodo</strong> del segnale moltiplicandolo per il rettangolo $\Pi(t/T_0)$: otteniamo il <strong>segnale troncato $s_{T_0}(t)$</strong>, che ha energia finita $T_0 P < \infty$ e quindi <em>sta in $\Ltwo$</em>! (2) Lo scomponiamo nella base ortonormale complessa $\{u_n(t)\}$ del Capitolo 2. (3) Ripetiamo periodicamente quel pezzetto lungo tutto il tempo — ed ecco nascere la <strong>Serie di Fourier Esponenziale</strong>!
+            </p>
+          </div>
+
+          <!-- SVG visivo: da s(t) periodico a s_{T0}(t) troncato -->
+          <figure class="visual-figure">
+            <svg viewBox="0 0 760 185" role="img" aria-label="Segnale periodico s(t) e suo segnale troncato s_{T0}(t) su [-T0/2, T0/2]">
+              <!-- Sinistra: s(t) periodico -->
+              <g transform="translate(10,0)">
+                <text x="175" y="20" fill="#38bdf8" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1. Segnale periodico s(t) (E = ∞, P &lt; ∞)</text>
+                <line x1="15" y1="125" x2="345" y2="125" stroke="#64748b" stroke-width="1.3"/>
+                <line x1="180" y1="158" x2="180" y2="38" stroke="#64748b" stroke-width="1.3"/>
+                <!-- Finestra evidenziata [-T0/2, T0/2] -->
+                <rect x="132" y="42" width="96" height="106" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-dasharray="4 3" stroke-width="1.4"/>
+                <!-- 3 periodi di onda -->
+                <path d="M 36,125 Q 60,55 84,88 T 132,125 Q 156,55 180,88 T 228,125 Q 252,55 276,88 T 324,125" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+                <text x="132" y="168" fill="#34d399" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">-T₀/2</text>
+                <text x="228" y="168" fill="#34d399" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">+T₀/2</text>
+                <text x="340" y="140" fill="#94a3b8" font-family="JetBrains Mono" font-size="11">t</text>
+              </g>
+              <!-- Freccia -->
+              <g transform="translate(362,82)">
+                <line x1="0" y1="12" x2="40" y2="12" stroke="#fbbf24" stroke-width="2.4"/>
+                <polygon points="40,6 52,12 40,18" fill="#fbbf24"/>
+                <text x="24" y="0" fill="#fbbf24" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">× Π(t/T₀)</text>
+              </g>
+              <!-- Destra: s_{T0}(t) troncato -->
+              <g transform="translate(420,0)">
+                <text x="165" y="20" fill="#34d399" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2. Segnale troncato sₜ₀(t) ∈ L² (E = T₀·P)</text>
+                <line x1="15" y1="125" x2="325" y2="125" stroke="#64748b" stroke-width="1.3"/>
+                <line x1="170" y1="158" x2="170" y2="38" stroke="#64748b" stroke-width="1.3"/>
+                <line x1="25" y1="125" x2="122" y2="125" stroke="#34d399" stroke-width="2.6"/>
+                <path d="M 122,125 Q 146,55 170,88 T 218,125" fill="none" stroke="#34d399" stroke-width="3"/>
+                <line x1="218" y1="125" x2="315" y2="125" stroke="#34d399" stroke-width="2.6"/>
+                <text x="122" y="145" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">-T₀/2</text>
+                <text x="218" y="145" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10.5" text-anchor="middle">+T₀/2</text>
+                <text x="170" y="170" fill="#a5f3fc" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Vive nel sottospazio Sₜ₀ ⊂ L²(ℝ)!</text>
+              </g>
+            </svg>
+            <figcaption>Moltiplicando $s(t)$ per $\Pi(t/T_0)$ otteniamo $s_{T_0}(t) \in \Ltwo$ con energia $E_{T_0} = T_0 P < \infty$. Ripetendo $s_{T_0}(t - mT_0)$ ricostruiamo tutto $s(t)$!</figcaption>
+          </figure>
+
+          <!-- MINI-DIMOSTRAZIONE ORTONORMALITÀ DI u_n(t) -->
+          <div class="proof-box">
+            <div class="callout-title">✏️ Premessa che i libri danno per scontata: perché la base $\{u_n(t)\}_{n=-\infty}^{+\infty}$ è ORTONORMALE?</div>
+            <p>
+              Consideriamo l'insieme infinito numerabile di segnali ad energia finita (definiti per ogni intero $n \in \Z$):
+              $$u_n(t) = \frac{1}{\sqrt{T_0}}\,e^{j 2\pi n \frac{t}{T_0}}\,\Pi\!\left(\frac{t}{T_0}\right)$$
+              Verifichiamo esplicitamente che $\inner{u_n}{u_m} = \delta_{nm}$ (cioè $1$ se $n = m$, e $0$ se $n \neq m$)!
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Scriviamo il prodotto scalare $\inner{u_n}{u_m}$ ricordando il coniugato sul secondo segnale:</strong>
+                $$\inner{u_n}{u_m} = \int_{-\infty}^{+\infty} u_n(t)\,u_m^*(t)\dd t = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} e^{j 2\pi n \frac{t}{T_0}}\,e^{-j 2\pi m \frac{t}{T_0}}\dd t = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} e^{j 2\pi (n - m)\frac{t}{T_0}}\dd t$$
+                <span class="step-why">Il rettangolo $\Pi(t/T_0)$ restringe semplicemente gli estremi dell'integrale da $(-\infty, +\infty)$ a $[-T_0/2, +T_0/2]$; e il prodotto $\frac{1}{\sqrt{T_0}}\cdot\frac{1}{\sqrt{T_0}}$ fa $\frac{1}{T_0}$.</span>
+              </li>
+              <li>
+                <strong>Caso $n = m$ (normalizzazione):</strong> poiché $n - m = 0$, l'esponenziale è $e^0 = 1$, quindi:
+                $$\inner{u_n}{u_n} = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} 1\dd t = \frac{1}{T_0}\left(\frac{T_0}{2} - \left(-\frac{T_0}{2}\right)\right) = \frac{T_0}{T_0} = 1 \quad \checkmark$$
+              </li>
+              <li>
+                <strong>Caso $n \neq m$ (ortogonalità):</strong> poniamo $k = n - m \in \Z \setminus \{0\}$ (un intero non nullo!). La primitiva di $e^{j 2\pi k t / T_0}$ è $\frac{e^{j 2\pi k t / T_0}}{j 2\pi k / T_0}$:
+                $$\begin{aligned}
+                  \inner{u_n}{u_m} &= \frac{1}{T_0}\left[\frac{e^{j 2\pi k \frac{t}{T_0}}}{j \frac{2\pi k}{T_0}}\right]_{-T_0/2}^{T_0/2} = \frac{1}{\cancel{T_0}}\cdot\frac{\cancel{T_0}}{j 2\pi k}\Big(e^{j\pi k} - e^{-j\pi k}\Big) \\
+                  &= \frac{1}{\pi k}\underbrace{\left(\frac{e^{j\pi k} - e^{-j\pi k}}{2j}\right)}_{=\,\sin(\pi k)} = \frac{\sin(\pi k)}{\pi k} = 0 \quad \checkmark
+                \end{aligned}$$
+                <span class="step-why">Perché $\sin(\pi k) = 0$ per ogni intero $k \neq 0$! Dunque $\{u_n(t)\}_{n=-\infty}^{+\infty}$ è un sistema <strong>ortonormale</strong>! Inoltre (Teorema di Tricomi, citato da Garbo senza dimostrazione) esso è <strong>completo</strong> rispetto al sottospazio $S_{T_0} \subset \Ltwo$ di tutte le funzioni a quadrato sommabile nulle fuori da $(-T_0/2, T_0/2)$! <em>(Nota sul PDF <code>Blocco Teoremi</code> p. 1: è base del sottospazio $S_{T_0}$, NON di tutto $\Ltwo$!)</em></span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- TEOREMA D'ORALE #6 -->
+          <div class="theorem-box" id="th-6">
+            <div class="callout-title">
+              <span>🏆 Teorema 6 — Sviluppo in Serie di Fourier in Forma Esponenziale (Garbo §3.2)</span>
+              <span class="oral-pill">Domanda d'Orale · Th. 6</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> Ogni segnale periodico $s(t)$ di periodo $T_0$ (con frequenza fondamentale $f_0 = \frac{1}{T_0}$) e potenza specifica media finita può essere sviluppato in <strong>Serie di Fourier in forma esponenziale (o euleriana)</strong>:
+              $$s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j 2\pi n f_0 t} \qquad \text{dove} \qquad S_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(\tau)\,e^{-j 2\pi n f_0 \tau}\dd\tau$$
+              <em>(L'integrale di $S_n$ può essere calcolato su un qualunque intervallo di durata $T_0$, ad esempio $[0, T_0]$ o $[-T_0/2, T_0/2]$.)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (Garbo §3.2 · Teoremi teoria Th. 6, senza saltare nulla!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Costruiamo il segnale troncato $s_{T_0}(t)$ e verifichiamo che sta in $\Ltwo$:</strong><br>
+                Definiamo il singolo periodo ritagliato:
+                $$s_{T_0}(t) = s(t)\,\Pi\!\left(\frac{t}{T_0}\right)$$
+                Poiché $s(t)$ è periodico di periodo $T_0$, ripetendo $s_{T_0}(t)$ ogni $T_0$ secondi ricostruiamo l'intero segnale $s(t)$ (quasi ovunque, cioè tranne al più i punti isolati di bordo $t = \pm T_0/2, \pm 3T_0/2, \dots$):
+                $$s(t) = \sum_{m=-\infty}^{+\infty} s_{T_0}(t - m T_0)$$
+                Calcoliamo l'energia di $s_{T_0}(t)$:
+                $$E[s_{T_0}(t)] = \int_{-\infty}^{+\infty} |s_{T_0}(t)|^2\dd t = \int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t = T_0 P < \infty$$
+                Dunque $s_{T_0}(t)$ appartiene al sottospazio $S_{T_0} \subset \Ltwo$ dei segnali ad energia finita nulli fuori da $(-T_0/2, T_0/2)$!
+              </li>
+              <li>
+                <strong>Sviluppiamo $s_{T_0}(t)$ nella base ortonormale completa $\{u_n(t)\}_{n=-\infty}^{+\infty}$ di $S_{T_0}$:</strong><br>
+                Per i risultati del Capitolo 2 (completezza in $\Ltwo$), possiamo scrivere:
+                $$s_{T_0}(t) = \sum_{n=-\infty}^{+\infty} \alpha_n\,u_n(t) = \sum_{n=-\infty}^{+\infty} \alpha_n\,\frac{1}{\sqrt{T_0}}\,e^{j 2\pi n \frac{t}{T_0}}\,\Pi\!\left(\frac{t}{T_0}\right)$$
+                dove i coefficienti $\alpha_n$ sono i prodotti scalari $\alpha_n = \inner{s_{T_0}}{u_n}$ (usiamo la variabile muta $\tau$ dentro l'integrale per non confonderla con il tempo $t$ esterno!):
+                $$\alpha_n = \int_{-\infty}^{+\infty} s_{T_0}(\tau)\,u_n^*(\tau)\dd\tau = \frac{1}{\sqrt{T_0}}\int_{-T_0/2}^{T_0/2} s(\tau)\,e^{-j 2\pi n \frac{\tau}{T_0}}\dd\tau$$
+              </li>
+              <li>
+                <strong>Sostituiamo lo sviluppo di $s_{T_0}(t)$ dentro la ripetizione periodica $s(t) = \sum_{m=-\infty}^{+\infty} s_{T_0}(t - m T_0)$:</strong><br>
+                Al posto di $t$ mettiamo $t - m T_0$ ovunque:
+                $$s(t) = \sum_{m=-\infty}^{+\infty} \sum_{n=-\infty}^{+\infty} \frac{\alpha_n}{\sqrt{T_0}}\,e^{j 2\pi n \frac{t - m T_0}{T_0}}\,\Pi\!\left(\frac{t - m T_0}{T_0}\right)$$
+              </li>
+              <li>
+                <strong>Semplifichiamo l'esponenziale traslato (il passaggio che molti appunti saltano!):</strong><br>
+                Spezziamo l'esponente usando le proprietà delle potenze:
+                $$e^{j 2\pi n \frac{t - m T_0}{T_0}} = e^{j 2\pi n \frac{t}{T_0}}\cdot e^{-j 2\pi n \frac{m \cancel{T_0}}{\cancel{T_0}}} = e^{j 2\pi n \frac{t}{T_0}}\cdot \underbrace{e^{-j 2\pi n m}}_{=\,1}$$
+                <span class="step-why"><strong>Perché $e^{-j 2\pi n m} = 1$?</strong> Perché sia $n$ sia $m$ sono numeri <em>interi</em>, quindi $nm$ è un intero! Per Eulero $e^{-j 2\pi k} = \cos(2\pi k) - j\sin(2\pi k) = 1 - j\cdot 0 = 1$ (un numero intero di giri completi sul cerchio unitario ti riporta sempre a $+1$!).</span>
+              </li>
+              <li>
+                <strong>Portiamo fuori la somma su $n$ (che ora NON dipende più da $m$!):</strong>
+                $$s(t) = \underbrace{\left(\sum_{m=-\infty}^{+\infty} \Pi\!\left(\frac{t - m T_0}{T_0}\right)\right)}_{=\,1\text{ quasi ovunque!}} \cdot \sum_{n=-\infty}^{+\infty} \frac{\alpha_n}{\sqrt{T_0}}\,e^{j 2\pi n \frac{t}{T_0}} = \sum_{n=-\infty}^{+\infty} \frac{\alpha_n}{\sqrt{T_0}}\,e^{j 2\pi n \frac{t}{T_0}}$$
+                <span class="step-why"><strong>Perché la somma dei rettangoli vale $1$ quasi ovunque?</strong> Perché sono tanti mattoni larghi $T_0$ messi perfettamente uno accanto all'altro ($[-3T_0/2, -T_0/2]$, $[-T_0/2, T_0/2]$, $[T_0/2, 3T_0/2]$, …) che pavimentano l'intera retta reale senza buchi né sovrapposizioni!</span>
+              </li>
+              <li>
+                <strong>Definiamo $f_0 = \frac{1}{T_0}$ e i coefficienti di Fourier $S_n = \frac{\alpha_n}{\sqrt{T_0}}$:</strong>
+                $$S_n = \frac{\alpha_n}{\sqrt{T_0}} = \frac{1}{\sqrt{T_0}}\cdot\frac{1}{\sqrt{T_0}}\int_{-T_0/2}^{T_0/2} s(\tau)\,e^{-j 2\pi n f_0 \tau}\dd\tau = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(\tau)\,e^{-j 2\pi n f_0 \tau}\dd\tau$$
+                Sostituendo $S_n$ nella somma del passo 5 otteniamo finalmente:
+                $$s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j 2\pi n f_0 t} \qquad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📘 Convergenza della Serie di Fourier e Spettri a Righe (Garbo §3.2, Eq. 3.2.11)</div>
+            <ul>
+              <li><strong>Convergenza in media quadratica (in $\mathcal{L}^2$):</strong> chiamando $s_N(t) = \sum_{n=-N}^{N} S_n e^{j 2\pi n f_0 t}$ la somma parziale troncata all'ordine $N$, l'energia dell'errore su un periodo tende sempre a zero:
+                $$\lim_{N\to\infty}\int_{-T_0/2}^{T_0/2} \left|s(t) - \sum_{n=-N}^{N} S_n\,e^{j 2\pi n f_0 t}\right|^2\dd t = 0$$
+              </li>
+              <li><strong>Convergenza puntuale:</strong> in ogni punto $t$ in cui $s(t)$ è continuo, la serie converge esattamente a $s(t)$. Nei punti $\tau$ di <strong>discontinuità di salto</strong> (come i gradini di un'onda quadra!), la serie converge al <strong>punto medio del salto</strong>: $\dfrac{s(\tau^+) + s(\tau^-)}{2}$.</li>
+              <li><strong>Spettro di ampiezza e spettro di fase (diagrammi a righe):</strong> ogni $S_n = |S_n|\,e^{j\angle S_n}$ è un numero complesso associato alla frequenza discreta $f_n = n f_0$. Riportando in grafico i moduli $|S_n|$ (in funzione di $n$ o di $f_n = n/T_0$) otteniamo lo <strong>spettro di ampiezza</strong>; riportando gli argomenti $\angle S_n$ otteniamo lo <strong>spettro di fase</strong>!</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.3 — FORMA TRIGONOMETRICA (TEOREMA 7 ORALE)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-trigonometrica">
+          <h2><span class="section-num">3.3</span> Forma Trigonometrica della Serie di Fourier (Teorema d'Orale #7)</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Perché serve anche la forma trigonometrica?</div>
+            <p style="margin-bottom:0">
+              La forma esponenziale $e^{j 2\pi n f_0 t}$ è comodissima per i conti, ma usa numeri complessi e frequenze "negative" ($n = -1, -2, -3, \dots$). Accoppiando ogni termine positivo $+n$ con il suo gemello negativo $-n$ e applicando le formule di Eulero, gli esponenziali complessi si fondono in <strong>coseni e seni reali</strong> con sole frequenze positive $n = 1, 2, 3, \dots$!
+            </p>
+          </div>
+
+          <!-- TEOREMA D'ORALE #7 -->
+          <div class="theorem-box" id="th-7">
+            <div class="callout-title">
+              <span>🏆 Teorema 7 — Passaggio dalla Forma Esponenziale alla Forma Trigonometrica (Garbo §3.3)</span>
+              <span class="oral-pill">Domanda d'Orale · Th. 7</span>
+            </div>
+            <p style="margin-bottom:0">
+              <strong>Enunciato:</strong> Ogni serie di Fourier esponenziale $s(t) = \sum_{n=-\infty}^{+\infty} S_n e^{j 2\pi n f_0 t}$ (sia per $s(t)$ reale sia complesso!) può essere riscritta nella <strong>forma trigonometrica</strong>:
+              $$s(t) = a_0 + \sum_{n=1}^{+\infty} \Big[A_n\cos(2\pi n f_0 t) + B_n\sin(2\pi n f_0 t)\Big]$$
+              con i coefficienti:
+              $$a_0 = S_0 = \frac{1}{T_0}\int_{T_0} s(\tau)\dd\tau, \qquad A_n = \frac{2}{T_0}\int_{T_0} s(\tau)\cos(2\pi n f_0 \tau)\dd\tau, \qquad B_n = \frac{2}{T_0}\int_{T_0} s(\tau)\sin(2\pi n f_0 \tau)\dd\tau$$
+              legati a $S_n$ dalle relazioni:
+              $$S_n = \frac{A_n - j B_n}{2} \qquad\Longleftrightarrow\qquad A_n = S_n + S_{-n}, \quad B_n = j(S_n - S_{-n})$$
+            </p>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">⚠️ Attenzione al refuso grave nel PDF <code>Blocco Teoremi Punti chiave</code> (p. 1)!</div>
+            <p style="margin-bottom:0">
+              Nel riassunto studentesco <code>Blocco Teoremi Punti chiave.pdf</code> (Item 7) c'è scritto $S_n = A_n - j B_n$ <strong>dimenticando il fattore $\frac{1}{2}$</strong>! Con le definizioni di Garbo ($A_n, B_n$ hanno $\frac{2}{T_0}$ davanti, mentre $S_n$ ha $\frac{1}{T_0}$), la formula esatta è <strong>sempre $S_n = \dfrac{A_n - j B_n}{2}$</strong>!
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (Garbo §3.3, Eq. 3.3.1–3.3.10 · Teoremi teoria Th. 7)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Isoliamo il termine $n = 0$ e dividiamo la serie in indici negativi e indici positivi:</strong>
+                $$s(t) = S_0 + \sum_{n=-\infty}^{-1} S_n\,e^{j 2\pi n f_0 t} + \sum_{n=1}^{+\infty} S_n\,e^{j 2\pi n f_0 t}$$
+              </li>
+              <li>
+                <strong>Ribaltiamo la prima somma sostituendo $n \to -n$</strong> (così quando il vecchio indice andava da $-\infty$ a $-1$, il nuovo indice $n$ va da $1$ a $+\infty$!):
+                $$s(t) = S_0 + \sum_{n=1}^{+\infty} S_{-n}\,e^{-j 2\pi n f_0 t} + \sum_{n=1}^{+\infty} S_n\,e^{j 2\pi n f_0 t} = S_0 + \sum_{n=1}^{+\infty} \Big(S_n\,e^{j 2\pi n f_0 t} + S_{-n}\,e^{-j 2\pi n f_0 t}\Big)$$
+              </li>
+              <li>
+                <strong>Esprimiamo $S_n$ usando Eulero $e^{-j 2\pi n f_0 \tau} = \cos(2\pi n f_0 \tau) - j\sin(2\pi n f_0 \tau)$:</strong>
+                $$S_n = \frac{1}{T_0}\int_{T_0} s(\tau)\,e^{-j 2\pi n f_0 \tau}\dd\tau = \frac{1}{T_0}\int_{T_0} s(\tau)\cos(2\pi n f_0 \tau)\dd\tau - j\frac{1}{T_0}\int_{T_0} s(\tau)\sin(2\pi n f_0 \tau)\dd\tau$$
+                Definiamo ora $A_n = \frac{2}{T_0}\int_{T_0} s(\tau)\cos(2\pi n f_0 \tau)\dd\tau$ e $B_n = \frac{2}{T_0}\int_{T_0} s(\tau)\sin(2\pi n f_0 \tau)\dd\tau$. Confrontando con la riga sopra (che ha $\frac{1}{T_0}$ invece di $\frac{2}{T_0}$!), abbiamo subito:
+                $$S_n = \frac{A_n - j B_n}{2}$$
+              </li>
+              <li>
+                <strong>Osserviamo cosa succede per $-n$ e per $n = 0$:</strong>
+                <ul>
+                  <li>Poiché il coseno è una funzione <strong>pari</strong> ($\cos(-\alpha) = \cos(\alpha)$): $\mathbf{A_{-n} = A_n}$.</li>
+                  <li>Poiché il seno è una funzione <strong>dispari</strong> ($\sin(-\alpha) = -\sin(\alpha)$): $\mathbf{B_{-n} = -B_n}$.</li>
+                  <li>Per $n = 0$: $\sin(0) = 0 \implies B_0 = 0$, quindi $\mathbf{S_0 = \dfrac{A_0 - j\cdot 0}{2} = \dfrac{A_0}{2} \equiv a_0 = \dfrac{1}{T_0}\int_{T_0} s(\tau)\dd\tau}$ (il <strong>valor medio</strong> o componente continua del segnale!).</li>
+                </ul>
+                Da questo segue subito anche che:
+                $$S_{-n} = \frac{A_{-n} - j B_{-n}}{2} = \frac{A_n - j(-B_n)}{2} = \frac{A_n + j B_n}{2}$$
+              </li>
+              <li>
+                <strong>Sostituiamo $S_n$ e $S_{-n}$ nella somma del passo 2 e raggruppiamo $A_n$ e $B_n$:</strong>
+                $$\begin{aligned}
+                  s(t) &= a_0 + \sum_{n=1}^{+\infty} \left(\frac{A_n - j B_n}{2} e^{j 2\pi n f_0 t} + \frac{A_n + j B_n}{2} e^{-j 2\pi n f_0 t}\right) \\[4pt]
+                       &= a_0 + \sum_{n=1}^{+\infty} \left[\frac{A_n}{2}\Big(e^{j 2\pi n f_0 t} + e^{-j 2\pi n f_0 t}\Big) - \frac{j B_n}{2}\Big(e^{j 2\pi n f_0 t} - e^{-j 2\pi n f_0 t}\Big)\right]
+                \end{aligned}$$
+              </li>
+              <li>
+                <strong>Il trucco algebrico fondamentale $-j = \dfrac{1}{j}$ (che i PDF saltano!):</strong><br>
+                Ricorda che $j \cdot j = -1 \implies -j = \frac{-j^2}{j} = \frac{1}{j}$! Sostituendo $-j$ con $\frac{1}{j}$ davanti a $B_n$, compaiono pari pari le <strong>formule di Eulero</strong>:
+                $$\begin{aligned}
+                  s(t) &= a_0 + \sum_{n=1}^{+\infty} \left[A_n \underbrace{\frac{e^{j 2\pi n f_0 t} + e^{-j 2\pi n f_0 t}}{2}}_{=\,\cos(2\pi n f_0 t)} + B_n \underbrace{\frac{e^{j 2\pi n f_0 t} - e^{-j 2\pi n f_0 t}}{2j}}_{=\,\sin(2\pi n f_0 t)}\right] \\[4pt]
+                       &= a_0 + \sum_{n=1}^{+\infty} \Big[A_n\cos(2\pi n f_0 t) + B_n\sin(2\pi n f_0 t)\Big] \qquad \blacksquare
+                \end{aligned}$$
+                <span class="step-why">Terminologia: $a_0$ è la <strong>componente continua (DC)</strong>; il termine per $n=1$ è l'<strong>armonica fondamentale</strong>; il termine per $n$ generico è l'<strong>armonica di ordine $n$</strong>!</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.4 — SEGNALI REALI, SIMMETRIE, ESEMPI GARBO E GIBBS
+             ================================================================ -->
+        <section class="lesson-section" id="sec-reali-gibbs">
+          <h2><span class="section-num">3.4</span> Segnali Reali, Simmetria Hermitiana, Onda Quadra, Dente di Sega e Fenomeno di Gibbs</h2>
+
+          <h3>1. Forma Ampiezza-Fase e Simmetria Hermitiana per Segnali Reali (Garbo §3.4)</h3>
+          <p>
+            Se il segnale $s(t)$ è <strong>reale</strong>, allora $A_n$ e $B_n$ sono numeri reali. Possiamo combinare $A_n\cos(\alpha) + B_n\sin(\alpha)$ in un <strong>unico coseno</strong> con ampiezza $C_n$ e fase propria $\vartheta_n$ (basta moltiplicare e dividere per $\sqrt{A_n^2 + B_n^2}$ e ricordare $\cos(\alpha - \vartheta_n) = \cos\alpha\cos\vartheta_n + \sin\alpha\sin\vartheta_n$!):
+          </p>
+          <div class="formula-card">
+            $$s(t) = a_0 + \sum_{n=1}^{+\infty} C_n\cos(2\pi n f_0 t - \vartheta_n) \qquad\text{con}\qquad C_n = \sqrt{A_n^2 + B_n^2} = 2|S_n|, \qquad \vartheta_n = \operatorname{arctg}\!\left(\frac{B_n}{A_n}\right)$$
+          </div>
+          <p>
+            Inoltre, poiché per $s(t)$ reale vale $S_n = \frac{A_n - j B_n}{2}$ e $S_{-n} = \frac{A_n + j B_n}{2}$ con $A_n, B_n \in \R$, vale la fondamentale <strong>Simmetria Hermitiana</strong>:
+          </p>
+          <div class="formula-card">
+            $$s(t) \in \R \;\Longleftrightarrow\; S_{-n} = S_n^* \;\Longrightarrow\; \begin{cases} |S_{-n}| = |S_n| & \text{(spettro di ampiezza PARI)} \\ \angle S_{-n} = -\angle S_n & \text{(spettro di fase DISPARI)} \end{cases}$$
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>⚖️ Se $s(t)$ è Reale e PARI ($s(-t) = s(t)$)</h4>
+              <p>Dentro $B_n$ integri $\text{pari} \times \sin(\text{dispari}) = \text{dispari}$ su $[-T_0/2, T_0/2]$ $\implies$ fa sempre <strong>ZERO</strong>!</p>
+              <ul>
+                <li>$B_n = 0$ per ogni $n$ $\implies$ <strong>solo coseni!</strong></li>
+                <li>$S_n = \frac{A_n}{2}$ è <strong>puramente reale e pari</strong> ($S_{-n} = S_n \in \R$).</li>
+                <li><em>Esempio:</em> onda quadra centrata nell'origine, onda triangolare centrata.</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>🔄 Se $s(t)$ è Reale e DISPARI ($s(-t) = -s(t)$)</h4>
+              <p>Dentro $a_0$ e $A_n$ integri $\text{dispari} \times \cos(\text{pari}) = \text{dispari}$ su $[-T_0/2, T_0/2]$ $\implies$ fa sempre <strong>ZERO</strong>!</p>
+              <ul>
+                <li>$a_0 = 0$ e $A_n = 0$ per ogni $n$ $\implies$ <strong>solo seni!</strong></li>
+                <li>$S_n = -j\frac{B_n}{2}$ è <strong>puramente immaginario e dispari</strong> ($S_{-n} = -S_n$).</li>
+                <li><em>Esempio:</em> dente di sega centrato in $0$, onda quadra bipolare dispari.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>2. I Due Esempi Classici di Garbo (Svolti Passo-Passo!)</h3>
+
+          <!-- ESEMPIO 3.1 GARBO -->
+          <div class="example-box">
+            <div class="callout-title">📌 Esempio 3.1 (Garbo Cap. 3, pp. 39–42) — Treno di Impulsi Rettangolari e Onda Quadra</div>
+            <p>
+              Consideriamo la ripetizione periodica (di periodo $T_0$) dell'impulso rettangolare $\hat{s}(t) = \Pi\!\left(\frac{t}{T}\right)$ di durata $T < T_0$ (il rapporto $\frac{T}{T_0}$ si chiama <strong>duty cycle</strong>):
+              $$s(t) = \sum_{k=-\infty}^{+\infty} \Pi\!\left(\frac{t - k T_0}{T}\right)$$
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Caso $n = 0$ (valor medio):</strong>
+                $$S_0 = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(\tau)\dd\tau = \frac{1}{T_0}\int_{-T/2}^{T/2} 1\dd\tau = \frac{T}{T_0}$$
+              </li>
+              <li>
+                <strong>Caso $n \neq 0$ (integrale esplicito fino al $\sinc$):</strong>
+                $$\begin{aligned}
+                  S_n &= \frac{1}{T_0}\int_{-T/2}^{T/2} e^{-j 2\pi n \frac{\tau}{T_0}}\dd\tau = \frac{1}{T_0}\left[\frac{e^{-j 2\pi n \frac{\tau}{T_0}}}{-j 2\pi n / T_0}\right]_{-T/2}^{T/2} \\
+                      &= \frac{1}{-j 2\pi n}\Big(e^{-j\pi n \frac{T}{T_0}} - e^{j\pi n \frac{T}{T_0}}\Big) = \frac{1}{\pi n}\underbrace{\left(\frac{e^{j\pi n \frac{T}{T_0}} - e^{-j\pi n \frac{T}{T_0}}}{2j}\right)}_{=\,\sin(\pi n T / T_0)} = \frac{\sin\!\left(\pi n \frac{T}{T_0}\right)}{\pi n}
+                \end{aligned}$$
+                Moltiplichiamo e dividiamo per $\frac{T}{T_0}$ così sotto al seno appare lo stesso identico argomento $\pi n \frac{T}{T_0}$:
+                $$S_n = \frac{T}{T_0}\cdot\frac{\sin\!\left(\pi n \frac{T}{T_0}\right)}{\pi n \frac{T}{T_0}} = \frac{T}{T_0}\sinc\!\left(\frac{n T}{T_0}\right)$$
+                <span class="step-why">Formula compatta valida <strong>anche per $n = 0$</strong> (poiché $\sinc(0) = 1$)! Inoltre, essendo $s(t)$ reale e pari, $S_n$ è reale e pari $\implies B_n = 0$ e $A_n = S_n + S_{-n} = \frac{2T}{T_0}\sinc\!\left(\frac{n T}{T_0}\right)$!</span>
+              </li>
+              <li>
+                <strong>Caso speciale: Onda Quadra con duty cycle $50\%$ ($\frac{T}{T_0} = \frac{1}{2}$):</strong>
+                $$s(t) = \frac{1}{2} + \sum_{n=1}^{+\infty} \sinc\!\left(\frac{n}{2}\right)\cos\!\left(2\pi n \frac{t}{T_0}\right) = \frac{1}{2} + \frac{2}{\pi}\cos\!\left(2\pi\frac{t}{T_0}\right) - \frac{2}{3\pi}\cos\!\left(6\pi\frac{t}{T_0}\right) + \frac{2}{5\pi}\cos\!\left(10\pi\frac{t}{T_0}\right) - \dots$$
+                <span class="step-why"><strong>Tutte le armoniche pari ($n = 2, 4, 6, \dots$) spariscono!</strong> Perché $\sinc(n/2)$ viene calcolato sugli interi $1, 2, 3, \dots$ dove $\sinc(k) = 0$!</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- ESEMPIO 3.2 GARBO -->
+          <div class="example-box">
+            <div class="callout-title">📌 Esempio 3.2 (Garbo Cap. 3, pp. 42–43) — Segnale a Dente di Sega (Sawtooth)</div>
+            <p>
+              Su $[-T_0/2, T_0/2]$ è la retta dispari $s(t) = \frac{2}{T_0}t$ (che sale da $-1$ a $+1$), ripetuta periodicamente ogni $T_0$:
+              $$s(t) = \sum_{k=-\infty}^{+\infty} \frac{2(t - k T_0)}{T_0}\,\Pi\!\left(\frac{t - k T_0}{T_0}\right)$$
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Caso $n = 0$:</strong> poiché $s(t)$ è dispari su $[-T_0/2, T_0/2]$, il valor medio è subito $S_0 = \frac{2}{T_0^2}\int_{-T_0/2}^{T_0/2} \tau\dd\tau = 0$.
+              </li>
+              <li>
+                <strong>Caso $n \neq 0$ (integrazione per parti senza saltare un segno!):</strong><br>
+                Usiamo $\int u\,v' = [u\,v] - \int u'\,v$ con $u(\tau) = \tau$ ($u'=1$) e $v'(\tau) = e^{-j 2\pi n \tau / T_0}$ ($v(\tau) = \frac{e^{-j 2\pi n \tau / T_0}}{-j 2\pi n / T_0}$):
+                $$\begin{aligned}
+                  S_n &= \frac{2}{T_0^2}\int_{-T_0/2}^{T_0/2} \tau\,e^{-j 2\pi n \frac{\tau}{T_0}}\dd\tau \\
+                      &= \frac{2}{T_0^2}\left(\left[\tau\,\frac{e^{-j 2\pi n \frac{\tau}{T_0}}}{-j 2\pi n / T_0}\right]_{-T_0/2}^{T_0/2} - \underbrace{\int_{-T_0/2}^{T_0/2} \frac{e^{-j 2\pi n \frac{\tau}{T_0}}}{-j 2\pi n / T_0}\dd\tau}_{=\,0\text{ (esponenziale su periodo intero!)}}\right)
+                \end{aligned}$$
+                Sostituiamo gli estremi $\tau = +\frac{T_0}{2}$ e $\tau = -\frac{T_0}{2}$ ricordando che $e^{\pm j\pi n} = \cos(\pi n) = (-1)^n$ e $\frac{1}{-j} = +j$:
+                $$S_n = \frac{2}{T_0^2}\cdot\frac{j T_0}{2\pi n}\left(\frac{T_0}{2}(-1)^n - \left(-\frac{T_0}{2}\right)(-1)^n\right) = \frac{2 j}{\cancel{T_0}\,2\pi n}\cdot\cancel{T_0}\,(-1)^n = j\,\frac{(-1)^n}{\pi n}$$
+                <span class="step-why">Verifica di simmetria: essendo $s(t)$ reale e <strong>dispari</strong>, i coefficienti $S_n$ sono venuti <strong>puramente immaginari e dispari</strong> ($S_{-n} = -S_n = S_n^*$)! Moduli: $|S_n| = \frac{1}{\pi |n|}$ (decadono lentamente come $1/|n|$ perché il segnale ha un salto brusco!).</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">⚡ Il Fenomeno di Gibbs (Domanda frequentissima!)</div>
+            <p style="margin-bottom:0">
+              Guarda cosa succede nel Laboratorio 1 qui sotto quando ricostruisci un'<strong>onda quadra</strong> o un <strong>dente di sega</strong> usando $N$ armoniche: vicino a ogni punto di discontinuità di salto compaiono delle "orecchiette" (sovraelongazioni) alte circa il <strong>9% dell'ampiezza del salto</strong>! Anche se aumenti $N$ fino a $100$, $1000$ o un milione, queste orecchiette diventano sempre più <em>strette</em> (quindi la loro energia va a zero, $\norm{s - s_N}^2 \to 0$!), ma la loro <strong>altezza NON scende mai sotto il $\sim 9\%$</strong>! Questo è il celebre <strong>Fenomeno di Gibbs</strong> — e invece <strong>NON compare</strong> sui segnali continui come l'onda triangolare!
+            </p>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO 1: SINTETIZZATORE FOURIER & GIBBS -->
+          <div class="lab-card" id="lab-sintesi-gibbs">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 1 · Sintetizzatore Serie di Fourier &amp; Fenomeno di Gibbs Live</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Scegli un segnale periodico e aumenta il numero di armoniche $N$ nella somma parziale $s_N(t) = \sum_{n=-N}^{N} S_n e^{j 2\pi n f_0 t}$. Confronta l'<strong>Onda Quadra</strong> (con salti $\implies$ orecchiette di Gibbs del $\sim 9\%$!) con l'<strong>Onda Triangolare</strong> (continua $\implies$ nessun fenomeno di Gibbs e convergenza fulminea in $1/n^2$!).
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasGibbs" width="840" height="285" aria-label="Laboratorio interattivo sintesi Serie di Fourier e fenomeno di Gibbs"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="gibbsWave">Forma d'onda periodica $s(t)$</label>
+                  <select id="gibbsWave">
+                    <option value="square">Onda Quadra 50% (Garbo Es. 3.1 · salti!)</option>
+                    <option value="saw">Dente di Sega (Garbo Es. 3.2 · salti!)</option>
+                    <option value="tri">Onda Triangolare (continua · NO Gibbs!)</option>
+                    <option value="rectcos">Coseno Raddrizzato |cos| (continua!)</option>
+                  </select>
+                </div>
+                <div class="lab-control-group">
+                  <label for="gibbsN">Numero massimo di armoniche $N$: <output id="gibbsNOut">7</output></label>
+                  <input id="gibbsN" type="range" min="1" max="60" step="1" value="7">
+                </div>
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" data-gn="1">N = 1 (Fondamentale)</button>
+                <button class="lab-btn is-active" type="button" data-gn="7">N = 7</button>
+                <button class="lab-btn" type="button" data-gn="21">N = 21</button>
+                <button class="lab-btn" type="button" data-gn="55">N = 55 (Gibbs ~9%!)</button>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Decadimento coefficienti $|S_n|$</span>
+                  <span class="lab-metric-value" id="gibbsDecay">O(1/|n|) (lento · salti!)</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Sovraelongazione max (Gibbs)</span>
+                  <span class="lab-metric-value" id="gibbsOver">~8.9% del salto</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Potenza ricostruita (Parseval)</span>
+                  <span class="lab-metric-value" id="gibbsPow">96.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO 2: SPETTRO A RIGHE LIVE (DUTY CYCLE + TRASLAZIONE) -->
+          <div class="lab-card" id="lab-spettro-righe">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 2 · Spettro a Righe $|S_n|$ e $\angle S_n$ (Duty Cycle e Traslazione $t_0$)</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Esplora il treno di rettangoli $s(t) = \sum_{k} \Pi\!\left(\frac{t - t_0 - k T_0}{T}\right)$: muovi il <strong>duty cycle $T/T_0$</strong> per vedere come si spostano gli zeri del $\sinc$, poi muovi il <strong>ritardo $t_0$</strong> e verifica la proprietà di traslazione temporale: <strong>lo spettro di ampiezza $|S_n|$ rimane immobile</strong>, mentre la fase ruota di $-2\pi n (t_0/T_0)$!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasSpectrum" width="840" height="310" aria-label="Laboratorio interattivo spettro a righe di ampiezza e fase"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="specDuty">Duty cycle $T / T_0$: <output id="specDutyOut">0.25</output></label>
+                  <input id="specDuty" type="range" min="0.10" max="0.80" step="0.05" value="0.25">
+                </div>
+                <div class="lab-control-group">
+                  <label for="specShift">Traslazione $t_0 / T_0$: <output id="specShiftOut">0.00</output></label>
+                  <input id="specShift" type="range" min="-0.50" max="0.50" step="0.05" value="0.00">
+                </div>
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn is-active" type="button" data-sp="0.25,0">Garbo Fig. E3.2 (T/T₀ = 1/4, t₀ = 0)</button>
+                <button class="lab-btn" type="button" data-sp="0.50,0">Onda Quadra 50% (zeri sui pari!)</button>
+                <button class="lab-btn" type="button" data-sp="0.25,0.25">Stesso duty, traslato di T₀/4</button>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Valor medio $S_0 = T/T_0$</span>
+                  <span class="lab-metric-value" id="specS0">0.250</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Primo zero di $|S_n|$ ($T_0/T$)</span>
+                  <span class="lab-metric-value" id="specZero">n = ±4</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Simmetria Hermitiana</span>
+                  <span class="lab-metric-value" style="color:#34d399">|S₋ₙ| = |Sₙ| · ∠S₋ₙ = -∠Sₙ ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.5 — LE 8 PROPRIETÀ DELLA SERIE DI FOURIER (GARBO §3.5)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-proprieta">
+          <h2><span class="section-num">3.5</span> Le 8 Proprietà della Serie di Fourier (con Dimostrazioni!)</h2>
+
+          <p>
+            Conoscere queste 8 proprietà (Garbo §3.5, pp. 43–46) ti permette allo scritto di risolvere metà degli esercizi <strong>senza calcolare neanche un integrale</strong>, partendo da segnali che già conosci! Qui trovi prima la tabella di consultazione rapida (corretta dai refusi del libro!) e poi le dimostrazioni esplicite passo-passo.
+          </p>
+
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Proprietà</th>
+                  <th>Nel Tempo (periodo $T_0$, $f_0 = 1/T_0$)</th>
+                  <th>Coefficienti di Fourier ($n \in \Z$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1</strong></td>
+                  <td><strong>Linearità</strong></td>
+                  <td>$\sum_{i=1}^{k} a_i s_i(t)$ (stesso periodo $T_0$)</td>
+                  <td>$\sum_{i=1}^{k} a_i S_{in}$</td>
+                </tr>
+                <tr>
+                  <td><strong>2</strong></td>
+                  <td><strong>Inversione temporale</strong></td>
+                  <td>$s(-t)$</td>
+                  <td>$S_{-n}$</td>
+                </tr>
+                <tr>
+                  <td><strong>3</strong></td>
+                  <td><strong>Segnale coniugato</strong></td>
+                  <td>$s^*(t)$</td>
+                  <td>$S_{-n}^*$ &nbsp;(se $s(t)\in\R$: $S_n = S_{-n}^*$)</td>
+                </tr>
+                <tr>
+                  <td><strong>4</strong></td>
+                  <td><strong>Coefficienti coniugati</strong></td>
+                  <td>$s^*(-t)$</td>
+                  <td>$S_n^*$ &nbsp;(se $S_n\in\R$: $s(t) = s^*(-t)$)</td>
+                </tr>
+                <tr>
+                  <td><strong>5</strong></td>
+                  <td><strong>Traslazione nel tempo</strong></td>
+                  <td>$s(t - t_0)$</td>
+                  <td>$e^{-j 2\pi n f_0 t_0}\,S_n$</td>
+                </tr>
+                <tr>
+                  <td><strong>6</strong></td>
+                  <td><strong>Traslazione in frequenza</strong></td>
+                  <td>$e^{j 2\pi p f_0 t}\,s(t)$ &nbsp;($p \in \Z$)</td>
+                  <td>$S_{n - p}$ &nbsp;(e $e^{-j 2\pi p f_0 t}s(t) \leftrightarrow S_{n+p}$)</td>
+                </tr>
+                <tr>
+                  <td><strong>7</strong></td>
+                  <td><strong>Convoluzione nel tempo</strong></td>
+                  <td>$\dfrac{1}{T_0}\displaystyle\int_{T_0} s_1(\tau)\,s_2(t - \tau)\dd\tau$</td>
+                  <td>$S_{1n}\cdot S_{2n}$</td>
+                </tr>
+                <tr>
+                  <td><strong>8</strong></td>
+                  <td><strong>Prodotto nel tempo / Conv. in freq.</strong></td>
+                  <td>$s_1(t)\cdot s_2(t)$</td>
+                  <td>$\displaystyle\sum_{m=-\infty}^{+\infty} S_{1(n-m)}\,S_{2m}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">⚠️ Refuso sul libro di Garbo (pp. 44 e 46) — Traslazione nel tempo!</div>
+            <p style="margin-bottom:0">
+              Nel testo sotto l'Eq. (3.5.12) di Garbo p. 44 è sfuggito il segno meno ($e^{j 2\pi n f_0 t_0}$) e nella Tabella 3.1 a p. 46 manca il pedice $0$ ($e^{-j2\pi n f_0 t} S_n$). La formula esatta (Eq. 3.5.12!) è sempre:
+              $$s(t - t_0) \;\longleftrightarrow\; e^{-j 2\pi n f_0 t_0}\,S_n$$
+              Un <strong>ritardo</strong> ($t - t_0$ con $t_0 > 0$) moltiplica per un esponenziale con esponente <strong>negativo</strong> ($-j 2\pi n f_0 t_0$), lasciando invariati i moduli $|e^{-j2\pi n f_0 t_0} S_n| = |S_n|$!
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazioni Passo-Passo delle Proprietà Chiave (2, 3, 5, 6, 7 e 8)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Inversione temporale $\tilde{s}(t) = s(-t)$:</strong> poniamo $u = -t$ ($\dd t = -\dd u$; gli estremi $[-T_0/2, T_0/2]$ si scambiano in $[T_0/2, -T_0/2]$, e il segno meno li rimette dritti!):
+                $$\tilde{S}_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(-t)\,e^{-j 2\pi n f_0 t}\dd t = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(u)\,e^{j 2\pi n f_0 u}\dd u = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} s(u)\,e^{-j 2\pi (-n) f_0 u}\dd u = S_{-n}$$
+              </li>
+              <li>
+                <strong>Segnale coniugato $\tilde{s}(t) = s^*(t)$:</strong> ricordando che il coniugato entra ed esce dall'integrale e che $(e^{j\theta})^* = e^{-j\theta}$:
+                $$\tilde{S}_n = \frac{1}{T_0}\int_{T_0} s^*(t)\,e^{-j 2\pi n f_0 t}\dd t = \left(\frac{1}{T_0}\int_{T_0} s(t)\,e^{+j 2\pi n f_0 t}\dd t\right)^* = \left(\frac{1}{T_0}\int_{T_0} s(t)\,e^{-j 2\pi (-n) f_0 t}\dd t\right)^* = S_{-n}^*$$
+              </li>
+              <li>
+                <strong>Traslazione nel tempo $\tilde{s}(t) = s(t - t_0)$:</strong> sostituiamo $u = t - t_0$ (cioè $t = u + t_0$, $\dd t = \dd u$; integrare una funzione periodica su un intervallo spostato lungo $T_0$ dà lo stesso risultato!):
+                $$\tilde{S}_n = \frac{1}{T_0}\int_{T_0} s(t - t_0)\,e^{-j 2\pi n f_0 t}\dd t = \frac{1}{T_0}\int_{T_0} s(u)\,e^{-j 2\pi n f_0 (u + t_0)}\dd u = e^{-j 2\pi n f_0 t_0}\,\frac{1}{T_0}\int_{T_0} s(u)\,e^{-j 2\pi n f_0 u}\dd u = e^{-j 2\pi n f_0 t_0}\,S_n$$
+              </li>
+              <li>
+                <strong>Traslazione in frequenza (modulazione) $\tilde{S}_n = S_{n-p}$ ($p \in \Z$):</strong> scriviamo $\tilde{s}(t)$ dalla sintesi e sostituiamo $k = n - p$ (quindi $n = k + p$):
+                $$\tilde{s}(t) = \sum_{n=-\infty}^{+\infty} S_{n-p}\,e^{j 2\pi n f_0 t} = \sum_{k=-\infty}^{+\infty} S_k\,e^{j 2\pi (k + p) f_0 t} = e^{j 2\pi p f_0 t}\sum_{k=-\infty}^{+\infty} S_k\,e^{j 2\pi k f_0 t} = e^{j 2\pi p f_0 t}\,s(t)$$
+              </li>
+              <li>
+                <strong>Convoluzione periodica nel tempo $\phi(t) = \frac{1}{T_0}\int_{T_0} s_1(t - \tau)\,s_2(\tau)\dd\tau$ (Garbo Eq. 3.5.14–3.5.17):</strong><br>
+                Calcoliamo $\Phi_n$, scambiamo l'ordine dei due integrali e riconosciamo dentro le parentesi la proprietà di traslazione temporale del passo 3!
+                $$\begin{aligned}
+                  \Phi_n &= \frac{1}{T_0}\int_{T_0}\left(\frac{1}{T_0}\int_{T_0} s_1(t - \tau)\,s_2(\tau)\dd\tau\right) e^{-j 2\pi n f_0 t}\dd t \\
+                         &= \frac{1}{T_0}\int_{T_0} s_2(\tau)\underbrace{\left(\frac{1}{T_0}\int_{T_0} s_1(t - \tau)\,e^{-j 2\pi n f_0 t}\dd t\right)}_{=\,e^{-j 2\pi n f_0 \tau}\,S_{1n}\text{ (traslazione!)}}\dd\tau = S_{1n}\cdot\frac{1}{T_0}\int_{T_0} s_2(\tau)\,e^{-j 2\pi n f_0 \tau}\dd\tau = S_{1n}\cdot S_{2n}
+                \end{aligned}$$
+              </li>
+              <li>
+                <strong>Convoluzione in frequenza $\Phi_n = \sum_{m=-\infty}^{+\infty} S_{1(n-m)} S_{2m}$ (Garbo Eq. 3.5.18–3.5.21):</strong><br>
+                Scriviamo la sintesi di $\phi(t)$, scambiamo le somme su $n$ ed $m$ e riconosciamo dentro le parentesi la traslazione in frequenza del passo 4!
+                $$\phi(t) = \sum_{n=-\infty}^{+\infty}\left(\sum_{m=-\infty}^{+\infty} S_{1(n-m)}\,S_{2m}\right)e^{j 2\pi n f_0 t} = \sum_{m=-\infty}^{+\infty} S_{2m}\underbrace{\left(\sum_{n=-\infty}^{+\infty} S_{1(n-m)}\,e^{j 2\pi n f_0 t}\right)}_{=\,e^{j 2\pi m f_0 t}\,s_1(t)} = s_1(t)\sum_{m=-\infty}^{+\infty} S_{2m}\,e^{j 2\pi m f_0 t} = s_1(t)\cdot s_2(t)$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.6 — PARSEVAL, ERRORE IN dB E SEGNALE GENERATORE
+             ================================================================ -->
+        <section class="lesson-section" id="sec-parseval-generatore">
+          <h2><span class="section-num">3.6</span> Teorema di Parseval, Errore di Troncamento in dB e Segnale Generatore</h2>
+
+          <h3>1. Teorema di Parseval per Segnali Periodici (dimostrazione in 3 righe dal Capitolo 2!)</h3>
+          <div class="theorem-box" id="th-parseval-periodici">
+            <div class="callout-title">
+              <span>🏆 Identità di Parseval per Segnali Periodici (Comitini Lez. 03 · Mangione Es. 3)</span>
+              <span class="oral-pill">Fondamentale Scritto &amp; Orale</span>
+            </div>
+            <p style="margin-bottom:0">
+              La <strong>potenza specifica media</strong> di un segnale periodico $s(t)$ nel tempo è esattamente uguale alla <strong>somma dei moduli al quadrato</strong> di tutti i suoi coefficienti di Fourier esponenziali:
+              $$P = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t \;=\; \sum_{n=-\infty}^{+\infty} |S_n|^2 \qquad \left(\text{e in forma trigonometrica reale: } P = a_0^2 + \frac{1}{2}\sum_{n=1}^{+\infty}\big(A_n^2 + B_n^2\big)\right)$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione diretta dal Capitolo 2 (e correzione del refuso nelle slide!)</div>
+            <p>
+              Nel Capitolo 2 abbiamo dimostrato Parseval per qualunque segnale ad energia finita su una base ortonormale completa $\{u_n(t)\}$: $\norm{s_{T_0}}^2 = \sum_{n=-\infty}^{+\infty} |\alpha_n|^2$. Ora sostituiamo le due relazioni che abbiamo trovato in §3.2:
+            </p>
+            <ul>
+              <li>$\norm{s_{T_0}}^2 = \int_{-T_0/2}^{T_0/2} |s(t)|^2\dd t = T_0\,P$;</li>
+              <li>$\alpha_n = \sqrt{T_0}\,S_n \implies |\alpha_n|^2 = T_0\,|S_n|^2$.</li>
+            </ul>
+            <p style="margin-bottom:0">
+              Sostituendo in $\norm{s_{T_0}}^2 = \sum_{n=-\infty}^{+\infty} |\alpha_n|^2$:
+              $$\cancel{T_0}\,P = \sum_{n=-\infty}^{+\infty} \cancel{T_0}\,|S_n|^2 \;\Longrightarrow\; \mathbf{P = \sum_{n=-\infty}^{+\infty} |S_n|^2} \qquad \blacksquare$$
+              <em>(⚠️ <strong>Refuso nelle slide di Mangione pp. 32–33:</strong> lì c'è scritto per errore $P_s = \frac{1}{T_0}\sum |S_n|^2$. Controllo lampo che ti salva sempre: prendi il segnale costante $s(t) = A$! Ha potenza $P = A^2$ e unico coefficiente $S_0 = A$, quindi $P = |S_0|^2 = A^2$ <strong>SENZA</strong> dividere per $T_0$!)</em>
+            </p>
+          </div>
+
+          <h3>2. Errore di Troncamento e deciBel (dB)</h3>
+          <p>
+            Se tronchiamo la serie di Fourier alle prime $N$ armoniche ($s_N(t) = \sum_{n=-N}^{N} S_n e^{j 2\pi n f_0 t}$), la potenza che <em>resta fuori</em> nell'errore $e_N(t) = s(t) - s_N(t)$ è $P_{e,N} = P - \sum_{n=-N}^{N} |S_n|^2$. L'<strong>errore relativo di potenza</strong> e la sua misura in <strong>deciBel (dB)</strong> sono:
+          </p>
+          <div class="formula-card">
+            $$\varepsilon_N = \frac{P - \sum_{n=-N}^{N} |S_n|^2}{P}, \qquad (\varepsilon_N)_{\text{dB}} = 10\log_{10}(\varepsilon_N) \qquad\Big|\qquad \varepsilon_N \le -20\text{ dB} \iff \varepsilon_N \le 10^{-2} = 1\%, \quad -30\text{ dB} \iff 10^{-3} = 0.1\%$$
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO 3: PARSEVAL & ERRORE IN dB -->
+          <div class="lab-card" id="lab-parseval-db">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 3 · Parseval &amp; Errore di Troncamento in dB (Onda Quadra vs Triangolare)</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Scopri dal vivo perché per l'<strong>onda quadra bipolare ($\pm 1$)</strong> servono ben <strong>$N = 405$ armoniche</strong> per scendere sotto $-30\text{ dB}$ (Esercizio 3.3 di Mangione!), mentre per l'<strong>onda triangolare</strong> bastano <strong>solo $N = 5$ armoniche</strong>!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvasParsevalDb" width="840" height="270" aria-label="Laboratorio interattivo Parseval ed errore in dB"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="pdbN">Ordine massimo $N$: <output id="pdbNOut">11</output></label>
+                  <input id="pdbN" type="range" min="1" max="420" step="2" value="11">
+                </div>
+              </div>
+              <div class="lab-presets">
+                <button class="lab-btn" type="button" data-pdb="5">N = 5 (Triangolo già a -34 dB!)</button>
+                <button class="lab-btn is-active" type="button" data-pdb="11">N = 11</button>
+                <button class="lab-btn" type="button" data-pdb="41">N = 41 (Quadra a -20 dB!)</button>
+                <button class="lab-btn" type="button" data-pdb="405">N = 405 (Quadra a -30 dB!)</button>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Onda Quadra $\pm 1$ · Errore dB</span>
+                  <span class="lab-metric-value" id="pdbSqDb">-14.7 dB</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Onda Triangolare · Errore dB</span>
+                  <span class="lab-metric-value" id="pdbTriDb">-43.1 dB</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Soglia $-30\text{ dB}$ ($0.1\%$ err.)</span>
+                  <span class="lab-metric-value" id="pdbGoal">Quadra: NON ancora · Triangolo: SÌ ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>3. Il Metodo Fulmineo del Segnale Generatore: $S_n = \dfrac{1}{T_0}\,G\!\left(\dfrac{n}{T_0}\right)$ (Comitini Lez. 07 · Mangione Es. 6)</h3>
+          <div class="theorem-box" id="th-generatore">
+            <div class="callout-title">
+              <span>⚡ Formula del Segnale Generatore (anche con code sovrapposte!)</span>
+              <span class="oral-pill">Trucco d'Oro Scritto</span>
+            </div>
+            <p style="margin-bottom:0">
+              Se un segnale periodico $s(t)$ di periodo $T_0$ è ottenuto ripetendo periodicamente un segnale generatore ad energia finita $g(t)$ (<strong>anche se il supporto di $g(t)$ è più largo di $T_0$ e le code si sovrappongono!</strong>):
+              $$s(t) = \sum_{k=-\infty}^{+\infty} g(t - k T_0) \quad\Longrightarrow\quad S_n = \frac{1}{T_0}\,G\!\left(\frac{n}{T_0}\right) \qquad\text{dove}\qquad G(f) = \int_{-\infty}^{+\infty} g(t)\,e^{-j 2\pi f t}\dd t$$
+              <em>(In pratica $G(f) = \F[g(t)]$ è la Trasformata di Fourier di $g(t)$, che studieremo nel dettaglio nel Capitolo 5: intanto ti bastano 2 trasformate base già pronte: $\Pi(t/T) \leftrightarrow T\sinc(fT)$ e $\Lambda(t) \leftrightarrow \sinc^2(f)$!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione completa passo-passo (Mangione Esercitazione 3, Es. 6)</div>
+            <p>
+              Sostituiamo $s(t) = \sum_{k=-\infty}^{+\infty} g(t - k T_0)$ dentro la definizione di $S_n$, scambiamo somma e integrale, e facciamo il cambio di variabile $u = t - k T_0$ (quindi $t = u + k T_0$, $\dd t = \dd u$):
+            </p>
+            $$\begin{aligned}
+              S_n &= \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} \left(\sum_{k=-\infty}^{+\infty} g(t - k T_0)\right) e^{-j 2\pi n \frac{t}{T_0}}\dd t \\
+                  &= \frac{1}{T_0}\sum_{k=-\infty}^{+\infty}\int_{-T_0/2 - k T_0}^{T_0/2 - k T_0} g(u)\,e^{-j 2\pi n \frac{u}{T_0}}\,\underbrace{e^{-j 2\pi n k}}_{=\,1}\dd u \\
+                  &= \frac{1}{T_0}\int_{-\infty}^{+\infty} g(u)\,e^{-j 2\pi \left(\frac{n}{T_0}\right) u}\dd u = \frac{1}{T_0}\,G\!\left(\frac{n}{T_0}\right) \qquad \blacksquare
+            \end{aligned}$$
+            <p style="margin-bottom:0">
+              <span class="step-why"><strong>Guarda la magia degli estremi!</strong> Al variare di $k \in \Z$, gli intervalli $\left[-\frac{T_0}{2} - k T_0,\; \frac{T_0}{2} - k T_0\right]$ si incollano uno dopo l'altro e coprono <em>esattamente tutta la retta $(-\infty, +\infty)$</em>! <strong>⚠️ MAI dimenticare il fattore $\dfrac{1}{T_0}$ davanti!</strong> (È l'errore esatto commesso nell'Es. 61 del PDF Garbo p. 103 — verifica sempre con $S_0 = \text{area}/T_0$!)</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.7 — CENNI ALLA SERIE DI FOURIER 2D (GARBO §3.6)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-fourier-2d">
+          <h2><span class="section-num">3.7</span> Cenni ai Segnali Periodici Bidimensionali 2D (Garbo §3.6)</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole povere — Pensa a un pavimento di piastrelle!</div>
+            <p style="margin-bottom:0">
+              Un segnale 2D $s(x, y)$ (come una fotografia o una carta da parati) è <strong>periodico</strong> se si ripete identico ogni $X_0$ lungo l'asse $x$ e ogni $Y_0$ lungo l'asse $y$: $s(x + X_0, y + Y_0) = s(x, y)$. Le formule sono la copia esatta del caso 1D, con due somme (indici $n, m \in \Z$) e due <strong>frequenze spaziali</strong> $f_x = \frac{1}{X_0}$ e $f_y = \frac{1}{Y_0}$!
+            </p>
+          </div>
+
+          <div class="formula-card">
+            $$s(x, y) = \sum_{n=-\infty}^{+\infty}\sum_{m=-\infty}^{+\infty} S_{nm}\,e^{j 2\pi (n f_x x + m f_y y)}, \qquad S_{nm} = \frac{1}{X_0 Y_0}\int_{X_0}\int_{Y_0} s(x, y)\,e^{-j 2\pi (n f_x x + m f_y y)}\dd x\dd y$$
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🟦 Esempio 3.3 (Garbo p. 47) — Rettangoli 2D ($2a \times 2b$)</h4>
+              <p>Piastrelle rettangolari di lati $2a$ e $2b$ ripetute ogni $(X_0, Y_0)$: l'integrale doppio si <strong>separa</strong> nel prodotto di due integrali 1D identici all'Esempio 3.1!</p>
+              $$S_{nm} = \left(\frac{1}{X_0}\int_{-a}^{a} e^{-j 2\pi n f_x x}\dd x\right)\left(\frac{1}{Y_0}\int_{-b}^{b} e^{-j 2\pi m f_y y}\dd y\right) = 4\frac{ab}{X_0 Y_0}\sinc\!\left(\frac{2na}{X_0}\right)\sinc\!\left(\frac{2mb}{Y_0}\right)$$
+            </div>
+            <div class="compare-card">
+              <h4>⚪ Esempio 3.4 (Garbo pp. 47–48) — Dischi Circolari 2D (raggio $d$)</h4>
+              <p>Passando a coordinate polari ($x = \rho\cos\vartheta, y = \rho\sin\vartheta, \dd x\dd y = \rho\dd\rho\dd\vartheta$) e ponendo $\gamma_{nm} = 2\pi\sqrt{(n f_x)^2 + (m f_y)^2}$ compare la funzione di Bessel $J_1$:</p>
+              $$S_{nm} = \frac{2\pi d}{X_0 Y_0}\,\frac{J_1(\gamma_{nm} d)}{\gamma_{nm}} \qquad \left(S_{00} = \frac{\pi d^2}{X_0 Y_0}\right)$$
+              <p style="margin-bottom:0;font-size:0.84rem;color:var(--text-secondary)"><em>(Nota sul refuso di Garbo p. 48: la sostituzione corretta per chiudere l'integrale è $x = \rho/d$, non $2\rho/d$!)</em></p>
+            </div>
+          </div>
+
+          <!-- LABORATORIO INTERATTIVO 4: FOURIER 2D -->
+          <div class="lab-card" id="lab-fourier-2d">
+            <div class="lab-header">
+              <div class="lab-title">🧪 Laboratorio Interattivo 4 · Piastrella Rettangolare 2D e Spettro Spaziale $|S_{nm}|$ (Garbo Es. 3.3)</div>
+              <span class="lab-tag">INTERATTIVO</span>
+            </div>
+            <div class="lab-body">
+              <p class="lab-desc">
+                Varia la larghezza $2a/X_0$ e l'altezza $2b/Y_0$ della piastrella rettangolare (a sinistra) e guarda lo spettro 2D $|S_{nm}|$ (a destra): osserva la <strong>legge di reciprocità</strong>! Più <em>stringi</em> il rettangolo lungo $x$, più lo spettro si <em>allarga</em> lungo l'asse $n$!
+              </p>
+              <div class="lab-canvas-wrap">
+                <canvas id="canvas2D" width="840" height="270" aria-label="Laboratorio interattivo Serie di Fourier 2D"></canvas>
+              </div>
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <label for="f2dA">Larghezza relativa $2a / X_0$: <output id="f2dAOut">0.35</output></label>
+                  <input id="f2dA" type="range" min="0.15" max="0.85" step="0.05" value="0.35">
+                </div>
+                <div class="lab-control-group">
+                  <label for="f2dB">Altezza relativa $2b / Y_0$: <output id="f2dBOut">0.55</output></label>
+                  <input id="f2dB" type="range" min="0.15" max="0.85" step="0.05" value="0.55">
+                </div>
+              </div>
+              <div class="lab-readout">
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Valor medio $S_{00} = (2a/X_0)(2b/Y_0)$</span>
+                  <span class="lab-metric-value" id="f2dS00">0.193</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Primo zero lungo $n$</span>
+                  <span class="lab-metric-value" id="f2dZn">n ≈ ±2.9</span>
+                </div>
+                <div class="lab-metric">
+                  <span class="lab-metric-label">Primo zero lungo $m$</span>
+                  <span class="lab-metric-value" id="f2dZm">m ≈ ±1.8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.8 — PALESTRA ESERCIZI SVOLTI (7 ESERCIZI UFFICIALI)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-esercizi">
+          <h2><span class="section-num">3.8</span> Palestra Esercizi Svolti Passo-Passo (7 Esercizi Ufficiali)</h2>
+          <p>
+            Qui trovi tutti i tipi di esercizi sulla Serie di Fourier presi da <a href="../Soluzioni_261118_151445.pdf" target="_blank">Mangione — Esercitazione 3</a>, <a href="../comitini/Lezione%2003_261118_151849.pdf" target="_blank">Comitini — Lez. 03</a>, <a href="../comitini/Lezione%2007_261118_151852.pdf" target="_blank">Comitini — Lez. 07</a> e <a href="../Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank">Esercizi Garbo (Es. 61)</a>, svolti senza saltare un singolo passaggio!
+          </p>
+
+          <!-- ESERCIZIO 1: Mangione Es. 3.1 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 1 (Mangione Es. 3.1) — Somma di Coseno e Seno con Periodi Frazionari (Zero Integrali!)</div>
+            <p>
+              Determinare il periodo fondamentale $T_0$ e i coefficienti $S_n$ della Serie di Fourier di:
+              $$s(t) = V_1\cos\!\left(\frac{3\pi}{2} t\right) + V_2\sin\!\left(\frac{4\pi}{5} t\right)$$
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Troviamo i due periodi $T_1$ e $T_2$:</strong> ricordando che $\cos(\omega t)$ ha periodo $T = \frac{2\pi}{\omega}$:
+                    $$T_1 = \frac{2\pi}{3\pi / 2} = \frac{4}{3}, \qquad T_2 = \frac{2\pi}{4\pi / 5} = \frac{5}{2}$$
+                  </li>
+                  <li>
+                    <strong>Verifichiamo la periodicità e calcoliamo $T_0 = \operatorname{mcm}(T_1, T_2)$:</strong><br>
+                    Il rapporto $\frac{T_1}{T_2} = \frac{4/3}{5/2} = \frac{8}{15} \in \mathbb{Q}$ è razionale $\implies s(t)$ è periodico! Usando la formula delle frazioni:
+                    $$T_0 = \operatorname{mcm}\!\left(\frac{4}{3},\, \frac{5}{2}\right) = \frac{\operatorname{mcm}(4, 5)}{\operatorname{MCD}(3, 2)} = \frac{20}{1} = 20 \implies f_0 = \frac{1}{20}$$
+                  </li>
+                  <li>
+                    <strong>Riscriviamo gli argomenti come multipli interi di $2\pi f_0 t = \frac{2\pi}{20}t$:</strong>
+                    $$\frac{3\pi}{2}t = \frac{30\pi}{20}t = 2\pi\cdot\mathbf{15}\cdot\frac{t}{20}, \qquad \frac{4\pi}{5}t = \frac{16\pi}{20}t = 2\pi\cdot\mathbf{8}\cdot\frac{t}{20}$$
+                    <span class="step-why">Quindi la prima onda è la 15ª armonica ($k_1 = 15$) e la seconda onda è l'8ª armonica ($k_2 = 8$)!</span>
+                  </li>
+                  <li>
+                    <strong>Applichiamo le formule di Eulero (zero integrali!) e leggiamo subito $S_n$:</strong>
+                    $$s(t) = V_1\frac{e^{j 2\pi (15) f_0 t} + e^{-j 2\pi (15) f_0 t}}{2} + V_2\frac{e^{j 2\pi (8) f_0 t} - e^{-j 2\pi (8) f_0 t}}{2j}$$
+                    Confrontando termine a termine con $\sum_{n=-\infty}^{+\infty} S_n e^{j 2\pi n f_0 t}$:
+                    $$S_n = \begin{cases} V_1 / 2 & n = +15 \\ V_1 / 2 & n = -15 \\ V_2 / (2j) = -j V_2 / 2 & n = +8 \\ -V_2 / (2j) = +j V_2 / 2 & n = -8 \\ 0 & \text{per tutti gli altri } n \in \Z \end{cases}$$
+                    <span class="step-why">Verifica Hermitiana: $S_{-15} = S_{15}^*$ ✓ e $S_{-8} = +j V_2 / 2 = (-j V_2 / 2)^* = S_8^*$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 2: Mangione Es. 2 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 2 (Mangione Es. 3 · Aula #2) — Onda Quadra Bipolare Asimmetrica ($+A$ e $-B$)</div>
+            <p>
+              Calcolare i coefficienti $S_n$ del segnale periodico di periodo $T_0$ che su $[0, T_0]$ vale $+A$ per $t \in [0, T]$ e vale $-B$ per $t \in [T, T_0]$ (con $0 < T < T_0$).
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata (confronto tra Metodo Diretto e Metodo Lampo tramite Proprietà!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Metodo Lampo (consigliatissimo allo scritto!):</strong><br>
+                    Guarda il segnale su $[0, T_0]$: ha un "pavimento" fisso a quota $-B$, su cui poggia un rettangolo alto $A - (-B) = A + B$, largo $T$, centrato in $t_0 = \frac{T}{2}$! Cioè:
+                    $$s(t) = -B + (A + B)\sum_{k=-\infty}^{+\infty} \Pi\!\left(\frac{t - T/2 - k T_0}{T}\right)$$
+                    Applichiamo <strong>Linearità + Traslazione temporale</strong> ($t_0 = T/2$) sul risultato dell'Esempio 3.1:
+                    <ul>
+                      <li>La costante $-B$ ha coefficienti $-B\,\delta_n$ (cioè $-B$ per $n = 0$ e $0$ per $n \neq 0$).</li>
+                      <li>Il treno di rettangoli centrato in $0$ ha coefficienti $\frac{T}{T_0}\sinc\!\left(\frac{n T}{T_0}\right)$; ritardato di $t_0 = \frac{T}{2}$ moltiplica per $e^{-j 2\pi n \frac{T/2}{T_0}} = e^{-j\pi n \frac{T}{T_0}}$.</li>
+                    </ul>
+                    $$S_n = -B\,\delta_n + (A + B)\frac{T}{T_0}\sinc\!\left(\frac{n T}{T_0}\right)e^{-j\pi n \frac{T}{T_0}}$$
+                  </li>
+                  <li>
+                    <strong>Verifica col Metodo Diretto (trucco della fattorizzazione della semifase!):</strong><br>
+                    Per $n \neq 0$:
+                    $$S_n = \frac{1}{T_0}\int_{0}^{T} A e^{-j 2\pi n \frac{t}{T_0}}\dd t - \frac{1}{T_0}\int_{T}^{T_0} B e^{-j 2\pi n \frac{t}{T_0}}\dd t = A\frac{1 - e^{-j 2\pi n T/T_0}}{j 2\pi n} - B\frac{e^{-j 2\pi n T/T_0} - \overbrace{e^{-j 2\pi n}}^{=\,1}}{j 2\pi n} = (A + B)\frac{1 - e^{-j 2\pi n T/T_0}}{j 2\pi n}$$
+                    Ora raccogliamo la <strong>semifase</strong> $e^{-j\pi n T / T_0}$ (metà dell'esponente!) al numeratore:
+                    $$1 - e^{-j 2\pi n T / T_0} = e^{-j\pi n T / T_0}\Big(e^{j\pi n T / T_0} - e^{-j\pi n T / T_0}\Big) = e^{-j\pi n T / T_0}\cdot 2j\sin\!\left(\pi n \frac{T}{T_0}\right)$$
+                    Dividendo per $j 2\pi n$ il fattore $2j$ si semplifica e otteniamo esattamente:
+                    $$S_n = (A + B)\frac{\sin(\pi n T / T_0)}{\pi n} e^{-j\pi n T / T_0} = (A + B)\frac{T}{T_0}\sinc\!\left(\frac{n T}{T_0}\right)e^{-j\pi n \frac{T}{T_0}} \quad (n \neq 0)$$
+                    E per $n = 0$: $S_0 = \frac{A T - B(T_0 - T)}{T_0} = (A + B)\frac{T}{T_0} - B$. Identico al millimetro! ✓
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 3: Mangione Es. 4 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 3 (Mangione Es. 3 · Aula #4) — Coseno Raddrizzato a Doppia Semionda</div>
+            <p>
+              Determinare periodo fondamentale e coefficienti di Fourier $S_n$ del segnale raddrizzato $s(t) = \left|\cos\!\left(\frac{2\pi}{4T} t\right)\right|$ (ponte a diodi!).
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>⚠️ Trappola del periodo dimezzato!</strong> Il coseno $\cos\!\left(\frac{2\pi}{4T}t\right)$ ha periodo $4T$, ma il valore assoluto ribalta verso l'alto la semionda negativa (che è identica a quella positiva!). Dunque il <strong>vero periodo fondamentale è $T_0 = 2T$</strong>! Su $[-T_0/2, T_0/2] = [-T, T]$ il coseno è sempre $\ge 0$, quindi possiamo togliere il modulo:
+                    $$s_{T_0}(t) = \cos\!\left(\frac{\pi}{T_0} t\right)\Pi\!\left(\frac{t}{T_0}\right)$$
+                  </li>
+                  <li>
+                    <strong>Calcoliamo $S_n$ usando Eulero $\cos(\alpha) = \frac{e^{j\alpha} + e^{-j\alpha}}{2}$:</strong>
+                    $$\begin{aligned}
+                      S_n &= \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} \frac{e^{j\pi \frac{t}{T_0}} + e^{-j\pi \frac{t}{T_0}}}{2}\,e^{-j 2\pi n \frac{t}{T_0}}\dd t \\
+                          &= \frac{1}{2T_0}\int_{-T_0/2}^{T_0/2} \left(e^{j\pi(1 - 2n)\frac{t}{T_0}} + e^{-j\pi(1 + 2n)\frac{t}{T_0}}\right)\dd t
+                    \end{aligned}$$
+                    Poiché $1 - 2n$ e $1 + 2n$ sono numeri <em>dispari</em>, non sono MAI nulli per nessun $n \in \Z$! Integriamo entrambi gli esponenziali:
+                    $$S_n = \frac{1}{2}\left[\frac{e^{j\pi(1/2 - n)} - e^{-j\pi(1/2 - n)}}{j\pi(1 - 2n)} + \frac{e^{-j\pi(1/2 + n)} - e^{j\pi(1/2 + n)}}{-j\pi(1 + 2n)}\right] = \frac{1}{2}\left[\frac{2j\sin(\frac{\pi}{2} - n\pi)}{j\pi(1 - 2n)} + \frac{2j\sin(\frac{\pi}{2} + n\pi)}{j\pi(1 + 2n)}\right]$$
+                  </li>
+                  <li>
+                    <strong>Usiamo $\sin\!\left(\frac{\pi}{2} \pm n\pi\right) = \cos(n\pi) = (-1)^n$ e facciamo il denominatore comune:</strong>
+                    $$S_n = \frac{(-1)^n}{\pi}\left(\frac{1}{1 - 2n} + \frac{1}{1 + 2n}\right) = \frac{(-1)^n}{\pi}\cdot\frac{(1 + 2n) + (1 - 2n)}{(1 - 2n)(1 + 2n)} = \frac{2}{\pi}\cdot\frac{(-1)^n}{1 - 4n^2}$$
+                    <span class="step-why">Controlli istantanei: per $n = 0$ viene $S_0 = \frac{2}{\pi} \approx 0.637$ (valor medio del coseno raddrizzato!); è reale e pari ($s(t)$ è reale e pari!); decade come $O(1/n^2)$ perché il segnale è continuo (ha solo spigoli, nessun salto)!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 4: Comitini Lez. 07 + Garbo Es. 61 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 4 (Comitini Lez. 07 &amp; Garbo Es. 61 CORRETTO!) — Segnale "Casa" da Generatore</div>
+            <p>
+              Sviluppare in serie di Fourier la ripetizione periodica (di periodo $T_0 = 2$) del segnale generatore $g(t) = \Pi\!\left(\frac{t}{2}\right) + \Lambda(t)$ (supporto $[-1, 1]$, vale $1$ agli estremi $\pm 1$ e sale a punta fino a $2$ in $t = 0$).
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo (con avviso sull'errore del PDF Garbo p. 103!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Calcoliamo la Trasformata di Fourier $G(f)$ del generatore $g(t)$:</strong><br>
+                    Per linearità, usando $\Pi(t/T) \leftrightarrow T\sinc(fT)$ (con $T = 2$) e $\Lambda(t) \leftrightarrow \sinc^2(f)$:
+                    $$G(f) = 2\sinc(2f) + \sinc^2(f)$$
+                  </li>
+                  <li>
+                    <strong>Applichiamo la formula del segnale generatore $S_n = \dfrac{1}{T_0}\,G\!\left(\dfrac{n}{T_0}\right)$ con $T_0 = 2$:</strong>
+                    $$S_n = \frac{1}{2}\,G\!\left(\frac{n}{2}\right) = \frac{1}{2}\left[2\sinc\!\left(2\cdot\frac{n}{2}\right) + \sinc^2\!\left(\frac{n}{2}\right)\right] = \sinc(n) + \frac{1}{2}\sinc^2\!\left(\frac{n}{2}\right)$$
+                    <span class="step-why"><strong>⚠️ Attenzione al PDF <code>Esercizi Garbo</code> p. 103:</strong> lì lo studente ha dimenticato di dividere per $T_0 = 2$, ottenendo il doppio! Fai sempre il <strong>test del valor medio $S_0$</strong>: l'area del segnale "casa" è $\text{rettangolo } (2\times 1) + \text{triangolo } (\frac{2\times 1}{2}) = 2 + 1 = 3$, diviso il periodo $T_0 = 2$ fa $\mathbf{S_0 = \frac{3}{2}}$! Nella nostra formula: $S_0 = \sinc(0) + \frac{1}{2}\sinc^2(0) = 1 + \frac{1}{2} = \frac{3}{2}$ ✓!</span>
+                  </li>
+                  <li>
+                    <strong>Scrittura esplicita della serie ($f_0 = \frac{1}{2} \implies 2\pi n f_0 t = \pi n t$):</strong>
+                    $$s(t) = \sum_{n=-\infty}^{+\infty}\left(\sinc(n) + \frac{1}{2}\sinc^2\!\left(\frac{n}{2}\right)\right)e^{j\pi n t} = \frac{3}{2} + \sum_{n\text{ dispari}} \frac{2}{\pi^2 n^2} e^{j\pi n t}$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 5: Mangione Es. 3.3 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 5 (Mangione Es. 3.3) — Quante Armoniche Servono per Stare Sotto $-30\text{ dB}$?</div>
+            <p>
+              Determinare il numero di armoniche $N$ necessario a rappresentare un'onda quadra bipolare a valor medio nullo (valori $+1$ e $-1$, duty cycle $50\%$) con un errore relativo di potenza inferiore a $-30\text{ dB}$.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo (incluso il trucco dell'integrale senza PC!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Potenza totale $P$ e coefficienti $S_n$:</strong><br>
+                    Poiché $|s(t)|^2 = (\pm 1)^2 = 1$ dappertutto, la potenza media è subito $P = 1$. Dall'Esercizio 2 con $A = B = 1$ e $T/T_0 = 1/2$ (centrata in $0$), i coefficienti non nulli sono solo per $n$ dispari ($n = 2r + 1$):
+                    $$S_0 = 0, \qquad S_{2r} = 0, \qquad S_{2r+1} = \frac{2(-1)^r}{(2r+1)\pi} \implies |S_{2r+1}|^2 = \frac{4}{\pi^2(2r+1)^2}$$
+                  </li>
+                  <li>
+                    <strong>Impostiamo la condizione $-30\text{ dB}$ con Parseval:</strong><br>
+                    Ricorda: $-30\text{ dB} \iff 10\log_{10}(\varepsilon_N) \le -30 \iff \varepsilon_N \le 10^{-30/10} = 10^{-3} = 0.001$. Prendendo tutte le armoniche dispari fino a $N = 2R + 1$ (sia positive sia negative $\implies$ fattore $2$!):
+                    $$\varepsilon_N = \frac{P - \sum_{n=-N}^{N} |S_n|^2}{P} = 1 - 2\sum_{r=0}^{R}\frac{4}{\pi^2(2r+1)^2} = \frac{8}{\pi^2}\sum_{r=R+1}^{+\infty}\frac{1}{(2r+1)^2} \le 10^{-3}$$
+                  </li>
+                  <li>
+                    <strong>Trucco analitico d'esame (stima della coda con un integrale — zero PC!):</strong><br>
+                    Approssimiamo la coda della serie $\sum_{r=R+1}^{+\infty} \frac{1}{(2r+1)^2}$ con l'integrale continuo da $R + \frac{1}{2}$ a $+\infty$ (così ogni rettangolo $[r - \frac{1}{2}, r + \frac{1}{2}]$ è centrato su $r$!):
+                    $$\frac{8}{\pi^2}\int_{R + 1/2}^{+\infty} \frac{\dd x}{(2x + 1)^2} = \frac{8}{\pi^2}\left[-\frac{1}{2(2x + 1)}\right]_{R + 1/2}^{+\infty} = \frac{8}{\pi^2}\cdot\frac{1}{2(2R + 2)} = \frac{2}{\pi^2(R + 1)}$$
+                    Imponiamo $\frac{2}{\pi^2(R+1)} \le 10^{-3}$:
+                    $$R + 1 \ge \frac{2000}{\pi^2} \approx \frac{2000}{9.8696} \approx 202.64 \implies R = 202 \implies \mathbf{N = 2R + 1 = 405\text{ armoniche!}}$$
+                    <span class="step-why">Risultato identico al singolo intero alla soluzione ufficiale numerica di Mangione ($R = 202, N = 405$)!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 6: Mangione Es. 3.4 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 6 (Mangione Es. 3.4) — Segnale Periodico per Costruzione da $g(t) = e^{-t/T}u(t)$</div>
+            <p>
+              Determinare l'espressione in forma chiusa e i coefficienti di Fourier $S_n$ del segnale periodico di periodo $T_0$ costruito ripetendo l'esponenziale causale $g(t) = e^{-t/T}u(t)$ ($T > 0$):
+              $$s(t) = \sum_{k=-\infty}^{+\infty} g(t - k T_0) = \sum_{k=-\infty}^{+\infty} e^{-(t - k T_0)/T}\,u(t - k T_0)$$
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Espressione chiusa di $s(t)$ nel tempo (con la serie geometrica!):</strong><br>
+                    Il gradino $u(t - k T_0)$ è acceso ($= 1$) solo quando $t - k T_0 \ge 0 \iff k \le \frac{t}{T_0}$, cioè fino all'intero $K = \lfloor t / T_0 \rfloor$:
+                    $$s(t) = \sum_{k=-\infty}^{K} e^{-(t - k T_0)/T} = e^{-t/T}\sum_{k=-\infty}^{K} e^{k T_0 / T}$$
+                    Cambiamo indice ponendo $m = K - k$ (così quando $k = K$ si ha $m = 0$, e per $k \to -\infty$ si ha $m \to +\infty$, e $k = K - m$):
+                    $$s(t) = e^{-t/T}\sum_{m=0}^{+\infty} e^{(K - m)T_0 / T} = e^{-(t - K T_0)/T}\sum_{m=0}^{+\infty}\left(e^{-T_0/T}\right)^m = \frac{e^{-(t - \lfloor t/T_0\rfloor T_0)/T}}{1 - e^{-T_0/T}}$$
+                    <span class="step-why">Abbiamo usato la serie geometrica $\sum_{m=0}^{+\infty} q^m = \frac{1}{1 - q}$ valida perché $q = e^{-T_0/T} < 1$! Su $[0, T_0)$ si ha $\lfloor t/T_0 \rfloor = 0$, quindi è semplicemente $s(t) = \frac{e^{-t/T}}{1 - e^{-T_0/T}}$.</span>
+                  </li>
+                  <li>
+                    <strong>Coefficienti di Fourier $S_n$ in 2 righe col metodo del generatore!</strong><br>
+                    Anche se le code di $g(t) = e^{-t/T}u(t)$ si sovrappongono tutte, il teorema di §3.6 vale comunque! Calcoliamo $G(f)$:
+                    $$G(f) = \int_{0}^{+\infty} e^{-t/T} e^{-j 2\pi f t}\dd t = \left[\frac{e^{-(1/T + j 2\pi f)t}}{-(1/T + j 2\pi f)}\right]_{0}^{+\infty} = \frac{1}{\frac{1}{T} + j 2\pi f}$$
+                    Valutando in $f = \frac{n}{T_0}$ e dividendo per $T_0$:
+                    $$S_n = \frac{1}{T_0}\,G\!\left(\frac{n}{T_0}\right) = \frac{1}{T_0\left(\frac{1}{T} + j 2\pi \frac{n}{T_0}\right)} = \frac{1}{\dfrac{T_0}{T} + j 2\pi n}$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- ESERCIZIO 7: Comitini Lez. 03 -->
+          <div class="exercise-card">
+            <div class="callout-title">📝 Esercizio 7 (Comitini Lez. 03) — Base Ortonormale dei Coseni (e la Trappola $k = 0$!)</div>
+            <p>
+              Dimostrare che l'insieme di funzioni
+              $$u_k(t) = \sqrt{\frac{2}{T}}\cos\!\left(2\pi k \frac{t}{T}\right)\Pi\!\left(\frac{t}{T}\right) \qquad (k = 1, 2, 3, \dots)$$
+              è <strong>ortonormale</strong> e individuare con precisione la classe di segnali rispetto alla quale è <strong>completo</strong>.
+            </p>
+            <details class="solution-details">
+              <summary>Soluzione guidata passo-passo (con la trappola $k = 0$ spiegata bene!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Normalizzazione ($m = n \ge 1$):</strong> usiamo la formula di bisezione $\cos^2 x = \frac{1 + \cos(2x)}{2}$:
+                    $$\inner{u_m}{u_m} = \frac{2}{T}\int_{-T/2}^{T/2} \cos^2\!\left(\frac{2\pi m t}{T}\right)\dd t = \frac{1}{T}\int_{-T/2}^{T/2}\left[1 + \cos\!\left(\frac{4\pi m t}{T}\right)\right]\dd t = \frac{1}{T}\left(T + \underbrace{\left[\frac{T}{4\pi m}\sin\!\left(\frac{4\pi m t}{T}\right)\right]_{-T/2}^{T/2}}_{=\,0}\right) = 1 \quad \checkmark$$
+                  </li>
+                  <li>
+                    <strong>Ortogonalità ($m \neq n$, con $m, n \ge 1$):</strong> usiamo Werner $\cos\alpha\cos\beta = \frac{1}{2}[\cos(\alpha-\beta) + \cos(\alpha+\beta)]$:
+                    $$\inner{u_m}{u_n} = \frac{1}{T}\int_{-T/2}^{T/2}\left[\cos\!\left(\frac{2\pi(m-n)t}{T}\right) + \cos\!\left(\frac{2\pi(m+n)t}{T}\right)\right]\dd t = 0 + 0 = 0 \quad \checkmark$$
+                    <span class="step-why">Poiché $m \neq n$ e $m, n \ge 1$, sia $(m-n)$ sia $(m+n)$ sono interi non nulli: entrambi i coseni compiono un numero intero di periodi su $[-T/2, T/2]$ e quindi i loro integrali fanno $0$!</span>
+                  </li>
+                  <li>
+                    <strong>Classe di completezza (e ⚠️ attenzione alla trappola $k = 0$!):</strong><br>
+                    Dalla Serie di Fourier trigonometrica sappiamo che ogni segnale reale <strong>pari</strong> su $[-T/2, T/2]$ ha $B_n = 0$ e si scrive come $s(t) = a_0 + \sum_{k=1}^{+\infty} A_k\cos(2\pi k t/T) = a_0 + \sum_{k=1}^{+\infty} \inner{s}{u_k}u_k(t)$.
+                    <ul>
+                      <li>Quindi $\{u_k(t)\}_{k=1}^{+\infty}$ è completo rispetto ai <strong>segnali reali pari a valor medio nullo ($a_0 = 0$)</strong> su $[-T/2, T/2]$!</li>
+                      <li><strong>Perché non possiamo semplicemente mettere $k = 0$ nella stessa formula?</strong> Perché per $k = 0$ avremmo $\cos(0) = 1$, quindi $\norm{\sqrt{2/T}\,\Pi(t/T)}^2 = \frac{2}{T}\cdot T = \mathbf{2 \neq 1}$! Per includere anche i segnali pari con valor medio $a_0 \neq 0$, bisogna aggiungere il versore costante normalizzato correttamente: $u_0(t) = \dfrac{1}{\sqrt{T}}\Pi\!\left(\dfrac{t}{T}\right)$!</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3.9 — CHECKLIST DI RIPASSO PER L'ESAME (CAP. 03)
+             ================================================================ -->
+        <section class="lesson-section" id="sec-checklist">
+          <h2><span class="section-num">3.9</span> Checklist di Ripasso per l'Esame (Cap. 03)</h2>
+          <p>
+            Spunta ogni voce quando riesci a spiegarla o dimostrarla a foglio bianco (salvata automaticamente nel browser):
+          </p>
+
+          <ul class="checklist-list" id="cap03Checklist">
+            <li><label><input type="checkbox" data-key="c3_1"><span>So dimostrare (Garbo §3.1) perché la potenza media di un segnale periodico coincide con $P = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2}|s(t)|^2\dd t$ spezzando $T = k T_0 + T'$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_2"><span>So verificare esplicitamente che la base $u_n(t) = \frac{1}{\sqrt{T_0}}e^{j 2\pi n t / T_0}\Pi(t/T_0)$ è ortonormale ($\inner{u_n}{u_m} = \delta_{nm}$).</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_3"><span><strong>ORALE Th. 6:</strong> So dimostrare lo sviluppo in <strong>Serie di Fourier esponenziale</strong> partendo da $s_{T_0}(t) = s(t)\Pi(t/T_0)$ e spiegando perché $e^{-j2\pi n m} = 1$ e $\sum_m \Pi((t-mT_0)/T_0) = 1$ q.o.</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_4"><span><strong>ORALE Th. 7:</strong> So passare dalla forma esponenziale alla <strong>forma trigonometrica</strong> ricordando il fattore $\frac{1}{2}$ in $S_n = \frac{A_n - j B_n}{2}$, $A_{-n} = A_n$, $B_{-n} = -B_n$ e $-j = \frac{1}{j}$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_5"><span>Conosco la <strong>simmetria hermitiana</strong> ($S_{-n} = S_n^*$ per $s(t)$ reale), le scorciatoie per segnali pari/dispari e so spiegare il <strong>Fenomeno di Gibbs</strong> ($\sim 9\%$ sui salti).</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_6"><span>So dimostrare e applicare le <strong>8 proprietà</strong> (soprattutto traslazione nel tempo $e^{-j2\pi n f_0 t_0}S_n$, traslazione in frequenza e convoluzione periodica).</span></label></li>
+            <li><label><input type="checkbox" data-key="c3_7"><span>So usare <strong>Parseval</strong> ($P = \sum_{n=-\infty}^{+\infty}|S_n|^2$ senza $1/T_0$!), calcolare l'errore di troncamento in dB e applicare il metodo del segnale generatore $S_n = \frac{1}{T_0}G(n/T_0)$ (con $\frac{1}{T_0}$!).</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione tra capitoli -->
+        <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
+          <a class="btn" href="02-spazi-vettoriali-segnali.html">← Precedente: Cap. 02 — Spazi di Hilbert e Gram-Schmidt</a>
+          <a class="btn btn-primary" href="../index.html#cap-04">Prossimo: Cap. 04 — Teoria delle Distribuzioni (in programma) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Capitolo 03 · UniPA — Ingegneria Informatica</div>
+          <div>Fonti: Garbo–Mamola–Mangione (Cap. 3, pp. 35–48), Teoremi teoria (Th. 6–7), Comitini (Lez. 03 + Lez. 07 + Es. 07), Raccolta Esercitazioni &amp; Soluzioni (Es. 3)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script dei 4 Laboratori Interattivi e della Checklist del Capitolo 03 -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function sinc(x) {
+      if (Math.abs(x) < 1e-9) return 1;
+      return Math.sin(Math.PI * x) / (Math.PI * x);
+    }
+
+    /* LAB 1: Sintetizzatore Serie di Fourier & Fenomeno di Gibbs */
+    function initLabGibbs() {
+      const canvas = document.getElementById('canvasGibbs');
+      const waveSel = document.getElementById('gibbsWave');
+      const sl = document.getElementById('gibbsN');
+      const nOut = document.getElementById('gibbsNOut');
+      const decEl = document.getElementById('gibbsDecay');
+      const overEl = document.getElementById('gibbsOver');
+      const powEl = document.getElementById('gibbsPow');
+      const btns = Array.from(document.querySelectorAll('#lab-sintesi-gibbs [data-gn]'));
+      if (!canvas || !sl || !waveSel) return;
+
+      function trueWave(kind, u) {
+        // u in [-1, 1] (due periodi, periodo T0 = 1)
+        const p = ((u + 0.5) % 1 + 1) % 1 - 0.5; // in [-0.5, 0.5)
+        if (kind === 'square') return Math.abs(p) < 0.25 ? 1 : 0;
+        if (kind === 'saw') return 2 * p;
+        if (kind === 'tri') return 1 - 4 * Math.abs(p);
+        return Math.abs(Math.cos(Math.PI * p));
+      }
+
+      function synthWave(kind, u, N) {
+        if (kind === 'square') {
+          let s = 0.5;
+          for (let n = 1; n <= N; n++) {
+            if (n % 2 === 1) s += sinc(n / 2) * Math.cos(2 * Math.PI * n * u);
+          }
+          return s;
+        }
+        if (kind === 'saw') {
+          let s = 0;
+          for (let n = 1; n <= N; n++) {
+            const sign = n % 2 === 0 ? 1 : -1;
+            s += (-2 * sign / (Math.PI * n)) * Math.sin(2 * Math.PI * n * u);
+          }
+          return s;
+        }
+        if (kind === 'tri') {
+          let s = 0;
+          for (let n = 1; n <= N; n += 2) {
+            s += (8 / (Math.PI * Math.PI * n * n)) * Math.cos(2 * Math.PI * n * u);
+          }
+          return s;
+        }
+        // rectcos: |cos(pi t)| con T0=1 -> Sn = (2/pi)*(-1)^n / (1 - 4n^2)
+        let s = 2 / Math.PI;
+        for (let n = 1; n <= N; n++) {
+          const sign = n % 2 === 0 ? 1 : -1;
+          s += (4 / Math.PI) * (sign / (1 - 4 * n * n)) * Math.cos(2 * Math.PI * n * u);
+        }
+        return s;
+      }
+
+      function powerFrac(kind, N) {
+        if (kind === 'square') {
+          let p = 0.25;
+          for (let n = 1; n <= N; n += 2) p += 2 * Math.pow(0.5 * sinc(n / 2), 2);
+          return Math.min(1, p / 0.5);
+        }
+        if (kind === 'saw') {
+          let p = 0;
+          for (let n = 1; n <= N; n++) p += 2 / (Math.PI * Math.PI * n * n);
+          return Math.min(1, p / (1 / 3));
+        }
+        if (kind === 'tri') {
+          let p = 0;
+          for (let n = 1; n <= N; n += 2) p += 2 * Math.pow(4 / (Math.PI * Math.PI * n * n), 2);
+          return Math.min(1, p / (1 / 3));
+        }
+        let p = Math.pow(2 / Math.PI, 2);
+        for (let n = 1; n <= N; n++) p += 2 * Math.pow((2 / Math.PI) / (1 - 4 * n * n), 2);
+        return Math.min(1, p / 0.5);
+      }
+
+      function render() {
+        const kind = waveSel.value;
+        const N = parseInt(sl.value, 10);
+        nOut.textContent = String(N);
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.gn, 10) === N));
+
+        const hasJump = kind === 'square' || kind === 'saw';
+        decEl.textContent = hasJump ? 'O(1/|n|) (lento · salti!)' : 'O(1/n²) (veloce · continua!)';
+        decEl.style.color = hasJump ? '#fbbf24' : '#34d399';
+        powEl.textContent = `${(powerFrac(kind, N) * 100).toFixed(2)}%`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 285);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 26, padT = 36, padB = 34;
+        const ox = (padL + w - padR) / 2;
+        const span = w - padL - padR;
+        const isPos = kind === 'square' || kind === 'rectcos';
+        const oy = isPos ? h - padB - 38 : (padT + h - padB) / 2;
+        const amp = isPos ? 150 : 92;
+
+        // Griglia
+        ctx.strokeStyle = 'rgba(148,163,184,0.11)'; ctx.lineWidth = 1;
+        for (let k = -2; k <= 2; k++) {
+          const gx = ox + (k * 0.5) * (span / 2);
+          ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+        }
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, padT - 6); ctx.lineTo(ox, h - padB + 4); ctx.stroke();
+
+        // Segnale esatto (tratteggiato grigio)
+        ctx.strokeStyle = 'rgba(148,163,184,0.5)'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 420; i++) {
+          const u = -1 + (2 * i) / 420;
+          const x = ox + u * (span / 2);
+          const y = oy - trueWave(kind, u) * amp;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Ricostruzione s_N(t) + misura overshoot
+        let maxVal = -999;
+        ctx.beginPath();
+        for (let i = 0; i <= 520; i++) {
+          const u = -1 + (2 * i) / 520;
+          const yv = synthWave(kind, u, N);
+          if (yv > maxVal) maxVal = yv;
+          const x = ox + u * (span / 2);
+          const y = oy - yv * amp;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6; ctx.stroke();
+
+        if (hasJump) {
+          const jump = kind === 'square' ? 1.0 : 2.0;
+          const ovPct = Math.max(0, ((maxVal - 1.0) / jump) * 100);
+          overEl.textContent = `~${ovPct.toFixed(1)}% del salto (Gibbs!)`;
+          overEl.style.color = '#f87171';
+          // Linea rossa overshoot
+          const yPeak = oy - maxVal * amp;
+          ctx.strokeStyle = 'rgba(248,113,113,0.6)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padL, yPeak); ctx.lineTo(w - padR, yPeak); ctx.stroke(); ctx.setLineDash([]);
+        } else {
+          overEl.textContent = '0.0% (nessun Gibbs ✓)';
+          overEl.style.color = '#34d399';
+        }
+
+        // Legenda
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.fillText('--- s(t) esatto', padL + 8, 22);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText(`— sₙ(t) con N = ${N} armoniche`, padL + 155, 22);
+        ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+        ctx.fillText('-T₀', ox - span / 2, h - 12);
+        ctx.fillText('-T₀/2', ox - span / 4, h - 12);
+        ctx.fillText('0', ox, h - 12);
+        ctx.fillText('+T₀/2', ox + span / 4, h - 12);
+        ctx.fillText('+T₀', ox + span / 2, h - 12);
+      }
+
+      waveSel.addEventListener('change', render);
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.gn; render(); }));
+      render();
+    }
+
+    /* LAB 2: Spettro a Righe (Ampiezza |Sn| e Fase ∠Sn) */
+    function initLabSpectrum() {
+      const canvas = document.getElementById('canvasSpectrum');
+      const slD = document.getElementById('specDuty');
+      const slS = document.getElementById('specShift');
+      const dOut = document.getElementById('specDutyOut');
+      const sOut = document.getElementById('specShiftOut');
+      const s0El = document.getElementById('specS0');
+      const zEl = document.getElementById('specZero');
+      const btns = Array.from(document.querySelectorAll('#lab-spettro-righe [data-sp]'));
+      if (!canvas || !slD || !slS) return;
+
+      function wrapPi(a) {
+        let r = ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+        if (Math.abs(r + Math.PI) < 1e-4) r = Math.PI;
+        return r;
+      }
+
+      function render() {
+        const duty = parseFloat(slD.value);
+        const shift = parseFloat(slS.value);
+        dOut.textContent = duty.toFixed(2);
+        sOut.textContent = shift.toFixed(2);
+        s0El.textContent = duty.toFixed(3);
+        zEl.textContent = `n = ±${(1 / duty).toFixed(1)}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 310);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const maxN = 12;
+        const padL = 56, padR = 26;
+        const span = w - padL - padR;
+        const ox = padL + span / 2;
+        const stepX = span / (2 * maxN + 2);
+
+        // Pannello superiore: |Sn| (Ampiezza)
+        const topOy = 138, topScale = 110;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, topOy); ctx.lineTo(w - padR, topOy); ctx.moveTo(ox, 26); ctx.lineTo(ox, topOy + 6); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('Spettro di Ampiezza |Sₙ|  (PARI · NON cambia se sposti t₀!)', padL + 6, 20);
+
+        // Inviluppo |duty * sinc(n * duty)| tratteggiato
+        ctx.strokeStyle = 'rgba(56,189,248,0.3)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+          const nf = -maxN + (2 * maxN * i) / 240;
+          const x = ox + nf * stepX;
+          const y = topOy - Math.abs(duty * sinc(nf * duty)) * topScale;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Pannello inferiore: ∠Sn (Fase in [-pi, +pi])
+        const botOy = 236, botScale = 44;
+        ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, botOy - botScale); ctx.lineTo(w - padR, botOy - botScale);
+        ctx.moveTo(padL, botOy + botScale); ctx.lineTo(w - padR, botOy + botScale);
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, botOy); ctx.lineTo(w - padR, botOy); ctx.moveTo(ox, botOy - botScale - 8); ctx.lineTo(ox, botOy + botScale + 8); ctx.stroke();
+        ctx.fillStyle = '#a78bfa'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('Spettro di Fase ∠Sₙ ∈ [-π, +π]  (DISPARI · ruota di -2π n t₀/T₀!)', padL + 6, 174);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+        ctx.fillText('+π', padL - 6, botOy - botScale + 4);
+        ctx.fillText('0', padL - 6, botOy + 4);
+        ctx.fillText('-π', padL - 6, botOy + botScale + 4);
+
+        for (let n = -maxN; n <= maxN; n++) {
+          const val = duty * sinc(n * duty);
+          const mag = Math.abs(val);
+          const x = ox + n * stepX;
+
+          // Righe ampiezza
+          ctx.strokeStyle = n === 0 ? '#34d399' : '#38bdf8'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(x, topOy); ctx.lineTo(x, topOy - mag * topScale); ctx.stroke();
+          ctx.fillStyle = n === 0 ? '#34d399' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(x, topOy - mag * topScale, 3.6, 0, Math.PI * 2); ctx.fill();
+
+          // Righe fase (se mag > 1e-4)
+          if (mag > 1e-4) {
+            let ph = (val < 0 ? (n >= 0 ? Math.PI : -Math.PI) : 0) - 2 * Math.PI * n * shift;
+            ph = wrapPi(ph);
+            if (n < 0 && Math.abs(Math.abs(ph) - Math.PI) < 1e-3) ph = -Math.PI;
+            if (n > 0 && Math.abs(Math.abs(ph) - Math.PI) < 1e-3) ph = Math.PI;
+            const py = botOy - (ph / Math.PI) * botScale;
+            ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(x, botOy); ctx.lineTo(x, py); ctx.stroke();
+            ctx.fillStyle = '#a78bfa';
+            ctx.beginPath(); ctx.arc(x, py, 3.3, 0, Math.PI * 2); ctx.fill();
+          }
+          if (n % 2 === 0) {
+            ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText(String(n), x, h - 10);
+          }
+        }
+      }
+
+      slD.addEventListener('input', render);
+      slS.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const [d, s] = b.dataset.sp.split(',');
+        slD.value = d; slS.value = s;
+        btns.forEach((x) => x.classList.toggle('is-active', x === b));
+        render();
+      }));
+      render();
+    }
+
+    /* LAB 3: Parseval & Errore di Troncamento in dB */
+    function initLabParsevalDb() {
+      const canvas = document.getElementById('canvasParsevalDb');
+      const sl = document.getElementById('pdbN');
+      const nOut = document.getElementById('pdbNOut');
+      const sqEl = document.getElementById('pdbSqDb');
+      const trEl = document.getElementById('pdbTriDb');
+      const goalEl = document.getElementById('pdbGoal');
+      const btns = Array.from(document.querySelectorAll('#lab-parseval-db [data-pdb]'));
+      if (!canvas || !sl) return;
+
+      function errSq(N) {
+        let sum = 0;
+        for (let n = 1; n <= N; n += 2) sum += (8 / (Math.PI * Math.PI)) * (1 / (n * n));
+        return Math.max(1e-7, 1 - sum);
+      }
+
+      function errTri(N) {
+        let sum = 0;
+        for (let n = 1; n <= N; n += 2) sum += (96 / Math.pow(Math.PI, 4)) * (1 / Math.pow(n, 4));
+        return Math.max(1e-9, 1 - sum);
+      }
+
+      function render() {
+        const N = parseInt(sl.value, 10);
+        nOut.textContent = String(N);
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.pdb, 10) === N));
+
+        const dSq = 10 * Math.log10(errSq(N));
+        const dTr = 10 * Math.log10(errTri(N));
+        sqEl.textContent = `${dSq.toFixed(2)} dB`;
+        sqEl.style.color = dSq <= -30 ? '#34d399' : '#fbbf24';
+        trEl.textContent = `${dTr.toFixed(1)} dB`;
+        trEl.style.color = '#34d399';
+        goalEl.textContent = `Quadra: ${dSq <= -30 ? 'SÌ ✓' : 'NON ancora'} · Triangolo: ${dTr <= -30 ? 'SÌ ✓' : 'NO'}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 62, padR = 28, padT = 28, padB = 38;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const toX = (n) => padL + (Math.log10(n) / Math.log10(420)) * plotW;
+        const toY = (db) => padT + ((-db) / 55) * plotH;
+
+        // Linee -20 dB e -30 dB
+        [[-20, '#fbbf24', '-20 dB (1%)'], [-30, '#f87171', '-30 dB (0.1%)']].forEach(([db, col, txt]) => {
+          const y = toY(db);
+          ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = col; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+          ctx.fillText(txt, w - padR - 4, y - 5);
+        });
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+        // Curve dB vs log(N)
+        const drawCurve = (fn, col) => {
+          ctx.beginPath();
+          let first = true;
+          for (let n = 1; n <= 420; n += (n < 30 ? 2 : 6)) {
+            const db = Math.max(-55, 10 * Math.log10(fn(n)));
+            const x = toX(n), y = toY(db);
+            if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.stroke();
+        };
+        drawCurve(errSq, '#38bdf8');
+        drawCurve(errTri, '#34d399');
+
+        // Cursore N corrente
+        const cx = toX(N);
+        ctx.strokeStyle = 'rgba(248,250,252,0.45)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke(); ctx.setLineDash([]);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(cx, toY(Math.max(-55, dSq)), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(cx, toY(Math.max(-55, dTr)), 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Etichette assi
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        [1, 5, 15, 41, 100, 405].forEach((tk) => ctx.fillText(`N=${tk}`, toX(tk), h - 14));
+        ctx.textAlign = 'right';
+        [0, -10, -20, -30, -40, -50].forEach((db) => ctx.fillText(`${db} dB`, padL - 8, toY(db) + 4));
+
+        ctx.textAlign = 'left'; ctx.font = '700 12px Inter, sans-serif';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— Onda Quadra ±1 (Es. 3.3: N=405 per -30 dB)', padL + 10, 20);
+        ctx.fillStyle = '#34d399'; ctx.fillText('— Onda Triangolare (N=5 già sotto -30 dB!)', padL + 335, 20);
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.pdb; render(); }));
+      render();
+    }
+
+    /* LAB 4: Serie di Fourier 2D (Piastrella Rettangolare & Spettro |S_nm|) */
+    function initLab2D() {
+      const canvas = document.getElementById('canvas2D');
+      const slA = document.getElementById('f2dA');
+      const slB = document.getElementById('f2dB');
+      const aOut = document.getElementById('f2dAOut');
+      const bOut = document.getElementById('f2dBOut');
+      const s00El = document.getElementById('f2dS00');
+      const znEl = document.getElementById('f2dZn');
+      const zmEl = document.getElementById('f2dZm');
+      if (!canvas || !slA || !slB) return;
+
+      function render() {
+        const rx = parseFloat(slA.value);
+        const ry = parseFloat(slB.value);
+        aOut.textContent = rx.toFixed(2);
+        bOut.textContent = ry.toFixed(2);
+        s00El.textContent = (rx * ry).toFixed(3);
+        znEl.textContent = `n ≈ ±${(1 / rx).toFixed(1)}`;
+        zmEl.textContent = `m ≈ ±${(1 / ry).toFixed(1)}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: reticolo 3x3 di piastrelle nel piano (x, y)
+        const lx0 = 36, ly0 = 36, lSize = 204;
+        const cell = lSize / 3;
+        ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Dominio Spaziale s(x, y) — Reticolo 3×3', lx0 + lSize / 2, 22);
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const cx = lx0 + c * cell, cy = ly0 + r * cell;
+            ctx.strokeRect(cx, cy, cell, cell);
+            const rw = cell * rx, rh = cell * ry;
+            ctx.fillStyle = (r === 1 && c === 1) ? 'rgba(56,189,248,0.52)' : 'rgba(56,189,248,0.24)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.fillRect(cx + (cell - rw) / 2, cy + (cell - rh) / 2, rw, rh);
+            ctx.strokeRect(cx + (cell - rw) / 2, cy + (cell - rh) / 2, rw, rh);
+            ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+          }
+        }
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillText('Periodo X₀ (orizz.) · Periodo Y₀ (vert.)', lx0 + lSize / 2, h - 10);
+
+        // Destra: griglia spettro 2D |S_nm| per n, m in [-6, 6]
+        const rx0 = 350, ry0 = 36, rW = 440, rH = 204;
+        const maxK = 6;
+        const cols = 2 * maxK + 1;
+        const cw = rW / cols, ch = rH / cols;
+        ctx.fillStyle = '#34d399'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Spettro 2D |Sₙₘ| = (2a/X₀)(2b/Y₀)|sinc(n·2a/X₀)·sinc(m·2b/Y₀)|', rx0 + rW / 2, 22);
+
+        const maxVal = rx * ry;
+        for (let mi = -maxK; mi <= maxK; mi++) {
+          for (let ni = -maxK; ni <= maxK; ni++) {
+            const mag = Math.abs(rx * ry * sinc(ni * rx) * sinc(mi * ry));
+            const norm = Math.pow(mag / Math.max(1e-6, maxVal), 0.45);
+            const px = rx0 + (ni + maxK) * cw;
+            const py = ry0 + (maxK - mi) * ch;
+            ctx.fillStyle = `rgba(52, 211, 153, ${(0.06 + norm * 0.92).toFixed(2)})`;
+            ctx.fillRect(px + 1, py + 1, cw - 2, ch - 2);
+            if (ni === 0 && mi === 0) {
+              ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
+              ctx.strokeRect(px + 1, py + 1, cw - 2, ch - 2);
+            }
+          }
+        }
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillText('← n = -6      (0,0) al centro      n = +6 →', rx0 + rW / 2, h - 10);
+      }
+
+      slA.addEventListener('input', render);
+      slB.addEventListener('input', render);
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#cap03Checklist input[type="checkbox"]');
+      boxes.forEach((cb) => {
+        const key = 'tds_cap03_' + cb.dataset.key;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabGibbs();
+      initLabSpectrum();
+      initLabParsevalDb();
+      initLab2D();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
