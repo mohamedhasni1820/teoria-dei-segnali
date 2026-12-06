@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 1A — Teoremi 1 e 2 + Esercizi d'Esame Cap. 1 | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Teorema 1 (chiusura di L²(E) rispetto alla somma), Teorema 2 (Disuguaglianza di Schwarz integrale), videolezione vocale da 6 step, laboratorio interattivo e 6 esercizi reali d'esame scritto/orale.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Videolezione Modulo 1A -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="videolezione-t01-02.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 1A (Th. 1–2)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-prerequisiti">Prerequisiti</a>
+      <a href="#sec-th1">Teorema 1</a>
+      <a href="#sec-th2">Teorema 2 (Schwarz)</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi d'Esame (6)</a>
+      <a href="#sec-check">Check Orale</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 1A">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 1A · Capitolo 1</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (6 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-prerequisiti"><span class="sidebar-num">0</span><span>Prerequisiti Lampo (da zero)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th1"><span class="sidebar-num">T1</span><span>Teorema 1 · Somma in $\mathcal{L}^2(E)$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th2"><span class="sidebar-num">T2</span><span>Teorema 2 · Schwarz Integrale 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Verifica Live Th. 1 &amp; Th. 2</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 1–2, pp. 1–3)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 1)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Schwarz ×2)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini · Esercizi 01</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Modalità Esame (30 Teoremi)</a>
+          <span class="sep">/</span>
+          <span>Capitolo 1 · Spazi $\mathcal{L}^2$ e Hilbert</span>
+          <span class="sep">/</span>
+          <strong>Teoremi 1 e 2</strong>
+        </nav>
+
+        <!-- Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">🎯 Modulo 1A · Capitolo 1 · Solo ciò che serve per l'esame (Scritto + Orale)</div>
+          <h1>Teoremi 1 e 2: Chiusura di $\mathcal{L}^2(E)$ e Disuguaglianza di Schwarz</h1>
+          <p class="hero-subtitle">
+            Zero teoria superflua e zero abbreviazioni pigre degli appunti: impari a capire e dimostrare a occhi chiusi i <strong>primi 2 Teoremi del Blocco Orale</strong> (con la correzione di <strong>2 errori reali</strong> presenti nel PDF <em>Blocco Teoremi Punti chiave</em>!), poi ti alleni subito sui <strong>6 esercizi reali d'esame</strong> del Capitolo 1 (Energia vs Potenza, grafici di Comitini, Schwarz e $\sinc(t)$).
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine dei Teoremi 1 e 2">
+            <span class="formula-chip">$\int_E |f_1(x)+f_2(x)|^2\dd x \le 2\int_E |f_1(x)|^2\dd x + 2\int_E |f_2(x)|^2\dd x$</span>
+            <span class="formula-chip">$\int_E |f(x)\,g(x)|\dd x \le \left(\int_E |f(x)|^2\dd x\right)^{1/2}\left(\int_E |g(x)|^2\dd x\right)^{1/2}$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Vocale (6 Step · Voce Fluida)</a>
+            <a class="vl-cta-secondary" href="#sec-th1">📖 Vai subito ai Teoremi 1 e 2 ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (6 STEP MIRATI PER L'ESAME)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva Teoremi 1 e 2">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Esame</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 6</span>
+                <span id="vlTopicChip" class="vl-topic-chip">Prerequisiti lampo da zero</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi di questo step">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione passo-passo dei Teoremi 1 e 2.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-th1">Vai al teorema ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎯 Modalità Esame · spiegato da zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Prerequisiti lampo per capire i Teoremi 1 e 2</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button" title="Step precedente">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Indietro di 1 passaggio">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button" title="Avvia o metti in pausa">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Avanti di 1 passaggio">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button" title="Step successivo">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Ricomincia questo step">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Attiva o disattiva voce italiana">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge" title="Voce tutor italiana selezionata automaticamente">🎙️ Caricamento voce IT…</span>
+                <label class="vl-toggle-check" title="Passa automaticamente allo step successivo">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AVVISO REFUSI REALI NEL PDF BLOCCO TEOREMI PUNTI CHIAVE -->
+        <div class="warning-box">
+          <div class="callout-title">🚨 ATTENZIONE: 2 Errori Reali in <code>Blocco Teoremi Punti chiave</code> (pag. 1) — NON copiarli all'orale!</div>
+          <p>Se usi il famoso PDF degli studenti <code>Blocco Teoremi Punti chiave</code> per ripassare, stai attentissimo perché proprio nei primi 2 teoremi ci sono due sviste gravissime:</p>
+          <ul>
+            <li><strong>Refuso nel Teorema 1 (pag. 1):</strong> il PDF scrive $|f(x) + g(x)|^2 \le |f(x)|^2 + |g(x)|^2$. <strong>È FALSO!</strong> (Prova con $f(x)=1, g(x)=1$: verrebbe $4 \le 2$!). Manca il <strong>fattore 2</strong> davanti: la formula giusta è $|f_1(x) + f_2(x)|^2 \le \mathbf{2}|f_1(x)|^2 + \mathbf{2}|f_2(x)|^2$!</li>
+            <li><strong>Refuso nel Teorema 2 (pag. 1):</strong> il PDF scrive $ab \ge \frac{a^2}{2} + \frac{b^2}{2}$ col <strong>verso invertito</strong>! Il verso giusto è <strong>$\le$</strong>, cioè $ab \le \dfrac{a^2}{2} + \dfrac{b^2}{2}$ (che nasce da $(a - b)^2 \ge 0$)!</li>
+          </ul>
+        </div>
+
+        <!-- ================================================================
+             SEZIONE 0 — PREREQUISITI LAMPO (SOLO CIÒ CHE SERVE PER TH. 1 E TH. 2)
+             ================================================================ -->
+        <section id="sec-prerequisiti">
+          <h2><span class="sec-num">0</span> I 4 Prerequisiti Lampo (per capire tutto partendo da zero)</h2>
+          <p>Prima di toccare i Teoremi 1 e 2 ti bastano letteralmente <strong>4 mattoncini</strong> — nient'altro:</p>
+          <ol>
+            <li><strong>Spazi $\mathcal{L}(E)$ e $\mathcal{L}^2(E)$:</strong> dato un dominio $E \subseteq \R$ (in Teoria dei Segnali quasi sempre $E = \R = (-\infty, +\infty)$):
+              <ul>
+                <li>$f(x) \in \mathcal{L}(E)$ (<em>funzione sommabile</em>) significa che ha area assoluta finita: $\displaystyle\int_E |f(x)|\dd x < \infty$.</li>
+                <li>$f(x) \in \mathcal{L}^2(E)$ (<em>funzione a quadrato sommabile</em>) significa che ha <strong>energia finita</strong>: $\displaystyle\int_E |f(x)|^2\dd x < \infty$.</li>
+              </ul>
+            </li>
+            <li><strong>Modulo al quadrato di un numero complesso:</strong> in Teoria dei Segnali le funzioni possono avere valori complessi $w = a + jb \in \C$. Il suo complesso coniugato è $w^* = a - jb$, e il modulo al quadrato è sempre un numero reale $\ge 0$ dato da:
+              $$|w|^2 = w \cdot w^* \ge 0, \qquad\text{e inoltre}\qquad (w_1 \pm w_2)^* = w_1^* \pm w_2^*$$</li>
+            <li><strong>Cosa vuol dire "quasi ovunque" (q.o.):</strong> due funzioni sono uguali <em>quasi ovunque</em> se differiscono al massimo su un insieme di misura nulla (ad esempio un numero finito di punti isolati!). Nell'integrale di Lebesgue i singoli punti non cambiano l'area: quindi due funzioni uguali q.o. hanno esattamente lo stesso integrale e la stessa energia.</li>
+            <li><strong>Energia ($E_s$) vs Potenza Media ($P_s$) di un segnale $s(t)$ (serve per tutti gli esercizi del Cap. 1!):</strong>
+              $$E_s = \int_{-\infty}^{+\infty} |s(t)|^2\dd t \quad (\text{finita} \Rightarrow \text{segnale di energia, } P_s = 0), \qquad P_s = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} |s(t)|^2\dd t \quad (0 < P_s < \infty \Rightarrow \text{segnale di potenza, } E_s = \infty)$$</li>
+          </ol>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 1 — SOMMA DI FUNZIONI A QUADRATO SOMMABILE (CHIUSURA DI L²)
+             ================================================================ -->
+        <section id="sec-th1">
+          <h2><span class="sec-num">T1</span> 🏆 Teorema 1 — Somma di Funzioni a Quadrato Sommabile (Chiusura di $\mathcal{L}^2(E)$)</h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole semplici: cosa stiamo dimostrando?</div>
+            <p>
+              Immagina di avere due segnali $f_1(x)$ e $f_2(x)$ che hanno entrambi <strong>energia finita</strong> (cioè stanno in $\mathcal{L}^2(E)$). Se li sommi creando il nuovo segnale $f_1(x) + f_2(x)$, sei sicuro che la sua energia non esploda all'infinito? Il Teorema 1 dimostra che <strong>NO, l'energia della somma resta sempre finita</strong> — anzi non supera mai il doppio della somma delle due energie! Questo è fondamentale perché garantisce che $\mathcal{L}^2(E)$ è uno <strong>spazio vettoriale</strong>.
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Ufficiale — Teorema 1 (<code>Teoremi teoria</code> pp. 1–2 · Garbo §1.8)</div>
+            <p><strong>Ipotesi:</strong> siano $f_1(x), f_2(x) \in \mathcal{L}^2(E)$ (due funzioni misurabili, reali o complesse, tali che $\int_E |f_1(x)|^2\dd x < \infty$ e $\int_E |f_2(x)|^2\dd x < \infty$).</p>
+            <p><strong>Tesi:</strong> allora anche la somma $f_1(x) + f_2(x)$ appartiene a $\mathcal{L}^2(E)$, e vale la disuguaglianza:</p>
+            $$\int_E |f_1(x) + f_2(x)|^2\dd x \;\le\; 2\int_E |f_1(x)|^2\dd x + 2\int_E |f_2(x)|^2\dd x \;<\; \infty$$
+            <p>Più in generale, ogni combinazione lineare $\alpha f_1(x) + \beta f_2(x)$ (con $\alpha, \beta \in \C$) appartiene ancora a $\mathcal{L}^2(E)$.</p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (zero abbreviazioni: $(x)$ sempre esplicita!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Partiamo dal fatto ovvio $|f_1(x) - f_2(x)|^2 \ge 0$ (fissato un generico $x \in E$):</strong>
+                Usiamo $|w|^2 = w \cdot w^*$ e moltiplichiamo tutti e 4 i termini:
+                $$\begin{aligned}
+                0 \;\le\; |f_1(x) - f_2(x)|^2 &= \big(f_1(x) - f_2(x)\big)\big(f_1^*(x) - f_2^*(x)\big) \\
+                &= f_1(x)f_1^*(x) - f_1(x)f_2^*(x) - f_2(x)f_1^*(x) + f_2(x)f_2^*(x) \\
+                &= |f_1(x)|^2 + |f_2(x)|^2 - \Big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\Big)
+                \end{aligned}$$
+                <span class="step-why">Portiamo a sinistra la parentesi col segno meno (diventa positiva!) e otteniamo la nostra <strong>maggiorazione chiave $(\star)$</strong> sui termini incrociati:</span>
+                $$f_1(x)f_2^*(x) + f_2(x)f_1^*(x) \;\le\; |f_1(x)|^2 + |f_2(x)|^2 \qquad (\star)$$
+                <span class="step-why">*(Perché si può confrontare con $\le$ anche se $f_1, f_2$ sono complesse? Perché $f_2(x)f_1^*(x)$ è esattamente il coniugato di $f_1(x)f_2^*(x)$, e la somma $z + z^* = 2\operatorname{Re}(z)$ è SEMPRE un numero reale!)*</span>
+              </li>
+              <li>
+                <strong>Passo 2 — Sviluppiamo ora ciò che ci interessa, cioè $|f_1(x) + f_2(x)|^2$:</strong>
+                Esattamente lo stesso conto di prima, stavolta con il segno $+$:
+                $$\begin{aligned}
+                |f_1(x) + f_2(x)|^2 &= \big(f_1(x) + f_2(x)\big)\big(f_1^*(x) + f_2^*(x)\big) \\
+                &= f_1(x)f_1^*(x) + f_1(x)f_2^*(x) + f_2(x)f_1^*(x) + f_2(x)f_2^*(x) \\
+                &= |f_1(x)|^2 + |f_2(x)|^2 + \underbrace{\Big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\Big)}_{\le\; |f_1(x)|^2 + |f_2(x)|^2\text{ per }(\star)}
+                \end{aligned}$$
+              </li>
+              <li>
+                <strong>Passo 3 — Sostituiamo la maggiorazione $(\star)$:</strong>
+                $$|f_1(x) + f_2(x)|^2 \;\le\; |f_1(x)|^2 + |f_2(x)|^2 + \Big(|f_1(x)|^2 + |f_2(x)|^2\Big) \;=\; 2|f_1(x)|^2 + 2|f_2(x)|^2$$
+              </li>
+              <li>
+                <strong>Passo 4 — Integriamo membro a membro rispetto a $x$ sull'insieme $E$:</strong>
+                $$\int_E |f_1(x) + f_2(x)|^2\dd x \;\le\; 2\int_E |f_1(x)|^2\dd x + 2\int_E |f_2(x)|^2\dd x \;<\; \infty$$
+                <span class="step-why">Per ipotesi entrambi gli integrali a destra sono finiti! Quindi la loro somma moltiplicata per $2$ è finita, e per il criterio del confronto anche l'integrale a sinistra è finito: cioè <strong>$f_1(x) + f_2(x) \in \mathcal{L}^2(E)$</strong>!</span>
+              </li>
+              <li>
+                <strong>Passo 5 (Bonus combinazioni lineari):</strong> se $\alpha \in \C$ è una costante qualsiasi, allora $|\alpha f_1(x)|^2 = |\alpha|^2 |f_1(x)|^2$, quindi $\int_E |\alpha f_1(x)|^2\dd x = |\alpha|^2 \int_E |f_1(x)|^2\dd x < \infty \implies \alpha f_1(x) \in \mathcal{L}^2(E)$. Unendo somma e prodotto per scalare, anche $\alpha f_1(x) + \beta f_2(x) \in \mathcal{L}^2(E)$! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 2 — DISUGUAGLIANZA DI SCHWARZ INTEGRALE IN L²(E)
+             ================================================================ -->
+        <section id="sec-th2">
+          <h2><span class="sec-num">T2</span> 🏆 Teorema 2 — Disuguaglianza di Schwarz Integrale in $\mathcal{L}^2(E)$ <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesta 2× all'orale</span></h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 In parole semplici: perché è fondamentale?</div>
+            <p>
+              Abbiamo appena dimostrato che la <em>somma</em> di due segnali in $\mathcal{L}^2(E)$ resta in $\mathcal{L}^2(E)$. E il loro <strong>prodotto</strong> $f(x)\,g(x)$? Il Teorema 2 dimostra che il prodotto di due segnali di energia finita ha sempre <strong>area finita</strong> ($\in \mathcal{L}(E)$) e che questa area non può mai superare il prodotto delle radici delle loro energie! È il teorema che renderà lecito definire il prodotto scalare $\inner{f}{g} = \int f(t)g^*(t)\dd t$ nel Capitolo 2.
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Ufficiale — Teorema 2 (<code>Teoremi teoria</code> p. 3 · Orale 09/07 &amp; 17/09/2021)</div>
+            <p><strong>Ipotesi:</strong> siano $f(x), g(x) \in \mathcal{L}^2(E)$.</p>
+            <p><strong>Tesi:</strong> allora la funzione prodotto $f(x)\,g(x)$ è sommabile su $E$ ($f(x)\,g(x) \in \mathcal{L}(E)$) e vale la <strong>Disuguaglianza di Schwarz</strong>:</p>
+            $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!\frac{1}{2}} \left(\int_E |g(x)|^2\dd x\right)^{\!\frac{1}{2}} \;<\; \infty$$
+            <p><em>(L'uguaglianza vale se e solo se i moduli sono proporzionali q.o., cioè $|f(x)| = k\,|g(x)|$ q.o. con $k \ge 0$, oppure una delle due è nulla q.o.)</em></p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (con la variabile muta $y$ spiegata bene!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Caso banale (dillo subito all'orale per non dividere mai per zero!):</strong>
+                Se almeno una tra $f(x)$ e $g(x)$ è nulla quasi ovunque su $E$, allora sia il lato sinistro sia il lato destro valgono $0$, quindi $0 \le 0$ è banalmente vera!<br>
+                Da ora supponiamo quindi che <strong>nessuna</strong> delle due sia nulla q.o., così i due numeri reali:
+                $$N_f = \left(\int_E |f(y)|^2\dd y\right)^{\!\frac{1}{2}} > 0 \qquad\text{e}\qquad N_g = \left(\int_E |g(y)|^2\dd y\right)^{\!\frac{1}{2}} > 0$$
+                sono entrambi <strong>strettamente positivi e finiti</strong> (per ipotesi $f, g \in \mathcal{L}^2(E)$).
+                <span class="step-why"><strong>Perché qui scriviamo $y$ dentro gli integrali invece di $x$?</strong> In un integrale definito la variabile di integrazione è una <em>variabile muta</em>: $\int_E |f(y)|^2\dd y$ e $\int_E |f(x)|^2\dd x$ danno esattamente lo <strong>stesso identico numero</strong>! Scrivere $y$ ci ricorda subito che $N_f$ e $N_g$ sono <strong>costanti numeriche</strong> indipendenti da $x$, quindi al Passo 5 usciranno pulite dall'integrale in $\dd x$!</span>
+              </li>
+              <li>
+                <strong>Passo 2 — Premessa algebrica su due numeri reali non negativi $a, b \ge 0$:</strong>
+                $$(a - b)^2 \ge 0 \implies a^2 - 2ab + b^2 \ge 0 \implies 2ab \le a^2 + b^2 \implies \mathbf{a\,b \;\le\; \frac{a^2}{2} + \frac{b^2}{2}}$$
+              </li>
+              <li>
+                <strong>Passo 3 — La scelta furba di $a$ e $b$ (fissato un generico punto $x \in E$):</strong>
+                Normalizziamo $|f(x)|$ e $|g(x)|$ dividendoli per le costanti positive $N_f$ e $N_g$:
+                $$a = \frac{|f(x)|}{\left(\int_E |f(y)|^2\dd y\right)^{\frac{1}{2}}}, \qquad\qquad b = \frac{|g(x)|}{\left(\int_E |g(y)|^2\dd y\right)^{\frac{1}{2}}}$$
+              </li>
+              <li>
+                <strong>Passo 4 — Sostituiamo $a$ e $b$ dentro $ab \le \frac{a^2}{2} + \frac{b^2}{2}$:</strong>
+                Quando eleviamo al quadrato $a$ e $b$, le potenze $\frac{1}{2}$ (radici quadrate) ai denominatori spariscono:
+                $$\frac{|f(x)\,g(x)|}{\left(\int_E |f(y)|^2\dd y\right)^{\frac{1}{2}}\left(\int_E |g(y)|^2\dd y\right)^{\frac{1}{2}}} \;\le\; \frac{|f(x)|^2}{2\int_E |f(y)|^2\dd y} \;+\; \frac{|g(x)|^2}{2\int_E |g(y)|^2\dd y}$$
+              </li>
+              <li>
+                <strong>Passo 5 — Integriamo entrambi i membri rispetto a $x$ sull'insieme $E$:</strong>
+                Tutti i denominatori sono costanti (non dipendono da $x$), quindi escono fuori dagli integrali in $\dd x$:
+                $$\frac{\int_E |f(x)\,g(x)|\dd x}{\left(\int_E |f(y)|^2\dd y\right)^{\frac{1}{2}}\left(\int_E |g(y)|^2\dd y\right)^{\frac{1}{2}}} \;\le\; \frac{\int_E |f(x)|^2\dd x}{2\int_E |f(y)|^2\dd y} \;+\; \frac{\int_E |g(x)|^2\dd x}{2\int_E |g(y)|^2\dd y}$$
+                <span class="step-why"><strong>Ecco la magia!</strong> Poiché $x$ e $y$ sono solo nomi diversi per la stessa variabile muta, $\int_E |f(x)|^2\dd x = \int_E |f(y)|^2\dd y$ (quindi la prima frazione si semplifica esattamente a $\frac{1}{2}$!) e lo stesso accade per $g$ (seconda frazione $= \frac{1}{2}$!):</span>
+                $$\frac{\int_E |f(x)\,g(x)|\dd x}{\left(\int_E |f(y)|^2\dd y\right)^{\frac{1}{2}}\left(\int_E |g(y)|^2\dd y\right)^{\frac{1}{2}}} \;\le\; \frac{1}{2} + \frac{1}{2} \;=\; 1$$
+              </li>
+              <li>
+                <strong>Passo 6 — Conclusione:</strong>
+                Moltiplichiamo entrambi i membri per il denominatore positivo di sinistra (e rinominiamo $y$ in $x$):
+                $$\int_E |f(x)\,g(x)|\dd x \;\le\; \left(\int_E |f(x)|^2\dd x\right)^{\!\frac{1}{2}}\left(\int_E |g(x)|^2\dd x\right)^{\!\frac{1}{2}} \;<\; \infty$$
+                Dunque $f(x)\,g(x) \in \mathcal{L}(E)$ e la Disuguaglianza di Schwarz è dimostrata! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LABORATORIO LIVE: VERIFICA NUMERICA E VISIVA DI TH. 1 E TH. 2
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🧪 Verifica dal Vivo i Teoremi 1 e 2</h2>
+
+          <div class="lab-card" id="lab-schwarz-exam">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Verifica Interattiva Th. 1 &amp; Th. 2</span>
+                <h3 class="lab-title">Confronta in diretta $f(t)$, $g(t)$ e verifica entrambe le disuguaglianze!</h3>
+              </div>
+              <p class="lab-sub">Sposta $g(t)$ con lo slider del ritardo $t_0$ o cambia coppia di segnali: osserva quando in Schwarz (Th. 2) si raggiunge l'<strong>uguaglianza esatta</strong> (segnali proporzionali, rapporto $= 100\%$) e quando il prodotto è piccolo!</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="swPair">Coppia di segnali $(f(t), g(t))$:</label>
+                <select id="swPair" class="lab-select">
+                  <option value="exp_rect">Es. Esame: $f(t) = e^{-t}u(t)$ e $g(t) = \Pi(\frac{t - t_0}{2})$</option>
+                  <option value="two_rect">Due rettangoli: $f(t) = \Pi(\frac{t}{2})$ e $g(t) = 1.5\,\Pi(\frac{t - t_0}{2})$ (uguaglianza a $t_0=0$!)</option>
+                  <option value="exp_exp">Due esponenziali: $f(t) = e^{-t}u(t)$ e $g(t) = 2 e^{-(t - t_0)}u(t - t_0)$</option>
+                </select>
+              </div>
+              <div class="lab-control-group">
+                <label for="swShift">Spostamento $t_0$ di $g(t)$: <strong id="swShiftOut">1.00</strong></label>
+                <input id="swShift" type="range" min="-2.0" max="3.0" step="0.1" value="1.0">
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasSchwarzExam" aria-label="Laboratorio verifica Teoremi 1 e 2"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Th. 1: $E_{f+g}$ vs tetto $2(E_f + E_g)$</span><strong id="swT1Out" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>Th. 2: $\int |f\cdot g|\dd t$</span><strong id="swLHSOut" style="color:#34d399;">—</strong></div>
+              <div class="readout-item"><span>Th. 2: Tetto Schwarz $\sqrt{E_f E_g}$</span><strong id="swRHSOut" style="color:#fbbf24;">—</strong></div>
+              <div class="readout-item"><span>Rapporto Schwarz (max 100%)</span><strong id="swPctOut" style="color:#a78bfa;">—</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (SCRITTO & ORALE — CAP. 1)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Cap. 1 — Scritto &amp; Orale)</h2>
+          <p>Prova prima a impostarli su un foglio bianco, poi apri la soluzione nascosta passo-passo per controllare ogni singolo conto!</p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Classico Scritto</span>
+              <h3>Classificazione Energia vs Potenza e Calcolo Esatto</h3>
+            </div>
+            <p><strong>Testo:</strong> Classifica i seguenti 3 segnali (energia finita $E < \infty$, potenza finita $0 < P < \infty$, oppure né l'una né l'altra) calcolando esplicitamente $E$ oppure $P$:</p>
+            <p>
+              <strong>(a)</strong> $s_1(t) = 3\,e^{-2t}\,u(t)$ &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong>(b)</strong> $s_2(t) = 4\cos\!\left(10\pi t + \frac{\pi}{3}\right)$ &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong>(c)</strong> $s_3(t) = 2\,\Pi\!\left(\frac{t - 1}{4}\right)$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>(a) $s_1(t) = 3\,e^{-2t}\,u(t)$:</strong> il gradino $u(t)$ annulla il segnale per $t < 0$, e per $t \ge 0$ l'esponenziale decresce rapidamente a $0$ $\implies$ proviamo subito l'<strong>energia</strong>:</p>
+                $$E_{s_1} = \int_{-\infty}^{+\infty} |3\,e^{-2t}\,u(t)|^2\dd t = \int_{0}^{+\infty} 9\,e^{-4t}\dd t = 9\left[\frac{e^{-4t}}{-4}\right]_{0}^{+\infty} = 9\left(0 - \left(-\frac{1}{4}\right)\right) = \frac{9}{4} = 2.25 < \infty$$
+                <p>Quindi $s_1(t)$ è un <strong>segnale ad energia finita</strong> ($s_1 \in \Ltwo$, $E_{s_1} = \frac{9}{4}$, potenza media $P_{s_1} = 0$).</p>
+                <hr style="border-color: var(--border-subtle); margin: 0.8rem 0;">
+                <p><strong>(b) $s_2(t) = 4\cos(10\pi t + \frac{\pi}{3})$:</strong> è una sinusoide periodica (non si spegne mai $\implies E_{s_2} = \infty$!). Per un segnale periodico la potenza media su tutto $\R$ coincide con la media su un solo periodo $T_0 = \frac{2\pi}{10\pi} = \frac{1}{5}$! Usiamo $\cos^2(\alpha) = \frac{1 + \cos(2\alpha)}{2}$:</p>
+                $$P_{s_2} = \frac{1}{T_0}\int_{0}^{T_0} 16\cos^2\!\left(10\pi t + \frac{\pi}{3}\right)\dd t = \frac{16}{2}\cdot\frac{1}{T_0}\int_{0}^{T_0}\Big(1 + \underbrace{\cos(20\pi t + 2\pi/3)}_{\text{media su }T_0\,=\,0!}\Big)\dd t = 8$$
+                <p>Regola d'oro da ricordare all'esame: per $A\cos(2\pi f_0 t + \varphi)$ vale sempre <strong>$P = \dfrac{A^2}{2}$</strong> (qui $\frac{4^2}{2} = 8$)! Quindi è un <strong>segnale a potenza finita</strong> ($E = \infty, P = 8$).</p>
+                <hr style="border-color: var(--border-subtle); margin: 0.8rem 0;">
+                <p><strong>(c) $s_3(t) = 2\,\Pi\!\left(\frac{t - 1}{4}\right)$:</strong> rettangolo di centro $t_0 = 1$, larghezza $4$ (quindi supporto $[-1, +3]$) e altezza $2$. Ha supporto limitato $\implies$ <strong>segnale ad energia finita</strong>:</p>
+                $$E_{s_3} = \int_{-1}^{3} 2^2\dd t = 4 \cdot (3 - (-1)) = 4 \cdot 4 = 16 < \infty \qquad (P_{s_3} = 0)$$
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Comitini Esercizi 01 (Grafici 1 e 2)</span>
+              <h3>Riconoscere dal Grafico Energia vs Potenza e Scrivere l'Espressione Analitica</h3>
+            </div>
+            <p><strong>Testo (dal foglio ufficiale <code>comitini/esercizi 01</code>):</strong> Per ciascuno dei due segnali seguenti, stabilisci se è di <strong>energia</strong> o di <strong>potenza</strong>, scrivi l'espressione analitica esatta e calcola $E$ oppure $P$:</p>
+            <ul>
+              <li><strong>Grafico 1:</strong> nullo per $t < -T$; arco di parabola con vertice $V(-T, 0)$ che sale fino a $(0, 2)$; segmento di retta che scende da $(0, 2)$ a $(T/2, 0)$; nullo per $t > T/2$.</li>
+              <li><strong>Grafico 2:</strong> costante uguale ad $A$ su tutta la semiretta $(-\infty, -T/2]$; arco di parabola con vertice in $(0, 0)$ che scende da $(-T/2, A)$ a $(0, 0)$; nullo per $t > 0$.</li>
+            </ul>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>Grafico 1:</strong> ha supporto limitato $[-T, T/2]$ ed è limitato $\implies$ <strong>SEGNALE DI ENERGIA!</strong></p>
+                <ul>
+                  <li>Su $[-T, 0]$: parabola $p(t) = a(t + T)^2$; imponendo $p(0) = 2 \implies a T^2 = 2 \implies a = \frac{2}{T^2}$.</li>
+                  <li>Su $[0, T/2]$: retta con pendenza $\frac{0 - 2}{T/2 - 0} = -\frac{4}{T}$ e intercetta $2 \implies r(t) = -\frac{4}{T}t + 2$.</li>
+                  <li>Espressione analitica compatta:
+                    $$s(t) = \frac{2}{T^2}(t + T)^2\,\Pi\!\left(\frac{t + T/2}{T}\right) + \left(-\frac{4}{T}t + 2\right)\Pi\!\left(\frac{t - T/4}{T/2}\right)$$</li>
+                  <li>Energia esatta: $E = \int_{-T}^{0} \frac{4}{T^4}(t+T)^4\dd t + \int_{0}^{T/2}\left(2 - \frac{4}{T}t\right)^2\dd t = \frac{4}{T^4}\frac{T^5}{5} + \frac{4\cdot (T/2)}{3} = \frac{4}{5}T + \frac{2}{3}T = \frac{22}{15}T < \infty$.</li>
+                </ul>
+                <hr style="border-color: var(--border-subtle); margin: 0.8rem 0;">
+                <p><strong>Grafico 2:</strong> vale costantemente $A \neq 0$ per tutta l'eternità verso $t \to -\infty$ $\implies$ l'energia è $+\infty$, quindi è un <strong>SEGNALE DI POTENZA!</strong></p>
+                <ul>
+                  <li>Su $(-\infty, -T/2]$: $A\,u\!\left(-t - \frac{T}{2}\right)$.</li>
+                  <li>Su $[-T/2, 0]$: parabola con vertice in $(0, 0)$ passante per $(-T/2, A) \implies p(t) = a t^2$, $A = a\frac{T^2}{4} \implies a = \frac{4A}{T^2}$.</li>
+                  <li>Espressione analitica: $s(t) = A\,u\!\left(-t - \frac{T}{2}\right) + \frac{4A}{T^2}t^2\,\Pi\!\left(\frac{t + T/4}{T/2}\right)$.</li>
+                  <li><strong>Potenza media $P$:</strong> il pezzetto finito $[-T/2, 0]$ ha energia finita, che divisa per la finestra $L \to \infty$ va a $0$! Conta solo la semiretta $(-\infty, -T/2]$ (metà asse reale!):
+                    $$P = \lim_{L\to\infty}\frac{1}{L}\int_{-L/2}^{-T/2} A^2\dd t = \lim_{L\to\infty}\frac{A^2(L/2 - T/2)}{L} = \mathbf{\frac{A^2}{2}}$$
+                    *(Attenzione all'esame: una costante $A$ su <strong>tutto</strong> $\R$ ha potenza $A^2$; una costante $A$ solo su <strong>mezzo</strong> asse come $A u(t)$ o $A u(-t)$ ha potenza $\dfrac{A^2}{2}$!)*</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Applicazione Diretta Th. 1 &amp; Th. 2</span>
+              <h3>Verifica Numerica Esatta della Chiusura di $\Ltwo$ e della Disuguaglianza di Schwarz</h3>
+            </div>
+            <p><strong>Testo:</strong> Siano $f(t) = e^{-t}\,u(t)$ e $g(t) = \Pi\!\left(\frac{t - 1}{2}\right)$.
+              (a) Calcola $E_f$ e $E_g$;
+              (b) calcola l'integrale $\int_{-\infty}^{+\infty} |f(t)\,g(t)|\dd t$ e verifica numericamente la <strong>Disuguaglianza di Schwarz (Teorema 2)</strong>;
+              (c) qual è il tetto massimo garantito dal <strong>Teorema 1</strong> per l'energia di $f(t) + g(t)$?</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>(a) Energie $E_f$ ed $E_g$:</strong></p>
+                <ul>
+                  <li>$E_f = \int_{0}^{+\infty} e^{-2t}\dd t = \left[-\frac{e^{-2t}}{2}\right]_0^{+\infty} = \dfrac{1}{2} = 0.5$.</li>
+                  <li>$g(t) = \Pi(\frac{t - 1}{2})$ è centrato in $1$ e largo $2$, quindi vale $1$ su $[0, 2]$ e $0$ altrove $\implies E_g = \int_{0}^{2} 1^2\dd t = 2$.</li>
+                </ul>
+                <p><strong>(b) Verifica della Disuguaglianza di Schwarz (Teorema 2):</strong></p>
+                <ul>
+                  <li>Lato sinistro: il prodotto $|f(t)\,g(t)|$ è diverso da zero solo dove entrambi sono non nulli, cioè su $[0, 2]$:
+                    $$\int_{-\infty}^{+\infty} |f(t)\,g(t)|\dd t = \int_{0}^{2} e^{-t}\dd t = \left[-e^{-t}\right]_0^{2} = 1 - e^{-2} \approx 1 - 0.1353 = \mathbf{0.8647}$$</li>
+                  <li>Lato destro (tetto di Schwarz):
+                    $$\sqrt{E_f}\cdot\sqrt{E_g} = \sqrt{\frac{1}{2}}\cdot\sqrt{2} = \sqrt{1} = \mathbf{1}$$</li>
+                  <li>Confronto: $0.8647 \le 1$ — <strong>Disuguaglianza di Schwarz verificata!</strong> (Strettamente minore perché $f(t)$ e $g(t)$ non sono proporzionali!). Puoi vederlo anche nel <strong>Lab</strong> qui sopra!</li>
+                </ul>
+                <p><strong>(c) Tetto del Teorema 1 per $E_{f+g}$:</strong></p>
+                $$E_{f+g} \;\le\; 2(E_f + E_g) = 2(0.5 + 2) = \mathbf{5}$$
+                <p>*(Per curiosità, il valore esatto è $E_{f+g} = E_f + E_g + 2\int_0^2 e^{-t}\dd t = 2.5 + 2(0.8647) \approx 4.229 \le 5$ ✓!)*</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Domanda d'Orale Celebre</span>
+              <h3>Dimostrare che $\sinc(t) \in \Ltwo(\R)$ ma $\sinc(t) \notin \Lone(\R)$</h3>
+            </div>
+            <p><strong>Testo (chiesto spesso all'orale per verificare se hai capito $\Lone$ vs $\Ltwo$!):</strong> È vero che ogni segnale ad energia finita ($\in \Ltwo(\R)$) ha anche area assoluta finita ($\in \Lone(\R)$)? Rispondi usando $\sinc(t) = \frac{\sin(\pi t)}{\pi t}$ e dimostrandolo con triangoli inscritti e rettangoli circoscritti!</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>Risposta secca: NO!</strong> $\sinc(t)$ sta in $\Ltwo(\R)$ (ha energia finita!) ma NON sta in $\Lone(\R)$ (la somma delle aree dei suoi lobi diverge a $+\infty$!). Ecco i due passaggi rapidi da fare alla lavagna:</p>
+                <ol>
+                  <li><strong>Perché $\sinc(t) \notin \Lone(\R)$ (triangoli inscritti):</strong> per ogni intero $n \ge 1$, sull'intervallo $[n, n+1]$ il lobo $|\sinc(t)|$ si annulla agli estremi $n$ e $n+1$, mentre al punto medio $t = n + \frac{1}{2}$ vale $|\sin(\pi(n+1/2))| = 1$, quindi ha altezza $\frac{1}{\pi(n+1/2)}$. Un triangolo inscritto di base $1$ e altezza $\frac{1}{\pi(n+1/2)}$ ha area $\frac{1}{2\pi(n+1/2)}$ e sta tutto sotto la curva! Sommando su tutti gli $n \ge 1$:
+                    $$\int_{0}^{+\infty} |\sinc(t)|\dd t \;\ge\; \sum_{n=1}^{+\infty} \frac{1}{2\pi(n + 1/2)} = +\infty$$
+                    perché è asintotica alla <strong>serie armonica</strong> $\sum \frac{1}{n}$ che diverge!</li>
+                  <li><strong>Perché $\sinc(t) \in \Ltwo(\R)$ (rettangoli circoscritti):</strong> su $[0, 1]$ vale $\sinc^2(t) \le 1$; su ogni $[n, n+1]$ ($n \ge 1$), siccome $|\sin(\pi t)| \le 1$ e $t \ge n$, vale $\sinc^2(t) = \frac{\sin^2(\pi t)}{\pi^2 t^2} \le \frac{1}{\pi^2 n^2}$. Circoscrivendo rettangoli di base $1$ e altezza $\frac{1}{\pi^2 n^2}$ (e moltiplicando per $2$ per parità):
+                    $$\int_{-\infty}^{+\infty} \sinc^2(t)\dd t \;\le\; 2\left(1 + \frac{1}{\pi^2}\sum_{n=1}^{+\infty} \frac{1}{n^2}\right) < \infty$$
+                    perché la serie armonica generalizzata $\sum \frac{1}{n^2}$ converge (vale $\frac{\pi^2}{6}$)! Dunque $\sinc(t) \in \Ltwo(\R)$!</li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Comitini Esercizi 01 (Grafici 3 e 5)</span>
+              <h3>Espressione Analitica di Segnali Misti (Parabole, Rettangoli e Coseni Troncati)</h3>
+            </div>
+            <p><strong>Testo (dal foglio <code>comitini/esercizi 01</code>):</strong> Classifica e scrivi l'espressione analitica di:</p>
+            <ul>
+              <li><strong>Grafico 3:</strong> costante $1$ su $[-T, 0]$; arco di parabola concava verso il basso con vertice in $(0, 1)$ che scende fino a $(T, 0)$; nullo altrove.</li>
+              <li><strong>Grafico 5:</strong> una cosinusoide di ampiezza $1$ che vale $0$ in $t = -T$, sale al massimo $+1$ in $t = 0$, scende al minimo $-1$ in $t = T$, risale a $+1$ in $t = 2T$, ed è troncata a $0$ fuori da $[-T, 2T]$.</li>
+            </ul>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p>Entrambi hanno <strong>supporto limitato</strong> e sono limitati $\implies$ sono <strong>entrambi segnali ad energia finita ($\in \Ltwo$)</strong>!</p>
+                <p><strong>Grafico 3:</strong></p>
+                <ul>
+                  <li>Su $[-T, 0]$: rettangolo centrato in $-T/2$ di larghezza $T$: $\Pi\!\left(\frac{t + T/2}{T}\right)$.</li>
+                  <li>Su $[0, T]$: parabola con vertice $V(0, 1)$ $\implies p(t) = a t^2 + 1$. Imponendo $p(T) = 0 \implies a T^2 + 1 = 0 \implies a = -\frac{1}{T^2}$, cioè $p(t) = 1 - \frac{t^2}{T^2}$.</li>
+                  <li>Formula completa: $s(t) = \Pi\!\left(\frac{t + T/2}{T}\right) + \left(1 - \frac{t^2}{T^2}\right)\Pi\!\left(\frac{t - T/2}{T}\right)$.</li>
+                </ul>
+                <p><strong>Grafico 5:</strong></p>
+                <ul>
+                  <li>Troviamo la cosinusoide: massimo $+1$ in $t = 0$ e minimo $-1$ in $t = T$, poi ancora $+1$ in $t = 2T \implies$ il periodo è $T_0 = 2T$ (quindi frequenza $f_0 = \frac{1}{2T}$)! Attenzione a $t = -T$: $\cos(2\pi\frac{-T}{2T}) = \cos(-\pi) = -1$ (se invece parte da $0$ in $-T/2$ è $\cos(\frac{\pi t}{T})$, mentre se tocca $0$ in $-T$ controlla sempre il mezzo periodo!). Nella cosinusoide di periodo $2T$: $\cos\!\left(\frac{\pi t}{T}\right)$ vale $+1$ in $0$, $-1$ in $T$, $+1$ in $2T$!</li>
+                  <li>Il rettangolo di troncamento su $[-T, 2T]$ ha centro $\frac{-T + 2T}{2} = \frac{T}{2}$ e larghezza $2T - (-T) = 3T$: $\Pi\!\left(\frac{t - T/2}{3T}\right)$.</li>
+                  <li>Formula: $s(t) = \cos\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t - T/2}{3T}\right)$ (oppure su $[-T/2, 2T]$ se il primo zero è in $-T/2$).</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Domanda di Ragionamento (Orale)</span>
+              <h3>Segnale né Energia né Potenza ($t\,u(t)$) + Somma (Energia) + (Potenza)</h3>
+            </div>
+            <p><strong>Testo:</strong> (a) Classifica $s_a(t) = t\,u(t)$. (b) Sia $s_E(t)$ un segnale ad energia finita ($E < \infty$) e $s_P(t)$ un segnale a potenza finita ($0 < P < \infty$). Che tipo di segnale è la loro somma $s(t) = s_E(t) + s_P(t)$, e quanto vale la sua potenza media? <em>(Suggerimento: usa la Disuguaglianza di Schwarz — Teorema 2 — sul termine misto!)</em></p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>(a) $s_a(t) = t\,u(t)$:</strong> cresce all'infinito per $t \to +\infty$. Calcoliamo la potenza media:</p>
+                $$P = \lim_{T\to\infty}\frac{1}{T}\int_{0}^{T/2} t^2\dd t = \lim_{T\to\infty}\frac{1}{T}\cdot\frac{(T/2)^3}{3} = \lim_{T\to\infty}\frac{T^2}{24} = +\infty$$
+                <p>Sia energia sia potenza sono infinite: <strong>non è né di energia né di potenza</strong>!</p>
+                <hr style="border-color: var(--border-subtle); margin: 0.8rem 0;">
+                <p><strong>(b) Somma $s(t) = s_E(t) + s_P(t)$ (bellissima applicazione di Schwarz!):</strong></p>
+                <p>Sviluppiamo $|s_E(t) + s_P(t)|^2$ nella formula della potenza media su $[-T/2, T/2]$:</p>
+                $$P_s = \lim_{T\to\infty}\left(\underbrace{\frac{1}{T}\int_{-T/2}^{T/2}|s_E(t)|^2\dd t}_{\le\,E/T \to 0} + \underbrace{\frac{1}{T}\int_{-T/2}^{T/2}|s_P(t)|^2\dd t}_{\to\;P} + \frac{2}{T}\operatorname{Re}\int_{-T/2}^{T/2} s_E(t)s_P^*(t)\dd t\right)$$
+                <p>Come dimostriamo che il <strong>termine misto</strong> va a $0$? Con la <strong>Disuguaglianza di Schwarz (Teorema 2)</strong> su $E = [-T/2, T/2]$!</p>
+                $$\left|\frac{1}{T}\int_{-T/2}^{T/2} s_E(t)s_P^*(t)\dd t\right| \;\le\; \frac{1}{T}\left(\int_{-T/2}^{T/2}|s_E(t)|^2\dd t\right)^{\frac{1}{2}}\left(\int_{-T/2}^{T/2}|s_P(t)|^2\dd t\right)^{\frac{1}{2}} = \underbrace{\left(\frac{1}{T}\int_{-T/2}^{T/2}|s_E(t)|^2\dd t\right)^{\frac{1}{2}}}_{\to\;0} \cdot \underbrace{\left(\frac{1}{T}\int_{-T/2}^{T/2}|s_P(t)|^2\dd t\right)^{\frac{1}{2}}}_{\to\;\sqrt{P}} \xrightarrow{T\to\infty} 0!$$
+                <p><strong>Conclusione:</strong> $s(t) = s_E(t) + s_P(t)$ è un <strong>segnale a potenza finita</strong> con potenza media esattamente uguale a <strong>$P_s = P$</strong> (il segnale di energia "sparisce" nella media sull'infinito!).</p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO SU 30 TEOREMI
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <p>Prima di passare al modulo successivo, chiudi gli occhi e controlla se riesci a ripetere questi due schemi a voce alta:</p>
+          <ul>
+            <li><strong>Teorema 1 (4 mosse):</strong> $0 \le |f_1(x)-f_2(x)|^2$ → isoli $f_1 f_2^* + f_2 f_1^* \le |f_1|^2 + |f_2|^2$ → lo sostituisci nello sviluppo di $|f_1(x)+f_2(x)|^2$ → esce il fattore <strong>2</strong> → integri su $E$!</li>
+            <li><strong>Teorema 2 — Schwarz (5 mosse):</strong> escludi il caso nullo q.o. → parti da $ab \le \frac{a^2}{2}+\frac{b^2}{2}$ (verso $\le$!) → scegli $a = |f(x)|/(\int_E|f(y)|^2\dd y)^{1/2}$ e $b$ analogo → integri in $\dd x$ → a destra si semplifica in $\frac{1}{2}+\frac{1}{2} = 1$ → moltiplichi per il denominatore!</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (si aggiorna automaticamente la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="1"><span><strong>Teorema 1 pronto per l'orale!</strong> So dimostrare la chiusura di $\mathcal{L}^2(E)$ rispetto alla somma (con il fattore $2$!).</span></label></li>
+            <li><label><input type="checkbox" data-th="2"><span><strong>Teorema 2 pronto per l'orale!</strong> So dimostrare la Disuguaglianza di Schwarz integrale in $\mathcal{L}^2(E)$ (con caso banale e variabile muta $y$!).</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="../index.html">← Torna ai 30 Teoremi d'Esame</a>
+          <a class="btn btn-primary" href="../index.html#mod-1b">Prossimo: Modulo 1B — Teorema 3 (Schwarz Vettori) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 1A (Teoremi 1–2)</div>
+          <div>Fonti: Teoremi teoria (pp. 1–3), Blocco Teoremi Punti chiave (p. 1, corretto!), Domande Orale, Comitini (Es. 01)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script Lab Verifica Th. 1 & Th. 2 + Sync Checklist con Home -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function initLabSchwarz() {
+      const canvas = document.getElementById('canvasSchwarzExam');
+      const sel = document.getElementById('swPair');
+      const sl = document.getElementById('swShift');
+      const shiftOut = document.getElementById('swShiftOut');
+      const t1Out = document.getElementById('swT1Out');
+      const lhsOut = document.getElementById('swLHSOut');
+      const rhsOut = document.getElementById('swRHSOut');
+      const pctOut = document.getElementById('swPctOut');
+      if (!canvas || !sel || !sl) return;
+
+      function evalFG(kind, t, t0) {
+        if (kind === 'exp_rect') {
+          const f = t >= 0 ? Math.exp(-t) : 0;
+          const g = Math.abs(t - t0) <= 1 ? 1 : 0;
+          return [f, g];
+        }
+        if (kind === 'two_rect') {
+          const f = Math.abs(t) <= 1 ? 1 : 0;
+          const g = Math.abs(t - t0) <= 1 ? 1.5 : 0;
+          return [f, g];
+        }
+        const f = t >= 0 ? Math.exp(-t) : 0;
+        const g = t >= t0 ? 2 * Math.exp(-(t - t0)) : 0;
+        return [f, g];
+      }
+
+      function render() {
+        const kind = sel.value;
+        const t0 = parseFloat(sl.value);
+        shiftOut.textContent = t0.toFixed(2);
+
+        // Integrazione numerica su [-4, 12]
+        const a = -4, b = 12, N = 1600, dt = (b - a) / N;
+        let Ef = 0, Eg = 0, Esum = 0, intFG = 0;
+        for (let i = 0; i < N; i++) {
+          const t = a + (i + 0.5) * dt;
+          const [f, g] = evalFG(kind, t, t0);
+          Ef += f * f * dt;
+          Eg += g * g * dt;
+          Esum += (f + g) * (f + g) * dt;
+          intFG += Math.abs(f * g) * dt;
+        }
+        const rhs = Math.sqrt(Ef * Eg);
+        const pct = rhs > 1e-6 ? Math.min(100, (intFG / rhs) * 100) : 0;
+
+        t1Out.textContent = `${Esum.toFixed(3)} ≤ ${(2 * (Ef + Eg)).toFixed(3)} ✓`;
+        lhsOut.textContent = intFG.toFixed(4);
+        rhsOut.textContent = rhs.toFixed(4);
+        pctOut.textContent = `${pct.toFixed(1)}%${pct > 99.4 ? ' (UGUAGLIANZA!)' : ''}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 270);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 24, padT = 36, padB = 32;
+        const span = w - padL - padR;
+        const tMin = -3, tMax = 6;
+        const tx = (t) => padL + ((t - tMin) / (tMax - tMin)) * span;
+        const ox = tx(0), oy = h - padB - 14;
+        const scY = 82;
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, padT); ctx.lineTo(ox, h - padB + 4); ctx.stroke();
+
+        // Area sovrapposta |f(t)*g(t)| in verde
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.28)';
+        ctx.beginPath(); ctx.moveTo(tx(tMin), oy);
+        for (let i = 0; i <= 450; i++) {
+          const t = tMin + (i / 450) * (tMax - tMin);
+          const [f, g] = evalFG(kind, t, t0);
+          ctx.lineTo(tx(t), oy - Math.abs(f * g) * scY);
+        }
+        ctx.lineTo(tx(tMax), oy); ctx.closePath(); ctx.fill();
+
+        // Curva f(t) ciano
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 450; i++) {
+          const t = tMin + (i / 450) * (tMax - tMin);
+          const [f] = evalFG(kind, t, t0);
+          const x = tx(t), y = oy - f * scY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Curva g(t) ambra
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 450; i++) {
+          const t = tMin + (i / 450) * (tMax - tMin);
+          const [, g] = evalFG(kind, t, t0);
+          const x = tx(t), y = oy - g * scY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— f(t)', padL + 8, 22);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText(`— g(t) [t₀=${t0.toFixed(1)}]`, padL + 82, 22);
+        ctx.fillStyle = '#34d399'; ctx.fillText(`■ Area |f(t)·g(t)| = ${intFG.toFixed(3)} ≤ √(Ef·Eg) = ${rhs.toFixed(3)}`, padL + 235, 22);
+
+        ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        for (let ti = -3; ti <= 6; ti++) ctx.fillText(String(ti), tx(ti), h - 8);
+      }
+
+      sel.addEventListener('change', render);
+      sl.addEventListener('input', render);
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabSchwarz();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
