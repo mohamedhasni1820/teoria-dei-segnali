@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 1B — Teorema 3: Disuguaglianza di Schwarz per Vettori | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Teorema 3 (Disuguaglianza di Schwarz per vettori via forma hermitiana semidefinita positiva), prodotto scalare su C, Spazio di Hilbert, videolezione vocale da 4 step, laboratorio interattivo e 4 esercizi d'esame.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Videolezione Modulo 1B -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="videolezione-t03.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 1B (Th. 3)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-01-02.html">← Mod. 1A (Th. 1–2)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-prerequisiti">Assiomi &amp; Hermitiana</a>
+      <a href="#sec-th3">Teorema 3</a>
+      <a href="#sec-hilbert">Hilbert &amp; Lab</a>
+      <a href="#sec-esercizi">Esercizi (4)</a>
+      <a href="teoremi-04-05.html">Mod. 2 (Th. 4–5) →</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 1B">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 1B · Capitolo 1</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (4 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-prerequisiti"><span class="sidebar-num">0</span><span>Prodotto Scalare &amp; Forme Hermitiane</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th3"><span class="sidebar-num">T3</span><span>Teorema 3 · Schwarz Vettori 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-hilbert"><span class="sidebar-num">H</span><span>Triangolare, Hilbert &amp; Lab Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>4 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 3, p. 4)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 1)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (09/07/2021)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo Cap. 1 (§§1.14–1.15, pp. 17–21)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Modalità Esame (30 Teoremi)</a>
+          <span class="sep">/</span>
+          <span>Capitolo 1 · Spazi $\mathcal{L}^2$ e Hilbert</span>
+          <span class="sep">/</span>
+          <strong>Modulo 1B · Teorema 3</strong>
+        </nav>
+
+        <!-- Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">🎯 Modulo 1B · Capitolo 1 · Orale 09/07/2021 · Ponte verso Gram &amp; Proiezione</div>
+          <h1>Teorema 3: Disuguaglianza di Schwarz per Vettori e Spazi di Hilbert</h1>
+          <p class="hero-subtitle">
+            Il teorema più elegante e veloce del Capitolo 1: ti bastano <strong>6 righe pulite</strong> usando i 4 assiomi del prodotto scalare e una forma hermitiana $2\times 2$ semidefinita positiva ($\det A \ge 0$)! Qui lo capisci da zero, vedi come si ricava la <strong>disuguaglianza triangolare</strong> e la definizione di <strong>Spazio di Hilbert</strong>, e ti alleni su <strong>4 esercizi d'esame</strong> (incluso l'Esempio 1.3 di Garbo).
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Teorema 3">
+            <span class="formula-chip">$|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \le \|\mathbf{x}_1\|\cdot\|\mathbf{x}_2\|$</span>
+            <span class="formula-chip">$\det\begin{bmatrix}\inner{\mathbf{x}_1}{\mathbf{x}_1} & \inner{\mathbf{x}_1}{\mathbf{x}_2} \\ \inner{\mathbf{x}_1}{\mathbf{x}_2}^* & \inner{\mathbf{x}_2}{\mathbf{x}_2}\end{bmatrix} \ge 0$</span>
+            <span class="formula-chip">$\|\mathbf{x}_1 + \mathbf{x}_2\| \le \|\mathbf{x}_1\| + \|\mathbf{x}_2\|$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Vocale (4 Step · Voce Fluida)</a>
+            <a class="vl-cta-secondary" href="#sec-th3">📖 Vai subito al Teorema 3 ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (4 STEP MIRATI)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva Teorema 3">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Esame</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 4</span>
+                <span id="vlTopicChip" class="vl-topic-chip">Prodotto scalare &amp; Forma hermitiana</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione del Teorema 3.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-th3">Vai al Teorema 3 ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎯 Modalità Esame · spiegato da zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Prodotto Scalare su $\C$ e Forme Hermitiane</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge">🎙️ Caricamento voce IT…</span>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — PRODOTTO SCALARE SU C & FORME HERMITIANE
+             ================================================================ -->
+        <section id="sec-prerequisiti">
+          <h2><span class="sec-num">0</span> I 2 Strumenti Esatti che Servono per il Teorema 3</h2>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Strumento 1 — I 4 Assiomi del Prodotto Scalare $\inner{\mathbf{x}}{\mathbf{y}}$ su campo complesso $\C$</div>
+            <p>Uno spazio vettoriale complesso $X$ possiede un <strong>prodotto scalare</strong> $\inner{\mathbf{x}}{\mathbf{y}} \in \C$ se valgono questi 4 assiomi (che useremo TUTTI nei Teoremi 3, 4 e 5!):</p>
+            <div class="formula-box">
+              $$\begin{cases}
+                a)\; \inner{\mathbf{x}}{\mathbf{y}} = \inner{\mathbf{y}}{\mathbf{x}}^* & \text{(simmetria hermitiana)} \\[4pt]
+                b)\; \inner{\mathbf{x}}{\mathbf{x}} \ge 0,\quad \inner{\mathbf{x}}{\mathbf{x}} = 0 \iff \mathbf{x} = \mathbf{o} & \text{(positività)} \\[4pt]
+                c)\; \inner{\lambda\mathbf{x}}{\mathbf{y}} = \lambda\inner{\mathbf{x}}{\mathbf{y}}, \qquad \inner{\mathbf{x}}{\lambda\mathbf{y}} = \lambda^*\inner{\mathbf{x}}{\mathbf{y}} & \text{(lineare a sinistra, ANTILINEARE a destra!)} \\[4pt]
+                d)\; \inner{\mathbf{x}+\mathbf{y}}{\mathbf{z}} = \inner{\mathbf{x}}{\mathbf{z}} + \inner{\mathbf{y}}{\mathbf{z}} & \text{(additività)}
+              \end{cases}$$
+            </div>
+            <p style="margin-bottom:0;">
+              <strong>Perché a destra esce il coniugato $\lambda^*$?</strong> Verificalo subito sul prodotto scalare tra segnali $\inner{s_1}{s_2} = \int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t$: il secondo segnale ha l'asterisco $*$, quindi $(\lambda s_2(t))^* = \lambda^* s_2^*(t)$! Questa singola regola è la chiave anche del Teorema di Gram e del Teorema della Proiezione!
+            </p>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Strumento 2 — Forma Hermitiana Semidefinita Positiva ($\implies \det(A) \ge 0$)</div>
+            <p>
+              Una matrice quadrata $A$ si dice <strong>hermitiana</strong> se coincide con la sua trasposta coniugata ($A = A^\dagger$, cioè $a_{ij} = a_{ji}^*$ — in particolare sulla diagonale principale gli elementi $a_{ii}$ sono sempre reali!). Ad essa è associata la <strong>forma hermitiana</strong>:
+              $$Q(\mathbf{k}) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}\,k_i k_j^*$$
+              *(Nota: a seconda della convenzione $k_i^* k_j$ oppure $k_i k_j^*$, la matrice $A$ cambia al più per trasposizione, che ha esattamente lo stesso determinante $\det A^T = \det A$!)*<br>
+              Una forma hermitiana ha <strong>sempre valori reali</strong> ed autovalori reali $\lambda_1, \dots, \lambda_n \in \R$. Si dice <strong>semidefinita positiva</strong> se $Q(\mathbf{k}) \ge 0$ per ogni $\mathbf{k} \in \C^n$: ciò equivale ad avere tutti gli autovalori $\lambda_i \ge 0$, e siccome il determinante è il prodotto degli autovalori ($\det A = \prod_{i=1}^n \lambda_i$), implica subito che <strong>$\det(A) \ge 0$</strong> (e tutti i minori principali sono $\ge 0$)!
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 3 — DISUGUAGLIANZA DI SCHWARZ PER VETTORI
+             ================================================================ -->
+        <section id="sec-th3">
+          <h2><span class="sec-num">T3</span> 🏆 Teorema 3 — Disuguaglianza di Schwarz per Vettori <span class="badge badge-oral" style="vertical-align:middle;">Orale 09/07/2021</span></h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 Differenza tra Teorema 2 e Teorema 3 (domanda tipica all'orale!)</div>
+            <p>
+              • Nel <strong>Teorema 2</strong> abbiamo dimostrato Schwarz in modo <em>specifico</em> per gli integrali in $\mathcal{L}^2(E)$ (usando $ab \le \frac{a^2+b^2}{2}$).<br>
+              • Nel <strong>Teorema 3</strong> dimostriamo Schwarz in modo <strong>universale</strong> per <em>qualsiasi</em> spazio vettoriale con prodotto scalare (vettori di $\R^n$, di $\C^n$, segnali in $\Ltwo$, ecc.!), usando solo i 4 assiomi del prodotto scalare e una forma hermitiana $2\times 2$!
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Ufficiale — Teorema 3 (<code>Teoremi teoria</code> p. 4 · Garbo §1.15 pp. 19–20)</div>
+            <p><strong>Ipotesi:</strong> sia $X$ uno spazio vettoriale complesso dotato di prodotto scalare $\inner{\cdot}{\cdot}$, e siano $\mathbf{x}_1, \mathbf{x}_2 \in X$ due vettori qualsiasi.</p>
+            <p><strong>Tesi:</strong> vale la <strong>Disuguaglianza di Schwarz per il prodotto scalare</strong>:</p>
+            $$|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \;\le\; \inner{\mathbf{x}_1}{\mathbf{x}_1}^{\frac{1}{2}} \cdot \inner{\mathbf{x}_2}{\mathbf{x}_2}^{\frac{1}{2}} \;=\; \|\mathbf{x}_1\|\cdot\|\mathbf{x}_2\|$$
+            <p>Vale l'uguaglianza se e solo se $\mathbf{x}_1 = \mathbf{o}$, oppure $\mathbf{x}_2 = \mathbf{o}$, oppure $\mathbf{x}_1 = \lambda\,\mathbf{x}_2$ ($\lambda \in \C$, vettori proporzionali / linearmente dipendenti).</p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (metodo di Garbo — 6 passaggi pulitissimi!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Costruiamo la combinazione lineare $\mathbf{x} = k_1\mathbf{x}_1 + k_2\mathbf{x}_2$ ($k_1, k_2 \in \C$) e usiamo l'assioma di positività $(b)$:</strong>
+                Per qualsiasi scelta delle due costanti complesse $k_1, k_2 \in \C$, il prodotto scalare di un vettore con sé stesso è sempre $\ge 0$:
+                $$0 \;\le\; \inner{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$$
+              </li>
+              <li>
+                <strong>Passo 2 — Espandiamo il PRIMO argomento (linearità a sinistra + additività):</strong>
+                $$0 \;\le\; k_1\inner{\mathbf{x}_1}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2} \;+\; k_2\inner{\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$$
+              </li>
+              <li>
+                <strong>Passo 3 — Espandiamo il SECONDO argomento (ANTILINEARITÀ a destra: escono $k_1^*$ e $k_2^*$!):</strong>
+                $$\begin{aligned}
+                0 &\le k_1\Big(k_1^*\inner{\mathbf{x}_1}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_1}{\mathbf{x}_2}\Big) + k_2\Big(k_1^*\inner{\mathbf{x}_2}{\mathbf{x}_1} + k_2^*\inner{\mathbf{x}_2}{\mathbf{x}_2}\Big) \\[4pt]
+                  &= \inner{\mathbf{x}_1}{\mathbf{x}_1}\,k_1 k_1^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}\,k_1 k_2^* \;+\; \inner{\mathbf{x}_1}{\mathbf{x}_2}^*\,k_2 k_1^* \;+\; \inner{\mathbf{x}_2}{\mathbf{x}_2}\,k_2 k_2^*
+                \end{aligned}$$
+                <span class="step-why">Nel terzo termine abbiamo applicato la simmetria hermitiana (assioma $a$): $\inner{\mathbf{x}_2}{\mathbf{x}_1} = \inner{\mathbf{x}_1}{\mathbf{x}_2}^*$.</span>
+              </li>
+              <li>
+                <strong>Passo 4 — Riconosciamo la forma hermitiana $2 \times 2$ nelle variabili $k_1, k_2$:</strong>
+                Quella espressione ha esattamente la forma $Q(k_1, k_2) = a_{11} k_1 k_1^* + a_{12} k_1 k_2^* + a_{21} k_2 k_1^* + a_{22} k_2 k_2^* \ge 0$ per ogni $k_1, k_2 \in \C$, con la <strong>matrice hermitiana</strong> ($a_{21} = a_{12}^*$!):
+                $$A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} = \begin{bmatrix} \inner{\mathbf{x}_1}{\mathbf{x}_1} & \inner{\mathbf{x}_1}{\mathbf{x}_2} \\ \inner{\mathbf{x}_1}{\mathbf{x}_2}^* & \inner{\mathbf{x}_2}{\mathbf{x}_2} \end{bmatrix}$$
+              </li>
+              <li>
+                <strong>Passo 5 — Forma hermitiana semidefinita positiva $\implies \det(A) \ge 0$:</strong>
+                Poiché $Q(k_1, k_2) \ge 0$ per ogni coppia $(k_1, k_2) \in \C^2$, la forma è semidefinita positiva e quindi il determinante della sua matrice $A$ deve essere $\ge 0$:
+                $$\det(A) = a_{11}a_{22} - a_{12}a_{21} = \inner{\mathbf{x}_1}{\mathbf{x}_1}\inner{\mathbf{x}_2}{\mathbf{x}_2} - \underbrace{\inner{\mathbf{x}_1}{\mathbf{x}_2}\inner{\mathbf{x}_1}{\mathbf{x}_2}^*}_{=\,|\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2} \;\ge\; 0$$
+              </li>
+              <li>
+                <strong>Passo 6 — Conclusione (spostiamo a destra ed estraiamo la radice quadrata):</strong>
+                $$|\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2 \;\le\; \inner{\mathbf{x}_1}{\mathbf{x}_1}\cdot\inner{\mathbf{x}_2}{\mathbf{x}_2} \;\Longrightarrow\; \mathbf{|\inner{\mathbf{x}_1}{\mathbf{x}_2}| \;\le\; \inner{\mathbf{x}_1}{\mathbf{x}_1}^{\frac{1}{2}}\cdot\inner{\mathbf{x}_2}{\mathbf{x}_2}^{\frac{1}{2}} = \|\mathbf{x}_1\|\cdot\|\mathbf{x}_2\|} \qquad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             DISUGUAGLIANZA TRIANGOLARE, SPAZIO DI HILBERT & LAB LIVE
+             ================================================================ -->
+        <section id="sec-hilbert">
+          <h2><span class="sec-num">H</span> Conseguenze Immediate: Triangolare, Spazio di Hilbert &amp; Lab Live</h2>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Bonus Orale in 4 Righe — Disuguaglianza Triangolare $\|\mathbf{x}_1 + \mathbf{x}_2\| \le \|\mathbf{x}_1\| + \|\mathbf{x}_2\|$</div>
+            <p>Definita la <strong>norma indotta</strong> $\|\mathbf{x}\| = \sqrt{\inner{\mathbf{x}}{\mathbf{x}}}$, verifichiamo subito che rispetta la disuguaglianza triangolare usando proprio il Teorema 3:</p>
+            $$\begin{aligned}
+              \|\mathbf{x}_1 + \mathbf{x}_2\|^2 &= \inner{\mathbf{x}_1 + \mathbf{x}_2}{\mathbf{x}_1 + \mathbf{x}_2} = \|\mathbf{x}_1\|^2 + \underbrace{\inner{\mathbf{x}_1}{\mathbf{x}_2} + \inner{\mathbf{x}_1}{\mathbf{x}_2}^*}_{=\,2\operatorname{Re}[\inner{\mathbf{x}_1}{\mathbf{x}_2}]} + \|\mathbf{x}_2\|^2 \\
+              &\le \|\mathbf{x}_1\|^2 + 2|\inner{\mathbf{x}_1}{\mathbf{x}_2}| + \|\mathbf{x}_2\|^2 \qquad\text{(perché }\operatorname{Re}(z) \le |z|\text{)} \\
+              &\le \|\mathbf{x}_1\|^2 + 2\|\mathbf{x}_1\|\|\mathbf{x}_2\| + \|\mathbf{x}_2\|^2 = \big(\|\mathbf{x}_1\| + \|\mathbf{x}_2\|\big)^2 \qquad\text{(per Teorema 3!)}
+            \end{aligned}$$
+            <p style="margin-bottom:0;">Estraendo la radice quadrata da entrambi i lati: $\|\mathbf{x}_1 + \mathbf{x}_2\| \le \|\mathbf{x}_1\| + \|\mathbf{x}_2\|$. $\blacksquare$</p>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">🎓 Definizione da Orale — Spazio di Hilbert (e il dettaglio "q.o.")</div>
+            <p style="margin-bottom:0;">
+              Uno <strong>Spazio di Hilbert</strong> è uno spazio vettoriale dotato di <strong>prodotto scalare</strong> che è anche <strong>completo</strong> (ogni successione di Cauchy converge a un elemento dello spazio) rispetto alla distanza indotta $d(\mathbf{x}_1, \mathbf{x}_2) = \|\mathbf{x}_1 - \mathbf{x}_2\|$.<br>
+              <strong>Dettaglio da 30 e lode:</strong> lo spazio dei segnali ad energia finita $\Ltwo(\R)$ è uno Spazio di Hilbert solo se identifichiamo tra loro funzioni uguali <strong>quasi ovunque (q.o.)</strong> — altrimenti una funzione che vale $1$ in un singolo punto avrebbe $\inner{f}{f} = 0$ pur non essendo la funzione identicamente nulla, violando l'assioma $(b)$!
+            </p>
+          </div>
+
+          <!-- LAB INTERATTIVO TEOREMA 3 -->
+          <div class="lab-card" id="lab-th3">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Laboratorio Interattivo · Teorema 3</span>
+                <h3 class="lab-title">Esploratore Geometrico di Schwarz &amp; Matrice Hermitiana $A$ ($\det A \ge 0$)</h3>
+              </div>
+              <p class="lab-sub">Ruota l'angolo $\theta$ tra i vettori $\mathbf{x}_1$ e $\mathbf{x}_2$: guarda come $\det(A) = \|\mathbf{x}_1\|^2\|\mathbf{x}_2\|^2 - |\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2$ resta SEMPRE $\ge 0$ e si azzera esattamente a $0^\circ$ e $180^\circ$ (vettori proporzionali!).</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="t3Ang">Angolo $\theta$ tra $\mathbf{x}_1$ e $\mathbf{x}_2$: <strong id="t3AngOut">45°</strong></label>
+                <input id="t3Ang" type="range" min="0" max="180" step="1" value="45">
+              </div>
+              <div class="lab-control-group">
+                <label for="t3L2">Lunghezza $\|\mathbf{x}_2\|$: <strong id="t3L2Out">2.0</strong> (con $\|\mathbf{x}_1\| = 2.0$)</label>
+                <input id="t3L2" type="range" min="0.5" max="3.0" step="0.1" value="2.0">
+              </div>
+              <div class="lab-presets">
+                <button type="button" class="lab-preset-btn" data-t3a="0">0° (Paralleli · det = 0!)</button>
+                <button type="button" class="lab-preset-btn is-active" data-t3a="45">45°</button>
+                <button type="button" class="lab-preset-btn" data-t3a="90">90° (Ortogonali!)</button>
+                <button type="button" class="lab-preset-btn" data-t3a="180">180° (Opposti · det = 0!)</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasTh3" aria-label="Laboratorio Teorema 3 Schwarz vettori"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>$|\inner{\mathbf{x}_1}{\mathbf{x}_2}|$</span><strong id="t3InnerOut" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>$\|\mathbf{x}_1\|\cdot\|\mathbf{x}_2\|$</span><strong id="t3ProdOut" style="color:#fbbf24;">—</strong></div>
+              <div class="readout-item"><span>$\det(A) \ge 0$</span><strong id="t3DetOut" style="color:#34d399;">—</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4 ESERCIZI VERI D'ESAME (MODULO 1B)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 4 Esercizi d'Esame (Forme Hermitiane, Prodotto Scalare &amp; Schwarz)</h2>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Garbo Esempio 1.3 (p. 18)</span>
+              <h3>Studio di una Forma Hermitiana Semidefinita Positiva col Parametro $\xi$</h3>
+            </div>
+            <p><strong>Testo:</strong> Determinare per quali valori reali del parametro $\xi$ la seguente forma hermitiana è <strong>semidefinita positiva</strong>:
+              $$Q(\mathbf{x}) = (4\xi + 5)x_1 x_1^* + x_1^* x_2 + x_1 x_2^* + (\xi + 2)x_2 x_2^*$$</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol>
+                  <li><strong>Scriviamo la matrice $A$ associata:</strong> $A = \begin{bmatrix} 4\xi + 5 & 1 \\ 1 & \xi + 2 \end{bmatrix}$ (reale simmetrica $\implies$ hermitiana!).</li>
+                  <li><strong>Imponiamo tutti i minori principali $\ge 0$:</strong>
+                    <ul>
+                      <li>$a_{11} = 4\xi + 5 \ge 0 \iff \xi \ge -\dfrac{5}{4} = -1.25$.</li>
+                      <li>$a_{22} = \xi + 2 \ge 0 \iff \xi \ge -2$.</li>
+                      <li>$\det(A) = (4\xi + 5)(\xi + 2) - 1\cdot 1 = 4\xi^2 + 13\xi + 9 \ge 0$.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Risolviamo $4\xi^2 + 13\xi + 9 \ge 0$:</strong> $\Delta = 169 - 144 = 25 = 5^2$, radici $\xi_1 = \frac{-13+5}{8} = -1$ e $\xi_2 = \frac{-13-5}{8} = -\frac{9}{4} = -2.25$. Quindi $\det(A) \ge 0 \iff \xi \le -\frac{9}{4} \;\lor\; \xi \ge -1$.</li>
+                  <li><strong>Intersechiamo tutte le condizioni</strong> ($\xi \ge -1.25$, $\xi \ge -2$ e $(\xi \le -2.25 \lor \xi \ge -1)$): l'unica regione comune è <strong>$\xi \ge -1$</strong>!</li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Prodotto Scalare in $\C^2$</span>
+              <h3>Calcolo su Vettori Complessi, Antilinearità e Verifica del Teorema 3</h3>
+            </div>
+            <p><strong>Testo:</strong> In $\C^2$ con prodotto scalare standard $\inner{\mathbf{x}}{\mathbf{y}} = x_1 y_1^* + x_2 y_2^*$, siano $\mathbf{x}_1 = (1, j)$ e $\mathbf{x}_2 = (2, 1 - j)$. Calcola $\inner{\mathbf{x}_1}{\mathbf{x}_2}$, $\inner{\mathbf{x}_2}{\mathbf{x}_1}$, $\|\mathbf{x}_1\|$, $\|\mathbf{x}_2\|$, la matrice hermitiana $A$ del Teorema 3 e verifica che $\det(A) \ge 0$!</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ul>
+                  <li><strong>Prodotto scalare $\inner{\mathbf{x}_1}{\mathbf{x}_2}$ (coniugato sul SECONDO vettore!):</strong>
+                    $$\inner{\mathbf{x}_1}{\mathbf{x}_2} = 1\cdot 2^* + j\cdot (1 - j)^* = 2 + j(1 + j) = 2 + j + j^2 = 2 + j - 1 = \mathbf{1 + j}$$</li>
+                  <li><strong>Simmetria hermitiana:</strong> $\inner{\mathbf{x}_2}{\mathbf{x}_1} = 2\cdot 1^* + (1-j)\cdot j^* = 2 + (1-j)(-j) = 2 - j + j^2 = 1 - j = \inner{\mathbf{x}_1}{\mathbf{x}_2}^*$ ✓!</li>
+                  <li><strong>Norme al quadrato:</strong>
+                    $$\|\mathbf{x}_1\|^2 = |1|^2 + |j|^2 = 1 + 1 = 2 \implies \|\mathbf{x}_1\| = \sqrt{2}$$
+                    $$\|\mathbf{x}_2\|^2 = |2|^2 + |1 - j|^2 = 4 + (1^2 + (-1)^2) = 6 \implies \|\mathbf{x}_2\| = \sqrt{6}$$</li>
+                  <li><strong>Matrice hermitiana $A$ e verifica del Teorema 3:</strong>
+                    $$A = \begin{bmatrix} 2 & 1+j \\ 1-j & 6 \end{bmatrix} \implies \det(A) = 2\cdot 6 - (1+j)(1-j) = 12 - 2 = \mathbf{10 \ge 0} \;\checkmark$$
+                    Infatti $|\inner{\mathbf{x}_1}{\mathbf{x}_2}| = |1+j| = \sqrt{2} \le \sqrt{2}\cdot\sqrt{6} = \sqrt{12} = 2\sqrt{3}$ ✓!</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Domanda d'Orale</span>
+              <h3>Dimostrare che ogni Forma Hermitiana $Q(\mathbf{x})$ assume SEMPRE Valori Reali</h3>
+            </div>
+            <p><strong>Testo:</strong> Sia $A$ una matrice hermitiana ($a_{ij} = a_{ji}^*$). Dimostra in 3 righe che $Q(\mathbf{x}) = \sum_{i=1}^n\sum_{j=1}^n a_{ij} x_i^* x_j$ è sempre un numero <strong>reale</strong> per ogni $\mathbf{x} \in \C^n$.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p>Un numero complesso $z$ è reale se e solo se coincide col proprio coniugato ($z^* = z$). Calcoliamo $Q^*(\mathbf{x})$:</p>
+                $$Q^*(\mathbf{x}) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}^* x_i x_j^* \;\overset{a_{ij}^* = a_{ji}}{=}\; \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ji} x_i x_j^* \;\overset{\text{scambio nomi } i \leftrightarrow j}{=}\; \sum_{j=1}^{n}\sum_{i=1}^{n} a_{ij} x_j x_i^* = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij} x_i^* x_j = Q(\mathbf{x}) \;\blacksquare$$
+                <p>Poiché $Q^*(\mathbf{x}) = Q(\mathbf{x})$, la parte immaginaria è identicamente zero: $Q(\mathbf{x}) \in \R$ per ogni $\mathbf{x} \in \C^n$!</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Condizione di Uguaglianza</span>
+              <h3>Quando vale l'Uguaglianza Esatta in Schwarz ($|\inner{\mathbf{x}_1}{\mathbf{x}_2}| = \|\mathbf{x}_1\|\|\mathbf{x}_2\|$)?</h3>
+            </div>
+            <p><strong>Testo:</strong> Trova una costante complessa $k$ tale che $\mathbf{x}_1 = (1, j)$ e $\mathbf{x}_2 = (k, 2)$ soddisfino l'<strong>uguaglianza esatta</strong> nella Disuguaglianza di Schwarz (cioè $\det A = 0$).</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p>L'uguaglianza vale se e solo se $\mathbf{x}_2 = \lambda\,\mathbf{x}_1$ (vettori proporzionali!). Confrontando la seconda componente: $\lambda \cdot j = 2 \implies \lambda = \frac{2}{j} = -2j$ (perché $\frac{1}{j} = -j$!). Quindi la prima componente deve essere $k = \lambda \cdot 1 = \mathbf{-2j}$! Verifichiamo subito con $\mathbf{x}_2 = (-2j, 2)$:</p>
+                <ul>
+                  <li>$\inner{\mathbf{x}_1}{\mathbf{x}_2} = 1\cdot(-2j)^* + j\cdot 2^* = 2j + 2j = 4j \implies |\inner{\mathbf{x}_1}{\mathbf{x}_2}| = 4$.</li>
+                  <li>$\|\mathbf{x}_1\| = \sqrt{2}$, $\|\mathbf{x}_2\| = \sqrt{|-2j|^2 + 2^2} = \sqrt{8} = 2\sqrt{2} \implies \|\mathbf{x}_1\|\|\mathbf{x}_2\| = \sqrt{2}\cdot 2\sqrt{2} = 4$!</li>
+                  <li>$\det(A) = 2\cdot 8 - |4j|^2 = 16 - 16 = 0$ ✓!</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE & SPUNTA AVANZAMENTO
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Orale in 20 Secondi &amp; Spunta Avanzamento</h2>
+          <p><strong>Teorema 3 (4 mosse):</strong> scegli $k_1, k_2 \in \C$ → parti da $0 \le \inner{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}{k_1\mathbf{x}_1 + k_2\mathbf{x}_2}$ → espandi (lineare a sinistra, <strong>antilineare</strong> a destra!) → riconosci la forma hermitiana $2\times 2$ semidefinita positiva → $\det(A) = \|\mathbf{x}_1\|^2\|\mathbf{x}_2\|^2 - |\inner{\mathbf{x}_1}{\mathbf{x}_2}|^2 \ge 0$ → radice quadrata!</p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="3"><span><strong>Teorema 3 pronto per l'orale!</strong> So dimostrare la Disuguaglianza di Schwarz per vettori tramite forma hermitiana ($\det A \ge 0$) e ricavare la disuguaglianza triangolare!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-01-02.html">← Precedente: Modulo 1A (Teoremi 1 e 2)</a>
+          <a class="btn btn-primary" href="teoremi-04-05.html">Prossimo: Modulo 2 — Gram, Proiezione e Gram-Schmidt 🔥 →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 1B (Teorema 3)</div>
+          <div>Fonti: Garbo Cap. 1 (§§1.14–1.15), Teoremi teoria (Th. 3), Blocco Teoremi Punti chiave (p. 1), Domande Orale</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function drawVec(ctx, x0, y0, x1, y1, color, label) {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      const ang = Math.atan2(y1 - y0, x1 - x0);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - 10 * Math.cos(ang - 0.35), y1 - 10 * Math.sin(ang - 0.35));
+      ctx.lineTo(x1 - 10 * Math.cos(ang + 0.35), y1 - 10 * Math.sin(ang + 0.35));
+      ctx.closePath(); ctx.fill();
+      ctx.font = '800 13px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, x1 + 8, y1 - 6);
+      ctx.restore();
+    }
+
+    function initLabTh3() {
+      const canvas = document.getElementById('canvasTh3');
+      const slA = document.getElementById('t3Ang');
+      const slL = document.getElementById('t3L2');
+      const angOut = document.getElementById('t3AngOut');
+      const l2Out = document.getElementById('t3L2Out');
+      const inOut = document.getElementById('t3InnerOut');
+      const prOut = document.getElementById('t3ProdOut');
+      const detOut = document.getElementById('t3DetOut');
+      const btns = Array.from(document.querySelectorAll('#lab-th3 [data-t3a]'));
+      if (!canvas || !slA || !slL) return;
+
+      function render() {
+        const deg = parseInt(slA.value, 10);
+        const l1 = 2.0;
+        const l2 = parseFloat(slL.value);
+        const rad = (deg * Math.PI) / 180;
+        angOut.textContent = `${deg}°`;
+        l2Out.textContent = l2.toFixed(1);
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.t3a, 10) === deg));
+
+        const inner = Math.abs(l1 * l2 * Math.cos(rad));
+        const prod = l1 * l2;
+        const det = Math.max(0, l1 * l1 * l2 * l2 - inner * inner);
+
+        inOut.textContent = inner.toFixed(3);
+        prOut.textContent = prod.toFixed(3);
+        detOut.textContent = `${det.toFixed(3)}${det < 0.005 ? ' (= 0 · PROPORZIONALI!)' : ' > 0 ✓'}`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 260);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: vettori x1 e x2
+        const ox = 230, oy = 185, sc = 50;
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(40, oy); ctx.lineTo(420, oy); ctx.moveTo(ox, 28); ctx.lineTo(ox, 232); ctx.stroke();
+
+        // Arco angolo
+        ctx.strokeStyle = 'rgba(167,139,250,0.65)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ox, oy, 34, -rad, 0); ctx.stroke();
+
+        drawVec(ctx, ox, oy, ox + l1 * sc, oy, '#38bdf8', 'x₁');
+        drawVec(ctx, ox, oy, ox + l2 * sc * Math.cos(rad), oy - l2 * sc * Math.sin(rad), '#fbbf24', 'x₂');
+
+        // Destra: Matrice Hermitiana A e barra det(A)
+        const rx = 470;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(rx, 36, 330, 190, 12); ctx.fill(); ctx.stroke();
+
+        ctx.font = '800 13px Inter, sans-serif'; ctx.fillStyle = '#a78bfa'; ctx.textAlign = 'left';
+        ctx.fillText('Matrice Hermitiana A (2×2)', rx + 18, 64);
+
+        const signedInner = (l1 * l2 * Math.cos(rad)).toFixed(2);
+        ctx.font = '700 14px "JetBrains Mono", monospace'; ctx.fillStyle = '#f8fafc';
+        ctx.fillText(`[  ${(l1*l1).toFixed(2)}     ${signedInner}  ]`, rx + 34, 104);
+        ctx.fillText(`[  ${signedInner}     ${(l2*l2).toFixed(2)}  ]`, rx + 34, 130);
+
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`det(A) = ${(l1*l1*l2*l2).toFixed(2)} - ${(inner*inner).toFixed(2)} = ${det.toFixed(2)} ≥ 0`, rx + 18, 168);
+
+        // Barra visiva rapporto |<x1,x2>| / (||x1|| ||x2||)
+        const barW = 290, pct = Math.min(1, inner / Math.max(1e-6, prod));
+        ctx.fillStyle = 'rgba(148,163,184,0.18)'; ctx.fillRect(rx + 18, 186, barW, 14);
+        ctx.fillStyle = pct > 0.99 ? '#f87171' : '#38bdf8'; ctx.fillRect(rx + 18, 186, barW * pct, 14);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(`|cos θ| = ${(pct * 100).toFixed(1)}% del tetto massimo di Schwarz`, rx + 18, 214);
+      }
+
+      slA.addEventListener('input', render);
+      slL.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { slA.value = b.dataset.t3a; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabTh3();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

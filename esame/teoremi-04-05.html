@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 2 — Teoremi 4 e 5 + Gram-Schmidt &amp; Esercizi d'Esame | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Teorema 4 (Gram, chiesto 5×), Teorema 5 (Proiezione, chiesto 6×), Gram-Schmidt (chiesto 4×), Bessel & Parseval, videolezione vocale da 8 step, 2 laboratori Canvas e 6 esercizi reali d'esame.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Videolezione Modulo 2 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="videolezione-t04-05.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 2 (Th. 4–5 + G-S)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teorema-03.html">← Mod. 1B (Th. 3)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-gram">Teorema 4 (Gram 🔥)</a>
+      <a href="#sec-proiezione">Teorema 5 (Proiezione 🔥)</a>
+      <a href="#sec-gs">Gram-Schmidt 🔥</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+      <a href="#sec-check">Check Orale</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 2">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 2 · Capitolo 2 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (8 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-gram"><span class="sidebar-num">T4</span><span>Teorema 4 · Gram (5× Orale!) + Lab 1</span></a></li>
+          <li><a class="sidebar-link" href="#sec-proiezione"><span class="sidebar-num">T5</span><span>Teorema 5 · Proiezione (6× Orale!) + Lab 2</span></a></li>
+          <li><a class="sidebar-link" href="#sec-gs"><span class="sidebar-num">GS</span><span>Gram-Schmidt (4× Orale!) &amp; Parseval</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 4–5, pp. 5–7)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 1)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (15 apparizioni!)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (Es. 2)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2003_261118_151914.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini · Esercizi 03</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Modalità Esame (30 Teoremi)</a>
+          <span class="sep">/</span>
+          <span>Capitolo 2 · Spazi Vettoriali dei Segnali</span>
+          <span class="sep">/</span>
+          <strong>Modulo 2 · Teoremi 4, 5 &amp; Gram-Schmidt</strong>
+        </nav>
+
+        <!-- Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">🔥 Modulo 2 · SUPER CHIESTO ALL'ORALE · Gram (5×) · Proiezione (6×) · Gram-Schmidt (4×)</div>
+          <h1>Teoremi 4 e 5: Gram, Teorema della Proiezione e Gram-Schmidt</h1>
+          <p class="hero-subtitle">
+            Questo modulo da solo copre <strong>15 domande reali</strong> negli appelli del Prof. Garbo! Impara a dimostrare riga per riga (senza saltare mai un coniugato o una sommatoria!) il <strong>Teorema di Gram (Th. 4)</strong>, il <strong>Teorema della Proiezione (Th. 5)</strong> e il procedimento di <strong>Gram-Schmidt</strong>, poi allenati subito sui <strong>6 esercizi ufficiali d'esame</strong> (Mangione Es. 2 + Comitini Es. 03).
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 2">
+            <span class="formula-chip">$G_{ij} = \inner{s_i}{s_j}, \quad \det G = 0 \iff \text{dipendenti}$</span>
+            <span class="formula-chip">$\tilde{s}_n(t) = \sum_{i=1}^{n}\inner{s}{u_i}u_i(t), \quad \inner{s - \tilde{s}_n}{u_j} = 0$</span>
+            <span class="formula-chip">$e_i(t) = s_i(t) - \sum_{j=1}^{i-1}\inner{s_i}{u_j}u_j(t)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Vocale (8 Step · Voce Fluida)</a>
+            <a class="vl-cta-secondary" href="#sec-gram">📖 Vai subito al Teorema di Gram ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (8 STEP MIRATI)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva Modulo 2">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Esame</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 8</span>
+                <span id="vlTopicChip" class="vl-topic-chip">Teorema 4 · Matrice di Gram</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la videolezione su Gram, Proiezione e Gram-Schmidt.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-gram">Vai al Teorema 4 ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🔥 Modalità Esame · Modulo più chiesto all'orale!</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Matrice di Gram e Teorema di Gram (C.N.)</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge">🎙️ Caricamento voce IT…</span>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AVVISO 3 TRAPPOLE CLASSICHE DEL MODULO 2 -->
+        <div class="warning-box">
+          <div class="callout-title">🔍 3 Dettagli che ti fanno prendere 30 all'orale in questo Modulo</div>
+          <ul>
+            <li><strong>Nel Teorema 4 (Gram):</strong> la matrice dei coefficienti del sistema $\sum_{i=1}^n c_i\inner{s_i}{s_j} = 0$ è la <strong>trasposta $G^T$</strong> (perché $i$ varia lungo la colonna $j$-esima di $G$!), ma siccome $\det G^T = \det G$, il criterio $\det G = 0$ è identico!</li>
+            <li><strong>Nel Teorema 5 (Proiezione):</strong> il colpo di scena della dimostrazione è <strong>sommare e sottrarre $\sum_{i=1}^n |\inner{s}{u_i}|^2$</strong> (aggiungi zero!) per completare il quadrato $\sum_{i=1}^n |\alpha_i - \inner{s}{u_i}|^2 \ge 0$!</li>
+            <li><strong>In Gram-Schmidt allo scritto:</strong> l'ordine dei segnali è libero! Parti <strong>sempre</strong> dai segnali che hanno supporti disgiunti (già ortogonali tra loro!), così azzeri metà dei prodotti scalari!</li>
+          </ul>
+        </div>
+
+        <!-- ================================================================
+             TEOREMA 4 — MATRICE E TEOREMA DI GRAM (ORALE ×5!)
+             ================================================================ -->
+        <section id="sec-gram">
+          <h2><span class="sec-num">T4</span> 🏆 Teorema 4 — Teorema di Gram <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 5× all'orale</span></h2>
+
+          <p>
+            Dati $n$ segnali ad energia finita $\{s_1(t), s_2(t), \dots, s_n(t)\} \subset \Ltwo$, la loro <strong>Matrice di Gram</strong> $G$ ($n \times n$) raccoglie tutti i prodotti scalari possibili tra coppie di segnali:
+          </p>
+          <div class="formula-box">
+            $$G = \begin{bmatrix}
+              \inner{s_1}{s_1} & \inner{s_1}{s_2} & \cdots & \inner{s_1}{s_n} \\
+              \inner{s_2}{s_1} & \inner{s_2}{s_2} & \cdots & \inner{s_2}{s_n} \\
+              \vdots & \vdots & \ddots & \vdots \\
+              \inner{s_n}{s_1} & \inner{s_n}{s_2} & \cdots & \inner{s_n}{s_n}
+            \end{bmatrix}, \qquad G_{ij} = \inner{s_i}{s_j} = \int_{-\infty}^{+\infty} s_i(t)\,s_j^*(t)\dd t$$
+          </div>
+          <ul>
+            <li><strong>Diagonale principale ($i = j$):</strong> contiene le energie $G_{ii} = \|s_i\|^2 \ge 0$.</li>
+            <li><strong>Hermitiana:</strong> $G_{ji} = \inner{s_j}{s_i} = \inner{s_i}{s_j}^* = G_{ij}^*$ (per segnali reali è simmetrica: $G^T = G$!).</li>
+            <li><strong>Base ortonormale:</strong> se $\inner{u_i}{u_j} = \delta_{ij}$, allora $G = I$ (matrice identità, $\det G = 1$).</li>
+          </ul>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Ufficiale — Teorema 4 (<code>Teoremi teoria</code> p. 5 · Chiesto 5× all'orale!)</div>
+            <p><strong>Tesi:</strong> $n$ segnali $\{s_1(t), s_2(t), \dots, s_n(t)\} \subset \Ltwo$ sono <strong>linearmente dipendenti</strong> se e solo se il determinante della loro Matrice di Gram è nullo:</p>
+            $$\{s_1(t), \dots, s_n(t)\} \text{ linearmente dipendenti} \;\Longleftrightarrow\; \det G = 0$$
+            <p><em>(Equivalentemente: sono linearmente <strong>indipendenti</strong> $\iff \det G \neq 0$!)</em></p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa (Condizione Necessaria + Condizione Sufficiente — zero salti!)</div>
+
+            <h4>Parte 1 — Condizione Necessaria ($\text{dipendenti} \implies \det G = 0$)</h4>
+            <ol class="step-list">
+              <li>
+                <strong>Partiamo dalla definizione di dipendenza lineare:</strong> esistono $n$ costanti complesse $(c_1, c_2, \dots, c_n)$ <strong>non tutte nulle</strong> tali che:
+                $$\sum_{i=1}^{n} c_i\,s_i(t) = 0 \qquad (\text{segnale nullo quasi ovunque})$$
+              </li>
+              <li>
+                <strong>Facciamo il prodotto scalare con ogni segnale $s_j(t)$ ($j = 1, 2, \dots, n$) usando linearità a sinistra:</strong>
+                $$\inner{\sum_{i=1}^{n} c_i\,s_i}{s_j} = \inner{0}{s_j} = 0 \;\Longrightarrow\; \sum_{i=1}^{n} c_i\inner{s_i}{s_j} = 0 \qquad (j = 1, 2, \dots, n)$$
+                <span class="step-why">Questo è un <strong>sistema lineare omogeneo</strong> di $n$ equazioni nelle $n$ incognite $(c_1, \dots, c_n)$, la cui matrice dei coefficienti è $G^T$ (in riga $j$ e colonna $i$ c'è $\inner{s_i}{s_j} = G_{ij} = (G^T)_{ji}$): $G^T \mathbf{c} = \mathbf{0}$.</span>
+              </li>
+              <li>
+                <strong>Applichiamo il Teorema di Cramer:</strong> poiché sappiamo che esiste almeno una soluzione <strong>non banale</strong> $(c_1, \dots, c_n) \neq (0, \dots, 0)$, la matrice dei coefficienti NON può avere determinante diverso da zero (altrimenti per Cramer l'unica soluzione sarebbe quella banale!). Dunque:
+                $$\det G^T = \det G = 0 \quad \checkmark$$
+              </li>
+            </ol>
+
+            <h4>Parte 2 — Condizione Sufficiente ($\det G = 0 \implies \text{dipendenti}$)</h4>
+            <ol class="step-list">
+              <li>
+                <strong>Partiamo dall'ipotesi $\det G = 0$:</strong> allora anche $\det G^T = 0$. Per il <strong>Teorema di Rouché-Capelli</strong> (o per Cramer al contrario), il sistema lineare omogeneo $G^T\boldsymbol{\lambda} = \mathbf{0}$:
+                $$\sum_{i=1}^{n} \lambda_i\inner{s_i}{s_j} = 0 \qquad (j = 1, 2, \dots, n)$$
+                ammette sicuramente almeno una soluzione <strong>non banale</strong> $(\lambda_1, \lambda_2, \dots, \lambda_n) \neq (0, \dots, 0)$!
+              </li>
+              <li>
+                <strong>Costruiamo il segnale combinazione lineare con quei coefficienti:</strong>
+                $$s(t) = \sum_{i=1}^{n} \lambda_i\,s_i(t)$$
+                <span class="step-why">Per dimostrare che $\{s_1(t), \dots, s_n(t)\}$ sono dipendenti, ci basta dimostrare che $s(t)$ è il segnale nullo q.o., cioè che la sua energia $\|s\|^2 = \inner{s}{s}$ vale $0$!</span>
+              </li>
+              <li>
+                <strong>Calcoliamo $\|s\|^2 = \inner{s}{s}$ senza saltare un solo coniugato:</strong>
+                $$\begin{aligned}
+                  \|s\|^2 &= \inner{\sum_{i=1}^{n} \lambda_i s_i}{\sum_{j=1}^{n} \lambda_j s_j} \\
+                  &= \sum_{i=1}^{n} \lambda_i \inner{s_i}{\sum_{j=1}^{n} \lambda_j s_j} && \text{(linearità a sinistra)} \\
+                  &= \sum_{i=1}^{n} \lambda_i \left(\sum_{j=1}^{n} \lambda_j^* \inner{s_i}{s_j}\right) && \text{(antilinearità a destra: esce } \lambda_j^*\text{!)} \\
+                  &= \sum_{j=1}^{n} \lambda_j^* \underbrace{\left(\sum_{i=1}^{n} \lambda_i \inner{s_i}{s_j}\right)}_{=\,0 \text{ per il sistema del passo 1!}} = \sum_{j=1}^{n} \lambda_j^* \cdot 0 = 0
+                \end{aligned}$$
+              </li>
+              <li>
+                <strong>Conclusione:</strong> poiché $\|s\|^2 = \int_{-\infty}^{+\infty}|s(t)|^2\dd t = 0$, per l'assioma di positività della norma segue $s(t) = \sum_{i=1}^n \lambda_i s_i(t) = 0$ quasi ovunque con $(\lambda_1, \dots, \lambda_n)$ non tutti nulli: dunque i segnali sono <strong>linearmente dipendenti</strong>! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+
+          <!-- LAB 1: MATRICE DI GRAM LIVE -->
+          <div class="lab-card" id="lab-gram">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Lab 1 · Teorema di Gram Live</span>
+                <h3 class="lab-title">Sposta $s_2(t)$ rispetto a $s_1(t)$ e osserva $\det G$ in tempo reale!</h3>
+              </div>
+              <p class="lab-sub">Due rettangoli unitari di durata $1$: quando si sovrappongono del tutto ($s_2 = s_1$) $\det G = 0$ (dipendenti!); quando sono disgiunti $\inner{s_1}{s_2} = 0$ (ortogonali, $G = I$!).</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="gramShift">Posizione centro di $s_2(t)$: <strong id="gramShiftOut">0.50</strong></label>
+                <input id="gramShift" type="range" min="0" max="1.5" step="0.05" value="0.5">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn" type="button" data-gshift="0">Sovrapposti (det G = 0!)</button>
+                <button class="lab-preset-btn is-active" type="button" data-gshift="0.5">Metà sovrapposti</button>
+                <button class="lab-preset-btn" type="button" data-gshift="1.0">Disgiunti (Ortogonali!)</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasGram" aria-label="Laboratorio interattivo Matrice di Gram"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>$\inner{s_1}{s_2}$</span><strong id="gramInner" style="color:#38bdf8;">0.50</strong></div>
+              <div class="readout-item"><span>$\det G$</span><strong id="gramDet" style="color:#fbbf24;">0.75</strong></div>
+              <div class="readout-item"><span>Verdetto Teorema 4</span><strong id="gramVerdict" style="color:#34d399;">INDIPENDENTI ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 5 — TEOREMA DELLA PROIEZIONE (ORALE ×6!)
+             ================================================================ -->
+        <section id="sec-proiezione">
+          <h2><span class="sec-num">T5</span> 🏆 Teorema 5 — Teorema della Proiezione <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 6× all'orale</span></h2>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 L'analogia dell'ombra a mezzogiorno</div>
+            <p style="margin-bottom:0;">
+              Hai un segnale qualsiasi $s(t) \in \Ltwo$ che sta <em>fuori</em> da un piccolo sottospazio $S_n$ (di dimensione $n$, con base ortonormale $\{u_1(t), \dots, u_n(t)\}$). Qual è il segnale $\tilde{s}_n(t) \in S_n$ che lo approssima <strong>meglio di tutti</strong> (cioè rende minima l'energia dell'errore $\|e\|^2 = \|s - s_n\|^2$)? Proprio la sua <strong>ombra a $90^\circ$</strong> sul pavimento $S_n$, cioè quell'unico segnale il cui errore $e(t) = s(t) - \tilde{s}_n(t)$ è <strong>ortogonale a tutto $S_n$</strong>!
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Ufficiale — Teorema 5 (<code>Teoremi teoria</code> pp. 6–7 · Chiesto 6× all'orale!)</div>
+            <p><strong>Ipotesi:</strong> sia $S_n \subset \Ltwo$ un sottospazio di dimensione $n$ con base ortonormale $\{u_1(t), \dots, u_n(t)\}$ ($\inner{u_i}{u_j} = \delta_{ij}$), e sia $s(t) \in \Ltwo$ un segnale qualsiasi.</p>
+            <p><strong>Tesi:</strong> la migliore approssimazione $\tilde{s}_n(t) \in S_n$ che minimizza $\|e\|^2 = \|s - s_n\|^2$ è unica, ha coordinate $\alpha_i = \inner{s}{u_i}$:</p>
+            $$\tilde{s}_n(t) = \sum_{i=1}^{n} \inner{s}{u_i}\,u_i(t), \qquad\qquad \|e_{\min}\|^2 = \|s\|^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2$$
+            <p>e il segnale errore $e(t) = s(t) - \tilde{s}_n(t)$ è <strong>ortogonale a tutto $S_n$</strong>: $\inner{s - \tilde{s}_n}{u_j} = 0$ per ogni $j = 1, \dots, n$ (e quindi $\inner{e}{\tilde{s}_n} = 0$).</p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✏️ Dimostrazione Completa Passo-Passo (Completamento del Quadrato senza salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo una generica approssimazione $s_n(t) \in S_n$ nella base ortonormale:</strong>
+                $$s_n(t) = \sum_{i=1}^{n} \alpha_i\,u_i(t) \qquad (\alpha_1, \dots, \alpha_n \in \C \text{ da determinare})$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sviluppiamo $\|e\|^2 = \|s - s_n\|^2 = \inner{s - s_n}{s - s_n}$:</strong>
+                $$\|e\|^2 = \inner{s}{s} - \inner{s}{s_n} - \inner{s_n}{s} + \inner{s_n}{s_n} = \|s\|^2 - \inner{s}{s_n} - \inner{s}{s_n}^* + \|s_n\|^2$$
+                Calcoliamo a parte $\inner{s}{s_n}$ e $\|s_n\|^2$ usando antilinearità a destra e $\inner{u_i}{u_j} = \delta_{ij}$:
+                $$\inner{s}{s_n} = \inner{s}{\sum_{i=1}^{n} \alpha_i u_i} = \sum_{i=1}^{n} \alpha_i^*\inner{s}{u_i}, \qquad \|s_n\|^2 = \sum_{i=1}^{n}\sum_{j=1}^{n} \alpha_i\alpha_j^*\underbrace{\inner{u_i}{u_j}}_{=\,\delta_{ij}} = \sum_{i=1}^{n} |\alpha_i|^2$$
+                Sostituendo dentro $\|e\|^2$ (e ricordando $\inner{s}{s_n}^* = \sum_{i=1}^n \alpha_i\inner{s}{u_i}^*$):
+                $$\|e\|^2 = \|s\|^2 - \sum_{i=1}^{n} \alpha_i^*\inner{s}{u_i} - \sum_{i=1}^{n} \alpha_i\inner{s}{u_i}^* + \sum_{i=1}^{n} |\alpha_i|^2$$
+              </li>
+              <li>
+                <strong>Passo 3 — LA MOSSA CHIAVE (sommiamo e sottraiamo $\sum_{i=1}^{n} |\inner{s}{u_i}|^2$!):</strong>
+                Aggiungiamo zero raggruppando il $+|\inner{s}{u_i}|^2$ dentro la sommatoria per formare un quadrato perfetto:
+                $$\|e\|^2 = \underbrace{\|s\|^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2}_{\text{NON dipende dagli } \alpha_i!} + \sum_{i=1}^{n} \Big(\underbrace{|\alpha_i|^2 - \alpha_i^*\inner{s}{u_i} - \alpha_i\inner{s}{u_i}^* + |\inner{s}{u_i}|^2}_{=\;\abs{\alpha_i - \inner{s}{u_i}}^2 \;\ge\; 0}\Big)$$
+                <span class="step-why"><strong>Verifica del quadrato complesso:</strong> $\big(\alpha_i - \inner{s}{u_i}\big)\big(\alpha_i^* - \inner{s}{u_i}^*\big) = |\alpha_i|^2 - \alpha_i\inner{s}{u_i}^* - \alpha_i^*\inner{s}{u_i} + |\inner{s}{u_i}|^2$. Perfetto!</span>
+              </li>
+              <li>
+                <strong>Passo 4 — Troviamo il minimo assoluto:</strong> poiché la prima parte è fissa e la seconda è una somma di numeri $\ge 0$, il minimo si ottiene <em>se e solo se</em> ogni singolo quadrato si annulla:
+                $$\alpha_i = \inner{s}{u_i} \quad (i = 1, \dots, n) \;\Longrightarrow\; \tilde{s}_n(t) = \sum_{i=1}^{n} \inner{s}{u_i}\,u_i(t), \qquad \|e_{\min}\|^2 = \|s\|^2 - \sum_{i=1}^{n} |\inner{s}{u_i}|^2$$
+              </li>
+              <li>
+                <strong>Passo 5 — Dimostriamo l'ortogonalità dell'errore ($e \perp S_n$):</strong> verifichiamo $\inner{s - \tilde{s}_n}{u_j} = 0$ per ogni $j = 1, \dots, n$:
+                $$\inner{s - \tilde{s}_n}{u_j} = \inner{s}{u_j} - \inner{\sum_{i=1}^{n}\inner{s}{u_i}u_i}{u_j} = \inner{s}{u_j} - \sum_{i=1}^{n}\inner{s}{u_i}\underbrace{\inner{u_i}{u_j}}_{=\,\delta_{ij}} = \inner{s}{u_j} - \inner{s}{u_j} = 0$$
+                Essendo ortogonale a tutti i vettori della base $\{u_j\}$, per linearità $e(t)$ è ortogonale a <strong>ogni</strong> segnale in $S_n$ (in particolare $\inner{e}{\tilde{s}_n} = 0$)! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+
+          <div class="intuition-box">
+            <div class="callout-title">⚡ Due Scorciatoie d'Oro per lo Scritto (Base NON ortonormale &amp; Base Reciproca)</div>
+            <p style="margin-bottom:0;">
+              • <strong>Proiezione su base generica $\{s_1(t), \dots, s_n(t)\}$:</strong> senza fare Gram-Schmidt, imponi $\inner{s - \sum_{i=1}^n \alpha_i s_i}{s_j} = 0 \iff \mathbf{G^T \boldsymbol{\alpha} = [\inner{s}{s_1}, \dots, \inner{s}{s_n}]^T}$!<br>
+              • <strong>Base Reciproca $\{r_1(t), \dots, r_n(t)\}$</strong> (tale che $\inner{r_k}{s_j} = \delta_{kj} \Rightarrow \alpha_k = \inner{s}{r_k}$): le sue coordinate sono le colonne della matrice inversa $\mathbf{C = (G^T)^{-1}}$ (per segnali reali basta $G^{-1}$)!
+            </p>
+          </div>
+
+          <!-- LAB 2: TEOREMA DELLA PROIEZIONE LIVE -->
+          <div class="lab-card" id="lab-projection">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Lab 2 · Teorema della Proiezione Live</span>
+                <h3 class="lab-title">Approssima la rampa $s(t) = t$ su $[0, 2]$ con due rettangoli ortonormali!</h3>
+              </div>
+              <p class="lab-sub">Muovi $\alpha_1$ e $\alpha_2$ e osserva l'energia dell'errore $\|e\|^2$ raggiungere il minimo esatto $\frac{1}{6} \approx 0.167$ solo quando $\alpha_1 = 0.5, \alpha_2 = 1.5$ ($\inner{e}{u_1} = \inner{e}{u_2} = 0$!).</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="projA1">Altezza su $[0, 1]$ ($\alpha_1$): <strong id="projA1Out">0.20</strong></label>
+                <input id="projA1" type="range" min="-0.5" max="2.5" step="0.05" value="0.2">
+              </div>
+              <div class="lab-control-group">
+                <label for="projA2">Altezza su $[1, 2]$ ($\alpha_2$): <strong id="projA2Out">1.90</strong></label>
+                <input id="projA2" type="range" min="-0.5" max="2.5" step="0.05" value="1.9">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn" type="button" id="projOptimalBtn">★ Proiezione Ottima ($\alpha_1=0.5, \alpha_2=1.5$)</button>
+                <button class="lab-preset-btn" type="button" id="projBadBtn">Scelta non ottima</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasProjection" aria-label="Laboratorio interattivo Teorema della Proiezione"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Energia errore $\|e\|^2$</span><strong id="projErrVal" style="color:#f87171;">0.42</strong></div>
+              <div class="readout-item"><span>Minimo teorico $\|e_{\min}\|^2$</span><strong style="color:#34d399;">0.167 (1/6)</strong></div>
+              <div class="readout-item"><span>Ortogonalità $\inner{e}{u_1}, \inner{e}{u_2}$</span><strong id="projOrthoVal" style="color:#fbbf24;">≠ 0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PROCEDIMENTO DI GRAM-SCHMIDT (ORALE ×4!) + BESSEL & PARSEVAL
+             ================================================================ -->
+        <section id="sec-gs">
+          <h2><span class="sec-num">GS</span> 🏆 Procedimento di Gram-Schmidt <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 4× all'orale</span> &amp; Parseval</h2>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Procedura di Ortonormalizzazione di Gram-Schmidt (Garbo p. 36 · Chiesta 4× all'orale!)</div>
+            <p>Dato un insieme di segnali $\{s_1(t), s_2(t), \dots, s_n(t)\} \subset \Ltwo$ (anche se non sai ancora se sono indipendenti!), costruiamo ricorsivamente una <strong>base ortonormale</strong> $\{u_1(t), u_2(t), \dots, u_m(t)\}$ ($m \le n$) usando il Teorema della Proiezione a ogni passo:</p>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 (Primo versore):</strong> prendi il primo segnale non nullo $s_1(t)$ e normalizzalo dividendo per la sua norma $\|s_1\|$:
+                $$u_1(t) = \frac{s_1(t)}{\|s_1\|} \qquad \big(\|u_1\| = 1\big)$$
+              </li>
+              <li>
+                <strong>Passo 2 (Secondo versore):</strong> togli a $s_2(t)$ la sua proiezione (ombra) su $u_1(t)$:
+                $$e_2(t) = s_2(t) - \inner{s_2}{u_1}\,u_1(t)$$
+                <ul>
+                  <li><strong>Se $e_2(t) = 0$ q.o.:</strong> allora $s_2(t)$ era già combinazione di $s_1(t)$ (dipendente!) $\implies$ <strong>lo scarti</strong> e passi a $s_3(t)$!</li>
+                  <li><strong>Se $e_2(t) \neq 0$:</strong> è automaticamente ortogonale a $u_1(t)$ ($\inner{e_2}{u_1} = \inner{s_2}{u_1} - \inner{s_2}{u_1}\underbrace{\inner{u_1}{u_1}}_{=1} = 0$ ✓!), quindi lo normalizzi:
+                    $$u_2(t) = \frac{e_2(t)}{\|e_2\|}$$</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Passo generico $i$:</strong> supposti già pronti i versori $\{u_1(t), \dots, u_k(t)\}$, sottrai a $s_i(t)$ la sua proiezione su tutti i versori precedenti e, se il residuo non è nullo, normalizzalo:
+                $$e_i(t) = s_i(t) - \sum_{j=1}^{k} \inner{s_i}{u_j}\,u_j(t), \qquad\text{se } e_i(t) \neq 0 \;\Longrightarrow\; u_{k+1}(t) = \frac{e_i(t)}{\|e_i\|}$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Bonus Orale in 3 Righe — Disuguaglianza di Bessel &amp; Uguaglianza di Parseval</div>
+            <p style="margin-bottom:0;">
+              Per una base ortonormale infinita $\{u_i(t)\}_{i=1}^{\infty}$: poiché dal Teorema 5 si ha $\|e_n\|^2 = \|s\|^2 - \sum_{i=1}^n |\inner{s}{u_i}|^2 \ge 0$ per ogni $n$, passando al limite $n \to \infty$ vale sempre la <strong>Disuguaglianza di Bessel</strong>:
+              $$\sum_{i=1}^{+\infty} |\inner{s}{u_i}|^2 \;\le\; \|s\|^2$$
+              Se il sistema è <strong>completo</strong> (cioè $\lim_{n\to\infty}\|e_n\|^2 = 0$, convergenza in media quadratica), allora vale l'<strong>Uguaglianza di Parseval</strong>:
+              $$\|s\|^2 = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \sum_{i=1}^{+\infty} |\inner{s}{u_i}|^2 \qquad\text{(e }\inner{s_1}{s_2} = \sum_{i=1}^{+\infty}\alpha_i\beta_i^*\text{)}$$
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI CAP. 2)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Gram, Proiezione, Gram-Schmidt)</h2>
+          <p>Tutti presi direttamente da <strong>Mangione — Esercitazione 2</strong> e <strong>Comitini — Lezione 03 &amp; Esercizi 03</strong>. Impostali su carta prima di aprire la soluzione!</p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Mangione Es. 2.1 &amp; 2.2</span>
+              <h3>Matrice di Gram $G$, Indipendenza Lineare e Gram-Schmidt su 3 Rettangoli</h3>
+            </div>
+            <p><strong>Testo:</strong> Dati 3 impulsi rettangolari di altezza $1$ e durata $T$: $s_1(t)$ su $[T/2, 3T/2]$, $s_2(t)$ su $[0, T]$, $s_3(t)$ su $[T, 2T]$. Costruire la Matrice di Gram $G$, verificare l'indipendenza lineare e trovare una <strong>base ortonormale</strong> $\{u_1(t), u_2(t), u_3(t)\}$.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Matrice di Gram $G$:</strong> ogni rettangolo ha energia $\inner{s_i}{s_i} = 1^2\cdot T = T$. Sovrapposizioni:
+                    <ul>
+                      <li>$[T/2, 3T/2] \cap [0, T] = [T/2, T]$ (largo $T/2$) $\implies \inner{s_1}{s_2} = \frac{T}{2}$.</li>
+                      <li>$[T/2, 3T/2] \cap [T, 2T] = [T, 3T/2]$ (largo $T/2$) $\implies \inner{s_1}{s_3} = \frac{T}{2}$.</li>
+                      <li>$[0, T] \cap [T, 2T] = \{T\}$ (punto isolato, misura $0$) $\implies \inner{s_2}{s_3} = 0$!</li>
+                    </ul>
+                    $$G = \begin{bmatrix} T & T/2 & T/2 \\ T/2 & T & 0 \\ T/2 & 0 & T \end{bmatrix} = \frac{T}{2}\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}$$
+                    <span class="step-why">Occhio: su una matrice $3\times 3$, il fattore $\frac{T}{2}$ esce al cubo $\left(\frac{T}{2}\right)^3$!</span>
+                    $$\det G = \left(\frac{T}{2}\right)^3\Big[2(4 - 0) - 1(2 - 0) + 1(0 - 2)\Big] = \frac{T^3}{8}(8 - 2 - 2) = \frac{T^3}{2} \neq 0 \implies \textbf{indipendenti!}$$
+                  </li>
+                  <li><strong>Gram-Schmidt col trucco dei segnali disgiunti:</strong> $s_2(t)$ e $s_3(t)$ sono già ortogonali! Partiamo da loro ($\|s_2\| = \|s_3\| = \sqrt{T}$):
+                    $$u_1(t) = \frac{s_2(t)}{\sqrt{T}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - T/2}{T}\right), \qquad u_2(t) = \frac{s_3(t)}{\sqrt{T}} = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t - 3T/2}{T}\right)$$
+                  </li>
+                  <li><strong>Terzo versore da $s_1(t)$:</strong> $\inner{s_1}{u_1} = \frac{1}{\sqrt{T}}\frac{T}{2} = \frac{\sqrt{T}}{2}$ e $\inner{s_1}{u_2} = \frac{\sqrt{T}}{2}$, quindi:
+                    $$e_3(t) = s_1(t) - \frac{\sqrt{T}}{2}\frac{s_2(t)}{\sqrt{T}} - \frac{\sqrt{T}}{2}\frac{s_3(t)}{\sqrt{T}} = s_1(t) - \frac{1}{2}s_2(t) - \frac{1}{2}s_3(t)$$
+                    Vale $-\frac{1}{2}$ su $[0, T/2]$ e $[3T/2, 2T]$, e $+\frac{1}{2}$ su $[T/2, 3T/2]$. Su tutto $[0, 2T]$ ha $|e_3(t)| = \frac{1}{2}$, quindi $\|e_3\|^2 = (\frac{1}{2})^2\cdot 2T = \frac{T}{2} \implies \|e_3\| = \sqrt{\frac{T}{2}}$:
+                    $$u_3(t) = \sqrt{\frac{2}{T}}\left[s_1(t) - \frac{1}{2}s_2(t) - \frac{1}{2}s_3(t)\right]$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Mangione Es. 2.3</span>
+              <h3>Costruzione della Base Reciproca $\{r_1(t), r_2(t), r_3(t)\}$ tramite $G^{-1}$</h3>
+            </div>
+            <p><strong>Testo:</strong> Per gli stessi 3 segnali dell'Esercizio 1, determinare la <strong>base reciproca</strong> $\{r_1(t), r_2(t), r_3(t)\}$ (tale che $\inner{r_k}{s_j} = \delta_{kj}$).</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Formula $C = (G^T)^{-1} = G^{-1}$ (segnali reali):</strong> poniamo $G = \frac{T}{2}M$ con $M = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}$ e $\det M = 4$. Allora $G^{-1} = \frac{2}{T}M^{-1} = \frac{2}{T}\cdot\frac{1}{4}\operatorname{cof}(M)^T$.</li>
+                  <li><strong>Cofattori di $M$ (simmetrica):</strong> $C_{11} = +4$, $C_{12} = C_{21} = -2$, $C_{13} = C_{31} = -2$, $C_{22} = +3$, $C_{23} = C_{32} = +1$, $C_{33} = +3$:
+                    $$G^{-1} = \frac{1}{2T}\begin{bmatrix} 4 & -2 & -2 \\ -2 & 3 & 1 \\ -2 & 1 & 3 \end{bmatrix} = \frac{1}{T}\begin{bmatrix} 2 & -1 & -1 \\ -1 & 3/2 & 1/2 \\ -1 & 1/2 & 3/2 \end{bmatrix}$$
+                  </li>
+                  <li><strong>Leggiamo le 3 colonne di $G^{-1}$:</strong>
+                    $$r_1(t) = \frac{2}{T}s_1(t) - \frac{1}{T}s_2(t) - \frac{1}{T}s_3(t), \quad r_2(t) = -\frac{1}{T}s_1(t) + \frac{3}{2T}s_2(t) + \frac{1}{2T}s_3(t), \quad r_3(t) = -\frac{1}{T}s_1(t) + \frac{1}{2T}s_2(t) + \frac{3}{2T}s_3(t)$$
+                    <span class="step-why">Verifica lampo: $\inner{r_1}{s_1} = \frac{2}{T}(T) - \frac{1}{T}\frac{T}{2} - \frac{1}{T}\frac{T}{2} = 1$ ✓ e $\inner{r_1}{s_2} = \frac{2}{T}\frac{T}{2} - \frac{1}{T}(T) = 0$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Comitini Es. 03 (Tripla 1)</span>
+              <h3>Gram, Gram-Schmidt e Proiezione della Rampa su Base Non Ortonormale</h3>
+            </div>
+            <p><strong>Testo:</strong> Dati $s_1(t)$ ($+1$ su $[-T/2, 0]$, $-1$ su $[0, T/2]$), $s_2(t)$ ($+1$ su $[-3T/2, -T/2]$) e $s_3(t)$ ($+1$ su $[0, T]$): (a) calcola $G_1$ e $\det G_1$; (b) trova una base ortonormale; (c) calcola la <strong>migliore approssimazione</strong> $\tilde{s}_1(t)$ della rampa $s(t)$ che scende linearmente da $(-T, A)$ a $(T/2, 0)$.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Matrice di Gram $G_1$:</strong> $\|s_1\|^2 = \|s_2\|^2 = \|s_3\|^2 = T$; $\inner{s_1}{s_2} = \inner{s_2}{s_3} = 0$; su $[0, T/2]$ si ha $s_1 = -1, s_3 = +1 \implies \inner{s_1}{s_3} = -\frac{T}{2}$:
+                    $$G_1 = \begin{bmatrix} T & 0 & -T/2 \\ 0 & T & 0 \\ -T/2 & 0 & T \end{bmatrix}, \qquad \det G_1 = T\left(T^2 - \frac{T^2}{4}\right) = \frac{3}{4}T^3 \neq 0 \implies \textbf{indipendenti!}$$
+                  </li>
+                  <li><strong>Base ortonormale (partiamo da $s_2$ e $s_3$ disgiunti!):</strong> $u_1(t) = \frac{s_2(t)}{\sqrt{T}}$, $u_2(t) = \frac{s_3(t)}{\sqrt{T}}$, poi $e_3(t) = s_1(t) - \left(-\frac{\sqrt{T}}{2}\right)\frac{s_3(t)}{\sqrt{T}} = s_1(t) + \frac{1}{2}s_3(t)$, che ha $\|e_3\|^2 = \frac{3T}{4} \implies u_3(t) = \frac{2}{\sqrt{3T}}\left(s_1(t) + \frac{1}{2}s_3(t)\right)$.</li>
+                  <li><strong>Proiezione ottima di $s(t) = A\left(\frac{1}{3} - \frac{2t}{3T}\right)$ su $[-T, T/2]$:</strong> calcolando le aree di trapezi/triangoli si trovano $\inner{s}{s_2} = \frac{5AT}{12}$, $\inner{s}{s_3} = \frac{AT}{12}$ e $\inner{s}{s_1} = \frac{AT}{4} - \frac{AT}{12} = \frac{AT}{6}$. Risolvendo $G_1\boldsymbol{\alpha} = \mathbf{b}$:
+                    $$\alpha_2 = \frac{5A}{12}, \qquad \begin{cases} \alpha_1 - \frac{1}{2}\alpha_3 = \frac{A}{6} \\ -\frac{1}{2}\alpha_1 + \alpha_3 = \frac{A}{12} \end{cases} \implies \alpha_1 = \frac{5A}{18}, \quad \alpha_3 = \frac{2A}{9}$$
+                    $$\tilde{s}_1(t) = \frac{5A}{18}s_1(t) + \frac{5A}{12}s_2(t) + \frac{2A}{9}s_3(t)$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Comitini Es. 03 (Tripla 2 — Dipendenti!)</span>
+              <h3>Caso $\det G = 0$: Scartare il Segnale Dipendente e Proiettare in 2 Passi</h3>
+            </div>
+            <p><strong>Testo:</strong> Dati $s_1(t)$ ($+1$ su $[0, T]$), $s_2(t)$ ($+1$ su $[-T/2, T]$) e $s_3(t)$ ($-1$ su $[-T/2, 0]$): (a) verifica con Gram che sono <strong>linearmente dipendenti</strong>; (b) trova una base ortonormale per $S_2$; (c) proietta la rampa $s(t)$ dell'Esercizio 3 su $S_2$.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Matrice $G_2$:</strong> $\|s_1\|^2 = T$, $\|s_2\|^2 = \frac{3T}{2}$, $\|s_3\|^2 = \frac{T}{2}$; $\inner{s_1}{s_2} = T$, $\inner{s_1}{s_3} = 0$, $\inner{s_2}{s_3} = -\frac{T}{2}$:
+                    $$G_2 = \begin{bmatrix} T & T & 0 \\ T & 3T/2 & -T/2 \\ 0 & -T/2 & T/2 \end{bmatrix} \implies \det G_2 = T\left(\frac{3T^2}{4} - \frac{T^2}{4}\right) - T\left(\frac{T^2}{2}\right) = \frac{T^3}{2} - \frac{T^3}{2} = \mathbf{0}$$
+                    Infatti $s_2(t) = s_1(t) - s_3(t)$! Scartiamo $s_2(t)$: $\dim S_2 = 2$.
+                  </li>
+                  <li><strong>Base ortonormale:</strong> $s_1(t)$ e $s_3(t)$ sono disgiunti ($\inner{s_1}{s_3}=0$), quindi $u_1(t) = \frac{1}{\sqrt{T}}s_1(t)$ e $u_2(t) = \sqrt{\frac{2}{T}}s_3(t)$.</li>
+                  <li><strong>Proiezione lampo con Teorema 5:</strong> usando le aree dell'Es. 3 ($\inner{s}{u_1} = \frac{A\sqrt{T}}{12}$, $\inner{s}{u_2} = -\frac{A\sqrt{2T}}{4}$):
+                    $$\tilde{s}_2(t) = \inner{s}{u_1}u_1(t) + \inner{s}{u_2}u_2(t) = \frac{A}{12}s_1(t) - \frac{A}{2}s_3(t)$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Comitini Lez. 03</span>
+              <h3>Proiezione di una Rampa su 2 Rettangoli ed Energia dell'Errore Minimo $\|e_{\min}\|^2$</h3>
+            </div>
+            <p><strong>Testo:</strong> Dati $s_1(t) = A\Pi(\frac{t+T/2}{T})$ su $[-T, 0]$ e $s_2(t) = A\Pi(\frac{t-T/2}{T})$ su $[0, T]$, trova la migliore approssimazione $\tilde{s}(t)$ di $s(t) = A(\frac{t}{T}+1)\Pi(\frac{t}{2T})$ e calcola l'<strong>energia dell'errore minimo</strong> $\|e_{\min}\|^2$!</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Base ortogonale:</strong> $s_1, s_2$ sono disgiunti con energia $A^2 T$, quindi i versori ortonormali sono $u_1(t) = \frac{s_1(t)}{A\sqrt{T}}$ e $u_2(t) = \frac{s_2(t)}{A\sqrt{T}}$.</li>
+                  <li><strong>Coordinate ottime:</strong> $\inner{s}{s_1} = A^2\int_{-T}^{0}(\frac{t}{T}+1)\dd t = \frac{A^2 T}{2}$ e $\inner{s}{s_2} = A^2\int_{0}^{T}(\frac{t}{T}+1)\dd t = \frac{3A^2 T}{2}$. Dividendo per $A^2 T$:
+                    $$\tilde{s}(t) = \frac{1}{2}s_1(t) + \frac{3}{2}s_2(t)$$
+                  </li>
+                  <li><strong>Energia dell'errore minimo (Teorema 5!):</strong>
+                    $$\|s\|^2 = A^2\int_{-T}^{T}\left(\frac{t}{T}+1\right)^2\dd t = A^2\left[\frac{T}{3}\left(\frac{t}{T}+1\right)^3\right]_{-T}^{T} = \frac{8}{3}A^2 T$$
+                    $$\|\tilde{s}\|^2 = \left(\frac{1}{2}\right)^2(A^2 T) + \left(\frac{3}{2}\right)^2(A^2 T) = \frac{10}{4}A^2 T = \frac{5}{2}A^2 T$$
+                    $$\|e_{\min}\|^2 = \|s\|^2 - \|\tilde{s}\|^2 = \left(\frac{8}{3} - \frac{5}{2}\right)A^2 T = \mathbf{\frac{1}{6}A^2 T}$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Comitini Es. 03 (Orale/Scritto)</span>
+              <h3>Ortonormalità e Completezza di $u_k(t) = \sqrt{\frac{2}{T}}\sin\!\left(\frac{2\pi k t}{T}\right)\Pi\!\left(\frac{t}{T}\right)$</h3>
+            </div>
+            <p><strong>Testo:</strong> Dimostrare che $\{u_k(t)\}_{k=1}^{\infty}$ con $u_k(t) = \sqrt{\frac{2}{T}}\sin\!\left(\frac{2\pi k t}{T}\right)\Pi\!\left(\frac{t}{T}\right)$ è un sistema <strong>ortonormale</strong>, e dire rispetto a quale classe di segnali è <strong>completo</strong>.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>Premessa:</strong> per ogni intero $p \neq 0$, $\int_{-T/2}^{T/2}\cos(\frac{2\pi p t}{T})\dd t = \frac{T}{2\pi p}[\sin(\pi p) - \sin(-\pi p)] = 0$.</li>
+                  <li><strong>Caso $k = m$ (norma $= 1$):</strong> con $\sin^2\alpha = \frac{1-\cos(2\alpha)}{2}$:
+                    $$\inner{u_k}{u_k} = \frac{2}{T}\int_{-T/2}^{T/2}\sin^2\!\left(\frac{2\pi k t}{T}\right)\dd t = \frac{1}{T}\int_{-T/2}^{T/2}\left[1 - \cos\!\left(\frac{4\pi k t}{T}\right)\right]\dd t = \frac{1}{T}(T - 0) = 1 \;\checkmark$$
+                  </li>
+                  <li><strong>Caso $k \neq m$ (ortogonalità $= 0$):</strong> con Werner $\sin\alpha\sin\beta = \frac{1}{2}[\cos(\alpha-\beta) - \cos(\alpha+\beta)]$:
+                    $$\inner{u_k}{u_m} = \frac{1}{T}\int_{-T/2}^{T/2}\left[\cos\!\left(\frac{2\pi(k-m)t}{T}\right) - \cos\!\left(\frac{2\pi(k+m)t}{T}\right)\right]\dd t = 0 - 0 = 0 \;\checkmark$$
+                  </li>
+                  <li><strong>Completezza:</strong> tutti gli $u_k(t)$ sono funzioni <strong>dispari</strong> $\implies$ il sistema è completo rispetto alla classe dei <strong>segnali reali dispari</strong> in $\mathcal{L}^2([-T/2, T/2])$ (non per quelli pari, che sono tutti ortogonali ai seni!).</li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 4 E TH. 5)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Teorema 4 — Gram (🔥 5×):</strong> <em>C.N.:</em> $\sum c_i s_i = 0$ (non tutti nulli) → $\inner{\cdot}{s_j}$ → sistema omogeneo $G^T \mathbf{c} = \mathbf{0}$ con soluzione non banale → per Cramer $\det G^T = \det G = 0$. <em>C.S.:</em> $\det G = 0$ → Rouché-Capelli dà $(\lambda_1,\dots,\lambda_n) \neq \mathbf{0}$ tale che $\sum \lambda_i\inner{s_i}{s_j} = 0$ → costruisco $s = \sum \lambda_i s_i$ → calcolo $\|s\|^2 = \sum_j \lambda_j^*\big(\sum_i \lambda_i\inner{s_i}{s_j}\big) = 0 \implies s = 0$ q.o.!</li>
+            <li><strong>Teorema 5 — Proiezione (🔥 6×):</strong> $s_n = \sum \alpha_i u_i$ (base ortonormale) → sviluppo $\|s - s_n\|^2$ → <strong>sommo e sottraggo $\sum |\inner{s}{u_i}|^2$</strong> → ottengo $\|s\|^2 - \sum |\inner{s}{u_i}|^2 + \sum |\alpha_i - \inner{s}{u_i}|^2$ → minimo per $\alpha_i = \inner{s}{u_i}$ → verifico $\inner{s - \tilde{s}_n}{u_j} = 0$!</li>
+            <li><strong>Gram-Schmidt (🔥 4×):</strong> $u_1 = s_1/\|s_1\|$, poi $e_i = s_i - \sum_{j=1}^{k}\inner{s_i}{u_j}u_j$; se $e_i = 0$ q.o. scarto, altrimenti $u_{k+1} = e_i/\|e_i\|$!</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="4"><span><strong>Teorema 4 (Gram) pronto per l'orale!</strong> So dimostrare sia C.N. (Cramer) sia C.S. ($\|s\|^2 = 0$)!</span></label></li>
+            <li><label><input type="checkbox" data-th="5"><span><strong>Teorema 5 (Proiezione) + Gram-Schmidt pronti per l'orale!</strong> So fare il completamento del quadrato, verificare $e \perp S_n$ e applicare Gram-Schmidt!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teorema-03.html">← Precedente: Modulo 1B (Teorema 3 — Schwarz Vettori)</a>
+          <a class="btn btn-primary" href="../index.html#mod-3">Prossimo: Modulo 3 — Serie di Fourier (Th. 6–7) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 2 (Teoremi 4, 5 &amp; Gram-Schmidt)</div>
+          <div>Fonti: Garbo Cap. 2, Teoremi teoria (Th. 4–5), Domande Orale, Soluzioni Mangione (Es. 2), Comitini (Lez. 03 &amp; Es. 03)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script dei 2 Laboratori Interattivi + Sync Checklist con Home -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    /* LAB 1: Matrice di Gram Live */
+    function initLabGram() {
+      const canvas = document.getElementById('canvasGram');
+      const sl = document.getElementById('gramShift');
+      const out = document.getElementById('gramShiftOut');
+      const innerEl = document.getElementById('gramInner');
+      const detEl = document.getElementById('gramDet');
+      const verdEl = document.getElementById('gramVerdict');
+      const btns = Array.from(document.querySelectorAll('#lab-gram [data-gshift]'));
+      if (!canvas || !sl) return;
+
+      function render() {
+        const shift = parseFloat(sl.value);
+        out.textContent = shift.toFixed(2);
+        btns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.gshift) - shift) < 0.01));
+
+        const ov = Math.max(0, 1 - shift);
+        const det = 1 - ov * ov;
+        innerEl.textContent = ov.toFixed(2);
+        detEl.textContent = det.toFixed(2);
+        if (det < 0.005) {
+          verdEl.textContent = 'DIPENDENTI (det G = 0!)';
+          verdEl.style.color = '#f87171';
+        } else if (ov < 0.005) {
+          verdEl.textContent = 'ORTOGONALI (G = I ✓)';
+          verdEl.style.color = '#38bdf8';
+        } else {
+          verdEl.textContent = 'INDIPENDENTI (det G > 0 ✓)';
+          verdEl.style.color = '#34d399';
+        }
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 240);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: rettangoli s1 su [0,1] e s2 su [shift, shift+1]
+        const ox = 80, oy = 186, uPx = 155, rectH = 105;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(40, oy); ctx.lineTo(495, oy); ctx.moveTo(ox, 28); ctx.lineTo(ox, 210); ctx.stroke();
+
+        // s1 [0, 1]
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.fillRect(ox, oy - rectH, uPx, rectH); ctx.strokeRect(ox, oy - rectH, uPx, rectH);
+        // s2 [shift, shift+1]
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.22)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4;
+        ctx.fillRect(ox + shift * uPx, oy - rectH + 10, uPx, rectH - 10);
+        ctx.strokeRect(ox + shift * uPx, oy - rectH + 10, uPx, rectH - 10);
+        // Sovrapposizione verde
+        if (ov > 0.001) {
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+          ctx.fillRect(ox + shift * uPx, oy - rectH + 10, ov * uPx, rectH - 10);
+        }
+
+        ctx.font = '700 11.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center'; ctx.fillText('s₁(t) su [0, 1]', ox + uPx / 2, oy - rectH - 8);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText(`s₂(t) su [${shift.toFixed(2)}, ${(shift+1).toFixed(2)}]`, ox + (shift + 0.5) * uPx, oy + 22);
+
+        // Destra: Matrice G 2x2
+        const rx = 530;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(rx, 36, 280, 166, 12); ctx.fill(); ctx.stroke();
+        ctx.font = '800 13px Inter, sans-serif'; ctx.fillStyle = '#a78bfa'; ctx.textAlign = 'left';
+        ctx.fillText('Matrice di Gram G', rx + 18, 64);
+        ctx.font = '700 15px "JetBrains Mono", monospace'; ctx.fillStyle = '#f8fafc';
+        ctx.fillText(`[  1.00    ${ov.toFixed(2)}  ]`, rx + 36, 106);
+        ctx.fillText(`[  ${ov.toFixed(2)}    1.00  ]`, rx + 36, 134);
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = det < 0.005 ? '#f87171' : '#34d399';
+        ctx.fillText(`det(G) = 1 - ${ov.toFixed(2)}² = ${det.toFixed(2)}`, rx + 18, 174);
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.gshift; render(); }));
+      render();
+    }
+
+    /* LAB 2: Teorema della Proiezione Live */
+    function initLabProjection() {
+      const canvas = document.getElementById('canvasProjection');
+      const sl1 = document.getElementById('projA1');
+      const sl2 = document.getElementById('projA2');
+      const out1 = document.getElementById('projA1Out');
+      const out2 = document.getElementById('projA2Out');
+      const errEl = document.getElementById('projErrVal');
+      const ortEl = document.getElementById('projOrthoVal');
+      const optBtn = document.getElementById('projOptimalBtn');
+      const badBtn = document.getElementById('projBadBtn');
+      if (!canvas || !sl1 || !sl2) return;
+
+      function render() {
+        const a1 = parseFloat(sl1.value);
+        const a2 = parseFloat(sl2.value);
+        out1.textContent = a1.toFixed(2);
+        out2.textContent = a2.toFixed(2);
+
+        // Energia errore esatta: int_0^1 (t - a1)^2 dt + int_1^2 (t - a2)^2 dt
+        // = 1/12 + (a1 - 0.5)^2 + 1/12 + (a2 - 1.5)^2
+        const e1 = 0.5 - a1;
+        const e2 = 1.5 - a2;
+        const err = (1 / 6) + e1 * e1 + e2 * e2;
+        const isOpt = Math.abs(e1) < 0.01 && Math.abs(e2) < 0.01;
+
+        errEl.textContent = err.toFixed(4) + (isOpt ? ' (MINIMO!)' : '');
+        errEl.style.color = isOpt ? '#34d399' : '#f87171';
+        ortEl.textContent = isOpt ? '0.000 e 0.000 (ORTOGONALE ✓)' : `${e1.toFixed(2)} e ${e2.toFixed(2)} (≠ 0)`;
+        ortEl.style.color = isOpt ? '#34d399' : '#fbbf24';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 250);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 70, padR = 50, padT = 36, padB = 36;
+        const span = w - padL - padR;
+        const ox = padL, oy = h - padB - 18;
+        const tx = (t) => ox + (t / 2.2) * span;
+        const scY = 74;
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL - 16, oy); ctx.lineTo(w - padR + 10, oy); ctx.moveTo(ox, padT); ctx.lineTo(ox, h - padB + 10); ctx.stroke();
+
+        // Area errore tra s(t) = t e s_tilde(t)
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.26)';
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const t = i / 100;
+          if (i === 0) ctx.moveTo(tx(t), oy - t * scY); else ctx.lineTo(tx(t), oy - t * scY);
+        }
+        for (let i = 100; i >= 0; i--) ctx.lineTo(tx(i / 100), oy - a1 * scY);
+        ctx.closePath(); ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const t = 1 + i / 100;
+          if (i === 0) ctx.moveTo(tx(t), oy - t * scY); else ctx.lineTo(tx(t), oy - t * scY);
+        }
+        for (let i = 100; i >= 0; i--) ctx.lineTo(tx(1 + i / 100), oy - a2 * scY);
+        ctx.closePath(); ctx.fill();
+
+        // Rampa s(t) = t
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(tx(0), oy); ctx.lineTo(tx(2), oy - 2 * scY); ctx.stroke();
+
+        // Approssimazione a gradini s_tilde(t)
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(tx(0), oy - a1 * scY); ctx.lineTo(tx(1), oy - a1 * scY);
+        ctx.lineTo(tx(1), oy - a2 * scY); ctx.lineTo(tx(2), oy - a2 * scY);
+        ctx.stroke();
+
+        ctx.font = '700 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— s(t) = t', padL + 10, 22);
+        ctx.fillStyle = '#34d399'; ctx.fillText(`— s̃(t) = ${a1.toFixed(2)}u₁ + ${a2.toFixed(2)}u₂`, padL + 115, 22);
+        ctx.fillStyle = '#f87171'; ctx.fillText(`■ ||e||² = ${err.toFixed(3)}`, padL + 375, 22);
+
+        ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), oy + 18); ctx.fillText('1', tx(1), oy + 18); ctx.fillText('2', tx(2), oy + 18);
+      }
+
+      sl1.addEventListener('input', render);
+      sl2.addEventListener('input', render);
+      if (optBtn) optBtn.addEventListener('click', () => { sl1.value = '0.5'; sl2.value = '1.5'; render(); });
+      if (badBtn) badBtn.addEventListener('click', () => { sl1.value = '0.2'; sl2.value = '1.9'; render(); });
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabGram();
+      initLabProjection();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
