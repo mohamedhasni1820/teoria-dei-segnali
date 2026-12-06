@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capitolo 04 — Teoria delle Distribuzioni e Calcolo Generalizzato | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Capitolo 4 di Teoria dei Segnali (UniPA, Prof. Garbo & Comitini): funzioni di prova D, distribuzioni regolari e singolari, Delta di Dirac, Pseudofunzione Pf(1/t) e Valore Principale di Cauchy, derivata distribuzionale (Th. 13), derivata con salti e calcolo grafico, supporto E', convoluzione, Formula di Poisson (Th. 14), spazio di Schwartz S, distribuzioni temperate S' e Trasformata di Fourier (Th. 15, 16, 18), videolezione vocale fluida da 12 step, 4 laboratori Canvas e 8 esercizi ufficiali svolti.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali del sito + Videolezione Cap. 04 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="videolezione-engine.js"></script>
+  <script defer src="videolezione-04.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice del capitolo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Teoria dei Segnali <span class="brand-sub">· Capitolo 04</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida capitolo">
+      <a href="../index.html">← Indice</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-spazi-prove">Spazio $\mathcal{D}$</a>
+      <a href="#sec-delta-pf">$\delta$ e $\Pf$</a>
+      <a href="#sec-calcolo-derivata">Derivata (Th. 13)</a>
+      <a href="#sec-convoluzione">Convoluzione</a>
+      <a href="#sec-poisson">Poisson (Th. 14)</a>
+      <a href="#sec-fourier-distribuzioni">Fourier (Th. 15–18)</a>
+      <a href="#sec-esercizi">Esercizi</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Capitolo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice del Capitolo 04">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Navigazione</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Torna all'Indice Completo</span></a></li>
+          <li><a class="sidebar-link" href="01-segnali-e-matematica.html"><span class="sidebar-num">01</span><span>Capitolo 01 · Segnali e Matematica</span></a></li>
+          <li><a class="sidebar-link" href="02-spazi-vettoriali-segnali.html"><span class="sidebar-num">02</span><span>Capitolo 02 · Spazi di Hilbert</span></a></li>
+          <li><a class="sidebar-link" href="03-serie-di-fourier.html"><span class="sidebar-num">03</span><span>Capitolo 03 · Serie di Fourier</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Capitolo 04 · Sezioni</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Guidata (12 Step)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-spazi-prove"><span class="sidebar-num">4.1</span><span>Funzioni di Prova $\mathcal{D}$ e Spazio $\mathcal{D}'$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-delta-pf"><span class="sidebar-num">4.2</span><span>Delta di Dirac $\delta(t)$ e $\Pf(t^{-1})$ (Lab 1–2)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-calcolo-derivata"><span class="sidebar-num">4.3</span><span>Derivata Debole, Salti e $\mathcal{E}'$ (Lab 3)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-convoluzione"><span class="sidebar-num">4.4</span><span>Convoluzione &amp; Condizioni Supporti</span></a></li>
+          <li><a class="sidebar-link" href="#sec-poisson"><span class="sidebar-num">4.5</span><span>Formula di Poisson (Th. 14 · Lab 4)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-fourier-distribuzioni"><span class="sidebar-num">4.6</span><span>Spazio $\mathcal{S}$, $\mathcal{S}'$ e Fourier (Th. 15–18)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">4.7</span><span>Palestra Esercizi Svolti (8)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-checklist"><span class="sidebar-num">4.8</span><span>Checklist Orale &amp; Trappole</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF di Riferimento</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Lezioni TdS (Cap. 5, pp. 71–87)</span></a></li>
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 13–16, 18)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Poisson ×6, TF ×7!)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/Lezione%2002_261118_151849.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Lez. 02 (Derivata debole)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2002_261118_151914.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini — Esercizi 02 (Grafici)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="chapter-article prose">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../index.html">Indice del Corso</a>
+          <span class="sep">/</span>
+          <span>Parte I · Analisi dei Segnali Determinati</span>
+          <span class="sep">/</span>
+          <strong>Capitolo 04</strong>
+        </nav>
+
+        <!-- Chapter Hero -->
+        <header class="hero" id="top">
+          <div class="hero-eyebrow">Capitolo 04 · Parte I · 5 ore (Garbo Cap. 5 + Comitini Lez. 02 · SUPER CHIESTO ALL'ORALE!)</div>
+          <h1>Teoria delle Distribuzioni e Calcolo Generalizzato</h1>
+          <p class="hero-subtitle">
+            Uno dei capitoli più affascinanti (e più chiesti all'orale dal Prof. Garbo!), spiegato davvero da zero senza abbreviazioni pigre e senza saltare un solo passaggio algebrico: scoprirai come dare un senso rigoroso alla <strong>Delta di Dirac $\delta(t)$</strong>, come <strong>derivare qualsiasi salto</strong> e disegnare derivate e integrali grafici in pochi secondi, come dimostrare la celeberrima <strong>Formula di Poisson</strong> (chiesta in ogni appello!) e come calcolare la <strong>Trasformata di Fourier di segnali a potenza finita</strong> ($1$, $\cos$, $\sin$, $\sgm(t)$, $u(t)$) nello spazio $\mathcal{S}'$!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Capitolo 4">
+            <span class="formula-chip">$\inner{T^{(k)}}{\phi} = (-1)^k\inner{T}{\phi^{(k)}}$</span>
+            <span class="formula-chip">$g'(t) = g_1'(t) + \sum_{i\in I}\sigma_i\,\delta(t - t_i)$</span>
+            <span class="formula-chip">$\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty}\delta(t - kT)$</span>
+            <span class="formula-chip">$\inner{\F[T]}{\phi_f} = \inner{T}{\F[\phi_f]}$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Guidata (12 Step · Voce Fluida)</a>
+            <a class="vl-cta-secondary" href="#sec-spazi-prove">📖 Vai direttamente agli appunti scritti ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE INTERATTIVA GUIDATA (12 STEP CON VOCE FLUIDA + SCRUBBER)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva del Capitolo 04">
+          <div id="vlPlayer" class="vl-player">
+            <div class="vl-topbar">
+              <div class="vl-topbar-left">
+                <span class="vl-live-badge">▶ Videolezione Interattiva</span>
+                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 12</span>
+                <span id="vlTopicChip" class="vl-topic-chip">4.1 · Perché servono le distribuzioni</span>
+              </div>
+              <div class="vl-topbar-right">
+                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
+                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
+                </div>
+                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi e le formule di questo step">Mostra tutto lo step</button>
+                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Espandi la videolezione a tutto schermo (Esc per uscire)">⛶ Modalità Cinema</button>
+              </div>
+            </div>
+
+            <div class="vl-timeline">
+              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
+              <div class="vl-progress-track" aria-hidden="true">
+                <div id="vlProgressFill" class="vl-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="vl-stage">
+              <div class="vl-visual-col">
+                <div class="vl-canvas-bar">
+                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
+                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+                </div>
+                <div class="vl-canvas-frame">
+                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
+                </div>
+
+                <div class="vl-caption-box" aria-live="polite">
+                  <div class="vl-caption-label">
+                    <span>🎙️ Sottotitoli in diretta</span>
+                    <span id="vlCaptionBeat">Passaggio 1</span>
+                  </div>
+                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione vocale passo-passo.</p>
+                </div>
+
+                <div class="vl-jump-hint">
+                  <span>💡 Suggerimento: clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
+                  <a id="vlJumpLink" href="#sec-spazi-prove">Vai agli appunti ↓</a>
+                </div>
+              </div>
+
+              <div class="vl-board-col">
+                <div class="vl-step-header">
+                  <span class="vl-easy-tag">🎓 Spiegazione approfondita · livello zero</span>
+                  <h2 id="vlStepTitle" class="vl-step-title">Perché servono le Distribuzioni?</h2>
+                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+                </div>
+
+                <div id="vlBeatsList" class="vl-beats-list"></div>
+                <div id="vlTipSlot"></div>
+              </div>
+            </div>
+
+            <!-- Barra temporale slide stile YouTube (avanti/indietro libero) -->
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPrevBtn" class="vl-btn" type="button" title="Step precedente">⏮ Step</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Indietro di 1 passaggio (freccia sinistra)">⏪ -1</button>
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button" title="Avvia o metti in pausa la videolezione">▶ Play</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Avanti di 1 passaggio (freccia destra)">+1 ⏩</button>
+                <button id="vlNextBtn" class="vl-btn" type="button" title="Step successivo">Step ⏭</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Ricomincia questo step dall'inizio">↺ Ripeti</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Attiva o disattiva la lettura vocale in italiano">🔊 Voce ON</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× (Più lenta)</option>
+                  <option value="1" selected>1.0× (Normale)</option>
+                  <option value="1.15">1.15× (Vivace)</option>
+                  <option value="1.3">1.3× (Veloce)</option>
+                </select>
+                <span id="vlVoiceBadge" class="vl-voice-badge" title="Voce tutor italiana selezionata automaticamente">🎙️ Caricamento voce IT…</span>
+                <label class="vl-toggle-check" title="Passa automaticamente allo step successivo al termine della spiegazione">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AVVISO NOTAZIONI & REFUSI REALI NEI PDF DEL CORSO -->
+        <div class="warning-box">
+          <div class="callout-title">🔍 Occhio alla notazione! Dizionario delle distribuzioni e 8 refusi reali nei PDF del corso</div>
+          <p>
+            Questo capitolo è la <strong>miniera d'oro dell'esame orale</strong>, ma ha notazioni che a chi parte da zero possono sembrare un codice segreto. Chiariamole subito tutte, una per una, e segnaliamo gli <strong>errori di stampa reali</strong> presenti nei PDF del corso così non perdi ore cercando un conto che non torna!
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Simbolo / Concetto</th>
+                  <th>Cosa significa davvero (senza abbreviazioni!)</th>
+                  <th>Attenzione nei PDF (Garbo ↔ Comitini)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$T(\phi)$ oppure $\inner{T}{\phi}$</td>
+                  <td><strong>NON è il prodotto scalare con il coniugato del Cap. 2!</strong> È la <em>coppia duale</em>: il numero (reale o complesso) restituito dalla distribuzione $T$ quando le dai in pasto la funzione di prova $\phi(t)$. Se $T$ è regolare associata a $f(t)$, vale $\int_{-\infty}^{+\infty} f(t)\phi(t)\dd t$ (<strong>senza</strong> asterisco $*$!).</td>
+                  <td>Perché dentro $\inner{T}{\phi}$ spesso non si scrive $(t)$? Perché $t$ è la <em>variabile muta di integrazione</em> (sparisce dopo l'integrale)! Quando invece trasliamo o abbiamo due variabili ($\tau, \vartheta$), scriviamo esplicitamente $\inner{T_t}{\phi(t+t_0)}$ o $\inner{U_\tau}{\inner{V_\vartheta}{\phi(\tau+\vartheta)}}$.</td>
+                </tr>
+                <tr>
+                  <td>$\mathcal{D} \subset \mathcal{S} \subset \mathcal{E}$<br>$\mathcal{E}' \subset \mathcal{S}' \subset \mathcal{D}'$</td>
+                  <td>
+                    • $\mathcal{D} = C_c^\infty(\R)$: funzioni lisce a <strong>supporto limitato</strong>.<br>
+                    • $\mathcal{S}$: funzioni lisce a <strong>decrescenza rapida</strong> (spazio di Schwartz).<br>
+                    • $\mathcal{E} = C^\infty(\R)$: tutte le funzioni infinitamente derivabili.
+                  </td>
+                  <td><strong>Effetto "inverso" dei duali:</strong> più le funzioni di prova sono esigenti ($\mathcal{D}$), più distribuzioni riescono ad agire su di esse ($\mathcal{D}'$ è il più grande!). Garbo chiama <em>"funzioni temperate"</em> le funzioni di $\mathcal{S}$ (che in Analisi si chiamano <em>a decrescenza rapida</em>).</td>
+                </tr>
+                <tr>
+                  <td>$\sgm(t)$ vs $\sgn(t)$</td>
+                  <td>La <strong>funzione segno</strong>: vale $+1$ per $t \ge 0$ e $-1$ per $t < 0$.</td>
+                  <td>Il libro di Garbo usa la sigla <code>sgm(t)</code>; i testi standard usano <code>sgn(t)</code>. Sono identiche!</td>
+                </tr>
+                <tr>
+                  <td>$\Lambda(t)$ e $\Lambda\!\left(\frac{t}{T}\right)$</td>
+                  <td>In Garbo l'impulso triangolare unitario è $\Lambda(t) = (1 - 2|t|)\Pi(t)$, con <strong>base $[-1/2, +1/2]$</strong> (durata totale $1$!).</td>
+                  <td>Quindi $\Lambda(t/T)$ in Garbo ha <strong>supporto $[-T/2, +T/2]$</strong> (durata totale $T$, picco $1$ in $t=0$). In altri libri $\Lambda(t)$ ha supporto $[-1, +1]$: controlla sempre gli estremi della base!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 0.75rem;">
+            <strong>⚠️ 8 refusi reali nei PDF ufficiali che qui abbiamo corretto e segnalato al momento giusto:</strong>
+          </p>
+          <ul>
+            <li><strong>Garbo Eq. (5.1.3) (p. 71):</strong> nella convergenza in $\mathcal{D}$ omette la parola <strong>uniformemente</strong> ($\phi_k^{(n)}(t) \rightrightarrows \phi^{(n)}(t)$ per ogni $n \in \N_0$, incluso $n=0$)! Comitini (Lez. 02) invece lo scrive correttamente con $\rightrightarrows$.</li>
+            <li><strong>Garbo Eq. (5.2.6) (p. 73):</strong> nell'integrale $n\int_{-1/(2n)}^{1/(2n)}\phi(t)\dd t$ manca il segno meno sull'estremo inferiore.</li>
+            <li><strong>Garbo Eq. (5.2.10) (p. 73):</strong> spezza $\lim_{\varepsilon\to 0}(\int_{-\infty}^{-\varepsilon} + \int_\varepsilon^{+\infty})$ nella somma di due limiti separati (che divergono a $-\infty + \infty$!). Va tenuto un <strong>unico</strong> $\lim_{\varepsilon\to 0^+}$.</li>
+            <li><strong>Garbo p. 76 &amp; Eq. (5.4.13) (p. 78):</strong> nella definizione di supporto omette la parola <strong>aperti</strong>; in Eq. (5.4.13) scrive $-\phi^{(k)}(\tau)$ invece di $(-1)^k\phi^{(k)}(\tau)$.</li>
+            <li><strong>Garbo Eq. (5.9.8), (5.9.14), (5.9.16) (pp. 85–86):</strong> scambia più volte le variabili $f$ e $t$ (es. scrive $\F^{-1}[T^{(m)}] = (-j2\pi f)^m\F^{-1}[T]$ invece di $(-j2\pi t)^m\F^{-1}[T]$!).</li>
+            <li><strong>Garbo Esempi 5.2, 5.3, 5.4 (pp. 86–87):</strong> nell'Es. 5.2 centra male i rettangoli di $\Lambda'(t/T)$; nell'Es. 5.3 mette un segno meno errato su $+\frac{\pi}{T}\delta(t - T/2)$ (ma il risultato finale è giusto!); nell'Es. 5.4 lascia un <strong>fattore 2 di troppo</strong> ($S(f) = \sinc(fT)\Pf\!\left(\frac{1}{j\pi f}\right)$, non $2\sinc$).</li>
+            <li><strong><code>Teoremi teoria</code> p. 59 (Formulario):</strong> nella formula della trasformata della primitiva scrive erroneamente $\frac{s(+\infty) - s(-\infty)}{2}\delta(f)$ invece di <strong>$\frac{s(+\infty) + s(-\infty)}{2}\delta(f)$</strong> e dimentica $\Pf(\cdot)$!</li>
+            <li><strong><code>Comitini Lez. 02</code> (ripasso Analisi in alto):</strong> scrive "$f_m \rightrightarrows f \Rightarrow \lim_m f_m' = (\lim_m f_m)'$": in realtà per scambiare limite e derivata serve la convergenza uniforme delle <em>derivate</em> $f_m'$, non solo di $f_m$!</li>
+          </ul>
+        </div>
+
+        <!-- ================================================================
+             SEZIONE 4.1 — FUNZIONI DI PROVA D E SPAZIO DUALE D'
+             ================================================================ -->
+        <section id="sec-spazi-prove">
+          <h2><span class="sec-num">4.1</span> Perché servono le Distribuzioni? Convergenza Uniforme, Spazio $\mathcal{D}$ e Spazio Duale $\mathcal{D}'$</h2>
+
+          <p>
+            Finora in Teoria dei Segnali abbiamo trattato i segnali come <strong>funzioni ordinarie</strong> $s: \R \to \C$ (a ogni istante $t$ corrisponde un numero $s(t)$). Ma appena proviamo a fare ingegneria sul serio, ci schiantiamo contro <strong>due muri invalicabili</strong> della matematica classica:
+          </p>
+          <ol>
+            <li><strong>Muro 1 (Derivare i salti):</strong> accendi un interruttore all'istante $t=0$: il segnale è il gradino unitario $u(t)$ ($0$ prima di $0$, $1$ dopo $0$). Qual è la sua derivata $\frac{\dd u(t)}{\dd t}$? Vale $0$ per ogni $t \neq 0$, ma in $t=0$ c'è un muro verticale a pendenza $+\infty$! Nessuna funzione ordinaria può valere $0$ ovunque tranne in un punto e avere al contempo area $1$ (perché in Lebesgue un singolo punto ha misura zero, quindi qualsiasi funzione con supporto $\{0\}$ ha integrale $0$!).</li>
+            <li><strong>Muro 2 (Trasformata di Fourier dei segnali di potenza):</strong> segnali fondamentali come la costante $s(t) = 1$, le sinusoidi $\cos(2\pi f_0 t)$ o il gradino $u(t)$ sono a <strong>potenza finita</strong>, quindi <strong>non</strong> stanno in $\Lone$ né in $\Ltwo$ (hanno energia infinita!). L'integrale classico $\int_{-\infty}^{+\infty} s(t)e^{-j2\pi ft}\dd t$ non converge!</li>
+          </ol>
+
+          <div class="intuition-box">
+            <div class="callout-title">💡 L'idea geniale di Laurent Schwartz (spiegata con uno strumento di misura!)</div>
+            <p>
+              Nel mondo fisico <strong>non puoi mai misurare un segnale in un singolo istante puntuale $t_0$</strong>: qualsiasi sensore (un microfono, un voltmetro, il tuo orecchio) misura sempre una <em>media pesata</em> su una finestrella di tempo liscia e finita, cioè un numero della forma $\int_{-\infty}^{+\infty} s(t)\,\phi(t)\dd t$, dove $\phi(t)$ è la "risposta dello strumento di misura" (la <strong>funzione di prova</strong>)!<br>
+              Allora ribaltiamo la prospettiva: invece di chiederci <em>"quanto vale l'oggetto $T$ nel singolo punto $t$?"</em> (domanda impossibile per un impulso infinito!), definiamo l'oggetto $T$ attraverso <strong>come reagisce su TUTTE le funzioni di prova $\phi(t)$</strong>!
+            </p>
+          </div>
+
+          <h3>Prerequisiti di Analisi (Comitini Lez. 02): Convergenza Puntuale vs Uniforme</h3>
+          <p>
+            Prima di definire le funzioni di prova, richiamiamo una differenza cruciale (Comitini Lez. 02) tra due modi in cui una successione di funzioni $\{f_m(x)\}_{m=1}^{\infty}$ può avvicinarsi a una funzione limite $f(x)$, definendo la funzione errore $e_m(x) = |f_m(x) - f(x)|$:
+          </p>
+          <ul>
+            <li><strong>Convergenza puntuale ($f_m(x) \to f(x)$):</strong> fissi un singolo punto $x$ alla volta e verifichi che $\lim_{m\to\infty} |f_m(x) - f(x)| = 0$. La velocità di convergenza può però cambiare da punto a punto (un "gobbone" può scappare altrove senza sparire!).</li>
+            <li><strong>Convergenza uniforme ($f_m(x) \rightrightarrows f(x)$):</strong> il <em>peggior errore su tutto l'asse</em> va a zero contemporaneamente:
+              $$\lim_{m\to\infty} \sup_{x \in \R} |f_m(x) - f(x)| = 0$$
+              Graficamente significa che per $m$ abbastanza grande l'intero grafico di $f_m(x)$ entra dentro un "tubicino" stretto $\pm \varepsilon$ attorno a $f(x)$!</li>
+          </ul>
+          <p>
+            <strong>Perché ci importa?</strong> La convergenza puntuale <em>non</em> basta per scambiare limite e integrale o limite e derivata! Considera l'esempio di Comitini $f_m(x) = \frac{m x}{m^2 + x^2}$: puntualmente $\lim_{m\to\infty} f_m(x) = 0$ per ogni $x \in \R$ (sia per $x=0$ che per $x\neq 0$). Se invece $f_m \rightrightarrows f$ su un intervallo limitato $[a, b]$, possiamo scambiare limite e integrale ($\lim_m \int_a^b f_m(x)\dd x = \int_a^b f(x)\dd x$); per scambiare limite e derivata serve che a convergere uniformemente sia la successione delle derivate $f_m'(x)$. Su tutto $\R$, il <strong>Secondo Teorema di Lebesgue (Convergenza Dominata)</strong> del Cap. 1 ci permette lo scambio $\lim_m \int f_m\dd\mu = \int (\lim_m f_m)\dd\mu$ se $f_m(x) \to f(x)$ e esiste una funzione sommabile $\Phi(x)$ tale che $|f_m(x)| \le \Phi(x)$ per ogni $m$.
+          </p>
+
+          <h3>Definizioni Fondamentali (Garbo §5.1, Definizioni 5.1 – 5.3)</h3>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizioni 5.1 &amp; 5.2 — Applicazioni Lineari e Continue (Funzionali)</div>
+            <p>Sia $g(\cdot)$ un'applicazione (un <em>funzionale</em> quando il codominio è $\R$ o $\C$) definita su uno spazio vettoriale:</p>
+            <ol>
+              <li><strong>Linearità (Def. 5.1):</strong> per ogni coppia di elementi $x, y$ del dominio e per ogni coppia di scalari $\lambda, \mu \in \C$ vale:
+                $$g(\lambda x + \mu y) = \lambda\,g(x) + \mu\,g(y)$$</li>
+              <li><strong>Continuità sequenziale (Def. 5.2):</strong> per ogni successione $\{x_k\}_{k=0}^{\infty}$ del dominio che converge a un elemento $x$ secondo il criterio di convergenza del dominio, la successione delle immagini $\{g(x_k)\}_{k=0}^{\infty}$ converge all'immagine $g(x)$ nel codominio ($\lim_{k\to\infty} g(x_k) = g(x)$).</li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizione 5.3 (DOMANDA D'ORALE!) — Lo Spazio $\mathcal{D}$ delle Funzioni di Prova</div>
+            <p>
+              Lo spazio $\mathcal{D} = C_c^\infty(\R)$ delle <strong>funzioni di prova</strong> (o <em>funzioni test</em>) è lo spazio vettoriale di tutte le funzioni $\phi: \R \to \C$ (o $\R$) che godono di <strong>due proprietà severissime</strong>:
+            </p>
+            <ol>
+              <li><strong>Infinitamente derivabili ($C^\infty(\R)$):</strong> esistono continue le derivate $\phi^{(n)}(t)$ di qualsiasi ordine $n \in \N_0 = \{0, 1, 2, \dots\}$ su tutto $\R$ (nessuno spigolo, nessun salto, neppure nelle derivate!).</li>
+              <li><strong>A supporto limitato (compatto):</strong> il <em>supporto</em> di $\phi(t)$ — definito come la chiusura dell'insieme dei punti in cui $\phi(t) \neq 0$, cioè $\operatorname{supp}(\phi) = \overline{\{t \in \R : \phi(t) \neq 0\}}$ — è un insieme <strong>limitato</strong> (quindi contenuto in un intervallo chiuso $[-M, M]$: fuori da lì $\phi(t)$ e tutte le sue derivate sono identicamente $0$!).</li>
+            </ol>
+          </div>
+
+          <p>
+            <strong>Aspetta un attimo: ma esiste davvero una funzione non nulla dentro $\mathcal{D}$?!</strong> Un polinomio (non nullo) non si annulla mai fuori da un intervallo; un rettangolo $\Pi(t)$ ha supporto limitato ma ha i salti ai bordi (non è nemmeno continuo!); una gaussiana $e^{-t^2}$ è $C^\infty$ ma non si annulla mai! Eppure lo spazio $\mathcal{D}$ <strong>non è vuoto</strong>: contiene la celebre <strong>funzione campana (bump function)</strong> di ampiezza $2a$ (Garbo Eq. `5.1.2`, scritta rigorosamente a tratti per evitare la forma $0/0$ nei bordi $t = \pm a$):
+          </p>
+          <div class="formula-box">
+            $$\phi_a(t) = \begin{cases} \exp\!\left(\dfrac{a^2}{t^2 - a^2}\right), & \text{se } |t| < a \\[8pt] 0, & \text{se } |t| \ge a \end{cases}$$
+            <p class="formula-caption">Supporto $\operatorname{supp}(\phi_a) = [-a, +a]$, massimo in $t=0$ pari a $\phi_a(0) = e^{-1} = \frac{1}{e} \approx 0.368$. Quando $|t| \to a^-$, $t^2 - a^2 \to 0^-$, quindi l'esponente tende a $-\infty$ e l'esponenziale si schiaccia a $0$ così brutalmente che <em>tutte</em> le sue derivate a destra e a sinistra in $\pm a$ valgono $0$!</p>
+          </div>
+
+          <h4>Criterio di convergenza in $\mathcal{D}$ e Definizione di Distribuzione ($\mathcal{D}'$)</h4>
+          <p>
+            Quando diciamo che una successione $\{\phi_k(t)\}_{k=0}^{\infty} \subset \mathcal{D}$ <strong>converge a $\phi(t) \in \mathcal{D}$</strong> (nel senso dello spazio $\mathcal{D}$)? Devono valere contemporaneamente due condizioni:
+          </p>
+          <ol>
+            <li><strong>Supporti intrappolati insieme:</strong> esiste un unico insieme aperto limitato $A$ (es. un intervallo $(-M, M)$) che contiene $\operatorname{supp}(\phi_k)$ per <em>tutti</em> i $k \in \N$ (i supporti non possono scappare verso $\pm\infty$!).</li>
+            <li><strong>Convergenza uniforme di tutte le derivate:</strong> per ogni ordine di derivazione $n \in \N_0 = \{0, 1, 2, \dots\}$ (quindi sia le funzioni stesse per $n=0$, sia tutte le derivate $n \ge 1$) si ha convergenza <strong>uniforme</strong> su tutto $\R$:
+              $$\lim_{k\to\infty} \sup_{t \in \R} \left|\phi_k^{(n)}(t) - \phi^{(n)}(t)\right| = 0 \qquad \forall\,n \in \N_0$$</li>
+          </ol>
+
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizione — Distribuzione (Funzione Generalizzata) e Spazio Duale $\mathcal{D}'$</div>
+            <p>
+              Si dice <strong>distribuzione</strong> $T$ ogni funzionale <strong>lineare e continuo</strong>, a valori complessi (o reali), definito sullo spazio $\mathcal{D}$ delle funzioni di prova:
+            </p>
+            $$T : \mathcal{D} \longrightarrow \C, \qquad \phi \longmapsto T(\phi) \equiv \inner{T}{\phi}$$
+            <p>
+              L'insieme di tutte le distribuzioni su $\mathcal{D}$ si indica con <strong>$\mathcal{D}'$</strong> (<em>spazio duale topologico</em> di $\mathcal{D}$). Esso forma uno <strong>spazio vettoriale complesso</strong> munito di:
+            </p>
+            <ul>
+              <li><strong>Somma:</strong> $(T_1 + T_2)(\phi) = T_1(\phi) + T_2(\phi)$ per ogni $\phi \in \mathcal{D}$ (con elemento neutro la distribuzione nulla $0(\phi) = 0$).</li>
+              <li><strong>Prodotto per scalare $\lambda \in \C$:</strong> $(\lambda T)(\phi) = \lambda\,T(\phi)$ per ogni $\phi \in \mathcal{D}$.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.2 — DISTRIBUZIONI REGOLARI, DELTA DI DIRAC E Pf(1/t)
+             ================================================================ -->
+        <section id="sec-delta-pf">
+          <h2><span class="sec-num">4.2</span> Distribuzioni Regolari e Singolari: Gradino $u(t)$, Delta di Dirac $\delta(t)$ e $\Pf(t^{-1})$</h2>
+
+          <h3>1. Distribuzioni Regolari (le "vecchie" funzioni dentro il mondo nuovo!)</h3>
+          <p>
+            Ogni funzione ordinaria $f(t)$ che sia <strong>localmente sommabile</strong> in $\R$ — cioè tale che $\int_a^b |f(t)|\dd t < +\infty$ su ogni intervallo limitato $[a, b]$ (praticamente tutte le funzioni che usi in ingegneria, anche $1, t^2, e^t, \cos(t)$!) — genera una distribuzione $T_f \in \mathcal{D}'$ definita dall'integrale:
+          </p>
+          <div class="formula-box">
+            $$T_f(\phi) = \inner{T_f}{\phi} = \int_{-\infty}^{+\infty} f(t)\,\phi(t)\dd t \qquad \forall\,\phi \in \mathcal{D}$$
+          </div>
+          <p>
+            <strong>Verifichiamo (cosa che Garbo lascia sottintesa!) che $T_f$ è davvero una distribuzione:</strong>
+          </p>
+          <ul>
+            <li><strong>Esiste finita?</strong> Sì! Poiché $\phi \in \mathcal{D}$ ha supporto dentro $[-M, M]$ ed è continua (quindi limitata da $|\phi(t)| \le C$), l'integrale si riduce a $[-M, M]$: $\left|\int_{-M}^{M} f(t)\phi(t)\dd t\right| \le C \int_{-M}^{M} |f(t)|\dd t < \infty$.</li>
+            <li><strong>È lineare?</strong> Sì, per linearità dell'integrale: $\int f(\lambda\phi_1 + \mu\phi_2)\dd t = \lambda\int f\phi_1\dd t + \mu\int f\phi_2\dd t$.</li>
+            <li><strong>È continua su $\mathcal{D}$?</strong> Sì! Se $\phi_k \to \phi$ in $\mathcal{D}$, tutti i supporti stanno dentro un unico $[-M, M]$ e $\sup_t |\phi_k(t) - \phi(t)| \to 0$. Allora:
+              $$\left|T_f(\phi_k) - T_f(\phi)\right| \le \left(\sup_{t \in [-M, M]} |\phi_k(t) - \phi(t)|\right) \cdot \int_{-M}^{M} |f(t)|\dd t \xrightarrow{k\to\infty} 0 \;\checkmark$$</li>
+          </ul>
+          <p>
+            Una distribuzione esprimibile in questa forma integrale con una funzione localmente sommabile $f(t)$ si chiama <strong>distribuzione regolare</strong>; tutte le altre si dicono <strong>distribuzioni singolari</strong>. Nota che se $f_1(t) = f_2(t)$ <em>quasi ovunque</em> (differiscono su un insieme di misura nulla), generano esattamente la <strong>stessa distribuzione regolare</strong> $T_{f_1} = T_{f_2}$!
+          </p>
+          <p>
+            <strong>Esempio regolare — Il gradino unitario $u(t)$:</strong> $u(t) = 1$ per $t \ge 0$ e $u(t) = 0$ per $t < 0$ è localmente sommabile, quindi definisce la distribuzione regolare:
+            $$\inner{u}{\phi} = \int_{-\infty}^{+\infty} u(t)\,\phi(t)\dd t = \int_{0}^{+\infty} \phi(t)\dd t \qquad \forall\,\phi \in \mathcal{D}$$
+          </p>
+
+          <h3>2. La Delta di Dirac $\delta(t)$ — La regina delle distribuzioni singolari</h3>
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizione — Impulso (Delta) di Dirac $\delta$</div>
+            <p>La <strong>Delta di Dirac</strong> è la distribuzione $\delta \in \mathcal{D}'$ che ad ogni funzione di prova $\phi(t) \in \mathcal{D}$ associa semplicemente il valore che $\phi(t)$ assume nell'origine $t = 0$:</p>
+            $$\delta(\phi) = \inner{\delta}{\phi} = \phi(0) \qquad \forall\,\phi \in \mathcal{D}$$
+            <p>Per analogia con le distribuzioni regolari, si usa spesso la <strong>notazione simbolica (impropria)</strong> sotto integrale:</p>
+            $$\int_{-\infty}^{+\infty} \delta(t)\,\phi(t)\dd t = \phi(0)$$
+          </div>
+
+          <p><strong>Tre verifiche fondamentali (esplicitate passo-passo):</strong></p>
+          <ol>
+            <li><strong>Linearità:</strong> $\delta(\lambda\phi_1 + \mu\phi_2) = (\lambda\phi_1 + \mu\phi_2)(0) = \lambda\phi_1(0) + \mu\phi_2(0) = \lambda\,\delta(\phi_1) + \mu\,\delta(\phi_2)$. ✓</li>
+            <li><strong>Continuità su $\mathcal{D}$:</strong> se $\phi_k \to \phi$ in $\mathcal{D}$, in particolare $\phi_k(t) \to \phi(t)$ in ogni punto, quindi in $t=0$ si ha $\delta(\phi_k) = \phi_k(0) \to \phi(0) = \delta(\phi)$. ✓</li>
+            <li><strong>Singolarità (dimostrazione per assurdo!):</strong> supponiamo che esista una funzione localmente sommabile $f(t)$ tale che $\int_{-\infty}^{+\infty} f(t)\phi(t)\dd t = \phi(0)$ per ogni $\phi \in \mathcal{D}$. Se scegliamo una qualsiasi $\phi \in \mathcal{D}$ con supporto che <em>non</em> contiene $0$, allora $\phi(0) = 0 \implies \int f(t)\phi(t)\dd t = 0$, il che forza $f(t) = 0$ quasi ovunque per $t \neq 0$. Ma il punto singolo $\{0\}$ ha misura di Lebesgue nulla, quindi $f(t) = 0$ quasi ovunque su tutto $\R$! Allora $\int_{-\infty}^{+\infty} f(t)\phi(t)\dd t = 0$ per <em>ogni</em> $\phi \in \mathcal{D}$, anche quando $\phi(0) = 1 \neq 0$: <strong>assurdo!</strong> Dunque $\delta$ <strong>non può essere rappresentata da nessuna funzione ordinaria</strong>: è una distribuzione <strong>singolare</strong>!</li>
+          </ol>
+
+          <h4>Approssimazione di $\delta(t)$ mediante rettangoli $n\,\Pi(nt)$ (Garbo Eq. 5.2.6–5.2.7)</h4>
+          <p>
+            Perché nei grafici disegniamo $\delta(t)$ come una <strong>freccia verticale in $t=0$</strong> di "peso" (area) $1$? Considera la successione di impulsi rettangolari $f_n(t) = n\,\Pi(nt)$ per $n = 1, 2, 3, \dots$: la base è $\left[-\frac{1}{2n}, +\frac{1}{2n}\right]$ (larga $\frac{1}{n}$), l'altezza è $n$, e l'<strong>area è sempre $n \cdot \frac{1}{n} = 1$</strong>! Applichiamo la distribuzione regolare $T_n$ associata a $f_n(t)$ ad una qualsiasi $\phi \in \mathcal{D}$:
+          </p>
+          <div class="formula-box">
+            $$T_n(\phi) = \int_{-\infty}^{+\infty} n\,\Pi(nt)\,\phi(t)\dd t = n \int_{-\frac{1}{2n}}^{+\frac{1}{2n}} \phi(t)\dd t = n \cdot \frac{1}{n}\,\phi(\xi_n) = \phi(\xi_n)$$
+            <p class="formula-caption">*(Corretto il typo di Garbo Eq. 5.2.6 dove mancava il segno meno su $-\frac{1}{2n}$!)* Per il <strong>Teorema della Media Integrale</strong> (valido perché $\phi$ è continua), esiste un punto $\xi_n \in \left(-\frac{1}{2n}, +\frac{1}{2n}\right)$ tale che l'integrale vale $\frac{1}{n}\phi(\xi_n)$. Quando $n \to \infty$, $\xi_n \to 0$ e per continuità di $\phi$ si ha $\lim_{n\to\infty} T_n(\phi) = \phi(0) = \delta(\phi)$!</p>
+          </div>
+          <p>
+            Si scrive quindi nel <em>senso delle distribuzioni</em>:
+            $$\lim_{n\to\infty} n\,\Pi(nt) = \delta(t)$$
+            <strong>Attenzione a un'osservazione d'oro di Garbo:</strong> la successione $f_n(t) = n\,\Pi(nt)$ <strong>NON converge in $\Ltwo$</strong> perché non è nemmeno di Cauchy in $\Ltwo$! Verifichiamolo subito: prendi $m = 2n$; su $\left(-\frac{1}{4n}, \frac{1}{4n}\right)$ la differenza vale $2n - n = n$, mentre sulle due ali vale $n$, quindi:
+            $$\norm{f_{2n} - f_n}_2^2 = \int_{-\frac{1}{4n}}^{\frac{1}{4n}} n^2\dd t + 2\int_{\frac{1}{4n}}^{\frac{1}{2n}} n^2\dd t = \frac{n}{2} + \frac{n}{2} = n \xrightarrow{n\to\infty} +\infty!$$
+            Nello spazio $\Ltwo$ i rettangoli "esplodono" a distanza infinita l'uno dall'altro, ma nello spazio $\mathcal{D}'$ convergono dolcemente alla Delta di Dirac!
+          </p>
+
+          <h4>Proprietà Campionatrice (Traslazione) e Proprietà di Scalatura di $\delta(t)$</h4>
+          <p>
+            Spostando l'impulso in $t_0$ (vedi §4.3) otteniamo la <strong>proprietà campionatrice (o setacciatrice)</strong>: l'integrale "pesca" il valore di $\phi(t)$ esattamente nel punto $t_0$ dove si annulla l'argomento della delta!
+          </p>
+          <div class="formula-box">
+            $$\int_{-\infty}^{+\infty} \delta(t - t_0)\,\phi(t)\dd t = \phi(t_0)$$
+          </div>
+          <p>
+            <strong>Proprietà di scalatura (fondamentale negli esercizi!):</strong> cosa succede se dentro la delta compare $\delta(a t)$ con $a \in \R \setminus \{0\}$? Facciamo la dimostrazione completa con il cambio di variabile $u = a t \implies t = \frac{u}{a}$, $\dd t = \frac{\dd u}{a}$, distinguendo il segno di $a$:
+          </p>
+          <ul>
+            <li><strong>Se $a > 0$:</strong> gli estremi $-\infty, +\infty$ restano invariati:
+              $$\int_{-\infty}^{+\infty} \delta(a t)\,\phi(t)\dd t = \int_{-\infty}^{+\infty} \delta(u)\,\phi\!\left(\frac{u}{a}\right)\frac{\dd u}{a} = \frac{1}{a}\,\phi(0)$$</li>
+            <li><strong>Se $a < 0$:</strong> gli estremi si invertono ($+\infty \to -\infty$), e riportandoli nell'ordine giusto esce un segno meno che trasforma $\frac{1}{a}$ in $-\frac{1}{a} = \frac{1}{|a|}$:
+              $$\int_{-\infty}^{+\infty} \delta(a t)\,\phi(t)\dd t = \int_{+\infty}^{-\infty} \delta(u)\,\phi\!\left(\frac{u}{a}\right)\frac{\dd u}{a} = -\frac{1}{a}\int_{-\infty}^{+\infty} \delta(u)\,\phi\!\left(\frac{u}{a}\right)\dd u = \frac{1}{|a|}\,\phi(0)$$</li>
+          </ul>
+          <div class="formula-box">
+            $$\delta(a t) = \frac{1}{|a|}\,\delta(t), \qquad \delta(a t - b) = \delta\!\left(a\left(t - \frac{b}{a}\right)\right) = \frac{1}{|a|}\,\delta\!\left(t - \frac{b}{a}\right) \qquad (a \neq 0)$$
+            <p class="formula-caption">Casi particolari utilissimi: con $a = -1$ si ottiene <strong>$\delta(-t) = \delta(t)$</strong> (la delta è <em>pari</em>!); con $a = 1/T$ ($T > 0$) si ottiene <strong>$\delta(t/T) = T\,\delta(t)$</strong>!</p>
+          </div>
+
+          <!-- LAB 1: APPROSSIMAZIONE DELLA DELTA DI DIRAC & CAMPIONAMENTO -->
+          <div class="lab-card" id="lab-dirac">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Laboratorio Interattivo 1</span>
+                <h3 class="lab-title">Approssimazione $n\,\Pi(n(t - t_0)) \to \delta(t - t_0)$ &amp; Proprietà Campionatrice</h3>
+              </div>
+              <p class="lab-sub">Aumenta $n$ e sposta $t_0$: osserva il rettangolo diventare altissimo e sottilissimo (sempre con area $= 1$) e vedi l'integrale $\int f_n(t-t_0)\phi(t)\dd t$ convergere esattamente al valore puntuale $\phi(t_0)$!</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="diracPhi">Funzione di prova $\phi(t)$:</label>
+                <select id="diracPhi" class="lab-select">
+                  <option value="bump">Campana $\cos^2(\frac{\pi t}{6})\Pi(t/6)$</option>
+                  <option value="wave">Onda modulata $0.6 + 0.4\cos(2t)$</option>
+                  <option value="ramp">Campana asimmetrica $(1 + 0.35t)\,e^{-0.35 t^2}$</option>
+                </select>
+              </div>
+              <div class="lab-control-group">
+                <label for="diracN">Parametro $n$: <strong id="diracNOut">4</strong> (base $\frac{1}{n}$, altezza $n$)</label>
+                <input id="diracN" type="range" min="1" max="30" step="1" value="4">
+              </div>
+              <div class="lab-control-group">
+                <label for="diracT0">Centro $t_0$: <strong id="diracT0Out">0.50</strong></label>
+                <input id="diracT0" type="range" min="-2.0" max="2.0" step="0.1" value="0.5">
+              </div>
+              <div class="lab-presets">
+                <button type="button" class="lab-preset-btn" data-dn="1">n = 1</button>
+                <button type="button" class="lab-preset-btn is-active" data-dn="4">n = 4</button>
+                <button type="button" class="lab-preset-btn" data-dn="12">n = 12</button>
+                <button type="button" class="lab-preset-btn" data-dn="30">n = 30 (≈ δ!)</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasDirac" aria-label="Laboratorio approssimazione Delta di Dirac"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Area rettangolo $\int f_n$</span><strong style="color:#34d399;">1.0000 (sempre!)</strong></div>
+              <div class="readout-item"><span>Integrale $\int f_n(t-t_0)\phi(t)\dd t$</span><strong id="diracIntOut" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>Valore esatto $\phi(t_0)$</span><strong id="diracExactOut" style="color:#fbbf24;">—</strong></div>
+              <div class="readout-item"><span>Errore $|T_n(\phi) - \phi(t_0)|$</span><strong id="diracErrOut" style="color:#a78bfa;">—</strong></div>
+            </div>
+          </div>
+
+          <h3>3. La Pseudofunzione $\Pf(t^{-1})$ e il Valore Principale di Cauchy ($\VP$)</h3>
+          <p>
+            Consideriamo ora la funzione $f(t) = \frac{1}{t}$. È localmente sommabile su $\R$? <strong>NO!</strong> Attorno all'origine $t = 0$ l'area esplode logaritmicamente: $\int_0^1 \frac{1}{t}\dd t = [\ln t]_0^1 = +\infty$ (e analogamente $\int_{-1}^0 \frac{1}{t}\dd t = -\infty$). Quindi $t^{-1}$ <em>non</em> definisce una distribuzione regolare nel senso ordinario (se $\phi(0) \neq 0$, nemmeno $t^{-1}\phi(t)$ è sommabile vicino a $0$).
+          </p>
+          <p>
+            <strong>Il colpo di genio di Cauchy:</strong> poiché $\frac{1}{t}$ è perfettamente <em>dispari</em>, l'esplosione a $+\infty$ sul lato destro ($t > 0$) e l'esplosione a $-\infty$ sul lato sinistro ($t < 0$) sono speculari! Se tagliamo via un buchetto <strong>perfettamente simmetrico</strong> $(-\varepsilon, +\varepsilon)$ attorno a $0$, sommiamo prima i due integrali esterni e <strong>solo dopo</strong> mandiamo $\varepsilon \to 0^+$, le due esplosioni si cancellano a vicenda! Questo limite simmetrico si chiama <strong>Valore Principale di Cauchy ($\VP$)</strong> e definisce la distribuzione singolare <strong>Pseudofunzione $\Pf(t^{-1})$</strong>:
+          </p>
+          <div class="formula-box">
+            $$\inner{\Pf(t^{-1})}{\phi} = \VP\int_{-\infty}^{+\infty} \frac{\phi(t)}{t}\dd t \;\triangleq\; \lim_{\varepsilon \to 0^+} \left(\int_{-\infty}^{-\varepsilon} \frac{\phi(t)}{t}\dd t + \int_{\varepsilon}^{+\infty} \frac{\phi(t)}{t}\dd t\right)$$
+          </div>
+          <p>
+            <strong>Dimostrazione rigorosa della convergenza (correggendo il typo critico di Garbo Eq. 5.2.10!):</strong>
+            teniamo un <em>unico</em> $\lim_{\varepsilon\to 0^+}$ (MAI spezzarlo in due limiti separati, altrimenti esce $-\infty + \infty$!). Nel primo integrale facciamo il cambio di variabile $t = -u$ (quindi $\dd t = -\dd u$; quando $t = -\infty$ abbiamo $u = +\infty$; quando $t = -\varepsilon$ abbiamo $u = +\varepsilon$):
+          </p>
+          <div class="formula-box">
+            $$\int_{-\infty}^{-\varepsilon} \frac{\phi(t)}{t}\dd t = \int_{+\infty}^{+\varepsilon} \frac{\phi(-u)}{-u}(-\dd u) = \int_{+\infty}^{+\varepsilon} \frac{\phi(-u)}{u}\dd u = -\int_{\varepsilon}^{+\infty} \frac{\phi(-u)}{u}\dd u$$
+          </div>
+          <p>
+            Rinominiamo la variabile muta $u \to t$ e riuniamo i due integrali <strong>dentro lo stesso limite</strong>:
+          </p>
+          <div class="formula-box">
+            $$\inner{\Pf(t^{-1})}{\phi} = \lim_{\varepsilon\to 0^+} \int_{\varepsilon}^{+\infty} \frac{\phi(t) - \phi(-t)}{t}\dd t = \int_{0}^{+\infty} \frac{\phi(t) - \phi(-t)}{t}\dd t$$
+          </div>
+          <p>
+            <strong>Perché quest'ultimo integrale è perfettamente finito (e quindi $\Pf(t^{-1})$ è lineare e continua su $\mathcal{D}$)?</strong>
+          </p>
+          <ul>
+            <li><strong>Vicino a $t = 0$:</strong> siccome $\phi \in \mathcal{D}$ è derivabile, per la formula di Taylor (o il Teorema di Lagrange) si ha $\phi(t) - \phi(-t) = 2\phi'(0)\,t + o(t)$, quindi $\lim_{t\to 0^+} \frac{\phi(t) - \phi(-t)}{t} = 2\phi'(0)$: la singolarità $\frac{1}{t}$ è <strong>completamente scomparsa!</strong></li>
+            <li><strong>A $+\infty$:</strong> poiché $\phi \in \mathcal{D}$ ha supporto limitato (es. in $[-M, M]$), l'integrale finisce a $M$! (Più avanti vedremo che converge benissimo anche per $\phi \in \mathcal{S}$, perché decade rapidamente a $+\infty$!).</li>
+          </ul>
+          <p>
+            <em>Nota fondamentale:</em> $\Pf(t^{-1})$ ti servirà tantissimo tra poco perché è la protagonista assoluta della Trasformata di Fourier di $\sgm(t)$ e di $u(t)$!
+          </p>
+
+          <!-- LAB 2: VALORE PRINCIPALE DI CAUCHY -->
+          <div class="lab-card" id="lab-vp-cauchy">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Laboratorio Interattivo 2</span>
+                <h3 class="lab-title">Valore Principale di Cauchy $\VP\int \frac{\phi(t)}{t}\dd t$ e Cancellazione Simmetrica</h3>
+              </div>
+              <p class="lab-sub">Riduci $\varepsilon$ verso $0$: guarda le due aree singole (rossa a sinistra e verde a destra) divergere verso $-\infty$ e $+\infty$, mentre la loro somma simmetrica resta ancorata a un numero finito esatto!</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="vpPhi">Funzione $\phi(t)$:</label>
+                <select id="vpPhi" class="lab-select">
+                  <option value="shifted">Campana spostata $e^{-(t - 0.6)^2}$ ($\phi(0)\neq 0$!)</option>
+                  <option value="odd">Dispari $t\,e^{-t^2}$ ($\phi(0)=0$, integrale ordinario)</option>
+                  <option value="even">Pari $e^{-t^2}$ ($\phi(t)=\phi(-t) \Rightarrow \VP = 0$!)</option>
+                </select>
+              </div>
+              <div class="lab-control-group">
+                <label for="vpEps">Raggio del taglio simmetrico $\varepsilon$: <strong id="vpEpsOut">0.15</strong></label>
+                <input id="vpEps" type="range" min="0.01" max="0.80" step="0.01" value="0.15">
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasVP" aria-label="Laboratorio Valore Principale di Cauchy"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Area sinistra $\int_{-\infty}^{-\varepsilon} \frac{\phi(t)}{t}\dd t$</span><strong id="vpLeftOut" style="color:#f87171;">—</strong></div>
+              <div class="readout-item"><span>Area destra $\int_{+\varepsilon}^{+\infty} \frac{\phi(t)}{t}\dd t$</span><strong id="vpRightOut" style="color:#34d399;">—</strong></div>
+              <div class="readout-item"><span>Somma simmetrica ($\VP$ a questo $\varepsilon$)</span><strong id="vpSumOut" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>Limite esatto $\inner{\Pf(t^{-1})}{\phi}$</span><strong id="vpExactOut" style="color:#fbbf24;">—</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.3 — CALCOLO DISTRIBUZIONALE, DERIVATA DEBOLE (TH. 13), SALTI E E'
+             ================================================================ -->
+        <section id="sec-calcolo-derivata">
+          <h2><span class="sec-num">4.3</span> Calcolo delle Distribuzioni, Derivata Debole (Th. 13 Orale), Salti, Grafica e Spazio $\mathcal{E}'$</h2>
+
+          <p>
+            Come si estendono operazioni come <strong>traslazione</strong>, <strong>derivata</strong> e <strong>prodotto</strong> a oggetti singolari come $\delta(t)$? Il principio guida è sempre lo stesso e geniale: <strong>(1)</strong> calcoli cosa succede su una distribuzione <em>regolare</em> $f(t)$ trasferendo l'operazione da $f(t)$ sulla funzione di prova $\phi(t)$ (che è $C_c^\infty$ e sopporta qualsiasi maltrattamento!); <strong>(2)</strong> elevi la formula ottenuta a <em>definizione</em> per ogni distribuzione $T \in \mathcal{D}'$!
+          </p>
+
+          <h3>1. Uguaglianza, Somma e Traslazione (Garbo §5.3 Eq. 5.3.1–5.3.6)</h3>
+          <ul>
+            <li><strong>Uguaglianza:</strong> $U = V \iff \inner{U}{\phi} = \inner{V}{\phi}$ per ogni $\phi \in \mathcal{D}$.</li>
+            <li><strong>Somma:</strong> $\inner{U + V}{\phi} = \inner{U}{\phi} + \inner{V}{\phi}$ per ogni $\phi \in \mathcal{D}$.</li>
+            <li><strong>Traslazione:</strong> per una funzione regolare $f(t)$, traslandola in avanti di $t_0$ e ponendo $t' = t - t_0$ ($\dd t' = \dd t$, $t = t' + t_0$) si ha:
+              $$\inner{f(t - t_0)}{\phi(t)} = \int_{-\infty}^{+\infty} f(t - t_0)\,\phi(t)\dd t = \int_{-\infty}^{+\infty} f(t')\,\phi(t' + t_0)\dd t' = \inner{f(t)}{\phi(t + t_0)}$$
+              Quindi definiamo per <strong>ogni</strong> distribuzione $T \in \mathcal{D}'$ la traslata $T_{t_0}$ (spesso scritta simbolicamente $T(t - t_0)$):
+              $$\inner{T_{t_0}}{\phi(t)} \;\triangleq\; \inner{T}{\phi(t + t_0)} \qquad \forall\,\phi \in \mathcal{D}$$
+              Applicata alla Delta di Dirac: $\inner{\delta_{t_0}}{\phi(t)} = \inner{\delta}{\phi(t + t_0)} = \left.\phi(t + t_0)\right|_{t=0} = \phi(t_0)$! Ecco dimostrata la proprietà campionatrice $\int_{-\infty}^{+\infty}\delta(t - t_0)\phi(t)\dd t = \phi(t_0)$.</li>
+          </ul>
+
+          <h3>2. Derivata di una Distribuzione — Teorema 13 (Orale!)</h3>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Teorema 13 (<code>Teoremi teoria</code> p. 21 · Garbo §5.3 Eq. 5.3.7–5.3.9) — Derivata Distribuzionale</div>
+            <p><strong>Ipotesi:</strong> sia $f(t)$ derivabile su $\R$ con derivata continua ($f \in C^1(\R)$), e sia $\phi(t) \in \mathcal{D}$ una funzione di prova.</p>
+            <p><strong>Tesi:</strong> la distribuzione regolare associata alla derivata $f'(t)$ soddisfa $\inner{f'}{\phi} = \inner{f}{-\phi'}$. Estendendo a qualsiasi distribuzione $T \in \mathcal{D}'$ e iterando $k$ volte, la <strong>derivata $k$-esima</strong> di $T$ è data da:</p>
+            $$\inner{T^{(k)}}{\phi} = (-1)^k \inner{T}{\phi^{(k)}} = \inner{T}{(-1)^k \phi^{(k)}} \qquad \forall\,\phi \in \mathcal{D},\;\forall\,k \in \N$$
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa passo-passo (integrazione per parti)</summary>
+              <div class="proof-body">
+                <p><strong>Passo 1 (Scrittura integrale):</strong> poiché $f' \in C^0(\R)$ è localmente sommabile, definisce la distribuzione regolare:</p>
+                $$\inner{f'}{\phi} = \int_{-\infty}^{+\infty} f'(t)\,\phi(t)\dd t$$
+                <p><strong>Passo 2 (Integrazione per parti):</strong> applichiamo $\int u' v = [u v] - \int u v'$ scegliendo $u'(t) = f'(t) \Rightarrow u(t) = f(t)$ e $v(t) = \phi(t) \Rightarrow v'(t) = \phi'(t)$:</p>
+                $$\inner{f'}{\phi} = \underbrace{\Big[f(t)\,\phi(t)\Big]_{-\infty}^{+\infty}}_{=\,0\text{ perché }\phi \in \mathcal{D}\text{ ha supporto limitato!}} - \int_{-\infty}^{+\infty} f(t)\,\phi'(t)\dd t$$
+                <p><strong>Passo 3 (Perché il termine di bordo fa ZERO):</strong> $\phi \in \mathcal{D}$ è identicamente nulla fuori da un intervallo $[-M, M]$, quindi sia per $t \to +\infty$ sia per $t \to -\infty$ il prodotto $f(t)\phi(t)$ vale esattamente $0$ (indipendentemente da quanto velocemente cresca $f(t)$!). Resta:</p>
+                $$\inner{f'}{\phi} = -\int_{-\infty}^{+\infty} f(t)\,\phi'(t)\dd t = \int_{-\infty}^{+\infty} f(t)\,\big[-\phi'(t)\big]\dd t = \inner{f}{-\phi'}$$
+                <p><strong>Passo 4 (Estensione e ricorsione):</strong> per ogni $T \in \mathcal{D}'$ (anche non derivabile in senso classico, o singolare!) definiamo la derivata prima tramite $\inner{T'}{\phi} \triangleq \inner{T}{-\phi'}$. È ben posta e continua su $\mathcal{D}$ perché $\phi \in \mathcal{D} \implies -\phi' \in \mathcal{D}$ (e se $\phi_m \to \phi$ in $\mathcal{D}$, anche $\phi_m' \to \phi'$ in $\mathcal{D}$!). Ripetendo il ragionamento $k$ volte:</p>
+                $$\inner{T^{(2)}}{\phi} = \inner{T'}{-\phi'} = \inner{T}{(-1)^2 \phi''}, \quad \dots, \quad \inner{T^{(k)}}{\phi} = (-1)^k \inner{T}{\phi^{(k)}} \qquad \blacksquare$$
+              </div>
+            </details>
+          </div>
+
+          <div class="intuition-box">
+            <div class="callout-title">✨ Conseguenza miracolosa del Teorema 13</div>
+            <p>
+              Siccome ogni funzione di prova $\phi \in \mathcal{D}$ possiede derivate di <strong>qualunque ordine</strong>, nel mondo delle distribuzioni <strong>OGNI distribuzione (e quindi ogni segnale localmente sommabile, anche pieno di salti o spigoli!) è infinitamente derivabile!</strong> Abbiamo semplicemente "scaricato la patata bollente" della derivata dalla distribuzione $T$ sulla mansueta funzione di prova $\phi(t)$ (pagando un segno meno a ogni derivata)!
+            </p>
+          </div>
+
+          <h4>Le 4 derivate distribuzionali fondamentali (calcolate una per una!)</h4>
+          <ol>
+            <li><strong>Derivata del gradino unitario $u(t)$:</strong>
+              $$\inner{u'}{\phi} = \inner{u}{-\phi'} = -\int_{-\infty}^{+\infty} u(t)\,\phi'(t)\dd t = -\int_{0}^{+\infty} \phi'(t)\dd t = -\Big[\phi(t)\Big]_{0}^{+\infty} = -\big(\underbrace{\phi(+\infty)}_{=\,0} - \phi(0)\big) = \phi(0) = \inner{\delta}{\phi}$$
+              Quindi per uguaglianza di distribuzioni:
+              $$\frac{\dd u(t)}{\dd t} = \delta(t)$$
+              E per traslazione: $\frac{\dd}{\dd t} u(t - t_0) = \delta(t - t_0)$!</li>
+            <li><strong>Derivata della funzione segno $\sgm(t)$:</strong> poiché $\sgm(t) = 2\,u(t) - 1$ (per $t \ge 0$ fa $2-1 = +1$; per $t < 0$ fa $0 - 1 = -1$) e la derivata della costante $1$ è $0$, per linearità:
+              $$\frac{\dd\,\sgm(t)}{\dd t} = 2\,\frac{\dd u(t)}{\dd t} - 0 = 2\,\delta(t)$$</li>
+            <li><strong>Derivata della Delta di Dirac — la "doppietta unitaria" $\delta'(t)$:</strong>
+              $$\inner{\delta'}{\phi} = \inner{\delta}{-\phi'} = -\phi'(0) \qquad \Longleftrightarrow \qquad \int_{-\infty}^{+\infty} \delta'(t)\,\phi(t)\dd t = -\phi'(0)$$
+              (E per la traslata $\delta'(t - t_0)$: $\int_{-\infty}^{+\infty}\delta'(t - t_0)\phi(t)\dd t = -\phi'(t_0)$!).</li>
+            <li><strong>Derivata $k$-esima della Delta di Dirac $\delta^{(k)}(t)$:</strong>
+              $$\inner{\delta^{(k)}}{\phi} = (-1)^k \inner{\delta}{\phi^{(k)}} = (-1)^k \phi^{(k)}(0) \qquad \Longleftrightarrow \qquad \int_{-\infty}^{+\infty} \delta^{(k)}(t)\,\phi(t)\dd t = (-1)^k \phi^{(k)}(0)$$</li>
+          </ol>
+
+          <h3>3. Derivata di Funzioni con Discontinuità di Salto (Garbo §5.3 Eq. 5.3.17–5.3.24)</h3>
+          <p>
+            Sia $g(t)$ una funzione regolare a tratti, continua e derivabile ovunque tranne in un punto $t_0$ dove fa un <strong>salto finito</strong> di ampiezza:
+            $$\sigma_0 = g(t_0^+) - g(t_0^-)$$
+            (valore subito a destra di $t_0$ <strong>meno</strong> valore subito a sinistra di $t_0$: positivo se sale, negativo se scende!). Supponiamo che esistano finiti i limiti $g(t_0^-), g(t_0^+), g'(t_0^-), g'(t_0^+)$.
+          </p>
+          <p>
+            <strong>Dimostrazione completa:</strong> sottraiamo il salto a $g(t)$ definendo la funzione <strong>continua</strong> $g_1(t) = g(t) - \sigma_0\,u(t - t_0)$. Verifichiamo subito che $g_1(t)$ è davvero continua in $t_0$:
+            $$g_1(t_0^-) = g(t_0^-) - 0 = g(t_0^-), \qquad g_1(t_0^+) = g(t_0^+) - \big(g(t_0^+) - g(t_0^-)\big) = g(t_0^-) \;\checkmark$$
+            Possiamo quindi riscrivere $g(t)$ come:
+            $$g(t) = g_1(t) + \sigma_0\,u(t - t_0)$$
+            Calcoliamo la derivata distribuzionale di $g_1(t)$ spezzando l'integrale in $(-\infty, t_0)$ e $(t_0, +\infty)$ e integrando per parti su entrambi i tratti:
+          </p>
+          <div class="formula-box">
+            $$\begin{aligned}
+            \inner{g_1'}{\phi} &= -\int_{-\infty}^{t_0} g_1(t)\phi'(t)\dd t - \int_{t_0}^{+\infty} g_1(t)\phi'(t)\dd t \\
+            &= -\Big[g_1(t)\phi(t)\Big]_{-\infty}^{t_0^-} + \int_{-\infty}^{t_0} g_1'(t)\phi(t)\dd t - \Big[g_1(t)\phi(t)\Big]_{t_0^+}^{+\infty} + \int_{t_0}^{+\infty} g_1'(t)\phi(t)\dd t \\
+            &= \underbrace{\big(g_1(t_0^+) - g_1(t_0^-)\big)}_{=\,0\text{ perché }g_1\text{ è continua!}}\phi(t_0) + \int_{-\infty}^{+\infty} g_1'(t)\phi(t)\dd t = \inner{g_1'_{\text{ord}}}{\phi}
+            \end{aligned}$$
+          </div>
+          <p>
+            I termini di bordo in $t_0$ si annullano perfettamente! Anche se $g_1'(t)$ ha un salto o uno spigolo in $t_0$, il punto $\{t_0\}$ ha misura nulla, quindi $g_1'(t)$ individua la <strong>distribuzione regolare</strong> data dalla derivata ordinaria nei tratti lisci *(corretto il typo di Garbo p. 75 che scriveva $g'(t)$ invece di $g_1'(t)$)*. Derivando per linearità $g(t) = g_1(t) + \sigma_0 u(t - t_0)$ e generalizzando a un insieme al più numerabile $\{t_i\}_{i\in I}$ di salti, otteniamo la <strong>formula regina della derivazione generalizzata</strong>:
+          </p>
+          <div class="formula-box">
+            $$g'(t) = \underbrace{g_1'(t)}_{\text{derivata ordinaria nei tratti lisci}} + \underbrace{\sum_{i \in I} \sigma_i\,\delta(t - t_i)}_{\text{un impulso per ogni salto!}}, \qquad \text{con } \sigma_i = g(t_i^+) - g(t_i^-)$$
+          </div>
+          <p>
+            <strong>Esempio immediato — Derivata dell'impulso rettangolare $\Pi(t/T)$:</strong> vale $0$ per $t < -T/2$, fa un salto $+1$ in $t = -T/2$, vale $1$ (derivata ordinaria $0$) su $(-T/2, +T/2)$, e fa un salto $-1$ in $t = +T/2$. Dunque:
+            $$\frac{\dd}{\dd t}\Pi\!\left(\frac{t}{T}\right) = \delta\!\left(t + \frac{T}{2}\right) - \delta\!\left(t - \frac{T}{2}\right)$$
+          </p>
+
+          <h3>4. Prodotto di una funzione $\alpha(t) \in \mathcal{E}$ per una distribuzione (Garbo Eq. 5.3.25–5.3.30)</h3>
+          <p>
+            Non possiamo moltiplicare due distribuzioni singolari qualsiasi tra loro (es. $\delta(t)\cdot \delta(t)$ <strong>NON esiste!</strong>), ma possiamo sempre moltiplicare una distribuzione $T \in \mathcal{D}'$ per una funzione infinitamente derivabile <strong>$\alpha(t) \in \mathcal{E} = C^\infty(\R)$</strong>! Perché? Perché se $\alpha \in \mathcal{E}$ e $\phi \in \mathcal{D}$, il prodotto $\alpha(t)\phi(t)$ è ancora $C^\infty$ e conserva il supporto limitato di $\phi$, cioè $\alpha\phi \in \mathcal{D}$! Partendo dal caso regolare $\int [\alpha(t)f(t)]\phi(t)\dd t = \int f(t)[\alpha(t)\phi(t)]\dd t$, si definisce:
+          </p>
+          <div class="formula-box">
+            $$\inner{\alpha T}{\phi} \;\triangleq\; \inner{T}{\alpha\phi} \qquad \forall\,\alpha \in \mathcal{E},\;\forall\,\phi \in \mathcal{D}$$
+          </div>
+          <p><strong>Tre formule d'oro che ne derivano subito:</strong></p>
+          <ul>
+            <li><strong>Prodotto per $\delta(t - t_0)$:</strong> $\inner{\alpha\,\delta_{t_0}}{\phi} = \inner{\delta_{t_0}}{\alpha\phi} = \alpha(t_0)\phi(t_0) = \alpha(t_0)\inner{\delta_{t_0}}{\phi}$, quindi:
+              $$\alpha(t)\,\delta(t - t_0) = \alpha(t_0)\,\delta(t - t_0)$$
+              *(Una funzione continua in $t_0$ davanti a $\delta(t - t_0)$ può essere "congelata" nel suo valore $\alpha(t_0)$!)*</li>
+            <li><strong>Prodotto per $\delta'(t - t_0)$ (bonus da 30 e lode!):</strong> usando la regola del prodotto $(\alpha\phi)' = \alpha'\phi + \alpha\phi'$:
+              $$\inner{\alpha\,\delta'_{t_0}}{\phi} = \inner{\delta'_{t_0}}{\alpha\phi} = -\big(\alpha'(t_0)\phi(t_0) + \alpha(t_0)\phi'(t_0)\big) = \inner{\alpha(t_0)\delta'_{t_0} - \alpha'(t_0)\delta_{t_0}}{\phi}$$
+              $$\alpha(t)\,\delta'(t - t_0) = \alpha(t_0)\,\delta'(t - t_0) - \alpha'(t_0)\,\delta(t - t_0)$$</li>
+            <li><strong>Prodotto per $\Pf(t^{-1})$ se $\alpha(0) = 0$:</strong> se $\alpha \in \mathcal{E}$ si annulla nell'origine, il rapporto $\frac{\alpha(t)}{t}$ è finito anche in $t = 0$ (tende ad $\alpha'(0)$!), quindi la singolarità scompare e il $\VP$ diventa un integrale ordinario:
+              $$\alpha(t)\,\Pf(t^{-1}) = \frac{\alpha(t)}{t} \qquad (\text{se }\alpha(0) = 0; \text{ in particolare } t\cdot\Pf(t^{-1}) = 1!)$$</li>
+          </ul>
+
+          <h3>5. Trucchi d'oro di Derivazione e Integrazione Grafica (Comitini Lez. 02)</h3>
+          <p>
+            Negli esercizi di Comitini (e agli esami!) dovrai spesso disegnare la derivata o l'integrale di un segnale <strong>senza fare integrali lunghi</strong>, direttamente dal grafico! Ecco il prontuario completo:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Tratto nel segnale $s(t)$</th>
+                  <th>Cosa diventa nella derivata $s'(t)$</th>
+                  <th>Cosa diventa nell'integrale $\phi(t) = \int_{-\infty}^t s(\tau)\dd\tau$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Salto di altezza $\sigma_0 = s(t_0^+) - s(t_0^-)$</strong></td>
+                  <td>Impulso <strong>$\sigma_0\,\delta(t - t_0)$</strong> (freccia su se $\sigma_0 > 0$, giù se $\sigma_0 < 0$)</td>
+                  <td>Uno <strong>spigolo</strong> continuo (cambia pendenza da $s(t_0^-)$ a $s(t_0^+)$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tratto costante $c$</strong> su $[a, b]$</td>
+                  <td><strong>Zero</strong> su $(a, b)$</td>
+                  <td><strong>Segmento di retta</strong> di pendenza $c$ (dislivello $\Delta\phi = c(b - a)$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Segmento di retta</strong> $m t + q$</td>
+                  <td><strong>Costante</strong> pari alla pendenza $m = \frac{\Delta s}{\Delta t}$</td>
+                  <td><strong>Arco di parabola</strong> (concavità verso l'alto se $m > 0$, verso il basso se $m < 0$; vertice dove la retta vale $0$!)</td>
+                </tr>
+                <tr>
+                  <td><strong>Arco di parabola</strong> $a(t - t_v)^2 + s_v$</td>
+                  <td><strong>Segmento di retta</strong> $2a(t - t_v)$ (vale $0$ nel vertice $t_v$!)</td>
+                  <td><strong>Arco di cubica</strong> (per trovare il dislivello usa la <strong>Regola di Archimede</strong> qui sotto!)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="intuition-box">
+            <div class="callout-title">🏛️ Regola di Archimede per le aree paraboliche (Comitini Lez. 02)</div>
+            <p>
+              Se un arco di parabola ha il <strong>vertice</strong> su uno dei lati di un rettangolo di base $a$ e altezza $b$ (area totale del rettangolo $= a \cdot b$), la parabola divide il rettangolo esattamente in due pezzi:
+              <br>• l'area sotto la <strong>punta sottile</strong> (dalla parte del vertice, zona convessa) vale <strong>$\dfrac{1}{3}\,a\,b$</strong>;
+              <br>• l'area dalla parte della <strong>pancia piena</strong> (zona concava) vale <strong>$\dfrac{2}{3}\,a\,b$</strong>!
+              <br>E per qualsiasi segnale a supporto limitato: se $\phi'(t)$ è <strong>dispari</strong>, l'area totale è $0$, quindi il suo integrale $\phi(t)$ torna esattamente a $0$ e risulta una funzione <strong>pari</strong>!
+            </p>
+          </div>
+
+          <!-- LAB 3: DERIVATORE & INTEGRATORE GENERALIZZATO GRAFICO -->
+          <div class="lab-card" id="lab-derivata-grafica">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Laboratorio Interattivo 3</span>
+                <h3 class="lab-title">Derivatore Generalizzato Grafico Live: $s(t) \longrightarrow s'(t) \longrightarrow s''(t)$</h3>
+              </div>
+              <p class="lab-sub">Scegli un segnale (inclusi quelli di Comitini Lez. 02 e di Garbo Esempi 5.2–5.4!), regola ampiezza $A$ e durata $T$, e osserva come ogni salto si trasforma automaticamente in una freccia $\sigma_i\,\delta(t - t_i)$!</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="drvSignal">Segnale $s(t)$:</label>
+                <select id="drvSignal" class="lab-select">
+                  <option value="rect">Rettangolo $A\,\Pi(t/T)$ (2 salti → 2 delta!)</option>
+                  <option value="tri">Triangolo di Garbo $A\,\Lambda(t/T)$ (base $[-T/2, T/2]$)</option>
+                  <option value="comitini">Comitini Lez. 02: Parabola $[-T,0]$ + Retta $[0, T/2]$</option>
+                  <option value="satramp">Garbo Es. 5.4: Rampa saturata ($-A \to +A$)</option>
+                  <option value="cosrect">Garbo Es. 5.3: $A\cos(\frac{\pi t}{T})\Pi(t/T)$</option>
+                </select>
+              </div>
+              <div class="lab-control-group">
+                <label for="drvA">Ampiezza $A$: <strong id="drvAOut">2.0</strong></label>
+                <input id="drvA" type="range" min="0.5" max="3.0" step="0.5" value="2.0">
+              </div>
+              <div class="lab-control-group">
+                <label for="drvT">Durata $T$: <strong id="drvTOut">2.0</strong></label>
+                <input id="drvT" type="range" min="1.0" max="3.0" step="0.5" value="2.0">
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasDrv" aria-label="Laboratorio derivatore generalizzato grafico"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Formula $s'(t)$</span><strong id="drvD1Out" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>Impulsi $\delta$ in $s'(t)$ o $s''(t)$</span><strong id="drvImpOut" style="color:#fbbf24;">—</strong></div>
+            </div>
+          </div>
+
+          <h3>6. Supporto di una Distribuzione e Spazio $\mathcal{E}'$ (DOMANDA D'ORALE!)</h3>
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizione — Supporto di una Distribuzione e Spazio $\mathcal{E}'$ (Garbo §5.3 p. 76)</div>
+            <p>
+              Si dice che una distribuzione $T \in \mathcal{D}'$ è <strong>nulla su un insieme aperto</strong> $U \subset \R$ se $\inner{T}{\phi} = 0$ per ogni funzione di prova $\phi \in \mathcal{D}$ il cui supporto è contenuto in $U$.<br>
+              Il <strong>supporto di $T$</strong>, indicato con $\operatorname{supp}(T)$ (o $\Omega_T$), è il <strong>complementare in $\R$ dell'unione di tutti gli insiemi <em>aperti</em> su cui $T$ è nulla</strong>.
+            </p>
+            <ul>
+              <li><em>Perché serve la parola "aperti" (omessa in Garbo p. 76)?</em> Perché nessun singolo punto $\{t_0\}$ può contenere il supporto di una funzione $\phi \in \mathcal{D}$ non nulla; se si prendessero sottoinsiemi qualsiasi, l'unione di tutti i punti farebbe $\R$ e il supporto sarebbe sempre vuoto! Con gli aperti, invece, $\operatorname{supp}(T)$ è sempre un insieme <strong>chiuso</strong>!</li>
+              <li><strong>Esempi chiave:</strong> $\operatorname{supp}(\delta) = \{0\}$ (supporto limitato!); $\operatorname{supp}(\delta_{t_0}) = \{t_0\}$; $\operatorname{supp}(u) = [0, +\infty)$ (semiasse positivo, <em>non</em> limitato!).</li>
+            </ul>
+          </div>
+          <p>
+            <strong>Lo spazio $\mathcal{E}'$ delle distribuzioni a supporto limitato:</strong> supponiamo che $T \in \mathcal{D}'$ abbia supporto limitato (chiuso e limitato = compatto, contenuto in un intervallo $(-M, M)$). Vogliamo applicare $T$ a una funzione $\alpha(t) \in \mathcal{E} = C^\infty(\R)$ che <em>non</em> ha supporto limitato (per esempio $\alpha(t) = 1$, oppure $\alpha(t) = e^{-j2\pi f t}$!). Come facciamo? Scegliamo una funzione di prova $\phi(t) \in \mathcal{D}$ costruita in modo che valga <strong>identicamente $1$ su tutto un aperto che contiene $\operatorname{supp}(T)$</strong> (è una "coperta liscia" che avvolge il supporto di $T$). Allora $\alpha\phi \in \mathcal{D}$ e coincide con $\alpha$ ovunque $T$ "vede" qualcosa! Definiamo quindi:
+          </p>
+          <div class="formula-box">
+            $$\inner{T}{\alpha} \;\triangleq\; \inner{T}{\alpha\phi} \qquad \forall\,\alpha \in \mathcal{E} = C^\infty(\R)$$
+          </div>
+          <p>
+            Questo numero <em>non</em> dipende dalla scelta della coperta $\phi$ (se ne scegli un'altra $\tilde{\phi}$, la differenza $\alpha(\phi - \tilde{\phi})$ si annulla in un aperto contenente $\operatorname{supp}(T)$, quindi $T$ su di essa dà $0$!). Pertanto ogni distribuzione a supporto limitato si estende in modo unico a un funzionale lineare e continuo su $\mathcal{E}$ — e vale anche il viceversa! Lo spazio duale di $\mathcal{E}$, indicato con <strong>$\mathcal{E}'$</strong>, coincide quindi esattamente con l'insieme delle <strong>distribuzioni a supporto limitato</strong>, e vale l'inclusione <strong>$\mathcal{E}' \subset \mathcal{D}'$</strong>!
+            <br><em>Esempio immediato (Comitini Lez. 02):</em> poiché $\delta \in \mathcal{E}'$ e la funzione costante $1(t) \equiv 1$ appartiene a $\mathcal{E}$, ha perfettamente senso calcolare $\int_{-\infty}^{+\infty}\delta(t)\cdot 1\dd t = \inner{\delta}{1} = 1(0) = 1$!
+          </p>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.4 — CONVOLUZIONE TRA DISTRIBUZIONI E CONDIZIONI SUI SUPPORTI
+             ================================================================ -->
+        <section id="sec-convoluzione">
+          <h2><span class="sec-num">4.4</span> Convoluzione tra Distribuzioni, Condizioni sui Supporti (Orale!) ed Esempio 5.1</h2>
+
+          <p>
+            Anche il prodotto di convoluzione $f(t) * g(t)$ si estende alle distribuzioni con il nostro metodo standard: partiamo da due funzioni localmente sommabili $f(t), g(t)$ la cui convoluzione
+            $$h(t) = (f * g)(t) = \int_{-\infty}^{+\infty} f(\tau)\,g(t - \tau)\dd\tau = \int_{-\infty}^{+\infty} f(t - \tau)\,g(\tau)\dd\tau$$
+            esista e sia localmente sommabile, e la applichiamo alla generica funzione di prova $\phi(t) \in \mathcal{D}$:
+          </p>
+          <div class="formula-box">
+            $$\inner{h}{\phi} = \int_{-\infty}^{+\infty} \phi(t)\left(\int_{-\infty}^{+\infty} f(\tau)\,g(t - \tau)\dd\tau\right)\dd t = \int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty} \phi(t)\,f(\tau)\,g(t - \tau)\dd\tau\dd t$$
+          </div>
+          <p>
+            Facciamo il cambio di variabile $\vartheta = t - \tau$ (quindi $t = \tau + \vartheta$, e a $\tau$ fissato $\dd t = \dd\vartheta$):
+          </p>
+          <div class="formula-box">
+            $$\inner{h}{\phi} = \int_{-\infty}^{+\infty} f(\tau)\left(\int_{-\infty}^{+\infty} g(\vartheta)\,\phi(\tau + \vartheta)\dd\vartheta\right)\dd\tau = \int_{-\infty}^{+\infty} g(\vartheta)\left(\int_{-\infty}^{+\infty} f(\tau)\,\phi(\tau + \vartheta)\dd\tau\right)\dd\vartheta$$
+          </div>
+          <p>
+            Riscrivendolo in forma di coppia duale (e scrivendo i pedici $\tau, \vartheta$ per dire su quale variabile agisce ciascuna distribuzione), otteniamo la <strong>definizione generale di convoluzione $T = U * V$</strong> (Garbo Eq. `5.4.7`):
+          </p>
+          <div class="definition-box">
+            <div class="callout-title">📐 Definizione — Convoluzione tra Distribuzioni $U * V$</div>
+            <p>Date due distribuzioni $U, V \in \mathcal{D}'$, la loro <strong>convoluzione</strong> $T = U * V$ (quando esiste!) è la distribuzione definita per ogni $\phi \in \mathcal{D}$ da:</p>
+            $$\inner{U * V}{\phi} = \inner{U_\tau}{\inner{V_\vartheta}{\phi(\tau + \vartheta)}} = \inner{V_\vartheta}{\inner{U_\tau}{\phi(\tau + \vartheta)}}$$
+          </div>
+
+          <h3>🏆 Condizioni Sufficienti di Esistenza sui Supporti (DOMANDA D'ORALE — 21/01/2022!)</h3>
+          <p>
+            <strong>Attenzione — problema sottile!</strong> La funzione interna $\psi(\tau) = \inner{V_\vartheta}{\phi(\tau + \vartheta)}$ è sempre $C^\infty(\R)$, ma in generale <strong>NON ha supporto limitato</strong> rispetto a $\tau$! Quindi non sempre $U_\tau$ può agire su di essa (la convoluzione tra due distribuzioni arbitrarie, ad esempio $1 * 1$, <em>non esiste</em>!).<br>
+            Quando è <strong>garantita</strong> l'esistenza di $U * V$? Guardiamo il piano cartesiano $(\tau, \vartheta) \in \R^2$ (Garbo Fig. 5.6):
+          </p>
+          <ul>
+            <li>Siano $\Omega_U = \operatorname{supp}(U)$ sull'asse $\tau$ e $\Omega_V = \operatorname{supp}(V)$ sull'asse $\vartheta$: la coppia $(U, V)$ è non nulla solo sul rettangolo (o striscia/quadrante) $\Omega_U \times \Omega_V$.</li>
+            <li>Poiché $\phi \in \mathcal{D}$ ha supporto dentro un intervallo limitato $[a, b]$, la funzione di due variabili $\phi(\tau + \vartheta)$ è diversa da zero solo nella <strong>striscia diagonale</strong> compresa tra le due rette parallele a $-45^\circ$:
+              $$a \le \tau + \vartheta \le b \qquad \Longleftrightarrow \qquad -\tau + a \le \vartheta \le -\tau + b$$</li>
+            <li>La convoluzione $U * V$ <strong>esiste certamente</strong> ogni volta che l'intersezione tra $\Omega_U \times \Omega_V$ e questa striscia diagonale è un insieme <strong>limitato</strong> in $\R^2$!</li>
+          </ul>
+          <div class="theorem-box">
+            <div class="callout-title">🏆 I 3 Casi Sufficienti di Esistenza di $U * V$ (da sapere a memoria per l'orale!)</div>
+            <p>Osservando la geometria della striscia diagonale $a \le \tau + \vartheta \le b$ nel piano $(\tau, \vartheta)$ (Garbo §5.4 Fig. 5.6), l'intersezione è limitata — e quindi $U * V$ <strong>esiste certamente</strong> — in <strong>tre casi</strong>:</p>
+            <ol>
+              <li><strong>Almeno una delle due distribuzioni ha supporto limitato</strong> (cioè $U \in \mathcal{E}'$ oppure $V \in \mathcal{E}'$): la striscia diagonale taglia una banda verticale o orizzontale finita $\implies$ intersezione limitata!</li>
+              <li><strong>Entrambe hanno supporto limitato inferiormente</strong> (es. segnali causali $u(t) * u(t)$: $\Omega_U \subset [c_1, +\infty)$ e $\Omega_V \subset [c_2, +\infty)$): il quadrante in alto a destra intersecato con $\tau + \vartheta \le b$ forma un triangolo chiuso e limitato!</li>
+              <li><strong>Entrambe hanno supporto limitato superiormente</strong> ($\Omega_U \subset (-\infty, d_1]$ e $\Omega_V \subset (-\infty, d_2]$): il quadrante in basso a sinistra intersecato con $\tau + \vartheta \ge a$ forma ancora un triangolo limitato!</li>
+            </ol>
+            <p style="margin-top:0.5rem;"><em>(Invece se una è limitata solo a sinistra come $u(t)$ e l'altra solo a destra come $u(-t)$, l'intersezione con la striscia è una semistriscia infinita: la convoluzione NON è garantita!)</em></p>
+          </div>
+
+          <h3>Proprietà Fondamentali della Convoluzione con $\delta$ e con le Derivate</h3>
+          <p>Poiché $\delta$ e tutte le sue derivate $\delta^{(k)}$ hanno supporto $\{0\}$ (quindi stanno in $\mathcal{E}'$!), per <strong>ogni</strong> distribuzione $T \in \mathcal{D}'$ la convoluzione esiste sempre:</p>
+          <ol>
+            <li><strong>Elemento neutro ($T * \delta = T$):</strong>
+              $$\inner{T * \delta}{\phi} = \inner{T_\tau}{\inner{\delta_\vartheta}{\phi(\tau + \vartheta)}} = \inner{T_\tau}{\phi(\tau + 0)} = \inner{T}{\phi} \implies T * \delta = T$$
+              E per la delta traslata: <strong>$T * \delta_{t_0} = T_{t_0}$</strong> (cioè $s(t) * \delta(t - t_0) = s(t - t_0)$: convolvere con una delta traslata trasla semplicemente il segnale!).</li>
+            <li><strong>Convoluzione con la derivata $k$-esima di $\delta$ ($T * \delta^{(k)} = T^{(k)}$):</strong> *(corretto il typo di segno di Garbo Eq. 5.4.13 che scriveva $-\phi^{(k)}$ invece di $(-1)^k\phi^{(k)}$!)*
+              $$\inner{T * \delta^{(k)}}{\phi} = \inner{T_\tau}{\inner{\delta_\vartheta^{(k)}}{\phi(\tau + \vartheta)}} = \inner{T_\tau}{(-1)^k \phi^{(k)}(\tau)} = \inner{T^{(k)}}{\phi} \implies T * \delta^{(k)} = T^{(k)}$$
+              In particolare per $k=1$: <strong>$T * \delta' = T'$</strong>!</li>
+            <li><strong>Derivata di una convoluzione ($(U * V)' = U' * V = U * V'$):</strong> sfruttando la proprietà associativa e commutativa con $T = U * V$:
+              $$(U * V)' = (U * V) * \delta' = U * (V * \delta') = U * V' \qquad\text{e anche}\qquad (U * V)' = (U * \delta') * V = U' * V$$
+              <strong>Trucco fenomenale per gli esercizi!</strong> Per derivare una convoluzione basta derivare <em>uno solo</em> dei due fattori (quello più comodo, di solito un rettangolo che diventa due delta!) e poi integrare il risultato!</li>
+          </ol>
+
+          <div class="example-box">
+            <div class="callout-title">✏️ Esempio 5.1 di Garbo (p. 79) — Calcolo rapido di $\phi(t) = \Pi\!\left(\frac{t}{T}\right) * \Lambda\!\left(\frac{t}{T}\right)$</div>
+            <p>
+              Ricorda la convenzione di Garbo: $\Lambda(t/T)$ ha supporto $[-T/2, +T/2]$ (base totale $T$, picco $1$ in $t=0$, pendenza $+\frac{2}{T}$ su $(-T/2, 0)$ e $-\frac{2}{T}$ su $(0, T/2)$). Entrambi i segnali hanno supporto limitato $[-T/2, T/2]$, quindi la loro convoluzione esiste ed ha supporto $[-T, +T]$ (in particolare $\phi(-T) = 0$).
+            </p>
+            <ol>
+              <li><strong>Deriviamo solo il rettangolo $\Pi(t/T)$:</strong>
+                $$\frac{\dd}{\dd t}\Pi\!\left(\frac{t}{T}\right) = \delta\!\left(t + \frac{T}{2}\right) - \delta\!\left(t - \frac{T}{2}\right)$$</li>
+              <li><strong>Usiamo $(U * V)' = U' * V$ e la proprietà traslante della delta:</strong>
+                $$\phi'(t) = \left[\delta\!\left(t + \frac{T}{2}\right) - \delta\!\left(t - \frac{T}{2}\right)\right] * \Lambda\!\left(\frac{t}{T}\right) = \Lambda\!\left(\frac{t + T/2}{T}\right) - \Lambda\!\left(\frac{t - T/2}{T}\right) = \Lambda\!\left(\frac{t}{T} + \frac{1}{2}\right) - \Lambda\!\left(\frac{t}{T} - \frac{1}{2}\right)$$
+                Sono semplicemente due triangoli opposti: uno positivo su $[-T, 0]$ (picco $+1$ in $-T/2$) e uno negativo su $[0, T]$ (minimo $-1$ in $+T/2$)!</li>
+              <li><strong>Integriamo tratto per tratto $\phi(t) = \int_{-T}^t \phi'(x)\dd x$:</strong>
+                <ul>
+                  <li>Su $[-T, -T/2]$: $\phi'(x) = \frac{2}{T}(x + T) \implies \phi(t) = \int_{-T}^t \frac{2}{T}(x+T)\dd x = \frac{1}{T}(t + T)^2 = T\left(\frac{t}{T} + 1\right)^2$. In $t = -T/2$ vale $\frac{T}{4}$.</li>
+                  <li>Su $[-T/2, 0]$: $\phi'(x) = -\frac{2}{T}x \implies \phi(t) = \frac{T}{4} + \int_{-T/2}^t \left(-\frac{2}{T}x\right)\dd x = \frac{T}{4} - \frac{t^2}{T} + \frac{T}{4} = T\left(\frac{1}{2} - \left(\frac{t}{T}\right)^2\right)$. In $t = 0$ raggiunge il picco $\frac{T}{2}$!</li>
+                  <li>Poiché $\phi'(t)$ è dispari, $\phi(t)$ è <strong>pari</strong>: su $[0, T/2]$ vale ancora $T\left(\frac{1}{2} - \left(\frac{t}{T}\right)^2\right)$ e su $[T/2, T]$ vale $T\left(\frac{t}{T} - 1\right)^2$, annullandosi per $|t| \ge T$!</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.5 — FORMULA DI POISSON (TH. 14 — ORALE ×6!)
+             ================================================================ -->
+        <section id="sec-poisson">
+          <h2><span class="sec-num">4.5</span> 🏆 Teorema 14 (Orale ×6!): La Formula di Poisson</h2>
+
+          <p>
+            Negli appelli registrati del Prof. Garbo (`Domande Orale`), la <strong>Formula di Poisson</strong> è stata chiesta <strong>6 volte — praticamente in OGNI singolo appello!</strong> È il ponte spettacolare che collega la <strong>Serie di Fourier</strong> del Capitolo 3 al <strong>treno di impulsi (pettine di Dirac)</strong>, e sarà la chiave del Teorema del Campionamento! Vediamo la dimostrazione completa <em>senza saltare nemmeno una riga</em> (includendo sia il cambio di indice $n \to -n$ saltato da Garbo, sia le giustificazioni da $\phi \in \mathcal{D}$ omesse negli appunti!).
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Teorema 14 (<code>Teoremi teoria</code> pp. 22–23 · Garbo §5.5 Eq. 5.5.1–5.5.8) — Formula di Poisson</div>
+            <p><strong>Tesi:</strong> nel senso delle distribuzioni (cioè applicate a qualunque funzione di prova $\phi(t) \in \mathcal{D}$), per ogni periodo $T > 0$ vale l'identità:</p>
+            $$\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty} \delta(t - kT)$$
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa passo-passo (da imparare a memoria per l'orale!)</summary>
+              <div class="proof-body">
+                <p><strong>Passo 1 (Successione troncata $f_N(t)$):</strong> per ogni intero $N \ge 1$, definiamo la funzione ordinaria (continua e periodica, quindi localmente sommabile) data dalla somma parziale simmetrica da $-N$ a $+N$:</p>
+                $$f_N(t) = \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}}$$
+                <p><strong>Passo 2 (Azione sulla generica $\phi(t) \in \mathcal{D}$ e spezzamento dell'asse $\R$):</strong> calcoliamo $\inner{f_N}{\phi} = \int_{-\infty}^{+\infty} f_N(t)\,\phi(t)\dd t$. Poiché la somma su $n$ è <em>finita</em>, possiamo portarla fuori dall'integrale; poi spezziamo tutto l'asse $(-\infty, +\infty)$ in infiniti intervalli adiacenti lunghi $T$, cioè $[kT, (k+1)T]$ con $k \in \Z$:</p>
+                $$\begin{aligned}
+                \inner{f_N}{\phi} &= \int_{-\infty}^{+\infty} \left(\frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}}\right)\phi(t)\dd t = \sum_{n=-N}^{N} \frac{1}{T}\int_{-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}}\,\phi(t)\dd t \\
+                &= \sum_{n=-N}^{N}\sum_{k=-\infty}^{+\infty} \frac{1}{T}\int_{kT}^{(k+1)T} e^{j2\pi n \frac{t}{T}}\,\phi(t)\dd t
+                \end{aligned}$$
+                <p><strong>Passo 3 (Cambio di variabile $t' = t - kT$ per riportare tutti gli integrali su $[0, T]$):</strong> in ogni intervallo $[kT, (k+1)T]$ poniamo $t = t' + kT$ (quindi $\dd t = \dd t'$, e quando $t$ va da $kT$ a $(k+1)T$, la nuova variabile $t'$ va da $0$ a $T$!). Sfruttiamo che $e^{j2\pi n \frac{t' + kT}{T}} = e^{j2\pi n \frac{t'}{T}}\cdot \underbrace{e^{j2\pi n k}}_{=\,1\text{ perché }nk \in \Z}$:</p>
+                $$\inner{f_N}{\phi} = \sum_{n=-N}^{N}\sum_{k=-\infty}^{+\infty} \frac{1}{T}\int_{0}^{T} e^{j2\pi n \frac{t'}{T}}\,\phi(t' + kT)\dd t'$$
+                <p><strong>Passo 4 (Scambio tra somma su $k$ e integrale su $[0, T]$):</strong> perché possiamo portare $\sum_{k=-\infty}^{+\infty}$ dentro l'integrale? <strong>Perché $\phi \in \mathcal{D}$ ha supporto limitato!</strong> Dunque per $t' \in [0, T]$ solo un <em>numero finito</em> di termini della somma su $k$ sono diversi da zero! Lo scambio è una banalissima somma finita! Rinominiamo $t' \to t$:</p>
+                $$\inner{f_N}{\phi} = \sum_{n=-N}^{N} \frac{1}{T}\int_{0}^{T} e^{j2\pi n \frac{t}{T}} \left(\sum_{k=-\infty}^{+\infty} \phi(t + kT)\right)\dd t$$
+                <p><strong>Passo 5 (Riconosciamo la ripetizione periodica $\tilde{\phi}_T(t)$ e la sua Serie di Fourier!):</strong> chiamiamo $\tilde{\phi}_T(t) \triangleq \sum_{k=-\infty}^{+\infty} \phi(t + kT)$ (che coincide con $\sum_{k=-\infty}^{+\infty} \phi(t - kT)$ cambiando $k \to -k$). Osserviamo le sue proprietà d'oro:</p>
+                <ul>
+                  <li>è <strong>periodica di periodo $T$</strong>;</li>
+                  <li>poiché in ogni punto $t$ la somma ha solo finiti addendi non nulli e ciascuno è $C^\infty$, anche <strong>$\tilde{\phi}_T(t) \in C^\infty(\R)$</strong> (quindi continua, derivabile infinite volte e limitata!);</li>
+                  <li>per il Teorema di Dirichlet / convergenza puntuale della Serie di Fourier del Cap. 3, la sua serie di Fourier converge <strong>puntualmente in ogni punto $t$</strong> (in particolare in $t = 0$!):
+                    $$\tilde{\phi}_T(t) = \sum_{n=-\infty}^{+\infty} \tilde{S}_{T,n}\,e^{j2\pi n \frac{t}{T}}, \qquad \text{dove } \tilde{S}_{T,n} = \frac{1}{T}\int_{0}^{T} \tilde{\phi}_T(t)\,e^{-j2\pi n \frac{t}{T}}\dd t$$</li>
+                </ul>
+                <p><strong>Passo 6 (Il cambio di indice $n \to -n$ che Garbo salta in Eq. 5.5.4!):</strong> guarda l'integrale nel Passo 4: dentro c'è $e^{\mathbf{+}j2\pi n t/T}$, mentre il coefficiente di Fourier $\tilde{S}_{T,n}$ ha il segno <strong>meno</strong> $e^{\mathbf{-}j2\pi n t/T}$! Quindi l'integrale del Passo 4 vale esattamente $\tilde{S}_{T,-n}$! Poiché la somma è <em>simmetrica</em> da $-N$ a $+N$, facendo la sostituzione d'indice $m = -n$ (quando $n$ va da $-N$ a $+N$, $m$ percorre gli stessi interi in ordine inverso!) e rinominando $m \to n$ otteniamo:</p>
+                $$\inner{f_N}{\phi} = \sum_{n=-N}^{N} \frac{1}{T}\int_{0}^{T} \tilde{\phi}_T(t)\,e^{+j2\pi n \frac{t}{T}}\dd t = \sum_{n=-N}^{N} \tilde{S}_{T,-n} \;\overset{n \to -n}{=}\; \sum_{n=-N}^{N} \tilde{S}_{T,n}$$
+                <p><strong>Passo 7 (Passaggio al limite per $N \to +\infty$):</strong> mandiamo $N \to \infty$ e valutiamo la serie di Fourier di $\tilde{\phi}_T(t)$ esattamente nel punto $t = 0$ (dove $e^{j2\pi n \cdot 0/T} = 1$!):</p>
+                $$\lim_{N\to\infty} \inner{f_N}{\phi} = \lim_{N\to\infty} \sum_{n=-N}^{N} \tilde{S}_{T,n} = \tilde{\phi}_T(0) = \sum_{k=-\infty}^{+\infty} \phi(0 + kT) = \sum_{k=-\infty}^{+\infty} \phi(kT) < +\infty$$
+                <p>*(La somma finale $\sum_{k=-\infty}^{+\infty} \phi(kT)$ è sempre finita perché $\phi \in \mathcal{D}$ ha supporto limitato, quindi solo finiti $kT$ cadono dentro il supporto!)*</p>
+                <p><strong>Passo 8 (Conclusione per uguaglianza di distribuzioni):</strong> d'altra parte, applicando il treno di delta $\sum_{k=-\infty}^{+\infty}\delta(t - kT)$ alla stessa $\phi \in \mathcal{D}$ per linearità e proprietà campionatrice si ha:</p>
+                $$\inner{\sum_{k=-\infty}^{+\infty}\delta(t - kT)}{\phi(t)} = \sum_{k=-\infty}^{+\infty}\inner{\delta(t - kT)}{\phi(t)} = \sum_{k=-\infty}^{+\infty}\phi(kT)$$
+                <p>Poiché le due distribuzioni danno lo <strong>stesso identico numero</strong> $\sum_{k=-\infty}^{+\infty}\phi(kT)$ per <em>ogni</em> $\phi \in \mathcal{D}$, per il principio di uguaglianza di distribuzioni concludiamo:</p>
+                $$\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty} \delta(t - kT) \qquad \blacksquare$$
+              </div>
+            </details>
+          </div>
+
+          <!-- LAB 4: FORMULA DI POISSON LIVE -->
+          <div class="lab-card" id="lab-poisson">
+            <div class="lab-header">
+              <div>
+                <span class="lab-badge">🧪 Laboratorio Interattivo 4</span>
+                <h3 class="lab-title">Formula di Poisson in Diretta: $f_N(t) = \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}} \longrightarrow \sum_{k=-\infty}^{+\infty}\delta(t - kT)$</h3>
+              </div>
+              <p class="lab-sub">Aumenta $N$ da $1$ a $30$: guarda come la somma di onde sinusoidali (nucleo di Dirichlet periodico) si cancella ovunque per interferenza distruttiva tranne nei punti $t = kT$, dove esplode in un pettine di impulsi di area $1$!</p>
+            </div>
+            <div class="lab-controls">
+              <div class="lab-control-group">
+                <label for="poisN">Armoniche $N$ (somma da $-N$ a $+N$): <strong id="poisNOut">5</strong></label>
+                <input id="poisN" type="range" min="1" max="30" step="1" value="5">
+              </div>
+              <div class="lab-control-group">
+                <label for="poisT">Periodo $T$: <strong id="poisTOut">1.20</strong> s</label>
+                <input id="poisT" type="range" min="0.6" max="2.0" step="0.1" value="1.2">
+              </div>
+              <div class="lab-presets">
+                <button type="button" class="lab-preset-btn" data-pn="1">N = 1</button>
+                <button type="button" class="lab-preset-btn is-active" data-pn="5">N = 5</button>
+                <button type="button" class="lab-preset-btn" data-pn="15">N = 15</button>
+                <button type="button" class="lab-preset-btn" data-pn="30">N = 30 (Pettine!)</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasPoisson" aria-label="Laboratorio Formula di Poisson"></canvas>
+            </div>
+            <div class="lab-readout">
+              <div class="readout-item"><span>Altezza picco $f_N(kT) = \frac{2N+1}{T}$</span><strong id="poisPeakOut" style="color:#38bdf8;">—</strong></div>
+              <div class="readout-item"><span>Larghezza lobo $\frac{2T}{2N+1}$</span><strong id="poisWidthOut" style="color:#fbbf24;">—</strong></div>
+              <div class="readout-item"><span>Integrale su 1 periodo $\int_{-T/2}^{T/2} f_N(t)\dd t$</span><strong style="color:#34d399;">1.0000 (esatto!)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.6 — SPAZIO S, DISTRIBUZIONI TEMPERATE S' E FOURIER (TH. 15, 16, 18)
+             ================================================================ -->
+        <section id="sec-fourier-distribuzioni">
+          <h2><span class="sec-num">4.6</span> 🏆 Spazio $\mathcal{S}$, Distribuzioni Temperate $\mathcal{S}'$ e Trasformata di Fourier (Teoremi 15, 16, 18 — Orale ×7!)</h2>
+
+          <p>
+            Eccoci alla <strong>domanda n. 1 in assoluto dell'orale di Teoria dei Segnali</strong> (chiesta ben <strong>7 volte</strong> negli appelli registrati!): come definiamo la Trasformata di Fourier $\F[T]$ di una distribuzione $T$, così da poter finalmente trasformare la costante $1$, $\cos(2\pi f_0 t)$, $\sgm(t)$ e il gradino $u(t)$?
+          </p>
+
+          <h3>1. Perché lo spazio $\mathcal{D}$ NON basta? Lo Spazio di Schwartz $\mathcal{S}$ e il Teorema 15</h3>
+          <p>
+            Partiamo al solito da una funzione ordinaria $x(t)$ localmente sommabile che possiede la Trasformata di Fourier classica $X(f) = \F[x(t)] = \int_{-\infty}^{+\infty} x(t)\,e^{-j2\pi f t}\dd t$. Associamo a $X(f)$ la sua distribuzione regolare su una funzione di prova $\phi_f = \phi(f)$ nella variabile $f$, sostituiamo $X(f)$ e scambiamo l'ordine di integrazione:
+          </p>
+          <div class="formula-box">
+            $$\begin{aligned}
+            \inner{\F[x(t)]}{\phi_f} &= \int_{-\infty}^{+\infty} X(f)\,\phi(f)\dd f = \int_{-\infty}^{+\infty} \phi(f)\left(\int_{-\infty}^{+\infty} x(t)\,e^{-j2\pi f t}\dd t\right)\dd f \\
+            &= \int_{-\infty}^{+\infty} x(t)\left(\underbrace{\int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t}\dd f}_{\triangleq\;\Phi(t)\;=\;\F[\phi_f](t)}\right)\dd t = \int_{-\infty}^{+\infty} x(t)\,\Phi(t)\dd t = \inner{x(t)}{\Phi_t}
+            \end{aligned}$$
+          </div>
+          <p>
+            <strong>💡 Trucco mnemonico d'oro (<code>Blocco Teoremi Punti chiave</code> p. 3):</strong> guarda la <em>struttura</em> dell'integrale interno $\int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t}\dd f$: ha il segno <strong>meno</strong> all'esponente, quindi è la <strong>Trasformata di Fourier diretta</strong> di $\phi(f)$, solo valutata nella variabile $t$ (non farti confondere dai nomi delle lettere $t$ e $f$!).
+          </p>
+          <p>
+            <strong>Il colpo di scena — perché $\mathcal{D}$ si rompe!</strong> Vorremmo elevare $\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$ a definizione per ogni $T \in \mathcal{D}'$. Ma per poter applicare $T \in \mathcal{D}'$ a $\Phi_t = \F[\phi_f]$, dovrebbe succedere che $\Phi_t \in \mathcal{D}$ (cioè che anche $\Phi(t)$ abbia supporto limitato!). <strong>IMPOSSIBILE!</strong> Come dimostreremo nel Cap. 8 (§8.3, principio di indeterminazione tempo-banda), una funzione non nulla a supporto limitato <em>non può mai</em> avere trasformata a supporto limitato! Dunque $\phi \in \mathcal{D} \implies \Phi = \F[\phi] \notin \mathcal{D}$!
+          </p>
+          <p>
+            Serve quindi uno spazio di funzioni di prova <strong>più grande di $\mathcal{D}$</strong> che sia <strong>chiuso rispetto alla Trasformata di Fourier</strong> ($\phi \in \mathcal{S} \iff \F[\phi] \in \mathcal{S}$)! Ce lo regala il <strong>Teorema 5.1</strong> di Garbo:
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Teorema 5.1 &amp; Teorema 15 (<code>Teoremi teoria</code> pp. 24–25 · Orale ×7!) — Spazio $\mathcal{S}$ e Trasformata di Distribuzioni Temperate $\mathcal{S}'$</div>
+            <p><strong>Enunciato del Teorema 5.1 (Chiusura dello Spazio di Schwartz $\mathcal{S}$):</strong> sia $\phi(t) \in C^\infty(\R)$ una funzione dotata di derivate continue di qualsiasi ordine, tali che comunque presi due interi $k, p \in \N_0 = \{0, 1, 2, \dots\}$ risulti:</p>
+            $$\lim_{|t|\to\infty} \left|t^k\,\phi^{(p)}(t)\right| = 0$$
+            <p>*(Cioè $\phi(t)$ e tutte le sue derivate vanno a zero all'infinito più velocemente di qualsiasi potenza $\frac{1}{|t|^k}$: sono infinitesime di ordine superiore a ogni polinomio!)* Allora $\phi(t)$ ammette Trasformata di Fourier $\Phi(f) = \F[\phi(t)]$, e anch'essa è $C^\infty(\R)$ e soddisfa la stessa condizione di decrescenza rapida:</p>
+            $$\lim_{|f|\to\infty} \left|f^k\,\Phi^{(p)}(f)\right| = 0 \qquad \forall\,k, p \in \N_0$$
+            <p><strong>Spazio $\mathcal{S}$ ("funzioni temperate" in Garbo / spazio di Schwartz):</strong> è lo spazio di tutte le funzioni che soddisfano questa proprietà. Non è vuoto: per esempio la gaussiana <strong>$e^{-t^2} \in \mathcal{S}$</strong> (e la sua trasformata $\sqrt{\pi}\,e^{-\pi^2 f^2} \in \mathcal{S}$!). Inoltre vale <strong>$\mathcal{D} \subset \mathcal{S} \subset \mathcal{E}$</strong>.</p>
+            <p><strong>Spazio $\mathcal{S}'$ (Distribuzioni Temperate):</strong> è lo spazio duale di $\mathcal{S}$ (tutti i funzionali lineari e continui su $\mathcal{S}$). Vale la catena inversa <strong>$\mathcal{E}' \subset \mathcal{S}' \subset \mathcal{D}'$</strong>.<br>
+            <em>Attenzione alla differenza rispetto a $\mathcal{D}'$ (domanda trabocchetto all'orale!):</em> una funzione <em>solo</em> localmente sommabile non sta automaticamente in $\mathcal{S}'$! Ad esempio $f(t) = e^{t^2}$ è localmente sommabile (quindi sta in $\mathcal{D}'$), ma cresce troppo velocemente per poter essere integrata contro $e^{-t^2} \in \mathcal{S}$ (quindi $e^{t^2} \notin \mathcal{S}'$!). In $\mathcal{S}'$ entrano tutte le funzioni a <em>crescita al più polinomiale</em> (cioè tutti i segnali ad energia finita e a potenza finita che esistono in ingegneria!).</p>
+            <p><strong>Definizione (Teorema 15 — Trasformata e Antitrasformata di $T \in \mathcal{S}'$):</strong></p>
+            $$\inner{\F[T]}{\phi_f} \;\triangleq\; \inner{T}{\Phi_t} \quad (\text{con } \Phi_t = \F[\phi_f]), \qquad\qquad \inner{\F^{-1}[T]}{\Phi_t} \;\triangleq\; \inner{T}{\phi_f} \qquad \forall\,\phi, \Phi \in \mathcal{S}$$
+            <p><em>Frase perfetta da dire all'orale (Garbo p. 82):</em> «La trasformata di Fourier $\F[T]$ di una distribuzione temperata $T$ è quella distribuzione che opera sulla funzione di prova $\phi_f$ esattamente come $T$ opererebbe sulla trasformata $\Phi_t$ di $\phi_f$!»</p>
+          </div>
+
+          <h3>2. 🏆 Teorema 16 (Orale!) — Trasformata di Distribuzioni a Supporto Limitato ($T \in \mathcal{E}'$)</h3>
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Teorema 16 (<code>Teoremi teoria</code> p. 26 · Garbo §5.7 Eq. 5.7.1–5.7.5) — Trasformata in $\mathcal{E}'$</div>
+            <p><strong>Ipotesi:</strong> sia $T \in \mathcal{E}'$ una distribuzione a supporto limitato (ricorda $\mathcal{E}' \subset \mathcal{S}'$).</p>
+            <p><strong>Tesi:</strong> la trasformata di Fourier $\F[T]$ (e l'antitrasformata $\F^{-1}[T]$) è una <strong>funzione ordinaria infinitamente derivabile</strong> ($\in \mathcal{E} = C^\infty(\R)$ — <em>nota: non $\mathbb{C}^\infty$ come scritto per refuso negli appunti!</em>) data esplicitamente da:</p>
+            $$\F[T](f) = \inner{T}{e^{-j2\pi f t}}, \qquad\qquad \F^{-1}[T](t) = \inner{T}{e^{+j2\pi f t}} \qquad \forall\,T \in \mathcal{E}'$$
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa passo-passo (inclusa la prova che è $C^\infty$!)</summary>
+              <div class="proof-body">
+                <p><strong>Passo 1 (Deduzione dal caso regolare):</strong> se $x(t) \in \Lone$ ha supporto limitato, da Eq. (5.6.3) abbiamo $\inner{\F[x]}{\phi_f} = \int_{-\infty}^{+\infty}\left(\int_{-\infty}^{+\infty} x(t)e^{-j2\pi ft}\dd t\right)\phi(f)\dd f$. Poiché per ogni $f$ fissato la funzione $t \mapsto e^{-j2\pi ft}$ appartiene a $\mathcal{E} = C^\infty(\R)$ e $x \in \mathcal{E}'$, l'integrale interno è proprio la coppia duale $\inner{x(t)}{e^{-j2\pi ft}}$! Generalizzando ad ogni $T \in \mathcal{E}'$ (anche singolare, come $\delta$!), definiamo la funzione ordinaria di $f$: $\F[T](f) = \inner{T}{e^{-j2\pi ft}}$.</p>
+                <p><strong>Passo 2 (Dimostrazione della derivabilità e continuità tramite rapporto incrementale):</strong> calcoliamo la derivata rispetto a $f$ usando linearità e continuità di $T \in \mathcal{E}'$ (che ci permettono di portare $\frac{1}{\Delta f}$ e il limite $\Delta f \to 0$ dentro la coppia duale!):</p>
+                $$\begin{aligned}
+                \frac{\dd}{\dd f}\F[T](f) &= \lim_{\Delta f \to 0} \frac{\inner{T}{e^{-j2\pi(f+\Delta f)t}} - \inner{T}{e^{-j2\pi ft}}}{\Delta f} \\
+                &= \left\langle T,\; \lim_{\Delta f \to 0}\frac{e^{-j2\pi(f+\Delta f)t} - e^{-j2\pi ft}}{\Delta f} \right\rangle = \inner{T}{-j2\pi t\,e^{-j2\pi ft}}
+                \end{aligned}$$
+                <p><strong>Passo 3 (Conclusione $C^\infty$):</strong> poiché per ogni $f \in \R$ la funzione $t \mapsto -j2\pi t\,e^{-j2\pi ft}$ sta ancora in $\mathcal{E} = C^\infty(\R)$, il numero $\inner{T}{-j2\pi t\,e^{-j2\pi ft}}$ esiste finito per ogni $f$: dunque $\F[T]$ è derivabile (e quindi continua!). Iterando il procedimento $n$ volte, poiché $(-j2\pi t)^n e^{-j2\pi ft} \in \mathcal{E}$ per ogni $n \in \N$, concludiamo che <strong>$\F[T]$ è derivabile infinite volte ($\in \mathcal{E} = C^\infty(\R)$)!</strong> Identico il ragionamento per $\F^{-1}[T]$. $\blacksquare$</p>
+              </div>
+            </details>
+          </div>
+
+          <h3>3. Trasformate Notevoli di Distribuzioni (Garbo §5.8) — con Dimostrazioni d'Orale di $\sgm(t)$ e $u(t)$!</h3>
+          <ol>
+            <li><strong>Costante $s(t) = 1$:</strong> usando il Teorema 15 ($\Phi_t = \F[\phi_f]$ $\implies$ $\phi(f) = \F^{-1}[\Phi_t] = \int_{-\infty}^{+\infty}\Phi(t)e^{+j2\pi ft}\dd t$ — <em>corretto il segno $+j$ di Garbo Eq. 5.8.1!</em>):
+              $$\inner{\F[1]}{\phi_f} = \inner{1}{\Phi_t} = \int_{-\infty}^{+\infty} 1 \cdot \Phi(t)\dd t = \left.\int_{-\infty}^{+\infty}\Phi(t)\,e^{+j2\pi ft}\dd t\right|_{f=0} = \phi(0) = \inner{\delta}{\phi_f} \implies \F[1] = \delta(f)$$</li>
+            <li><strong>Delta di Dirac $\delta(t)$ e traslata $\delta(t - t_0)$:</strong> poiché $\delta, \delta_{t_0} \in \mathcal{E}'$, applichiamo subito il Teorema 16!
+              $$\F[\delta(t)] = \inner{\delta}{e^{-j2\pi ft}} = \left.e^{-j2\pi ft}\right|_{t=0} = 1, \qquad\qquad \F[\delta(t - t_0)] = \inner{\delta_{t_0}}{e^{-j2\pi ft}} = e^{-j2\pi f t_0}$$</li>
+            <li><strong>Treno di impulsi (pettine di Dirac) — usando Poisson!</strong>
+              $$\F\!\left[\sum_{n=-\infty}^{+\infty} \delta(t - nT)\right] = \sum_{n=-\infty}^{+\infty} \F[\delta(t - nT)] = \sum_{n=-\infty}^{+\infty} e^{-j2\pi n f T} \;\overset{\text{Poisson!}}{=}\; \frac{1}{T}\sum_{n=-\infty}^{+\infty} \delta\!\left(f - \frac{n}{T}\right)$$
+              *(Guarda che meraviglia: un pettine di delta nel tempo spaziato di $T$ diventa un pettine di delta in frequenza spaziato di $\frac{1}{T}$ e alto $\frac{1}{T}$!)*</li>
+            <li><strong>Esponenziale complesso $e^{j2\pi f_0 t}$, Coseno, Seno e Segnale Periodico:</strong> poiché $\delta(f - f_0) \in \mathcal{E}'$, dal Teorema 16 per l'antitrasformata $\F^{-1}[\delta(f - f_0)] = \inner{\delta(f - f_0)}{e^{j2\pi ft}} = e^{j2\pi f_0 t}$, cioè <strong>$\F[e^{j2\pi f_0 t}] = \delta(f - f_0)$</strong>! Con Eulero ($\cos = \frac{e^{j\theta}+e^{-j\theta}}{2}$, $\sin = \frac{e^{j\theta}-e^{-j\theta}}{2j}$) e linearità:
+              $$\F[\cos(2\pi f_0 t)] = \frac{1}{2}\big[\delta(f - f_0) + \delta(f + f_0)\big], \qquad \F[\sin(2\pi f_0 t)] = \frac{1}{2j}\big[\delta(f - f_0) - \delta(f + f_0)\big]$$
+              E per un qualsiasi segnale periodico $s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j2\pi n t / T_0}$ (Cap. 3):
+              $$\F[s(t)] = \sum_{n=-\infty}^{+\infty} S_n\,\delta\!\left(f - \frac{n}{T_0}\right)$$</li>
+          </ol>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Dimostrazione d'Orale (Garbo §5.8 Eq. 5.8.11–5.8.17) — $\F[\sgm(t)]$ e $\F[u(t)]$</div>
+            <p><strong>Tesi:</strong></p>
+            $$\F[\sgm(t)] = \frac{1}{j\pi}\,\Pf\!\left(\frac{1}{f}\right) = \Pf\!\left(\frac{1}{j\pi f}\right), \qquad\qquad \F[u(t)] = \frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)$$
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa passo-passo (con Lemma di Riemann-Lebesgue esplicitato!)</summary>
+              <div class="proof-body">
+                <p><strong>Passo 1 (Definizione di $\F[\sgm]$ su $\varphi_f \in \mathcal{S}$):</strong> ricordiamo $\sgm(t) = +1$ per $t \ge 0$ e $-1$ per $t < 0$. Per il Teorema 15:</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = \inner{\sgm(t)}{\Phi_t} = \int_{-\infty}^{+\infty} \sgm(t)\left(\int_{-\infty}^{+\infty} \varphi(f)\,e^{-j2\pi ft}\dd f\right)\dd t$$
+                <p>Spezziamo $\int_{-\infty}^{+\infty}\dd t = \int_{-\infty}^{0}\dd t + \int_{0}^{+\infty}\dd t$; nel primo integrale $\sgm(t) = -1$ e sostituiamo $t \to -t$ (trasformando $e^{-j2\pi ft}$ in $e^{+j2\pi ft}$ e gli estremi in $[0, +\infty)$):</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = \int_{0}^{+\infty}\left(\int_{-\infty}^{+\infty}\varphi(f)\big(e^{-j2\pi ft} - e^{+j2\pi ft}\big)\dd f\right)\dd t$$
+                <p>Per Eulero $e^{-j2\pi ft} - e^{+j2\pi ft} = -2j\sin(2\pi ft)$, quindi:</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = -2j\int_{0}^{+\infty}\left(\int_{-\infty}^{+\infty}\varphi(f)\sin(2\pi ft)\dd f\right)\dd t$$
+                <p><strong>Passo 2 (Esplicitiamo $\int_0^{+\infty} = \lim_{T\to\infty}\int_0^T$ e invertiamo l'ordine di integrazione):</strong></p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = -2j\lim_{T\to\infty}\int_{-\infty}^{+\infty}\varphi(f)\left(\int_{0}^{T}\sin(2\pi ft)\dd t\right)\dd f$$
+                <p>Calcoliamo l'integrale interno elementare: $\int_0^T \sin(2\pi ft)\dd t = \left[-\frac{\cos(2\pi ft)}{2\pi f}\right]_0^T = \frac{1 - \cos(2\pi fT)}{2\pi f}$. Moltiplicando per $-2j$ e ricordando che $-j = \frac{1}{j}$ (perché $j(-j) = -j^2 = 1$!) otteniamo $\frac{-2j}{2\pi f} = \frac{-j}{\pi f} = \frac{1}{j\pi f}$:</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = \lim_{T\to\infty}\int_{-\infty}^{+\infty}\varphi(f)\,\frac{1 - \cos(2\pi fT)}{j\pi f}\dd f$$
+                <p><strong>Passo 3 (Riduciamo l'integrale a $[0, +\infty)$ per simmetria):</strong> spezzando $(-\infty, 0)$ e $(0, +\infty)$ e ponendo $f \to -f$ sul primo tratto (nota che $\frac{1 - \cos(2\pi fT)}{f}$ è <em>dispari</em>, perché il numeratore è pari e $f$ è dispari!):</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = \lim_{T\to\infty}\int_{0}^{+\infty}\big(\varphi(f) - \varphi(-f)\big)\,\frac{1 - \cos(2\pi fT)}{j\pi f}\dd f = \int_{0}^{+\infty}\frac{\varphi(f) - \varphi(-f)}{j\pi f}\dd f - \lim_{T\to\infty}\int_{0}^{+\infty}\frac{\varphi(f) - \varphi(-f)}{j\pi f}\cos(2\pi fT)\dd f$$
+                <p><strong>Passo 4 (Lemma di Riemann-Lebesgue!):</strong> la funzione $h(f) = \frac{\varphi(f) - \varphi(-f)}{j\pi f}$ è sommabile su $[0, +\infty)$ (in $f=0$ ha limite finito $\frac{2\varphi'(0)}{j\pi}$ per Taylor, e a $+\infty$ decade rapidamente perché $\varphi \in \mathcal{S}$!). Per il <strong>Lemma di Riemann-Lebesgue</strong> (quando moltiplichi una funzione in $\Lone$ per un coseno che oscilla sempre più velocemente con $T \to \infty$, le aree positive e negative si annullano completamente!), il secondo limite fa <strong>esattamente ZERO</strong>! Resta solo il primo integrale, che per Eq. (5.2.11) è esattamente il Valore Principale di Cauchy:</p>
+                $$\inner{\F[\sgm(t)]}{\varphi_f} = \frac{1}{j\pi}\int_{0}^{+\infty}\frac{\varphi(f) - \varphi(-f)}{f}\dd f = \frac{1}{j\pi}\VP\int_{-\infty}^{+\infty}\frac{\varphi(f)}{f}\dd f = \inner{\frac{1}{j\pi}\Pf(f^{-1})}{\varphi_f} \implies \F[\sgm(t)] = \frac{1}{j\pi}\Pf(f^{-1}) \;\blacksquare$$
+                <p><strong>Passo 5 (Deduzione immediata di $\F[u(t)]$):</strong> scriviamo il gradino come somma della sua parte pari (costante $\frac{1}{2}$) e della sua parte dispari ($\frac{1}{2}\sgm(t)$):</p>
+                $$u(t) = \frac{1}{2} + \frac{1}{2}\,\sgm(t)$$
+                <p>Applicando la linearità della Trasformata di Fourier e usando $\F[1] = \delta(f)$ e $\F[\sgm(t)] = \frac{1}{j\pi}\Pf(f^{-1})$:</p>
+                $$\F[u(t)] = \frac{1}{2}\F[1] + \frac{1}{2}\F[\sgm(t)] = \frac{1}{2}\delta(f) + \frac{1}{j2\pi}\Pf\!\left(\frac{1}{f}\right) = \frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right) \qquad \blacksquare$$
+              </div>
+            </details>
+          </div>
+
+          <h3>4. Proprietà delle Trasformate (§5.9), Teorema 18 (Convoluzione) e Trasformata della Primitiva!</h3>
+          <ul>
+            <li><strong>Linearità:</strong> $\F[\lambda S + \mu T] = \lambda\F[S] + \mu\F[T]$.</li>
+            <li><strong>Derivazione nel tempo e in frequenza (Garbo Eq. 5.9.6–5.9.8, <em>corretta!</em>):</strong> per ogni $T \in \mathcal{S}'$ e $m \in \N$, ricordando che $\Phi^{(m)}(t) = \frac{\dd^m}{\dd t^m}\int_{-\infty}^{+\infty}\phi(f)e^{-j2\pi ft}\dd f = \int_{-\infty}^{+\infty}(-j2\pi f)^m\phi(f)e^{-j2\pi ft}\dd f$, e quindi $(-1)^m\Phi^{(m)}(t) = \F[(j2\pi f)^m\phi(f)]$:
+              $$\inner{\F[T^{(m)}]}{\phi_f} = \inner{T^{(m)}}{\Phi_t} = \inner{T}{(-1)^m\Phi_t^{(m)}} = \inner{T}{\F[(j2\pi f)^m\phi_f]} = \inner{\F[T]}{(j2\pi f)^m\phi_f} = \inner{(j2\pi f)^m\F[T]}{\phi_f}$$
+              $$\F[T^{(m)}] = (j2\pi f)^m\,\F[T], \qquad\qquad \F^{-1}[T^{(m)}] = (-j2\pi t)^m\,\F^{-1}[T]$$
+              *(Corretto il typo di Garbo Eq. 5.9.8 che scriveva $(-j2\pi f)^m$ invece di $(-j2\pi t)^m$!)*</li>
+            <li><strong>Traslazione nel tempo e in frequenza (Garbo Eq. 5.9.14–5.9.16, <em>corrette!</em>):</strong> poiché $\Phi(t + t_0) = \int_{-\infty}^{+\infty}\phi(f)e^{-j2\pi f(t+t_0)}\dd f = \F[e^{-j2\pi f t_0}\phi_f](t)$:
+              $$\inner{\F[T_{t-t_0}]}{\phi_f} = \inner{T_{t-t_0}}{\Phi_t} = \inner{T_t}{\Phi_{t+t_0}} = \inner{T}{\F[e^{-j2\pi ft_0}\phi_f]} = \inner{\F[T]}{e^{-j2\pi ft_0}\phi_f} = \inner{e^{-j2\pi ft_0}\F[T]}{\phi_f}$$
+              $$\F[T_{t-t_0}] = e^{-j2\pi f t_0}\,\F[T], \qquad\qquad \F^{-1}[T_{f-f_0}] = e^{+j2\pi f_0 t}\,\F^{-1}[T]$$</li>
+          </ul>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Teorema 18 (<code>Teoremi teoria</code> p. 28 · Garbo §5.9 Eq. 5.9.2–5.9.5) — Trasformata della Convoluzione</div>
+            <p><strong>Ipotesi:</strong> sia $U \in \mathcal{S}'$ una distribuzione temperata, e sia $V$ una distribuzione appartenente ad almeno uno dei due casi: <strong>(Caso 1)</strong> $V \in \mathcal{E}'$ (a supporto limitato) oppure <strong>(Caso 2)</strong> $V$ regolare generata da una funzione temperata $v(t) \in \mathcal{S}$.</p>
+            <p><strong>Tesi:</strong></p>
+            $$\F[U * V] = \F[U] \cdot \F[V]$$
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa di ENTRAMBI i casi (Garbo Eq. 5.9.2–5.9.5)</summary>
+              <div class="proof-body">
+                <p><strong>Caso 1 ($U \in \mathcal{S}'$ e $V \in \mathcal{E}'$ — chiesto all'orale come Teorema 18!):</strong> partiamo dalla definizione di trasformata (Th. 15) e di convoluzione (§4.4) su una generica $\phi_f \in \mathcal{S}$ con $\Phi_t = \F[\phi_f]$:</p>
+                $$\begin{aligned}
+                \inner{\F[U * V]}{\phi_f} &= \inner{U * V}{\Phi_t} = \inner{U_\tau}{\inner{V_\vartheta}{\Phi(\tau + \vartheta)}} \\
+                &= \left\langle U_\tau,\; \left\langle V_\vartheta,\; \int_{-\infty}^{+\infty}\phi(f)\,e^{-j2\pi f(\tau + \vartheta)}\dd f \right\rangle \right\rangle \\
+                &= \left\langle U_\tau,\; \int_{-\infty}^{+\infty}\phi(f)\,\underbrace{\inner{V_\vartheta}{e^{-j2\pi f\vartheta}}}_{=\;\F[V](f)\;\in\;C^\infty\text{ (Th. 16!)}}\,e^{-j2\pi f\tau}\dd f \right\rangle
+                \end{aligned}$$
+                <p>Poiché $V \in \mathcal{E}'$, dal Teorema 16 sappiamo che $\F[V](f) \in C^\infty(\R)$ (e ha crescita al più polinomiale, quindi il prodotto $\F[V]\phi_f$ sta ancora in $\mathcal{S}$!). L'integrale dentro $U_\tau$ è proprio $\F[\F[V]\phi_f](\tau)$! Riapplichiamo il Teorema 15 e la definizione di prodotto per una funzione liscia:</p>
+                $$\inner{\F[U * V]}{\phi_f} = \inner{U_\tau}{\F[\F[V]\phi_f]} = \inner{\F[U]}{\F[V]\phi_f} = \inner{\F[U]\cdot\F[V]}{\phi_f} \implies \F[U * V] = \F[U]\cdot\F[V] \;\blacksquare$$
+                <p><strong>Caso 2 ($U \in \mathcal{S}'$ e $V$ regolare data da $v(t) \in \mathcal{S}$ — Garbo Eq. 5.9.5):</strong> la stessa identica catena, dove $\inner{V_\vartheta}{\cdot}$ è l'integrale ordinario con $v(\vartheta)$:</p>
+                $$\begin{aligned}
+                \inner{\F[U * V]}{\phi_f} &= \left\langle U_\tau,\; \int_{-\infty}^{+\infty} v(\vartheta)\left(\int_{-\infty}^{+\infty}\phi(f)\,e^{-j2\pi f(\tau+\vartheta)}\dd f\right)\dd\vartheta \right\rangle \\
+                &= \left\langle U_\tau,\; \int_{-\infty}^{+\infty}\phi(f)\,e^{-j2\pi f\tau}\left(\int_{-\infty}^{+\infty}v(\vartheta)\,e^{-j2\pi f\vartheta}\dd\vartheta\right)\dd f \right\rangle \\
+                &= \inner{U_\tau}{\F[\F[v]\phi_f]} = \inner{\F[U]}{\F[v]\phi_f} = \inner{\F[v]\cdot\F[U]}{\phi_f} \qquad \blacksquare
+                \end{aligned}$$
+              </div>
+            </details>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Domanda d'Orale Specifica (12/11/2021 · Garbo §5.9 Eq. 5.9.9–5.9.13) — Trasformata della Primitiva a partire dalla Derivata!</div>
+            <p><strong>Problema:</strong> conosciamo la trasformata $S_D(f) = \F[s'(t)]$ della derivata generalizzata $s'(t)$ di un segnale $s(t)$ che ammette limiti finiti $s(-\infty)$ e $s(+\infty)$ (con $s' \in \mathcal{E}'$ oppure $s' \in \mathcal{S}$). Come ricaviamo $S(f) = \F[s(t)]$ <em>senza perdere la componente continua (la delta in $f=0$)?</em></p>
+            <details class="proof-details" open>
+              <summary>Dimostrazione completa passo-passo (Eq. 5.9.9 → 5.9.13)</summary>
+              <div class="proof-body">
+                <p><strong>Passo 1 (Riscriviamo la primitiva come convoluzione con il gradino $u(t)$!):</strong> per il Teorema Fondamentale del Calcolo, poiché $u(t - \tau) = 1$ per $\tau \le t$ e $0$ per $\tau > t$:</p>
+                $$s(t) = \int_{-\infty}^{t} s'(\tau)\dd\tau + s(-\infty) = \int_{-\infty}^{+\infty} s'(\tau)\,u(t - \tau)\dd\tau + s(-\infty) = (s' * u)(t) + s(-\infty)$$
+                <p><strong>Passo 2 (Trasformiamo con Teorema 18 + $\F[u(t)]$ + $\F[1] = \delta(f)$):</strong> poiché $s' \in \mathcal{E}'$ (o $\mathcal{S}$) e $u \in \mathcal{S}'$, vale il Teorema 18! Ponendo $S_D(f) = \F[s'(t)]$:</p>
+                $$S(f) = S_D(f)\cdot\left[\frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)\right] + s(-\infty)\,\delta(f)$$
+                <p><strong>Passo 3 (Congeliamo $S_D(f)$ in $f=0$ davanti a $\delta(f)$):</strong> poiché $s' \in \mathcal{E}'$ (o $\mathcal{S}$), la sua trasformata $S_D(f)$ è continua (anzi $C^\infty$!), quindi $S_D(f)\delta(f) = S_D(0)\delta(f)$:</p>
+                $$S(f) = \left[\frac{1}{2}S_D(0) + s(-\infty)\right]\delta(f) + S_D(f)\cdot \Pf\!\left(\frac{1}{j2\pi f}\right)$$
+                <p><strong>Passo 4 (Sostituiamo $S_D(0)$):</strong> valutando la definizione di trasformata in $f = 0$ si ottiene:</p>
+                $$S_D(0) = \left.\int_{-\infty}^{+\infty} s'(\tau)\,e^{-j2\pi f\tau}\dd\tau\right|_{f=0} = \int_{-\infty}^{+\infty} s'(\tau)\dd\tau = s(+\infty) - s(-\infty)$$
+                <p>Sostituendo dentro la parentesi quadra: $\frac{1}{2}\big(s(+\infty) - s(-\infty)\big) + s(-\infty) = \mathbf{\dfrac{s(+\infty) + s(-\infty)}{2}}$! Ecco la formula finale esatta:</p>
+                $$S(f) = \frac{s(+\infty) + s(-\infty)}{2}\,\delta(f) + S_D(f)\cdot\Pf\!\left(\frac{1}{j2\pi f}\right) \qquad \blacksquare$$
+              </div>
+            </details>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 ATTENZIONE MASSIMA: 3 trappole reali nei PDF su questa formula!</div>
+            <ul>
+              <li><strong>Segno PIÙ, mai meno!</strong> In <code>Teoremi teoria</code> p. 59 è scritto erroneamente $\frac{s(+\infty)\mathbf{-}s(-\infty)}{2}\delta(f)$. Fai sempre il <strong>test della costante</strong> $s(t) = c$: deve uscire $S(f) = c\,\delta(f)$, e $\frac{c + c}{2} = c$ torna solo col segno <strong>PIÙ</strong>!</li>
+              <li><strong>Non dimenticare $\delta(f)$ né $\Pf(\cdot)$!</strong> In <code>FORMULARIO ESERCIZI GARBO</code> p. 7 manca $\delta(f)$ accanto a $\frac{s(+\infty)+s(-\infty)}{2}$; in <code>Comitini Lez. 04</code> c'è un refuso $\pi S(0)\delta(f)$ (che vale in $\omega$, mentre in $f$ il fattore è $\frac{1}{2}$!).</li>
+              <li><strong>Caso segnale ad energia finita ($s(\pm\infty) = 0$):</strong> il termine con $\delta(f)$ svanisce e $S_D(0) = 0$, quindi anche la singolarità in $f = 0$ si elimina e la formula si riduce al classico $S(f) = \dfrac{S_D(f)}{j2\pi f}$!</li>
+            </ul>
+          </div>
+
+          <h3>5. Tabella 5.1 Completa — Trasformate di Fourier di Distribuzioni Notevoli (Garbo p. 87)</h3>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Segnale / Distribuzione nel tempo $s(t)$</th>
+                  <th>Trasformata di Fourier $S(f) = \F[s(t)]$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>$\delta(t)$</td><td>$1$</td></tr>
+                <tr><td>2</td><td>$\delta(t - t_0)$</td><td>$e^{-j2\pi f t_0}$</td></tr>
+                <tr><td>3</td><td>$1$ (costante unitaria)</td><td>$\delta(f)$</td></tr>
+                <tr><td>4</td><td>$e^{j2\pi f_0 t}$</td><td>$\delta(f - f_0)$</td></tr>
+                <tr><td>5</td><td>$\sgm(t)$ (funzione segno)</td><td>$\dfrac{1}{j\pi}\,\Pf\!\left(\dfrac{1}{f}\right) = \Pf\!\left(\dfrac{1}{j\pi f}\right)$</td></tr>
+                <tr><td>6</td><td>$u(t)$ (gradino unitario)</td><td>$\dfrac{1}{2}\delta(f) + \dfrac{1}{j2\pi}\,\Pf\!\left(\dfrac{1}{f}\right)$</td></tr>
+                <tr><td>7</td><td>$\cos(2\pi f_0 t)$</td><td>$\dfrac{1}{2}\big[\delta(f - f_0) + \delta(f + f_0)\big]$</td></tr>
+                <tr><td>8</td><td>$\sin(2\pi f_0 t)$</td><td>$\dfrac{1}{2j}\big[\delta(f - f_0) - \delta(f + f_0)\big]$</td></tr>
+                <tr><td>9</td><td>$s(t) = \sum_{n=-\infty}^{+\infty} S_n\,e^{j2\pi n \frac{t}{T_0}}$ (periodico)</td><td>$\sum_{n=-\infty}^{+\infty} S_n\,\delta\!\left(f - \dfrac{n}{T_0}\right)$</td></tr>
+                <tr><td>10</td><td>$\sum_{k=-\infty}^{+\infty} \delta(t - kT)$ (pettine di Dirac)</td><td>$\dfrac{1}{T}\sum_{n=-\infty}^{+\infty} \delta\!\left(f - \dfrac{n}{T}\right)$</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.7 — PALESTRA ESERCIZI UFFICIALI SVOLTI PASSO-PASSO (8)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">4.7</span> Palestra Esercizi Ufficiali Svolti Passo-Passo (8 Esercizi)</h2>
+          <p>
+            Tutti gli esercizi qui sotto provengono direttamente da <strong>Comitini (Lez. 02 &amp; Esercizi 02)</strong>, <strong>Garbo (Esempi 5.2–5.4 &amp; Esercizi Garbo Es. 43)</strong> e <strong>Mangione (Raccolta &amp; Soluzioni)</strong>. Ogni esercizio include le due <strong>verifiche salva-voto</strong> da fare sempre in 5 secondi all'esame: <em>regola della parità</em> ($s$ pari $\Rightarrow s'$ dispari; $s$ dispari $\Rightarrow s'$ pari) e <em>regola dell'area zero</em> ($\int_{-\infty}^{+\infty} s'(t)\dd t = s(+\infty) - s(-\infty)$)!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1</span>
+              <h3>Algebra della Delta: Scalatura $\delta(at - b)$, Composizione $\delta(g(t))$ e Doppietta $\delta'(t - t_0)$</h3>
+            </div>
+            <p><strong>Testo:</strong> Calcolare esplicitamente i tre integrali distribuzionali:</p>
+            <p>
+              (a) $I_1 = \displaystyle\int_{-\infty}^{+\infty} (t^2 + 3t + 1)\,\delta(2t - 4)\dd t$ &nbsp;&nbsp;|&nbsp;&nbsp;
+              (b) $I_2 = \displaystyle\int_{-\infty}^{+\infty} e^{-t}\cos(\pi t)\,\delta'(t - 1)\dd t$ &nbsp;&nbsp;|&nbsp;&nbsp;
+              (c) $I_3 = \displaystyle\int_{-\infty}^{+\infty} (t + 5)\,\delta(t^2 - 9)\dd t$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>(a) Regola di scalatura $\delta(a t - b) = \frac{1}{|a|}\delta(t - b/a)$:</strong></p>
+                <p>Qui $a = 2$ e $b = 4$, quindi $\delta(2t - 4) = \delta(2(t - 2)) = \frac{1}{|2|}\delta(t - 2) = \frac{1}{2}\delta(t - 2)$! Applicando la proprietà campionatrice nel punto $t_0 = 2$:</p>
+                $$I_1 = \frac{1}{2}\int_{-\infty}^{+\infty}(t^2 + 3t + 1)\,\delta(t - 2)\dd t = \frac{1}{2}\big(2^2 + 3\cdot 2 + 1\big) = \frac{1}{2}(4 + 6 + 1) = \frac{11}{2} = 5.5$$
+                <p><strong>(b) Proprietà della doppietta $\int \phi(t)\,\delta'(t - t_0)\dd t = -\phi'(t_0)$:</strong></p>
+                <p>Poniamo $\phi(t) = e^{-t}\cos(\pi t)$ e $t_0 = 1$. Calcoliamo la derivata prima $\phi'(t)$ con la regola del prodotto:</p>
+                $$\phi'(t) = -e^{-t}\cos(\pi t) - \pi e^{-t}\sin(\pi t) = -e^{-t}\big(\cos(\pi t) + \pi\sin(\pi t)\big)$$
+                <p>Valutiamola in $t_0 = 1$ (dove $\cos(\pi) = -1$ e $\sin(\pi) = 0$): $\phi'(1) = -e^{-1}(-1 + 0) = +\frac{1}{e}$. Ricordando il <strong>segno meno</strong> della formula $\inner{\delta'_{t_0}}{\phi} = -\phi'(t_0)$:</p>
+                $$I_2 = -\phi'(1) = -\frac{1}{e}$$
+                <p><strong>(c) Composizione con $g(t) = t^2 - 9$:</strong> per zeri semplici $g(t_k) = 0$ con $g'(t_k) \neq 0$ vale $\delta(g(t)) = \sum_k \frac{\delta(t - t_k)}{|g'(t_k)|}$. Qui $t^2 - 9 = 0 \implies t_1 = -3$ e $t_2 = +3$, e $g'(t) = 2t \implies |g'(-3)| = 6$, $|g'(+3)| = 6$. Quindi:</p>
+                $$\delta(t^2 - 9) = \frac{1}{6}\delta(t + 3) + \frac{1}{6}\delta(t - 3) \implies I_3 = \frac{1}{6}(-3 + 5) + \frac{1}{6}(3 + 5) = \frac{2 + 8}{6} = \frac{5}{3}$$
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Comitini Lez. 02</span>
+              <h3>Derivata Prima e Seconda Generalizzata di Parabola + Retta (Esempio Lavagna)</h3>
+            </div>
+            <p><strong>Testo:</strong> Sia $s(t)$ il segnale nullo fuori da $[-T, T/2]$, costituito su $[-T, 0]$ dall'arco di parabola con vertice $V(-T, 0)$ passante per $P(0, 2)$, e su $[0, T/2]$ dal segmento di retta che scende da $(0, 2)$ a $(T/2, 0)$. Trovare espressione analitica e grafici di $s'(t)$ e $s''(t)$.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>Passo 1 (Equazione esatta di $s(t)$):</strong></p>
+                <ul>
+                  <li>Su $[-T, 0]$: la parabola con vertice $V(-T, 0)$ ha forma $p(t) = a(t + T)^2$. Imponendo il passaggio per $(0, 2)$: $2 = a(0 + T)^2 \implies a = \frac{2}{T^2}$, quindi $p(t) = \frac{2}{T^2}(t + T)^2$.</li>
+                  <li>Su $[0, T/2]$: pendenza $m_1 = \frac{0 - 2}{T/2 - 0} = -\frac{4}{T}$, intercetta $2$, quindi $r(t) = -\frac{4}{T}t + 2$.</li>
+                  <li><strong>Controllo continuità:</strong> $s(-T^-) = 0 = s(-T^+)$; $s(0^-) = 2 = s(0^+)$; $s((T/2)^-) = 0 = s((T/2)^+)$. Il segnale è <strong>continuo ovunque</strong> $\implies$ <strong>NESSUNA $\delta$ in $s'(t)$!</strong></li>
+                </ul>
+                <p><strong>Passo 2 (Derivata prima $s'(t)$):</strong> deriviamo tratto per tratto:</p>
+                <ul>
+                  <li>Su $(-T, 0)$: $p'(t) = \frac{4}{T^2}(t + T)$ (rampa che parte da $0$ in $-T$ e sale fino a $s'(0^-) = +\frac{4}{T}$).</li>
+                  <li>Su $(0, T/2)$: $r'(t) = -\frac{4}{T}$ (costante negativa!).</li>
+                  <li>Altrove: $0$. (Puoi visualizzarlo live nel <strong>Lab 3</strong> selezionando <em>Comitini Lez. 02</em>!).</li>
+                </ul>
+                <p><em>Verifica area di $s'(t)$:</em> triangolo $\frac{1}{2}\cdot T \cdot \frac{4}{T} = +2$; rettangolo $\frac{T}{2}\cdot\left(-\frac{4}{T}\right) = -2$; totale $+2 - 2 = 0$! ✓</p>
+                <p><strong>Passo 3 (Derivata seconda $s''(t)$ — qui spuntano due salti!):</strong></p>
+                <ul>
+                  <li>Derivata nei tratti continui: su $(-T, 0)$ la pendenza della rampa $\frac{4}{T^2}(t+T)$ è la costante $+\frac{4}{T^2}$ (cioè $\frac{4}{T^2}\Pi\!\left(\frac{t + T/2}{T}\right)$); su $(0, T/2)$ la derivata di $-\frac{4}{T}$ è $0$.</li>
+                  <li>Salto in $t = 0$: $\sigma_0 = s'(0^+) - s'(0^-) = \left(-\frac{4}{T}\right) - \left(+\frac{4}{T}\right) = -\frac{8}{T} \implies -\frac{8}{T}\delta(t)$.</li>
+                  <li>Salto in $t = T/2$: $\sigma_1 = s'((T/2)^+) - s'((T/2)^-) = 0 - \left(-\frac{4}{T}\right) = +\frac{4}{T} \implies +\frac{4}{T}\delta\!\left(t - \frac{T}{2}\right)$.</li>
+                </ul>
+                $$s''(t) = \frac{4}{T^2}\Pi\!\left(\frac{t + T/2}{T}\right) - \frac{8}{T}\delta(t) + \frac{4}{T}\delta\!\left(t - \frac{T}{2}\right)$$
+                <p><em>Verifica area di $s''(t)$:</em> $\frac{4}{T^2}\cdot T - \frac{8}{T} + \frac{4}{T} = \frac{4 - 8 + 4}{T} = 0$! ✓</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Comitini Esercizi 02 (Es. 1, 3, 4)</span>
+              <h3>Derivazione Grafica Ufficiale con Salti, Parabole e Trappola del Salto Negativo→Zero</h3>
+            </div>
+            <p><strong>Testo:</strong> Calcolare $s'(t)$ per i due segnali dal foglio <code>comitini/esercizi 02</code>:</p>
+            <ul>
+              <li><strong>(Es. 1 del foglio):</strong> $s(t)$ sale/scende lineare da $(-2T, 0)$ a $(-T, -1)$, vale $-1$ su $(-T, 0)$, salta a $+1$ in $t=0$, e segue la parabola con vertice $V(T, 0)$ fino a $(T, 0)$ ($0$ altrove).</li>
+              <li><strong>(Es. 4 del foglio — segnale DISPARI!):</strong> $s(t)$ vale $+A$ su $(-2T, -T)$, scende linearmente da $(-T, A)$ a $(T, -A)$ passando per $(0, 0)$, vale $-A$ su $(T, 2T)$, ed è $0$ altrove.</li>
+            </ul>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>Soluzione Es. 1 del foglio:</strong></p>
+                <ol>
+                  <li>Su $(-2T, -T)$: retta con pendenza $m = \frac{-1 - 0}{-T - (-2T)} = -\frac{1}{T}$ $\implies$ costante $-\frac{1}{T}\Pi\!\left(\frac{t + 3T/2}{T}\right)$.</li>
+                  <li>Su $(-T, 0)$: costante $-1 \implies$ derivata $0$.</li>
+                  <li>In $t = 0$: salto $\sigma_0 = s(0^+) - s(0^-) = (+1) - (-1) = +2 \implies +2\,\delta(t)$!</li>
+                  <li>Su $(0, T)$: parabola $p(t) = a(t - T)^2$ con $p(0) = 1 \implies a = \frac{1}{T^2}$, quindi $p'(t) = \frac{2}{T^2}(t - T)$ (rampa che parte da $-\frac{2}{T}$ in $0^+$ e sale a $0$ in $T$).</li>
+                </ol>
+                $$s'(t) = -\frac{1}{T}\Pi\!\left(\frac{t + 3T/2}{T}\right) + 2\,\delta(t) + \frac{2}{T^2}(t - T)\,\Pi\!\left(\frac{t - T/2}{T}\right)$$
+                <p><em>Verifica area:</em> $(-\frac{1}{T})T + 2 + \frac{1}{2}T(-\frac{2}{T}) = -1 + 2 - 1 = 0$! ✓</p>
+                <hr style="border-color: var(--border-subtle); margin: 0.9rem 0;">
+                <p><strong>Soluzione Es. 4 del foglio (attenti al segno in $+2T$!):</strong></p>
+                <ol>
+                  <li>In $t = -2T$: salto da $0$ a $+A \implies \sigma_1 = +A - 0 = +A \implies +A\,\delta(t + 2T)$.</li>
+                  <li>Su $(-2T, -T)$ e $(T, 2T)$: tratti costanti $\implies$ derivata $0$.</li>
+                  <li>Su $(-T, T)$: retta $s(t) = -\frac{A}{T}t \implies$ derivata costante $-\frac{A}{T}\Pi\!\left(\frac{t}{2T}\right)$.</li>
+                  <li><strong>TRAPPA CLASSICA in $t = +2T$:</strong> il segnale passa da $-A$ (a sinistra) a $0$ (a destra), quindi <strong>SALE</strong>! $\sigma_2 = s(2T^+) - s(2T^-) = 0 - (-A) = \mathbf{+A} \implies +A\,\delta(t - 2T)$!</li>
+                </ol>
+                $$s'(t) = A\,\delta(t + 2T) - \frac{A}{T}\Pi\!\left(\frac{t}{2T}\right) + A\,\delta(t - 2T)$$
+                <p><em>Doppia verifica:</em> (1) $s(t)$ è DISPARI $\implies s'(t)$ deve essere PARI (due delta $+A$ speculari + rettangolo pari: ✓!); (2) area $= +A - \frac{A}{T}(2T) + A = 0$! ✓</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Comitini Esercizi 02 (Es. 5 &amp; Es. 8)</span>
+              <h3>Integrazione Grafica con Regola di Archimede ($\frac{2}{3}ab$) e Trappola dell'Asintoto Non Nullo</h3>
+            </div>
+            <p><strong>Testo:</strong> Trovare l'integrale $\phi(t) = \int_{-\infty}^t \phi'(\tau)\dd\tau$ (con $\phi(-\infty) = 0$) per:</p>
+            <ul>
+              <li><strong>(Es. 5 del foglio — "considerate 2 archi di parabola"):</strong> $\phi'(t) = +A$ su $(-2T, -T)$; arco di parabola con vertice in $(-T, A)$ fino a $(0, 0)$; arco di parabola simmetrico fino al vertice $(T, -A)$; costante $-A$ su $(T, 2T)$ ($0$ altrove).</li>
+              <li><strong>(Es. 8 del foglio — area totale $\neq 0$!):</strong> triangolo positivo di vertici $(-2T, 0), (-T, 1), (0, 0)$, seguito da retta da $(0, 0)$ a $(T, -2)$, salto da $-2$ a $-1$ in $t=T$, e retta da $(T, -1)$ a $(2T, 0)$.</li>
+            </ul>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo</summary>
+              <div class="solution-body">
+                <p><strong>Soluzione Es. 5 (Regola di Archimede — pancia piena $\frac{2}{3}$!):</strong></p>
+                <ol>
+                  <li>$\phi'(t)$ è <strong>dispari</strong> $\implies$ l'area totale è $0$ e $\phi(t)$ sarà <strong>pari</strong> e tornerà a $0$ in $2T$!</li>
+                  <li>Su $[-2T, -T]$: costante $+A \implies \phi(t) = A(t + 2T)$, sale linearmente fino a $\phi(-T) = AT$ (punto angoloso in $-2T$).</li>
+                  <li>Su $[-T, 0]$: l'arco di parabola ha il vertice in alto in $(-T, A)$, cioè $\phi'(t) = A - \frac{A}{T^2}(t + T)^2$. Sotto la curva c'è la <strong>pancia concava</strong> del rettangolo $T \times A$, quindi per Archimede la sua area vale <strong>$+\frac{2}{3}AT$</strong> (NON $\frac{1}{3}$!)! Integrando: $\phi(t) = A(t + 2T) - \frac{A}{3T^2}(t + T)^3$ (cubica crescente con concavità $\cap$ perché $\phi'' < 0$), che in $t = 0$ raggiunge il picco liscio $\phi(0) = AT + \frac{2}{3}AT = \frac{5}{3}AT$!</li>
+                  <li>Su $[0, T]$: per parità è lo specchio del tratto precedente! <em>Occhio alla concavità:</em> qui $\phi'$ scende da $0$ a $-A$, quindi $\phi'' < 0$ ancora $\implies$ la cubica è <strong>decrescente e ancora concava verso il basso ($\cap$)</strong>, scendendo fino a $\phi(T) = AT$!</li>
+                  <li>Su $[T, 2T]$: retta di pendenza $-A$, $\phi(t) = A(2T - t)$, torna esattamente a $0$ in $2T$!</li>
+                </ol>
+                <hr style="border-color: var(--border-subtle); margin: 0.9rem 0;">
+                <p><strong>Soluzione Es. 8 (TRAPPA: $\phi(+\infty) \neq 0$!):</strong></p>
+                <ul>
+                  <li>Area su $[-2T, -T]$: $+\frac{T}{2}$ ($\phi'' > 0 \Rightarrow$ parabola $\cup$ da $0$ a $\frac{T}{2}$).</li>
+                  <li>Area su $[-T, 0]$: $+\frac{T}{2}$ ($\phi'' < 0 \Rightarrow$ parabola $\cap$ fino al massimo liscio $\phi(0) = T$).</li>
+                  <li>Area su $[0, T]$: triangolo di base $T$ e altezza $-2 \implies$ area $= -T$! Parabola $\cap$ ($\phi(t) = T - \frac{t^2}{T}$) che scende esattamente a <strong>$\phi(T) = T - T = 0$</strong> (con pendenza a sinistra $-2$)!</li>
+                  <li><strong>NON FERMARTI A $0$!</strong> Su $[T, 2T]$ c'è ancora un triangolo negativo di base $T$ e altezza $-1$ (area $-\frac{T}{2}$)! In $t=T$ c'è un punto angoloso (pendenza salta da $-2$ a $-1$), poi parabola $\cup$ ($\phi(t) = \frac{(t-2T)^2}{2T} - \frac{T}{2}$) che scende fino a $\phi(2T) = -\frac{T}{2}$ con tangente orizzontale, e per $t \ge 2T$ resta per sempre sul valore costante <strong>$\phi(+\infty) = -\frac{T}{2} \neq 0$</strong>!</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Garbo Esempio 5.2 (corretto!)</span>
+              <h3>Trasformata di Fourier dell'Impulso Triangolare $\Lambda(t/T)$ tramite Derivata Seconda</h3>
+            </div>
+            <p><strong>Testo:</strong> Calcolare $\F\!\left[\Lambda\!\left(\frac{t}{T}\right)\right]$ (dove in Garbo $\Lambda(t/T)$ ha supporto $[-T/2, +T/2]$ e picco $1$ in $t=0$) sfruttando la derivazione distribuzionale.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (e correzione del typo di Garbo!)</summary>
+              <div class="solution-body">
+                <p><strong>Passo 1 (Derivata prima $\Lambda'(t/T)$ — corretta!):</strong> su $(-T/2, 0)$ la retta sale da $0$ a $1$ in un intervallo lungo $T/2$, quindi la pendenza è $+\frac{1}{T/2} = +\frac{2}{T}$; su $(0, T/2)$ la pendenza è $-\frac{2}{T}$. Poiché $\Lambda(t/T)$ è continua ovunque, nessuna $\delta$:</p>
+                $$\frac{\dd}{\dd t}\Lambda\!\left(\frac{t}{T}\right) = \frac{2}{T}\left[\Pi\!\left(\frac{t + T/4}{T/2}\right) - \Pi\!\left(\frac{t - T/4}{T/2}\right)\right]$$
+                <p><em>*(Nel libro di Garbo p. 86 c'è un refuso: scrive $\Pi(\frac{t \pm T/2}{T})$ che avrebbe supporto $[-T, T]$ anziché $[-T/2, T/2]$!)*</em></p>
+                <p><strong>Passo 2 (Derivata seconda $\Lambda''(t/T)$):</strong> tre salti: $+\frac{2}{T}$ in $t = -T/2$; da $+\frac{2}{T}$ a $-\frac{2}{T}$ (salto $-\frac{4}{T}$) in $t = 0$; da $-\frac{2}{T}$ a $0$ (salto $+\frac{2}{T}$) in $t = +T/2$:</p>
+                $$\frac{\dd^2}{\dd t^2}\Lambda\!\left(\frac{t}{T}\right) = \frac{2}{T}\left[\delta\!\left(t + \frac{T}{2}\right) - 2\,\delta(t) + \delta\!\left(t - \frac{T}{2}\right)\right]$$
+                <p><strong>Passo 3 (Trasformiamo $\Lambda''$ e dividiamo per $(j2\pi f)^2 = -4\pi^2 f^2$):</strong> poiché $\Lambda(\pm\infty) = \Lambda'(\pm\infty) = 0$ non c'è alcuna $\delta(f)$:</p>
+                $$\F\!\left[\frac{\dd^2}{\dd t^2}\Lambda\!\left(\frac{t}{T}\right)\right] = \frac{2}{T}\left(e^{+j\pi fT} - 2 + e^{-j\pi fT}\right) = \frac{4}{T}\big(\cos(\pi fT) - 1\big)$$
+                <p>Usando $1 - \cos(2\alpha) = 2\sin^2(\alpha)$ con $\alpha = \frac{\pi fT}{2}$:</p>
+                $$\F\!\left[\Lambda\!\left(\frac{t}{T}\right)\right] = \frac{\frac{4}{T}\big(\cos(\pi fT) - 1\big)}{-4\pi^2 f^2} = \frac{1 - \cos(\pi fT)}{T\pi^2 f^2} = \frac{2\sin^2\!\left(\frac{\pi fT}{2}\right)}{T\pi^2 f^2} = \frac{T}{2}\left(\frac{\sin\!\left(\pi\frac{fT}{2}\right)}{\pi\frac{fT}{2}}\right)^2 = \frac{T}{2}\,\sinc^2\!\left(\frac{fT}{2}\right)$$
+                <p><em>Verifica in $f = 0$:</em> $\frac{T}{2}\cdot 1^2 = \frac{T}{2}$, che è proprio l'area del triangolo di base $T$ e altezza $1$! ✓</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Garbo Esempio 5.3 (corretto!)</span>
+              <h3>Trasformata dell'Impulso Cosinusoidale $s(t) = \cos\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t}{T}\right)$</h3>
+            </div>
+            <p><strong>Testo:</strong> Calcolare $S(f) = \F[s(t)]$ per la semionda cosinusoidale $s(t) = \cos\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t}{T}\right)$ usando la derivata seconda distribuzionale.</p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (correggendo il segno di Garbo p. 86!)</summary>
+              <div class="solution-body">
+                <p><strong>Passo 1 (Derivata prima $s'(t)$):</strong> agli estremi $t = \pm T/2$ si ha $\cos(\pm\pi/2) = 0$, quindi $s(t)$ è <strong>continua ovunque</strong> (nessuna $\delta$ in $s'(t)$!):</p>
+                $$s'(t) = -\frac{\pi}{T}\sin\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t}{T}\right)$$
+                <p><strong>Passo 2 (Derivata seconda $s''(t)$ — occhio ai segni dei DUE salti!):</strong></p>
+                <ul>
+                  <li>In $t = -T/2$: $s'(-T/2^-) = 0$, $s'(-T/2^+) = -\frac{\pi}{T}\sin(-\frac{\pi}{2}) = +\frac{\pi}{T} \implies$ salto $\mathbf{+\frac{\pi}{T}}$.</li>
+                  <li>In $t = +T/2$: $s'(+T/2^-) = -\frac{\pi}{T}\sin(+\frac{\pi}{2}) = -\frac{\pi}{T}$, $s'(+T/2^+) = 0 \implies$ salto $0 - (-\frac{\pi}{T}) = \mathbf{+\frac{\pi}{T}}$! *(Nel libro di Garbo p. 86 è stampato erroneamente $-\frac{\pi}{T}\delta(t-T/2)$, ma entrambi i salti sono POSITIVI perché $s(t)$ è pari $\implies s''(t)$ deve essere pari!)*</li>
+                  <li>Derivata ordinaria su $(-T/2, T/2)$: $-\left(\frac{\pi}{T}\right)^2\cos\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t}{T}\right) = -\left(\frac{\pi}{T}\right)^2 s(t)$!</li>
+                </ul>
+                $$s''(t) = -\left(\frac{\pi}{T}\right)^2 s(t) + \frac{\pi}{T}\delta\!\left(t + \frac{T}{2}\right) + \frac{\pi}{T}\delta\!\left(t - \frac{T}{2}\right)$$
+                <p><strong>Passo 3 (Trasformiamo entrambi i membri!):</strong> poiché $\F[s''(t)] = -4\pi^2 f^2 S(f)$:</p>
+                $$-4\pi^2 f^2 S(f) = -\frac{\pi^2}{T^2} S(f) + \frac{\pi}{T}\left(e^{+j\pi fT} + e^{-j\pi fT}\right) = -\frac{\pi^2}{T^2} S(f) + \frac{2\pi}{T}\cos(\pi fT)$$
+                <p>Portiamo i termini in $S(f)$ a sinistra: $\left(\frac{\pi^2}{T^2} - 4\pi^2 f^2\right)S(f) = 4\pi^2\left[\left(\frac{1}{2T}\right)^2 - f^2\right]S(f) = \frac{2\pi}{T}\cos(\pi fT)$, da cui (e con De L'Hôpital per $|f| = \frac{1}{2T}$):</p>
+                $$S(f) = \begin{cases} \dfrac{1}{2\pi T}\,\dfrac{\cos(\pi fT)}{\left(\frac{1}{2T}\right)^2 - f^2}, & |f| \neq \dfrac{1}{2T} \\[10pt] \dfrac{T}{2}, & |f| = \dfrac{1}{2T} \end{cases}$$
+                <p><em>Verifica in $f = 0$:</em> $S(0) = \frac{1}{2\pi T}\cdot\frac{1}{1/(4T^2)} = \frac{2T}{\pi} = \int_{-T/2}^{T/2}\cos(\frac{\pi t}{T})\dd t$! ✓</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 7 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 7 · Garbo Esempio 5.4 (corretto!) &amp; Mangione Raccolta Es. 5</span>
+              <h3>Trasformata di Segnali a Potenza Finita tramite Formula della Primitiva</h3>
+            </div>
+            <p><strong>Testo:</strong> Calcolare la Trasformata di Fourier dei due segnali a potenza finita:</p>
+            <ul>
+              <li><strong>(a — Garbo Es. 5.4):</strong> rampa saturata simmetrica $s_a(t) = -1$ per $t \le -T/2$, $\frac{2}{T}t$ su $[-T/2, T/2]$, $+1$ per $t \ge T/2$.</li>
+              <li><strong>(b — Mangione Raccolta p. 56):</strong> rampa-gradino $s_b(t) = \frac{A}{T}(t + \frac{T}{2})\Pi(\frac{t}{T}) + A\,u(t - \frac{T}{2})$.</li>
+            </ul>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (correggendo il fattore 2 di Garbo!)</summary>
+              <div class="solution-body">
+                <p><strong>(a) Garbo Esempio 5.4:</strong></p>
+                <ol>
+                  <li>$s_a(t)$ è continua ovunque con limiti $s_a(-\infty) = -1$ e $s_a(+\infty) = +1$.</li>
+                  <li>Derivata generalizzata: $s_a'(t) = \frac{2}{T}\Pi\!\left(\frac{t}{T}\right) \implies S_D(f) = \F[s_a'(t)] = \frac{2}{T}\cdot T\,\sinc(fT) = 2\,\sinc(fT)$.</li>
+                  <li>Applichiamo la formula esatta della primitiva (Eq. `5.9.12`):
+                    $$S_a(f) = \underbrace{\frac{s_a(+\infty) + s_a(-\infty)}{2}}_{=\,\frac{1 + (-1)}{2}\,=\,0}\delta(f) + S_D(f)\cdot\Pf\!\left(\frac{1}{j2\pi f}\right) = 2\,\sinc(fT)\,\Pf\!\left(\frac{1}{j2\pi f}\right) = \sinc(fT)\,\Pf\!\left(\frac{1}{j\pi f}\right)$$</li>
+                  <li><strong>Verifica al limite $T \to 0$:</strong> per $T \to 0$ la rampa saturata tende a $\sgm(t)$ e $\sinc(0) = 1 \implies S_a(f) \to \Pf\!\left(\frac{1}{j\pi f}\right) = \F[\sgm(t)]$! ✓ *(Nel libro di Garbo p. 87 era rimasto per errore un fattore 2 davanti a $\sinc$!)*</li>
+                </ol>
+                <hr style="border-color: var(--border-subtle); margin: 0.9rem 0;">
+                <p><strong>(b) Mangione Raccolta Es. 5:</strong></p>
+                <ol>
+                  <li>$s_b(t)$ è continua ($s_b(-T/2)=0$, $s_b(T/2)=A$), con $s_b(-\infty) = 0$ e $s_b(+\infty) = A$.</li>
+                  <li>Derivata: $s_b'(t) = \frac{A}{T}\Pi\!\left(\frac{t}{T}\right) \implies S_D(f) = A\,\sinc(fT)$.</li>
+                  <li>Formula della primitiva (Eq. `5.9.12`):
+                    $$S_b(f) = \frac{A + 0}{2}\delta(f) + A\,\sinc(fT)\,\Pf\!\left(\frac{1}{j2\pi f}\right) = \frac{A}{2}\delta(f) + \Pf\!\left(\frac{A\,\sinc(fT)}{j2\pi f}\right)$$</li>
+                  <li><em>Verifica $T \to 0$:</em> tende a $\frac{A}{2}\delta(f) + \Pf(\frac{A}{j2\pi f}) = A\F[u(t)]$! ✓</li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 8 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 8 · Esercizi Garbo Es. 43 (doppia trappola PDF!)</span>
+              <h3>Segnale Parabolico Dispari con 3 Salti: Smascherare gli Errori di Segno con Area &amp; Parità!</h3>
+            </div>
+            <p><strong>Testo (<code>Esercizi Garbo</code> pp. 59 &amp; 61):</strong> Calcolare la derivata generalizzata $s'(t)$ e la Trasformata di Fourier $S(f)$ del segnale:</p>
+            $$s(t) = \left[\left(\frac{t + T}{T}\right)^2 + 1\right]\Pi\!\left(\frac{t + \frac{T}{2}}{T}\right) + \left[-\left(\frac{t - T}{T}\right)^2 - 1\right]\Pi\!\left(\frac{t - \frac{T}{2}}{T}\right)$$
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (e l'errore nel PDF degli studenti!)</summary>
+              <div class="solution-body">
+                <p><strong>Passo 1 (Analisi parità e valori agli estremi):</strong> controlliamo $s(-t) = -s(t)$: il segnale è <strong>DISPARI</strong> $\implies$ la sua derivata $s'(t)$ DEVE essere <strong>PARI</strong>! Calcoliamo i limiti destro e sinistro nei 3 punti di discontinuità $t = -T, 0, +T$:</p>
+                <ul>
+                  <li>In $t = -T$: $s(-T^-) = 0$, $s(-T^+) = 0^2 + 1 = +1 \implies \sigma_1 = +1 - 0 = \mathbf{+1}$.</li>
+                  <li>In $t = 0$: $s(0^-) = 1^2 + 1 = +2$, $s(0^+) = -(-1)^2 - 1 = -2 \implies \sigma_2 = (-2) - (+2) = \mathbf{-4}$.</li>
+                  <li>In $t = +T$: $s(T^-) = -0^2 - 1 = -1$, $s(T^+) = 0 \implies \sigma_3 = 0 - (-1) = \mathbf{+1}$! <em>(Nel PDF <code>Esercizi Garbo</code> p. 61 era scritto erroneamente $-\delta(t-T)$ nonostante l'etichetta "sembra giusto"!)</em></li>
+                </ul>
+                <p><strong>Passo 2 (Derivata ordinaria nei tratti continui):</strong></p>
+                <ul>
+                  <li>Su $(-T, 0)$: $\frac{\dd}{\dd t}\left(\frac{t+T}{T}\right)^2 = \frac{2}{T^2}(t + T)$ (rampa da $0$ in $-T$ a $+\frac{2}{T}$ in $0$).</li>
+                  <li>Su $(0, T)$: $\frac{\dd}{\dd t}\left[-\left(\frac{t-T}{T}\right)^2\right] = -\frac{2}{T^2}(t - T)$ (rampa da $+\frac{2}{T}$ in $0$ a $0$ in $+T$).</li>
+                  <li>Insieme formano esattamente un impulso triangolare di base $[-T, T]$ (durata $2T$) e altezza $\frac{2}{T}$, cioè $\frac{2}{T}\Lambda\!\left(\frac{t}{2T}\right)$ nella convenzione di Garbo (base $[-T, T]$)!</li>
+                </ul>
+                <p><strong>Passo 3 (Derivata generalizzata esatta e DOPPIA VERIFICA):</strong></p>
+                $$s'(t) = \delta(t + T) - 4\,\delta(t) + \delta(t - T) + \frac{2}{T}\Lambda\!\left(\frac{t}{2T}\right)$$
+                <ul>
+                  <li><strong>Verifica parità:</strong> $\delta(t+T) + \delta(t-T)$ è pari, $-4\delta(t)$ è pari, il triangolo centrato è pari $\implies s'(t)$ è PARI! ✓</li>
+                  <li><strong>Verifica area zero:</strong> $+1 - 4 + 1 + \underbrace{\frac{1}{2}(2T)\frac{2}{T}}_{=\,+2} = -2 + 2 = 0$! ✓ *(Se avessi messo $-\delta(t-T)$ l'area veniva $-2 \neq 0$!)*</li>
+                </ul>
+                <p><strong>Passo 4 (Trasformata di Fourier $S(f)$):</strong> ricordando dall'Es. 5 che $\F[\Lambda(\frac{t}{2T})] = T\,\sinc^2(fT)$:</p>
+                $$\F[s'(t)] = e^{+j2\pi fT} - 4 + e^{-j2\pi fT} + \frac{2}{T}\cdot T\,\sinc^2(fT) = 2\cos(2\pi fT) - 4 + 2\,\sinc^2(fT)$$
+                $$S(f) = \frac{\F[s'(t)]}{j2\pi f} = \frac{\cos(2\pi fT) - 2 + \sinc^2(fT)}{j\pi f}$$
+                <p><em>Verifica finale:</em> segnale reale e dispari $\implies$ trasformata puramente immaginaria e dispari! ✓</p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 4.8 — CHECKLIST ORALE & TRAPPOLE D'ESAME
+             ================================================================ -->
+        <section id="sec-checklist" class="checklist-card">
+          <h2><span class="sec-num">4.8</span> Checklist Orale &amp; Trappole d'Esame (Capitolo 04)</h2>
+          <p>Spunta ogni voce quando sai ripeterla ad alta voce a foglio bianco: le prime 4 da sole valgono oltre il 70% delle domande di questo capitolo agli appelli di Garbo!</p>
+          <ul id="cap04Checklist" class="checklist">
+            <li><label><input type="checkbox" data-key="c4_1"><span>So definire le <strong>funzioni di prova $\mathcal{D} = C_c^\infty(\R)$</strong> (con esempio $\phi_a(t)$ e criterio di convergenza <em>uniforme</em>), la distribuzione $T \in \mathcal{D}'$, la differenza tra <strong>regolare</strong> e <strong>singolare</strong>, e dimostrare che $\delta$ è singolare e $n\Pi(nt) \to \delta(t)$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_2"><span>So spiegare la <strong>Pseudofunzione $\Pf(t^{-1})$</strong> tramite il <strong>Valore Principale di Cauchy $\VP$</strong> (tenendo un <em>unico</em> $\lim_{\varepsilon\to 0^+}$!) e mostrare che vale $\int_0^{+\infty}\frac{\phi(t)-\phi(-t)}{t}\dd t$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_3"><span><strong>ORALE Th. 13:</strong> So dimostrare $\inner{T^{(k)}}{\phi} = (-1)^k\inner{T}{\phi^{(k)}}$ per parti, ricavare $u'(t)=\delta(t)$, $\sgm'(t)=2\delta(t)$, $\delta'(t)$, la formula con salti $g'(t)=g_1'(t)+\sum\sigma_i\delta(t-t_i)$ e la scalatura $\delta(at)=\frac{1}{|a|}\delta(t)$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_4"><span><strong>ORALE (21/01/2022):</strong> Conosco la definizione di <strong>supporto</strong> (unione di <em>aperti</em>!), lo spazio $\mathcal{E}'$, la convoluzione $U*V$ e i <strong>3 casi sufficienti sui supporti</strong> (almeno uno limitato; entrambi limitati inferiormente; entrambi limitati superiormente), più $(U*V)' = U'*V = U*V'$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_5"><span><strong>ORALE ×6 (Th. 14):</strong> So dimostrare da zero la <strong>Formula di Poisson</strong> $\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n t/T} = \sum_{k=-\infty}^{+\infty}\delta(t-kT)$, includendo il cambio $t = t'+kT$, $\tilde{\phi}_T(t) \in C^\infty$ e il cambio d'indice $n \to -n$!</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_6"><span><strong>ORALE ×7 (Th. 15 &amp; 16):</strong> So spiegare perché $\mathcal{D}$ non basta, enunciare il Teo. 5.1 (spazio $\mathcal{S}$ e $\mathcal{S}'$), definire $\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$ e dimostrare che per $T \in \mathcal{E}'$ si ha $\F[T](f) = \inner{T}{e^{-j2\pi ft}} \in C^\infty(\R)$.</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_7"><span><strong>ORALE (17/09 &amp; 12/11/2021):</strong> So dimostrare <strong>$\F[\sgm(t)] = \frac{1}{j\pi}\Pf(f^{-1})$</strong> (con Riemann-Lebesgue), <strong>$\F[u(t)] = \frac{1}{2}\delta(f) + \Pf(\frac{1}{j2\pi f})$</strong>, <strong>Teorema 18</strong> ($\F[U*V] = \F[U]\F[V]$) e la <strong>trasformata della primitiva</strong> (col segno <strong>PIÙ</strong> in $\frac{s(+\infty)+s(-\infty)}{2}\delta(f)$!).</span></label></li>
+            <li><label><input type="checkbox" data-key="c4_8"><span>So derivare e integrare <strong>per via grafica</strong> (Comitini Lez. 02 &amp; Es. 02), applicare la <strong>Regola di Archimede</strong> ($\frac{1}{3}ab$ vs $\frac{2}{3}ab$) e verificare sempre parità, area zero e asintoti $\phi(+\infty)$!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione tra capitoli -->
+        <nav class="chapter-nav" aria-label="Navigazione tra capitoli">
+          <a class="btn" href="03-serie-di-fourier.html">← Precedente: Cap. 03 — Serie di Fourier</a>
+          <a class="btn btn-primary" href="../index.html#cap-05">Prossimo: Cap. 05 — Trasformata di Fourier e Convoluzione (in programma) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Capitolo 04 · UniPA — Ingegneria Informatica</div>
+          <div>Fonti: Garbo–Mamola–Mangione (Cap. 5, pp. 71–87), Teoremi teoria (Th. 13–16, 18), Domande Orale, Comitini (Lez. 02 + Es. 02), Raccolta Esercitazioni &amp; Esercizi Garbo</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script dei 4 Laboratori Interattivi e della Checklist del Capitolo 04 -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function drawImpulseArrow(ctx, x, oy, dy, color, label) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.6;
+      const yTip = oy - dy;
+      ctx.beginPath();
+      ctx.moveTo(x, oy);
+      ctx.lineTo(x, yTip);
+      ctx.stroke();
+      const s = dy >= 0 ? 1 : -1;
+      ctx.beginPath();
+      ctx.moveTo(x, yTip);
+      ctx.lineTo(x - 5.5, yTip + 9 * s);
+      ctx.lineTo(x + 5.5, yTip + 9 * s);
+      ctx.closePath();
+      ctx.fill();
+      if (label) {
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x, dy >= 0 ? yTip - 7 : yTip + 14);
+      }
+      ctx.restore();
+    }
+
+    /* ======================================================================
+       LAB 1: Approssimazione n*Pi(n*(t-t0)) -> delta(t-t0) & Campionamento
+       ====================================================================== */
+    function initLabDirac() {
+      const canvas = document.getElementById('canvasDirac');
+      const sel = document.getElementById('diracPhi');
+      const slN = document.getElementById('diracN');
+      const slT0 = document.getElementById('diracT0');
+      const nOut = document.getElementById('diracNOut');
+      const t0Out = document.getElementById('diracT0Out');
+      const intOut = document.getElementById('diracIntOut');
+      const exactOut = document.getElementById('diracExactOut');
+      const errOut = document.getElementById('diracErrOut');
+      const btns = Array.from(document.querySelectorAll('#lab-dirac [data-dn]'));
+      if (!canvas || !sel || !slN || !slT0) return;
+
+      function phi(kind, t) {
+        if (kind === 'bump') {
+          if (Math.abs(t) >= 3) return 0;
+          const c = Math.cos((Math.PI * t) / 6);
+          return c * c;
+        }
+        if (kind === 'wave') {
+          return 0.6 + 0.4 * Math.cos(2 * t);
+        }
+        return (1 + 0.35 * t) * Math.exp(-0.35 * t * t);
+      }
+
+      function render() {
+        const kind = sel.value;
+        const n = parseInt(slN.value, 10);
+        const t0 = parseFloat(slT0.value);
+        nOut.textContent = String(n);
+        t0Out.textContent = t0.toFixed(2);
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.dn, 10) === n));
+
+        // Calcolo integrale numerico ad alta precisione su [t0 - 1/(2n), t0 + 1/(2n)]
+        const half = 0.5 / n;
+        const M = 240;
+        let sum = 0;
+        for (let i = 0; i < M; i++) {
+          const tt = (t0 - half) + ((i + 0.5) / M) * (2 * half);
+          sum += phi(kind, tt);
+        }
+        const approx = sum / M; // n * (1/n) * media = media!
+        const exact = phi(kind, t0);
+        const err = Math.abs(approx - exact);
+
+        intOut.textContent = approx.toFixed(5);
+        exactOut.textContent = exact.toFixed(5);
+        errOut.textContent = err.toExponential(2);
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 26, padT = 36, padB = 34;
+        const span = w - padL - padR;
+        const ox = padL + span / 2;
+        const oy = h - padB - 26;
+        const tMin = -3, tMax = 3;
+        const tx = (t) => padL + ((t - tMin) / (tMax - tMin)) * span;
+        const yScalePhi = 110;
+
+        // Griglia verticale
+        ctx.strokeStyle = 'rgba(148,163,184,0.11)'; ctx.lineWidth = 1;
+        for (let ti = -3; ti <= 3; ti++) {
+          const gx = tx(ti);
+          ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+        }
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, padT - 6); ctx.lineTo(ox, h - padB + 4); ctx.stroke();
+
+        // Rettangolo n*Pi(n*(t-t0)) scalato visivamente (logaritmico dolce in altezza così non esce!)
+        const xL = tx(t0 - half);
+        const xR = tx(t0 + half);
+        const rectVisH = Math.min(oy - padT - 12, 34 + 54 * Math.log(1 + n));
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.22)';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.fillRect(xL, oy - rectVisH, Math.max(2, xR - xL), rectVisH);
+        ctx.strokeRect(xL, oy - rectVisH, Math.max(2, xR - xL), rectVisH);
+
+        // Curva phi(t)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const t = tMin + (i / 360) * (tMax - tMin);
+          const x = tx(t);
+          const y = oy - phi(kind, t) * yScalePhi;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Punto campionato (t0, phi(t0)) + linea orizzontale
+        const x0 = tx(t0);
+        const y0 = oy - exact * yScalePhi;
+        ctx.strokeStyle = 'rgba(251,191,36,0.55)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(x0, oy); ctx.lineTo(x0, y0); ctx.lineTo(ox, y0); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(x0, y0, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Etichette
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— φ(t) funzione di prova', padL + 8, 22);
+        ctx.fillStyle = '#34d399'; ctx.fillText(`▭ fₙ(t-t₀): base 1/${n} · altezza ${n} · area = 1`, padL + 225, 22);
+        ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'right';
+        ctx.fillText(`● φ(${t0.toFixed(1)}) = ${exact.toFixed(3)}`, w - padR - 4, 22);
+
+        ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+        for (let ti = -3; ti <= 3; ti++) ctx.fillText(String(ti), tx(ti), h - 10);
+      }
+
+      sel.addEventListener('change', render);
+      slN.addEventListener('input', render);
+      slT0.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { slN.value = b.dataset.dn; render(); }));
+      render();
+    }
+
+    /* ======================================================================
+       LAB 2: Valore Principale di Cauchy (VP) & Pseudofunzione Pf(1/t)
+       ====================================================================== */
+    function initLabVP() {
+      const canvas = document.getElementById('canvasVP');
+      const sel = document.getElementById('vpPhi');
+      const slEps = document.getElementById('vpEps');
+      const epsOut = document.getElementById('vpEpsOut');
+      const leftOut = document.getElementById('vpLeftOut');
+      const rightOut = document.getElementById('vpRightOut');
+      const sumOut = document.getElementById('vpSumOut');
+      const exactOut = document.getElementById('vpExactOut');
+      if (!canvas || !sel || !slEps) return;
+
+      function phi(kind, t) {
+        if (kind === 'shifted') return Math.exp(-Math.pow(t - 0.6, 2));
+        if (kind === 'odd') return t * Math.exp(-t * t);
+        return Math.exp(-t * t);
+      }
+
+      function computeIntegrals(kind, eps) {
+        // Integrazione composita da eps a 5.5 con passo fine vicino a eps (griglia log-lineare)
+        const steps = 600;
+        const tMax = 5.5;
+        let areaL = 0, areaR = 0, exact = 0;
+        const r = Math.pow(tMax / eps, 1 / steps);
+        for (let i = 0; i < steps; i++) {
+          const a = eps * Math.pow(r, i);
+          const b = a * r;
+          const mid = 0.5 * (a + b);
+          const dt = b - a;
+          areaR += (phi(kind, mid) / mid) * dt;
+          areaL += (phi(kind, -mid) / (-mid)) * dt;
+        }
+        // Limite esatto via int_0^5.5 (phi(t)-phi(-t))/t dt
+        const E = 600;
+        const dtE = tMax / E;
+        for (let i = 0; i < E; i++) {
+          const t = (i + 0.5) * dtE;
+          exact += ((phi(kind, t) - phi(kind, -t)) / t) * dtE;
+        }
+        return { areaL, areaR, sum: areaL + areaR, exact };
+      }
+
+      function render() {
+        const kind = sel.value;
+        const eps = parseFloat(slEps.value);
+        epsOut.textContent = eps.toFixed(2);
+
+        const res = computeIntegrals(kind, eps);
+        leftOut.textContent = res.areaL.toFixed(4);
+        rightOut.textContent = (res.areaR >= 0 ? '+' : '') + res.areaR.toFixed(4);
+        sumOut.textContent = (res.sum >= 0 ? '+' : '') + res.sum.toFixed(4);
+        exactOut.textContent = (res.exact >= 0 ? '+' : '') + res.exact.toFixed(4);
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 280);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 26, padT = 36, padB = 32;
+        const span = w - padL - padR;
+        const ox = padL + span / 2;
+        const oy = (padT + h - padB) / 2;
+        const tMin = -3, tMax = 3;
+        const tx = (t) => padL + ((t - tMin) / (tMax - tMin)) * span;
+        const yMax = 5.0;
+        const ty = (v) => oy - Math.max(-yMax, Math.min(yMax, v)) * ((oy - padT - 6) / yMax);
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, padT); ctx.lineTo(ox, h - padB); ctx.stroke();
+
+        // Fascia simmetrica esclusa (-eps, +eps)
+        const xLm = tx(-eps), xRp = tx(eps);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
+        ctx.fillRect(xLm, padT, xRp - xLm, h - padB - padT);
+        ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(xLm, padT); ctx.lineTo(xLm, h - padB);
+        ctx.moveTo(xRp, padT); ctx.lineTo(xRp, h - padB);
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Area sinistra (rossa) su [-3, -eps]
+        ctx.fillStyle = 'rgba(248, 113, 113, 0.25)';
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(tx(tMin), oy);
+        for (let i = 0; i <= 180; i++) {
+          const t = tMin + (i / 180) * (-eps - tMin);
+          ctx.lineTo(tx(t), ty(phi(kind, t) / t));
+        }
+        ctx.lineTo(xLm, oy); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const t = tMin + (i / 180) * (-eps - tMin);
+          const x = tx(t), y = ty(phi(kind, t) / t);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Area destra (verde) su [+eps, 3]
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.25)';
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(xRp, oy);
+        for (let i = 0; i <= 180; i++) {
+          const t = eps + (i / 180) * (tMax - eps);
+          ctx.lineTo(tx(t), ty(phi(kind, t) / t));
+        }
+        ctx.lineTo(tx(tMax), oy); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const t = eps + (i / 180) * (tMax - eps);
+          const x = tx(t), y = ty(phi(kind, t) / t);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Legenda
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f87171'; ctx.fillText('φ(t)/t su (-∞, -ε)', padL + 6, 22);
+        ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'center';
+        ctx.fillText(`Taglio simmetrico (-${eps.toFixed(2)}, +${eps.toFixed(2)})`, ox, 22);
+        ctx.fillStyle = '#34d399'; ctx.textAlign = 'right';
+        ctx.fillText('φ(t)/t su (+ε, +∞)', w - padR - 6, 22);
+
+        ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+        ctx.fillText('-ε', xLm - 6, h - 10);
+        ctx.fillText('+ε', xRp + 6, h - 10);
+      }
+
+      sel.addEventListener('change', render);
+      slEps.addEventListener('input', render);
+      render();
+    }
+
+    /* ======================================================================
+       LAB 3: Derivatore Generalizzato Grafico Live s(t) -> s'(t) -> s''(t)
+       ====================================================================== */
+    function initLabDrv() {
+      const canvas = document.getElementById('canvasDrv');
+      const sel = document.getElementById('drvSignal');
+      const slA = document.getElementById('drvA');
+      const slT = document.getElementById('drvT');
+      const aOut = document.getElementById('drvAOut');
+      const tOut = document.getElementById('drvTOut');
+      const d1Out = document.getElementById('drvD1Out');
+      const impOut = document.getElementById('drvImpOut');
+      if (!canvas || !sel || !slA || !slT) return;
+
+      function getSignalSpec(kind, A, T) {
+        if (kind === 'rect') {
+          return {
+            title0: 's(t) = A·Π(t/T)',
+            title1: 's′(t) = A·δ(t+T/2) − A·δ(t−T/2)',
+            d1Text: `${A.toFixed(1)}·δ(t + ${(T/2).toFixed(2)}) − ${A.toFixed(1)}·δ(t − ${(T/2).toFixed(2)})`,
+            impText: `Due salti in ±${(T/2).toFixed(2)} → +${A.toFixed(1)}δ e −${A.toFixed(1)}δ`,
+            s0: (t) => (Math.abs(t) < T / 2 ? A : 0),
+            s1: () => 0,
+            imp1: [{ t: -T / 2, w: A }, { t: T / 2, w: -A }]
+          };
+        }
+        if (kind === 'tri') {
+          const slp = (2 * A) / T;
+          return {
+            title0: 's(t) = A·Λ(t/T)  [base −T/2..+T/2]',
+            title1: 's′(t) = +(2A/T) su (−T/2,0) · −(2A/T) su (0,+T/2)  [0 delta in s′!]',
+            d1Text: `±${slp.toFixed(2)} (rettangoli opposti) · continua → 0 delta in s′(t)`,
+            impText: `In s″(t): +${slp.toFixed(2)}δ(t+${(T/2).toFixed(2)}) − ${(2*slp).toFixed(2)}δ(t) + ${slp.toFixed(2)}δ(t−${(T/2).toFixed(2)})`,
+            s0: (t) => (Math.abs(t) <= T / 2 ? A * (1 - (2 * Math.abs(t)) / T) : 0),
+            s1: (t) => (t > -T / 2 && t < 0 ? slp : (t > 0 && t < T / 2 ? -slp : 0)),
+            imp1: []
+          };
+        }
+        if (kind === 'comitini') {
+          const pMax = (2 * A) / T;
+          return {
+            title0: 'Comitini Lez. 02: Parabola [-T,0] + Retta [0,T/2]',
+            title1: 's′(t): Rampa fino a +(2A/T), salto a −(2A/T) su (0,T/2)',
+            d1Text: `Rampa (2A/T²)(t+T) su (-T,0), costante −${pMax.toFixed(2)} su (0,T/2)`,
+            impText: `In s″(t): −${(2*pMax).toFixed(2)}δ(t) + ${pMax.toFixed(2)}δ(t−${(T/2).toFixed(2)}) + rect`,
+            s0: (t) => {
+              if (t >= -T && t <= 0) return (A / (T * T)) * Math.pow(t + T, 2);
+              if (t > 0 && t <= T / 2) return A * (1 - (2 * t) / T);
+              return 0;
+            },
+            s1: (t) => {
+              if (t > -T && t < 0) return ((2 * A) / (T * T)) * (t + T);
+              if (t > 0 && t < T / 2) return -(2 * A) / T;
+              return 0;
+            },
+            imp1: []
+          };
+        }
+        if (kind === 'satramp') {
+          const slp = (2 * A) / T;
+          return {
+            title0: 'Garbo Es. 5.4: Rampa saturata (−A → +A)',
+            title1: 's′(t) = (2A/T)·Π(t/T)  [continua → nessuna delta!]',
+            d1Text: `${slp.toFixed(2)}·Π(t / ${T.toFixed(1)})  →  S(f) = A·sinc(fT)·Pf(1/(jπf))`,
+            impText: 'Nessuna δ in s′(t); in s″(t): +slp·δ(t+T/2) − slp·δ(t−T/2)',
+            s0: (t) => (t <= -T / 2 ? -A : (t >= T / 2 ? A : slp * t)),
+            s1: (t) => (Math.abs(t) < T / 2 ? slp : 0),
+            imp1: []
+          };
+        }
+        // cosrect
+        const k = (Math.PI * A) / T;
+        return {
+          title0: 'Garbo Es. 5.3: A·cos(πt/T)·Π(t/T)',
+          title1: 's′(t) = −(πA/T)·sin(πt/T)·Π(t/T)  [0 delta in s′!]',
+          d1Text: `−${k.toFixed(2)}·sin(πt/${T.toFixed(1)})·Π(t/${T.toFixed(1)})`,
+          impText: `In s″(t): +${k.toFixed(2)}δ(t+${(T/2).toFixed(2)}) + ${k.toFixed(2)}δ(t−${(T/2).toFixed(2)}) − (π/T)²s(t)`,
+          s0: (t) => (Math.abs(t) <= T / 2 ? A * Math.cos((Math.PI * t) / T) : 0),
+          s1: (t) => (Math.abs(t) < T / 2 ? -k * Math.sin((Math.PI * t) / T) : 0),
+          imp1: []
+        };
+      }
+
+      function render() {
+        const kind = sel.value;
+        const A = parseFloat(slA.value);
+        const T = parseFloat(slT.value);
+        aOut.textContent = A.toFixed(1);
+        tOut.textContent = T.toFixed(1);
+
+        const spec = getSignalSpec(kind, A, T);
+        d1Out.textContent = spec.d1Text;
+        impOut.textContent = spec.impText;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 330);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 26;
+        const span = w - padL - padR;
+        const tMin = -3.4, tMax = 3.4;
+        const tx = (t) => padL + ((t - tMin) / (tMax - tMin)) * span;
+        const ox = tx(0);
+
+        // Pannello superiore: s(t)
+        const oy0 = 104, sc0 = 22;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, oy0); ctx.lineTo(w - padR, oy0); ctx.moveTo(ox, 28); ctx.lineTo(ox, 152); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(spec.title0, padL + 6, 20);
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 500; i++) {
+          const t = tMin + (i / 500) * (tMax - tMin);
+          const x = tx(t), y = oy0 - spec.s0(t) * sc0;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Divisore
+        ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, 166); ctx.lineTo(w - padR, 166); ctx.stroke(); ctx.setLineDash([]);
+
+        // Pannello inferiore: s'(t) + eventuali impulsi delta
+        const oy1 = 250;
+        let maxD1 = 1;
+        for (let i = 0; i <= 300; i++) {
+          const t = tMin + (i / 300) * (tMax - tMin);
+          maxD1 = Math.max(maxD1, Math.abs(spec.s1(t)));
+        }
+        const sc1 = 50 / maxD1;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, oy1); ctx.lineTo(w - padR, oy1); ctx.moveTo(ox, 188); ctx.lineTo(ox, 310); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(spec.title1, padL + 6, 182);
+
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        let started = false;
+        let prevV = null;
+        for (let i = 0; i <= 520; i++) {
+          const t = tMin + (i / 520) * (tMax - tMin);
+          const v = spec.s1(t);
+          const x = tx(t), y = oy1 - v * sc1;
+          if (!started || (prevV !== null && Math.abs(v - prevV) > maxD1 * 0.55)) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+          prevV = v;
+        }
+        ctx.stroke();
+
+        // Impulsi delta di Dirac in s'(t)
+        spec.imp1.forEach((imp) => {
+          const sign = imp.w >= 0 ? 1 : -1;
+          const dy = sign * Math.min(54, 22 + Math.abs(imp.w) * 11);
+          const lbl = `${imp.w >= 0 ? '+' : ''}${imp.w.toFixed(1)}δ`;
+          drawImpulseArrow(ctx, tx(imp.t), oy1, dy, '#fbbf24', lbl);
+        });
+
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        [-3, -2, -1, 0, 1, 2, 3].forEach((ti) => ctx.fillText(String(ti), tx(ti), h - 6));
+      }
+
+      sel.addEventListener('change', render);
+      slA.addEventListener('input', render);
+      slT.addEventListener('input', render);
+      render();
+    }
+
+    /* ======================================================================
+       LAB 4: Formula di Poisson Live f_N(t) -> Pettine di Dirac
+       ====================================================================== */
+    function initLabPoisson() {
+      const canvas = document.getElementById('canvasPoisson');
+      const slN = document.getElementById('poisN');
+      const slT = document.getElementById('poisT');
+      const nOut = document.getElementById('poisNOut');
+      const tOut = document.getElementById('poisTOut');
+      const peakOut = document.getElementById('poisPeakOut');
+      const widthOut = document.getElementById('poisWidthOut');
+      const btns = Array.from(document.querySelectorAll('#lab-poisson [data-pn]'));
+      if (!canvas || !slN || !slT) return;
+
+      function dirichletKernel(t, T, N) {
+        const u = (Math.PI * t) / T;
+        const s = Math.sin(u);
+        if (Math.abs(s) < 1e-7) {
+          const k = Math.round(t / T);
+          // Per N intero, cos(2*pi*n*k) = 1 sempre -> picco sempre positivo (2N+1)/T!
+          return (2 * N + 1) / T;
+        }
+        return Math.sin((2 * N + 1) * u) / (T * s);
+      }
+
+      function render() {
+        const N = parseInt(slN.value, 10);
+        const T = parseFloat(slT.value);
+        nOut.textContent = String(N);
+        tOut.textContent = T.toFixed(2);
+        const peak = (2 * N + 1) / T;
+        peakOut.textContent = peak.toFixed(2);
+        widthOut.textContent = ((2 * T) / (2 * N + 1)).toFixed(3) + ' s';
+        btns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.pn, 10) === N));
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 26, padT = 36, padB = 34;
+        const span = w - padL - padR;
+        const tMin = -2.8, tMax = 2.8;
+        const tx = (t) => padL + ((t - tMin) / (tMax - tMin)) * span;
+        const ox = tx(0);
+        const oy = h - padB - 42;
+        const yMax = Math.max(5, peak * 1.08);
+        const scY = (oy - padT - 10) / yMax;
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, oy); ctx.lineTo(w - padR, oy); ctx.moveTo(ox, padT); ctx.lineTo(ox, h - padB); ctx.stroke();
+
+        // Posizioni kT del pettine di Dirac limite (frecce dorate fantasma)
+        const kMax = Math.floor(tMax / T);
+        for (let k = -kMax; k <= kMax; k++) {
+          const xk = tx(k * T);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(xk, padT + 4); ctx.lineTo(xk, oy); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#fbbf24'; ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+          ctx.fillText(k === 0 ? '0' : `${k}T`, xk, h - 12);
+        }
+
+        // Curva f_N(t)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        const pts = 900;
+        for (let i = 0; i <= pts; i++) {
+          const t = tMin + (i / pts) * (tMax - tMin);
+          const v = dirichletKernel(t, T, N);
+          const x = tx(t);
+          const y = oy - v * scY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Pallini sui picchi kT
+        for (let k = -kMax; k <= kMax; k++) {
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.arc(tx(k * T), oy - peak * scY, 4, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText(`— f_${N}(t) = (1/T) Σ e^(j2πnt/T)`, padL + 8, 22);
+        ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'right';
+        ctx.fillText(`Picchi in t = kT · Altezza = (2N+1)/T = ${peak.toFixed(1)}`, w - padR - 6, 22);
+      }
+
+      slN.addEventListener('input', render);
+      slT.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { slN.value = b.dataset.pn; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#cap04Checklist input[type="checkbox"]');
+      boxes.forEach((cb) => {
+        const key = 'tds_cap04_' + cb.dataset.key;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabDirac();
+      initLabVP();
+      initLabDrv();
+      initLabPoisson();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
