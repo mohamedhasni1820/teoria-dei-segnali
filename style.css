@@ -2415,10 +2415,27 @@ code {
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
 }
 
-.vl-canvas-frame canvas {
+.vl-canvas-frame canvas,
+.vl-canvas-frame svg.vl-svg-stage {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.vl-canvas-frame svg.vl-svg-stage {
+  background: #060a14;
+  user-select: none;
+  shape-rendering: geometricPrecision;
+}
+
+.vl-canvas-frame.is-svg-mode canvas {
+  display: none;
+}
+
+.vl-voice-badge.is-mp3 {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
 }
 
 .vl-canvas-bar {

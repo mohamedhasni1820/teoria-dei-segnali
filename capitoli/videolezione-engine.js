@@ -1,21 +1,339 @@
 /* ==========================================================================
-   MOTORE CONDIVISO VIDEOLEZIONI — Teoria dei Segnali (9 CFU)
-   Funzionalità comuni a tutti i capitoli (Cap. 01, 02, 03+):
-   - Selezione automatica di UN'UNICA voce italiana più umana e fluida possibile
-     (priorità assoluta alle voci Neural / Online Natural, poi Google italiano,
-     poi Apple Enhanced; SAPI5 legacy solo come ultima risorsa)
-   - Suddivisione intelligente in frasi naturali (chunking) per una lettura
-     fluida, continua e senza blocchi anche su spiegazioni molto dettagliate
-   - Barra temporale slide stile YouTube (#vlScrubber) con tacche capitoli,
-     timecode MM:SS, anteprima al passaggio del mouse e pulsanti ⏪ -1 / +1 ⏩
-   - Comparsa progressiva delle formule KaTeX + Canvas 2D HiDPI a 60fps
-   - Modalità Cinema a schermo intero e scorciatoie da tastiera
+   MOTORE CONDIVISO VIDEOLEZIONI v2.0 — Teoria dei Segnali (9 CFU)
+   Architettura moderna (Moduli Esame):
+   - Audio MP3 HD generato con Python + edge-tts (voce it-IT-DiegoNeural)
+   - Grafica vettoriale SVG animata tramite GSAP (CDN) sincronizzata 1-a-1
+     con audio.currentTime (tl.time(audio.currentTime)) a 60fps
+   - Barra temporale slide stile YouTube (#vlScrubber) basata sulle durate
+     reali dei file MP3, con tacche capitoli, anteprima hover, velocità
+     variabile e pulsanti per saltare ai singoli passaggi (⏪ -1 / +1 ⏩)
+   - Comparsa progressiva delle formule KaTeX sincronizzata ai beat MP3
+   - Retrocompatibilità al 100% con i vecchi capitoli archivio Canvas
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. POLYFILL E UTILITY DI DISEGNO CANVAS 2D CONDIVISE
+     1. PALETTE E LIBRERIA VETTORIALE SVG + GSAP (3Blue1Brown Dark Style)
+     ------------------------------------------------------------------------ */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const COL = {
+    bg: '#060a14',
+    grid: 'rgba(148, 163, 184, 0.09)',
+    axis: '#64748b',
+    text: '#cbd5e1',
+    muted: '#94a3b8',
+    bright: '#f8fafc',
+    cyan: '#38bdf8',
+    cyanSoft: 'rgba(56, 189, 248, 0.20)',
+    emerald: '#34d399',
+    emeraldSoft: 'rgba(52, 211, 153, 0.20)',
+    violet: '#a78bfa',
+    violetSoft: 'rgba(167, 139, 250, 0.20)',
+    amber: '#fbbf24',
+    amberSoft: 'rgba(251, 191, 36, 0.20)',
+    coral: '#f87171',
+    coralSoft: 'rgba(248, 113, 113, 0.20)'
+  };
+
+  function clamp(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+
+  function easeOutCubic(x) {
+    const t = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function svgEl(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function setupBoard(svg, W = 640, H = 380) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+    const defs = svgEl('defs', {}, svg);
+
+    // Sfondo radiale profondo
+    const bgGrad = svgEl('radialGradient', { id: 'vlBgGrad', cx: '30%', cy: '18%', r: '85%' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': '#0d1729' }, bgGrad);
+    svgEl('stop', { offset: '100%', 'stop-color': '#060a14' }, bgGrad);
+
+    // Filtri glow discreti
+    const glow = svgEl('filter', { id: 'vlGlow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    svgEl('feGaussianBlur', { stdDeviation: '2.2', result: 'blur' }, glow);
+    const merge = svgEl('feMerge', {}, glow);
+    svgEl('feMergeNode', { in: 'blur' }, merge);
+    svgEl('feMergeNode', { in: 'SourceGraphic' }, merge);
+
+    // Punte freccia vettoriali colorate
+    const markerColors = {
+      axis: COL.axis,
+      cyan: COL.cyan,
+      emerald: COL.emerald,
+      violet: COL.violet,
+      amber: COL.amber,
+      coral: COL.coral
+    };
+    Object.entries(markerColors).forEach(([name, hex]) => {
+      const m = svgEl('marker', {
+        id: `vlArr-${name}`,
+        viewBox: '0 0 10 10',
+        refX: '8.5',
+        refY: '5',
+        markerWidth: '6.5',
+        markerHeight: '6.5',
+        orient: 'auto-start-reverse'
+      }, defs);
+      svgEl('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: hex }, m);
+    });
+
+    // Sfondo + griglia ingegneristica fine
+    svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#vlBgGrad)' }, svg);
+    const gridG = svgEl('g', { stroke: COL.grid, 'stroke-width': 1 }, svg);
+    let gd = '';
+    for (let x = 32; x < W; x += 32) gd += `M${x},0 V${H} `;
+    for (let y = 32; y < H; y += 32) gd += `M0,${y} H${W} `;
+    svgEl('path', { d: gd, fill: 'none' }, gridG);
+
+    const root = svgEl('g', { class: 'vl-scene-root' }, svg);
+    return { root, defs, W, H };
+  }
+
+  function addText(parent, x, y, text, opts = {}) {
+    const t = svgEl('text', {
+      x,
+      y,
+      fill: opts.fill || COL.bright,
+      'font-size': opts.size || 12,
+      'font-weight': opts.weight || 700,
+      'font-family': opts.mono ? '"JetBrains Mono", monospace' : 'Inter, system-ui, sans-serif',
+      'text-anchor': opts.anchor || 'middle',
+      'dominant-baseline': opts.baseline || 'middle',
+      opacity: opts.opacity !== undefined ? opts.opacity : 1
+    }, parent);
+    t.textContent = text;
+    if (opts.maxW && text.length * (opts.size || 12) * 0.58 > opts.maxW) {
+      t.setAttribute('textLength', String(opts.maxW));
+      t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    }
+    return t;
+  }
+
+  function addPill(parent, cx, y, text, color = COL.cyan, maxW = 604) {
+    const g = svgEl('g', {}, parent);
+    const estW = Math.min(maxW, Math.max(180, text.length * 6.8 + 28));
+    const h = 26;
+    svgEl('rect', {
+      x: cx - estW / 2,
+      y,
+      width: estW,
+      height: h,
+      rx: 13,
+      fill: 'rgba(15, 23, 42, 0.94)',
+      stroke: color,
+      'stroke-width': 1.4
+    }, g);
+    addText(g, cx, y + h / 2 + 0.5, text, {
+      fill: color,
+      size: estW >= maxW ? 10.6 : 11.6,
+      weight: 700,
+      maxW: estW - 18
+    });
+    return g;
+  }
+
+  function addAxes(parent, x0, y0, x1, y1, ox, oy, xLabel = 't', yLabel = 's(t)') {
+    const g = svgEl('g', {}, parent);
+    const xAxis = svgEl('line', {
+      x1: x0, y1: oy, x2: x1, y2: oy,
+      stroke: COL.axis, 'stroke-width': 1.6,
+      'marker-end': 'url(#vlArr-axis)'
+    }, g);
+    const yAxis = svgEl('line', {
+      x1: ox, y1: y1, x2: ox, y2: y0,
+      stroke: COL.axis, 'stroke-width': 1.6,
+      'marker-end': 'url(#vlArr-axis)'
+    }, g);
+    const lblX = addText(g, x1 - 4, oy - 11, xLabel, { fill: COL.text, size: 11.5, mono: true, anchor: 'end' });
+    const lblY = addText(g, ox + 10, y0 + 8, yLabel, { fill: COL.text, size: 11.5, mono: true, anchor: 'start' });
+    return { g, xAxis, yAxis, lblX, lblY };
+  }
+
+  function pathLen(pathEl) {
+    try {
+      if (pathEl && typeof pathEl.getTotalLength === 'function') {
+        const len = pathEl.getTotalLength();
+        if (len && isFinite(len) && len > 0) return len;
+      }
+    } catch (_) {}
+    return 900;
+  }
+
+  function prepDraw(pathEl) {
+    const len = pathLen(pathEl);
+    pathEl.setAttribute('stroke-dasharray', `${len} ${len}`);
+    pathEl.setAttribute('stroke-dashoffset', String(len));
+    return len;
+  }
+
+  function animDraw(tl, pathEl, dur = 1.2, at = 0, ease = 'power2.inOut') {
+    prepDraw(pathEl);
+    tl.to(pathEl, { strokeDashoffset: 0, duration: Math.max(0.2, dur), ease }, at);
+    return pathEl;
+  }
+
+  function curvePath(fn, xMin, xMax, samples, tx, ty, jumpLimit = null) {
+    let d = '';
+    let prevY = null;
+    for (let i = 0; i <= samples; i++) {
+      const x = xMin + ((xMax - xMin) * i) / samples;
+      const y = fn(x);
+      const px = tx(x).toFixed(2);
+      const py = ty(y).toFixed(2);
+      const breakStroke = i === 0 || (jumpLimit !== null && prevY !== null && Math.abs(y - prevY) > jumpLimit);
+      d += breakStroke ? `M${px},${py} ` : `L${px},${py} `;
+      prevY = y;
+    }
+    return d.trim();
+  }
+
+  function areaPath(fn, xMin, xMax, samples, tx, ty, baseY) {
+    const pts = [];
+    for (let i = 0; i <= samples; i++) {
+      const x = xMin + ((xMax - xMin) * i) / samples;
+      pts.push(`${tx(x).toFixed(2)},${ty(fn(x)).toFixed(2)}`);
+    }
+    const startX = tx(xMin).toFixed(2);
+    const endX = tx(xMax).toFixed(2);
+    const bY = baseY.toFixed(2);
+    return `M${startX},${bY} L${pts.join(' L')} L${endX},${bY} Z`;
+  }
+
+  function addCard(parent, x, y, w, h, opts = {}) {
+    const g = svgEl('g', {}, parent);
+    const col = opts.color || COL.cyan;
+    const rect = svgEl('rect', {
+      x, y, width: w, height: h,
+      rx: opts.rx || 12,
+      fill: opts.fill || 'rgba(15, 23, 42, 0.92)',
+      stroke: col,
+      'stroke-width': opts.strokeWidth || 1.8
+    }, g);
+
+    if (opts.tag) {
+      addText(g, x + 14, y + 17, opts.tag, {
+        fill: col, size: 10, weight: 800, anchor: 'start', maxW: w - 28
+      });
+    }
+    if (opts.line1 && opts.line2) {
+      addText(g, x + w / 2, y + (opts.tag ? 39 : h * 0.36), opts.line1, {
+        fill: opts.line1Color || COL.bright, size: opts.size1 || 12.2, mono: opts.mono1 !== false, maxW: w - 22
+      });
+      addText(g, x + w / 2, y + (opts.tag ? 59 : h * 0.68), opts.line2, {
+        fill: opts.line2Color || COL.muted, size: opts.size2 || 11, mono: opts.mono2 === true, maxW: w - 22
+      });
+    } else if (opts.line1) {
+      addText(g, x + w / 2, y + (opts.tag ? h * 0.64 : h * 0.52), opts.line1, {
+        fill: opts.line1Color || COL.bright, size: opts.size1 || 12.4, mono: opts.mono1 !== false, maxW: w - 22
+      });
+    }
+    return { g, rect };
+  }
+
+  function addArrow(parent, x1, y1, x2, y2, colorName = 'cyan', opts = {}) {
+    const g = svgEl('g', {}, parent);
+    const hex = COL[colorName] || COL.cyan;
+    const line = svgEl('line', {
+      x1, y1, x2, y2,
+      stroke: hex,
+      'stroke-width': opts.width || 2.6,
+      'stroke-dasharray': opts.dashed ? '5 4' : null,
+      'marker-end': `url(#vlArr-${colorName})`
+    }, g);
+    if (opts.label) {
+      addText(g, x2 + (opts.ldx || 8), y2 + (opts.ldy || -6), opts.label, {
+        fill: hex,
+        size: opts.fontSize || 11.5,
+        mono: true,
+        anchor: (opts.ldx || 8) < 0 ? 'end' : 'start'
+      });
+    }
+    return { g, line };
+  }
+
+  function addFlowConnector(parent, cx, y1, y2, colorName = 'amber') {
+    const hex = COL[colorName] || COL.amber;
+    return svgEl('line', {
+      x1: cx, y1, x2: cx, y2,
+      stroke: hex,
+      'stroke-width': 2,
+      'marker-end': `url(#vlArr-${colorName})`
+    }, parent);
+  }
+
+  function addStem(parent, x, baseY, topY, color = COL.emerald, label = '') {
+    const g = svgEl('g', {}, parent);
+    const line = svgEl('line', {
+      x1: x, y1: baseY, x2: x, y2: topY,
+      stroke: color, 'stroke-width': 2.8, 'stroke-linecap': 'round'
+    }, g);
+    const dot = svgEl('circle', {
+      cx: x, cy: topY, r: 4, fill: color
+    }, g);
+    if (label !== '') {
+      addText(g, x, baseY + 15, String(label), { fill: COL.muted, size: 10.5, mono: true });
+    }
+    return { g, line, dot };
+  }
+
+  function animReveal(tl, target, at, dur = 0.55, dy = 10) {
+    tl.fromTo(target,
+      { opacity: 0, y: dy },
+      { opacity: 1, y: 0, duration: dur, ease: 'power2.out' },
+      at
+    );
+  }
+
+  function animPop(tl, target, at, dur = 0.5) {
+    tl.fromTo(target,
+      { opacity: 0, scale: 0.92, transformOrigin: 'center center' },
+      { opacity: 1, scale: 1, duration: dur, ease: 'back.out(1.4)' },
+      at
+    );
+  }
+
+  const SVG_KIT = {
+    NS: SVG_NS,
+    COL,
+    el: svgEl,
+    setupBoard,
+    addText,
+    addPill,
+    addAxes,
+    pathLen,
+    prepDraw,
+    animDraw,
+    curvePath,
+    areaPath,
+    addCard,
+    addArrow,
+    addFlowConnector,
+    addStem,
+    animReveal,
+    animPop
+  };
+
+  /* ------------------------------------------------------------------------
+     2. LEGACY CANVAS 2D HELPERS (Mantenuti per i vecchi capitoli archivio)
      ------------------------------------------------------------------------ */
   if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
     CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -29,88 +347,28 @@
     };
   }
 
-  const COL = {
-    bg: '#060a14',
-    grid: 'rgba(148, 163, 184, 0.11)',
-    axis: 'rgba(148, 163, 184, 0.55)',
-    text: '#cbd5e1',
-    muted: '#94a3b8',
-    bright: '#f8fafc',
-    cyan: '#38bdf8',
-    cyanSoft: 'rgba(56, 189, 248, 0.22)',
-    emerald: '#34d399',
-    emeraldSoft: 'rgba(52, 211, 153, 0.22)',
-    violet: '#a78bfa',
-    violetSoft: 'rgba(167, 139, 250, 0.22)',
-    amber: '#fbbf24',
-    amberSoft: 'rgba(251, 191, 36, 0.22)',
-    coral: '#f87171',
-    coralSoft: 'rgba(248, 113, 113, 0.22)'
-  };
-
-  function clamp(v, a, b) {
-    return Math.max(a, Math.min(b, v));
-  }
-
-  function easeOutCubic(x) {
-    const t = clamp(x, 0, 1);
-    return 1 - Math.pow(1 - t, 3);
-  }
-
   function clearBoard(ctx, W, H) {
     ctx.fillStyle = COL.bg;
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = COL.grid;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
     ctx.lineWidth = 1;
     const step = 34;
     ctx.beginPath();
-    for (let x = step; x < W; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
-    }
-    for (let y = step; y < H; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-    }
+    for (let x = step; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = step; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
     ctx.stroke();
   }
 
   function drawAxes(ctx, x0, y0, x1, y1, ox, oy, xLabel = 't', yLabel = 's(t)') {
     ctx.save();
-    ctx.strokeStyle = COL.axis;
-    ctx.fillStyle = COL.axis;
-    ctx.lineWidth = 1.5;
-
-    ctx.beginPath();
-    ctx.moveTo(x0, oy);
-    ctx.lineTo(x1, oy);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(x1, oy);
-    ctx.lineTo(x1 - 7, oy - 4);
-    ctx.lineTo(x1 - 7, oy + 4);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(ox, y1);
-    ctx.lineTo(ox, y0);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(ox, y0);
-    ctx.lineTo(ox - 4, y0 + 7);
-    ctx.lineTo(ox + 4, y0 + 7);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.font = '600 12px "JetBrains Mono", monospace';
-    ctx.fillStyle = COL.text;
-    ctx.textAlign = 'right';
-    ctx.fillText(xLabel, x1 - 4, oy - 8);
-    ctx.textAlign = 'left';
-    ctx.fillText(yLabel, ox + 8, y0 + 13);
+    ctx.strokeStyle = COL.axis; ctx.fillStyle = COL.axis; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x0, oy); ctx.lineTo(x1, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, oy); ctx.lineTo(x1 - 7, oy - 4); ctx.lineTo(x1 - 7, oy + 4); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox, y1); ctx.lineTo(ox, y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, y0); ctx.lineTo(ox - 4, y0 + 7); ctx.lineTo(ox + 4, y0 + 7); ctx.closePath(); ctx.fill();
+    ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.fillStyle = COL.text;
+    ctx.textAlign = 'right'; ctx.fillText(xLabel, x1 - 4, oy - 8);
+    ctx.textAlign = 'left'; ctx.fillText(yLabel, ox + 8, y0 + 13);
     ctx.restore();
   }
 
@@ -129,35 +387,23 @@
     const h = 24;
     const drawX = opts.align === 'center' ? x - w / 2 : (opts.align === 'right' ? x - w : x);
     ctx.fillStyle = bg || 'rgba(15, 23, 42, 0.92)';
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    ctx.roundRect(drawX, y, w, h, 999);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = color; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.roundRect(drawX, y, w, h, 999); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(text, drawX + w / 2, y + h / 2 + 0.5, w - padX);
     ctx.restore();
   }
 
   function drawArrow(ctx, x0, y0, x1, y1, color, lw = 2.6, label = '', labelDx = 8, labelDy = -6) {
     ctx.save();
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = lw;
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.lineTo(x1, y1);
-    ctx.stroke();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     const ang = Math.atan2(y1 - y0, x1 - x0);
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x1 - 9 * Math.cos(ang - 0.35), y1 - 9 * Math.sin(ang - 0.35));
     ctx.lineTo(x1 - 9 * Math.cos(ang + 0.35), y1 - 9 * Math.sin(ang + 0.35));
-    ctx.closePath();
-    ctx.fill();
+    ctx.closePath(); ctx.fill();
     if (label) {
       ctx.font = '700 12px "JetBrains Mono", monospace';
       ctx.textAlign = labelDx < 0 ? 'right' : 'left';
@@ -167,100 +413,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. SELEZIONE UNICA VOCE ITALIANA PIÙ NATURALE E FLUIDA
+     3. HELPER TESTO E TEMPO
      ------------------------------------------------------------------------ */
-  function scoreItalianVoice(v) {
-    if (!v) return -1;
-    const lang = (v.lang || '').toLowerCase();
-    const name = (v.name || '');
-    const isIt = lang.startsWith('it');
-    if (!isIt) return -1;
-
-    let score = 0;
-
-    // Tier 1: Microsoft Edge Azure Neural / Online (Natural) — qualità umana eccezionale!
-    if (/online\s*\(natural\)|natural|neural/i.test(name)) {
-      score += 500;
-      if (/isabella/i.test(name)) score += 45;
-      else if (/diego/i.test(name)) score += 40;
-      else if (/giuseppe/i.test(name)) score += 35;
-      else if (/elsa/i.test(name)) score += 25;
-      else if (/multilingual/i.test(name)) score += 20;
-    }
-    // Tier 2: Google italiano (Chrome / Android — voce cloud molto scorrevole)
-    else if (/google\s+italiano/i.test(name) || (/google/i.test(name) && isIt)) {
-      score += 340;
-    }
-    // Tier 3: Apple Siri / Enhanced / Premium (macOS, iPad, iPhone)
-    else if (/(premium|enhanced|migliorat|siri)/i.test(name)) {
-      score += 300;
-      if (/federica|alice|luca|paola/i.test(name)) score += 25;
-    } else if (/federica|alice|luca|paola/i.test(name)) {
-      score += 190;
-    }
-    // Tier 4: Altre voci remote cloud (quasi sempre neurali)
-    else if (v.localService === false) {
-      score += 140;
-    }
-    // Tier 5: SAPI5 Windows locale classica (Elsa / Cosimo desktop) — ultima risorsa
-    else {
-      score += 20;
-      if (/elsa/i.test(name)) score += 5;
-    }
-
-    if (lang === 'it-it' || lang === 'it_it') score += 20;
-    if (v.localService === false) score += 30;
-    return score;
+  function stripPlainText(str) {
+    return String(str || '').replace(/<[^>]+>/g, '').replace(/\$/g, '').trim();
   }
 
-  function describeVoiceQuality(v) {
-    if (!v) {
-      return {
-        label: 'Voce IT predefinita',
-        tier: 'fallback',
-        title: 'Voce italiana predefinita del browser. Consiglio: su Microsoft Edge sono incluse gratis voci neurali italiane molto naturali (es. Isabella Online Natural).'
-      };
-    }
-    const raw = v.name || 'Voce IT';
-    const shortName = raw
-      .replace(/^Microsoft\s+/i, '')
-      .replace(/\s*Online\s*\(Natural\)/i, '')
-      .replace(/\s*-\s*Italian\s*\(Italy\)/i, '')
-      .replace(/\s*\(Italian.*?\)/i, '')
-      .replace(/\s*\(Italy\)/i, '')
-      .trim() || 'Italiano';
-
-    if (/online\s*\(natural\)|natural|neural/i.test(raw)) {
-      return {
-        label: `${shortName} · Naturale`,
-        tier: 'neural',
-        title: `Voce neurale ad alta naturalezza attiva: ${raw}. Usata in modo unico e coerente su tutti i capitoli.`
-      };
-    }
-    if (/google/i.test(raw)) {
-      return {
-        label: 'Google Italiano · Fluida',
-        tier: 'cloud',
-        title: `Voce cloud fluida attiva: ${raw}. Usata in modo unico su tutti i capitoli (su Microsoft Edge è disponibile anche la voce neurale Isabella).`
-      };
-    }
-    if (/(premium|enhanced|migliorat|siri)/i.test(raw) || v.localService === false) {
-      return {
-        label: `${shortName} · Fluida`,
-        tier: 'cloud',
-        title: `Voce italiana avanzata attiva: ${raw}.`
-      };
-    }
-    return {
-      label: `${shortName} · Locale`,
-      tier: 'local',
-      title: `Voce di sistema attiva: ${raw}. Suggerimento: aprendo questa pagina con Microsoft Edge o Google Chrome si attiva automaticamente una voce italiana neurale molto più umana e fluida!`
-    };
-  }
-
-  /* ------------------------------------------------------------------------
-     3. NORMALIZZAZIONE E CHUNKING NATURALE DEL PARLATO ITALIANO
-     ------------------------------------------------------------------------ */
   function prepareSpokenItalian(rawText) {
     return String(rawText || '')
       .replace(/<[^>]+>/g, ' ')
@@ -270,65 +428,46 @@
       .trim();
   }
 
-  function splitIntoFluidChunks(text, maxLen = 215) {
-    const clean = prepareSpokenItalian(text);
-    if (!clean) return [];
-    if (clean.length <= maxLen) return [clean];
+  function estimateBeatBaseSec(beat) {
+    const txt = prepareSpokenItalian(beat.speak || beat.text || '');
+    return Math.max(5.0, (txt.length / 13.8) + 0.7);
+  }
 
-    // Spezza prima sui confini di frase naturali (. ! ? … ;)
-    const sentences = clean.match(/[^.!?…;]+(?:[.!?…;]+["»”)]*|$)/g) || [clean];
-    const chunks = [];
-    let current = '';
-
-    const pushPiece = (piece) => {
-      const trimmed = piece.trim();
-      if (!trimmed) return;
-      if (trimmed.length <= maxLen) {
-        if (!current) {
-          current = trimmed;
-        } else if (current.length + 1 + trimmed.length <= maxLen) {
-          current = `${current} ${trimmed}`;
-        } else {
-          chunks.push(current);
-          current = trimmed;
-        }
-        return;
-      }
-
-      // Frase molto lunga: spezza delicatamente su due punti o virgole
-      if (current) {
-        chunks.push(current);
-        current = '';
-      }
-      const subParts = trimmed.split(/(?<=[:,])\s+/);
-      let subBuf = '';
-      for (const sp of subParts) {
-        if (!subBuf) {
-          subBuf = sp;
-        } else if (subBuf.length + 1 + sp.length <= maxLen) {
-          subBuf = `${subBuf} ${sp}`;
-        } else {
-          chunks.push(subBuf.trim());
-          subBuf = sp;
-        }
-      }
-      if (subBuf.trim()) chunks.push(subBuf.trim());
-    };
-
-    sentences.forEach(pushPiece);
-    if (current) chunks.push(current);
-    return chunks.length ? chunks : [clean];
+  function formatTime(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const mm = Math.floor(s / 60);
+    const ss = s % 60;
+    return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
   }
 
   /* ------------------------------------------------------------------------
-     4. MONTAGGIO DEL PLAYER VIDEOLEZIONE
+     4. MOTORE PLAYER UNIFICATO (MP3 + SVG + GSAP  |  Fallback Legacy Canvas)
      ------------------------------------------------------------------------ */
-  function mountVideoLesson(STEPS) {
+  function mountVideoLesson(STEPS, opts = {}) {
     const player = document.getElementById('vlPlayer');
     const canvas = document.getElementById('vlCanvas');
-    if (!player || !canvas || !Array.isArray(STEPS) || !STEPS.length) return;
+    if (!player || !Array.isArray(STEPS) || !STEPS.length) return;
 
-    const ctx = canvas.getContext('2d');
+    const canvasFrame = canvas ? canvas.parentElement : player.querySelector('.vl-canvas-frame');
+    const manifest = opts.audioManifest || (typeof window !== 'undefined' ? window.TDS_AUDIO_MANIFEST : null);
+    const useSvgGsap = STEPS.some((s) => typeof s.buildSvg === 'function') && typeof window.gsap !== 'undefined';
+    const useMp3 = Boolean(manifest && Array.isArray(manifest.steps) && manifest.steps.length === STEPS.length);
+
+    let svgElRoot = document.getElementById('vlSvg');
+    if (useSvgGsap && canvasFrame) {
+      canvasFrame.classList.add('is-svg-mode');
+      if (!svgElRoot) {
+        svgElRoot = svgEl('svg', {
+          id: 'vlSvg',
+          class: 'vl-svg-stage',
+          viewBox: '0 0 640 380',
+          role: 'img',
+          'aria-label': 'Lavagna vettoriale SVG animata sincronizzata con la voce'
+        }, canvasFrame);
+      }
+    }
+
+    const ctx = (!useSvgGsap && canvas) ? canvas.getContext('2d') : null;
     const stepDotsEl = document.getElementById('vlStepDots');
     const stepCounterEl = document.getElementById('vlStepCounter');
     const topicChipEl = document.getElementById('vlTopicChip');
@@ -353,7 +492,6 @@
     const voiceToggleBtn = document.getElementById('vlVoiceToggle');
     const rateSelect = document.getElementById('vlRateSelect');
     const voiceBadge = document.getElementById('vlVoiceBadge');
-    const voiceSelect = document.getElementById('vlVoiceSelect');
     const autoNextCheck = document.getElementById('vlAutoNext');
     const revealAllBtn = document.getElementById('vlRevealAllBtn');
     const cinemaBtn = document.getElementById('vlCinemaBtn');
@@ -367,7 +505,10 @@
     const timeCurEl = document.getElementById('vlTimeCur');
     const timeTotalEl = document.getElementById('vlTimeTotal');
 
-    const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+    const audio = useMp3 ? new Audio() : null;
+    if (audio) {
+      audio.preload = 'auto';
+    }
 
     const state = {
       stepIdx: 0,
@@ -377,75 +518,81 @@
       voiceEnabled: true,
       autoNext: true,
       rate: 1.0,
-      bestVoice: null,
-      voices: [],
       visited: new Set([0]),
+      tl: null,
+      stepTiming: null,
+      loadedStepSrc: '',
+      pendingSeekSec: null,
+      audioErrorFallback: false,
+      fallbackClockSec: 0,
+      isScrubbing: false,
+      wasPlayingBeforeScrub: false,
       playbackToken: 0,
       timerId: null,
-      safetyTimerId: null,
-      keepAliveId: null,
       animTime: 0,
       stepElapsed: 0,
       beatElapsed: 0,
-      beatSpeechSec: 0,
-      isScrubbing: false,
-      wasPlayingBeforeScrub: false,
       lastFrameTs: performance.now(),
       W: 640,
-      H: 400
+      H: 380
     };
 
-    /* --- Timeline continua stile YouTube --- */
+    /* --- Costruzione Timeline Esatta (da MP3 Manifest o stima fallback) --- */
+    const stepTimings = [];
     const timelineSegs = [];
     let totalBaseSec = 1;
 
-    function stripPlainText(str) {
-      return String(str || '').replace(/<[^>]+>/g, '').replace(/\$/g, '').trim();
-    }
-
-    function estimateBeatBaseSec(beat) {
-      const txt = prepareSpokenItalian(beat.speak || beat.text || '');
-      // ~14.5 caratteri/sec per parlato italiano caldo e ben scandito + breve respiro
-      return Math.max(4.8, (txt.length / 14.5) + 0.65);
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.round(sec));
-      const mm = Math.floor(s / 60);
-      const ss = s % 60;
-      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-    }
-
-    function buildScrubberTimeline() {
+    function buildTimingsAndScrubber() {
+      stepTimings.length = 0;
       timelineSegs.length = 0;
-      let cursor = 0;
-      const stepStartTimes = [];
+      let globalCursor = 0;
 
       STEPS.forEach((step, sIdx) => {
-        stepStartTimes.push(cursor);
+        const mStep = useMp3 ? manifest.steps[sIdx] : null;
+        const localBeats = [];
+        let localCursor = 0;
+
         step.beats.forEach((b, bIdx) => {
-          const dur = estimateBeatBaseSec(b);
+          const mb = (mStep && mStep.beats && mStep.beats[bIdx]) ? mStep.beats[bIdx] : null;
+          const bStart = mb ? mb.start : localCursor;
+          const bDur = mb ? Math.max(0.4, mb.dur) : estimateBeatBaseSec(b);
+          const bEnd = mb ? mb.end : (bStart + bDur);
+          localBeats.push({ start: bStart, end: bEnd, dur: bDur });
+
           timelineSegs.push({
             stepIdx: sIdx,
             beatIdx: bIdx,
-            start: cursor,
-            end: cursor + dur,
-            dur,
+            globalStart: globalCursor + bStart,
+            globalEnd: globalCursor + bEnd,
+            localStart: bStart,
+            localEnd: bEnd,
+            dur: bDur,
             stepTitle: stripPlainText(step.title),
             beatLabel: stripPlainText(b.label)
           });
-          cursor += dur;
+          localCursor = bEnd + 0.45;
         });
+
+        const stepDur = mStep ? Math.max(1, mStep.duration) : Math.max(1, localCursor);
+        stepTimings.push({
+          stepIdx: sIdx,
+          src: mStep ? mStep.src : '',
+          globalStart: globalCursor,
+          duration: stepDur,
+          beats: localBeats
+        });
+        globalCursor += stepDur;
       });
-      totalBaseSec = Math.max(1, cursor);
+
+      totalBaseSec = Math.max(1, globalCursor);
 
       if (scrubberChapters) {
         scrubberChapters.innerHTML = '';
-        stepStartTimes.forEach((t, idx) => {
+        stepTimings.forEach((st, idx) => {
           if (idx === 0) return;
           const notch = document.createElement('span');
           notch.className = 'vl-scrubber-notch';
-          notch.style.left = `${((t / totalBaseSec) * 100).toFixed(2)}%`;
+          notch.style.left = `${((st.globalStart / totalBaseSec) * 100).toFixed(2)}%`;
           scrubberChapters.appendChild(notch);
         });
       }
@@ -458,43 +605,60 @@
       return timelineSegs.findIndex((seg) => seg.stepIdx === sIdx && seg.beatIdx === bIdx);
     }
 
-    function findSegmentAtFraction(frac) {
-      const targetSec = clamp(frac, 0, 0.9999) * totalBaseSec;
-      for (let i = 0; i < timelineSegs.length; i++) {
-        if (targetSec <= timelineSegs[i].end || i === timelineSegs.length - 1) {
-          return { seg: timelineSegs[i], targetSec };
-        }
+    function getCurrentLocalTime() {
+      if (useMp3 && audio && !state.audioErrorFallback && !isNaN(audio.currentTime)) {
+        return audio.currentTime;
       }
-      return { seg: timelineSegs[0], targetSec: 0 };
+      return state.fallbackClockSec;
     }
 
-    function syncScrubberUI() {
-      if (!timelineSegs.length) return;
-      const flatIdx = getFlatIndex(state.stepIdx, state.beatIdx);
-      const seg = timelineSegs[flatIdx >= 0 ? flatIdx : 0];
-      const inner = Math.min(seg.dur * 0.96, state.beatSpeechSec * state.rate);
-      const curBaseSec = seg.start + inner;
-      const frac = clamp(curBaseSec / totalBaseSec, 0, 1);
+    function findBeatIndexAtLocalTime(timing, localSec) {
+      if (!timing || !timing.beats.length) return 0;
+      let idx = 0;
+      for (let i = 0; i < timing.beats.length; i++) {
+        if (localSec >= timing.beats[i].start - 0.04) idx = i;
+      }
+      return idx;
+    }
+
+    function findTargetAtGlobalSec(globalSec) {
+      const clamped = clamp(globalSec, 0, Math.max(0, totalBaseSec - 0.05));
+      for (let i = 0; i < stepTimings.length; i++) {
+        const st = stepTimings[i];
+        if (clamped < st.globalStart + st.duration || i === stepTimings.length - 1) {
+          const localSec = clamp(clamped - st.globalStart, 0, Math.max(0, st.duration - 0.05));
+          const beatIdx = findBeatIndexAtLocalTime(st, localSec);
+          return { stepIdx: i, beatIdx, localSec, globalSec: clamped };
+        }
+      }
+      return { stepIdx: 0, beatIdx: 0, localSec: 0, globalSec: 0 };
+    }
+
+    function syncScrubberUI(overrideGlobalSec = null) {
+      const st = stepTimings[state.stepIdx];
+      if (!st) return;
+      const curGlobal = overrideGlobalSec !== null
+        ? overrideGlobalSec
+        : st.globalStart + clamp(getCurrentLocalTime(), 0, st.duration);
+      const frac = clamp(curGlobal / totalBaseSec, 0, 1);
 
       if (scrubberFill) scrubberFill.style.width = `${(frac * 100).toFixed(2)}%`;
       if (progressFill) progressFill.style.width = `${(frac * 100).toFixed(2)}%`;
       if (scrubberInput && !state.isScrubbing) {
         scrubberInput.value = String(Math.round(frac * 1000));
       }
-      if (timeCurEl) timeCurEl.textContent = formatTime(curBaseSec / state.rate);
+      if (timeCurEl) timeCurEl.textContent = formatTime(curGlobal / state.rate);
       if (timeTotalEl) timeTotalEl.textContent = formatTime(totalBaseSec / state.rate);
     }
 
-    /* --- Rendering KaTeX sicuro --- */
+    /* --- KaTeX sicuro --- */
     function renderMathSafe(el, attempt = 0) {
       if (!el) return;
       if (typeof window.renderMathInElement === 'function' && typeof window.renderTDSMath === 'function') {
         window.renderTDSMath(el);
         return;
       }
-      if (attempt < 15) {
-        setTimeout(() => renderMathSafe(el, attempt + 1), 180);
-      }
+      if (attempt < 15) setTimeout(() => renderMathSafe(el, attempt + 1), 180);
     }
 
     function renderFormulaTex(container, tex) {
@@ -514,87 +678,56 @@
       renderMathSafe(container);
     }
 
-    /* --- Caricamento e blocco dell'UNICA miglior voce italiana --- */
-    function updateVoiceBadgeUI() {
-      const info = describeVoiceQuality(state.bestVoice);
-      if (voiceBadge) {
-        voiceBadge.textContent = `🎙️ ${info.label}`;
-        voiceBadge.title = info.title;
-        voiceBadge.classList.remove('is-neural', 'is-cloud', 'is-local');
-        if (info.tier === 'neural') voiceBadge.classList.add('is-neural');
-        else if (info.tier === 'cloud') voiceBadge.classList.add('is-cloud');
-        else voiceBadge.classList.add('is-local');
-      }
-      // Compatibilità nel caso una pagina avesse ancora #vlVoiceSelect
-      if (voiceSelect) {
-        voiceSelect.innerHTML = '';
-        const opt = document.createElement('option');
-        opt.value = state.bestVoice ? state.bestVoice.voiceURI : '';
-        opt.textContent = info.label;
-        voiceSelect.appendChild(opt);
-        voiceSelect.disabled = true;
-        voiceSelect.title = info.title;
-      }
-    }
-
-    function loadBestItalianVoice() {
-      if (!hasSpeech) {
-        if (voiceBadge) {
-          voiceBadge.textContent = '🔇 Sintesi non supportata';
-          voiceBadge.title = 'Il browser non supporta Web Speech API: avanzamento automatico con sottotitoli.';
-        }
-        return;
-      }
-
-      const all = window.speechSynthesis.getVoices() || [];
-      const italian = all.filter((v) => scoreItalianVoice(v) >= 0);
-      italian.sort((a, b) => scoreItalianVoice(b) - scoreItalianVoice(a));
-
-      state.voices = italian;
-      state.bestVoice = italian.length ? italian[0] : null;
-      updateVoiceBadgeUI();
-    }
-
-    if (hasSpeech) {
-      loadBestItalianVoice();
-      if (typeof window.speechSynthesis.addEventListener === 'function') {
-        window.speechSynthesis.addEventListener('voiceschanged', loadBestItalianVoice);
-      } else {
-        window.speechSynthesis.onvoiceschanged = loadBestItalianVoice;
-      }
-      // Secondo controllo leggero per Chrome/Edge che popolano le voci cloud con un lieve ritardo
-      setTimeout(loadBestItalianVoice, 450);
-    } else {
-      updateVoiceBadgeUI();
-    }
-
     function setSpeechPill(mode, text) {
       if (!speechPill || !speechLabel) return;
       speechPill.classList.toggle('is-speaking', mode === 'speaking');
       speechLabel.textContent = text;
     }
 
-    function clearTimersAndSpeech() {
-      state.playbackToken += 1;
-      if (state.timerId) {
-        clearTimeout(state.timerId);
-        state.timerId = null;
-      }
-      if (state.safetyTimerId) {
-        clearTimeout(state.safetyTimerId);
-        state.safetyTimerId = null;
-      }
-      if (state.keepAliveId) {
-        clearInterval(state.keepAliveId);
-        state.keepAliveId = null;
-      }
-      if (hasSpeech) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
+    function updateVoiceBadge() {
+      if (!voiceBadge) return;
+      if (useMp3) {
+        voiceBadge.textContent = '🎙️ Diego Neural · MP3 HD';
+        voiceBadge.title = 'Audio MP3 alta qualità generato con Microsoft Edge Neural TTS (it-IT-DiegoNeural), sincronizzato 1-a-1 con la timeline vettoriale GSAP.';
+        voiceBadge.classList.remove('is-local', 'is-cloud');
+        voiceBadge.classList.add('is-neural', 'is-mp3');
+      } else {
+        voiceBadge.textContent = '🎙️ Voce IT';
       }
     }
 
-    /* --- Timeline pallini Step --- */
-    function buildTimeline() {
+    /* --- Costruzione SVG + Timeline GSAP per lo Step corrente --- */
+    function buildStepSvgScene(sIdx, initialSec = 0) {
+      if (!useSvgGsap || !svgElRoot) return;
+      if (state.tl) {
+        try { state.tl.kill(); } catch (_) {}
+        state.tl = null;
+      }
+      const step = STEPS[sIdx];
+      const timing = stepTimings[sIdx];
+      state.stepTiming = timing;
+
+      if (typeof step.buildSvg === 'function') {
+        try {
+          const tl = step.buildSvg(svgElRoot, window.gsap, timing, SVG_KIT);
+          if (tl && typeof tl.time === 'function') {
+            // Ancora la durata minima della timeline a timing.duration
+            if (tl.duration() < timing.duration) {
+              tl.to({}, { duration: 0.01 }, timing.duration);
+            }
+            tl.pause();
+            tl.time(clamp(initialSec, 0, timing.duration));
+            state.tl = tl;
+          }
+        } catch (err) {
+          console.error('[TDSVideoLesson] Errore buildSvg step ' + sIdx, err);
+        }
+      }
+    }
+
+    /* --- UI Step Dots, Header, Beat Cards --- */
+    function buildTimelineDots() {
+      if (!stepDotsEl) return;
       stepDotsEl.innerHTML = '';
       STEPS.forEach((step, idx) => {
         const btn = document.createElement('button');
@@ -602,48 +735,81 @@
         btn.className = 'vl-step-dot';
         btn.textContent = String(idx + 1).padStart(2, '0');
         btn.title = `Step ${idx + 1}: ${stripPlainText(step.title)}`;
-        btn.addEventListener('click', () => goToStep(idx, state.isPlaying));
+        btn.addEventListener('click', () => goToStep(idx, state.isPlaying, 0, true));
         stepDotsEl.appendChild(btn);
       });
     }
 
     function updateChrome() {
       const step = STEPS[state.stepIdx];
-      stepCounterEl.textContent = `Step ${state.stepIdx + 1} / ${STEPS.length}`;
-      topicChipEl.textContent = step.topic;
-      canvasTagEl.textContent = step.canvasTag;
+      if (stepCounterEl) stepCounterEl.textContent = `Step ${state.stepIdx + 1} / ${STEPS.length}`;
+      if (topicChipEl) topicChipEl.textContent = step.topic;
+      if (canvasTagEl) canvasTagEl.textContent = step.canvasTag;
       if (jumpLinkEl) {
         jumpLinkEl.href = step.jumpHref;
         jumpLinkEl.textContent = step.jumpLabel;
       }
 
-      const dots = stepDotsEl.querySelectorAll('.vl-step-dot');
-      dots.forEach((d, idx) => {
-        d.classList.toggle('is-active', idx === state.stepIdx);
-        d.classList.toggle('is-visited', idx !== state.stepIdx && state.visited.has(idx));
-      });
+      if (stepDotsEl) {
+        const dots = stepDotsEl.querySelectorAll('.vl-step-dot');
+        dots.forEach((d, idx) => {
+          d.classList.toggle('is-active', idx === state.stepIdx);
+          d.classList.toggle('is-visited', idx !== state.stepIdx && state.visited.has(idx));
+        });
+      }
 
-      prevBtn.disabled = state.stepIdx === 0;
-      nextBtn.disabled = state.stepIdx === STEPS.length - 1;
+      if (prevBtn) prevBtn.disabled = state.stepIdx === 0;
+      if (nextBtn) nextBtn.disabled = state.stepIdx === STEPS.length - 1;
       const flatNow = getFlatIndex(state.stepIdx, state.beatIdx);
       if (backBeatBtn) backBeatBtn.disabled = flatNow <= 0;
       if (fwdBeatBtn) fwdBeatBtn.disabled = flatNow >= timelineSegs.length - 1;
-      playBtn.classList.toggle('is-playing', state.isPlaying);
-      playBtn.textContent = state.isPlaying ? '⏸ Pausa' : '▶ Play';
-      voiceToggleBtn.textContent = state.voiceEnabled ? '🔊 Voce ON' : '🔇 Voce OFF';
+      if (playBtn) {
+        playBtn.classList.toggle('is-playing', state.isPlaying);
+        playBtn.textContent = state.isPlaying ? '⏸ Pausa' : '▶ Play';
+      }
+      if (voiceToggleBtn) {
+        voiceToggleBtn.textContent = state.voiceEnabled ? '🔊 Voce ON' : '🔇 Voce OFF';
+      }
       syncScrubberUI();
     }
 
     function renderStepHeader() {
       const step = STEPS[state.stepIdx];
-      stepTitleEl.innerHTML = step.title;
-      stepAnalogyEl.innerHTML = `<strong>Analogia facile:</strong> ${step.analogy}`;
-      renderMathSafe(stepTitleEl);
-      renderMathSafe(stepAnalogyEl);
+      if (stepTitleEl) {
+        stepTitleEl.innerHTML = step.title;
+        renderMathSafe(stepTitleEl);
+      }
+      if (stepAnalogyEl) {
+        stepAnalogyEl.innerHTML = `<strong>Analogia facile:</strong> ${step.analogy}`;
+        renderMathSafe(stepAnalogyEl);
+      }
+    }
+
+    function updateBeatHighlightAndCaption() {
+      const step = STEPS[state.stepIdx];
+      const beat = step.beats[state.beatIdx];
+      if (!beat) return;
+      if (beatsListEl) {
+        const cards = beatsListEl.querySelectorAll('.vl-beat-card');
+        cards.forEach((c, idx) => {
+          c.classList.toggle('is-current', idx === state.beatIdx);
+          c.classList.toggle('is-done', idx < state.beatIdx);
+        });
+      }
+      if (captionBeatEl) {
+        captionBeatEl.innerHTML = `Passaggio ${state.beatIdx + 1} di ${step.beats.length} · ${beat.label}`;
+        renderMathSafe(captionBeatEl);
+      }
+      if (captionTextEl) {
+        captionTextEl.innerHTML = beat.text;
+        renderMathSafe(captionTextEl);
+      }
+      updateChrome();
     }
 
     function renderBeats(animateNewest) {
       const step = STEPS[state.stepIdx];
+      if (!beatsListEl) return;
       beatsListEl.innerHTML = '';
 
       for (let i = 0; i <= state.maxRevealedBeat && i < step.beats.length; i++) {
@@ -683,24 +849,24 @@
         }
 
         card.addEventListener('click', () => {
-          state.beatIdx = i;
-          state.beatElapsed = 0;
-          state.beatSpeechSec = 0;
-          updateBeatHighlightAndCaption();
-          if (state.isPlaying) speakCurrentBeat();
+          const timing = stepTimings[state.stepIdx];
+          const targetSec = (timing && timing.beats[i]) ? timing.beats[i].start : 0;
+          seekInsideCurrentStep(targetSec, i);
         });
 
         beatsListEl.appendChild(card);
         renderMathSafe(card);
       }
 
-      tipSlotEl.innerHTML = '';
-      if (state.maxRevealedBeat >= step.beats.length - 1 && step.tip) {
-        const tipEl = document.createElement('div');
-        tipEl.className = 'vl-tip-card';
-        tipEl.innerHTML = `🎯 ${step.tip}`;
-        tipSlotEl.appendChild(tipEl);
-        renderMathSafe(tipEl);
+      if (tipSlotEl) {
+        tipSlotEl.innerHTML = '';
+        if (state.maxRevealedBeat >= step.beats.length - 1 && step.tip) {
+          const tipEl = document.createElement('div');
+          tipEl.className = 'vl-tip-card';
+          tipEl.innerHTML = `🎯 ${step.tip}`;
+          tipSlotEl.appendChild(tipEl);
+          renderMathSafe(tipEl);
+        }
       }
 
       updateBeatHighlightAndCaption();
@@ -710,183 +876,145 @@
       }
     }
 
-    function updateBeatHighlightAndCaption() {
-      const step = STEPS[state.stepIdx];
-      const beat = step.beats[state.beatIdx];
-      const cards = beatsListEl.querySelectorAll('.vl-beat-card');
-      cards.forEach((c, idx) => {
-        c.classList.toggle('is-current', idx === state.beatIdx);
-        c.classList.toggle('is-done', idx < state.beatIdx);
-      });
-      if (captionBeatEl) {
-        captionBeatEl.innerHTML = `Passaggio ${state.beatIdx + 1} di ${step.beats.length} · ${beat.label}`;
-        renderMathSafe(captionBeatEl);
+    /* --- Controllo Audio MP3 sincronizzato con GSAP --- */
+    function clearLegacyTimers() {
+      state.playbackToken += 1;
+      if (state.timerId) { clearTimeout(state.timerId); state.timerId = null; }
+      if (!useMp3 && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
       }
-      if (captionTextEl) {
-        captionTextEl.innerHTML = beat.text;
-        renderMathSafe(captionTextEl);
-      }
-      updateChrome();
     }
 
-    /* --- Avanzamento fluido e sintesi vocale chunked senza interruzioni --- */
-    function onBeatFinished(token) {
-      if (token !== state.playbackToken || !state.isPlaying) return;
-      if (state.keepAliveId) {
-        clearInterval(state.keepAliveId);
-        state.keepAliveId = null;
+    function applyAudioSeek(sec) {
+      if (!audio) return;
+      const target = Math.max(0, sec);
+      if (audio.readyState >= 1) {
+        try { audio.currentTime = target; } catch (_) {}
+        state.pendingSeekSec = null;
+      } else {
+        state.pendingSeekSec = target;
       }
-      const step = STEPS[state.stepIdx];
+    }
 
-      if (state.beatIdx < step.beats.length - 1) {
-        state.timerId = setTimeout(() => {
-          if (token !== state.playbackToken || !state.isPlaying) return;
-          state.beatIdx += 1;
-          state.beatElapsed = 0;
-          state.beatSpeechSec = 0;
-          const isNew = state.beatIdx > state.maxRevealedBeat;
-          if (isNew) state.maxRevealedBeat = state.beatIdx;
-          renderBeats(isNew);
-          speakCurrentBeat();
-        }, 320);
-      } else if (state.autoNext && state.stepIdx < STEPS.length - 1) {
+    function loadStepAudio(sIdx, startSec, autoPlay) {
+      const timing = stepTimings[sIdx];
+      state.fallbackClockSec = startSec;
+      state.audioErrorFallback = false;
+
+      if (!useMp3 || !audio || !timing || !timing.src) {
+        if (autoPlay) startFallbackOrLegacyPlayback();
+        return;
+      }
+
+      if (state.loadedStepSrc !== timing.src) {
+        state.loadedStepSrc = timing.src;
+        audio.src = timing.src;
+        audio.load();
+      }
+      audio.playbackRate = state.rate;
+      audio.muted = !state.voiceEnabled;
+      applyAudioSeek(startSec);
+
+      if (autoPlay) {
+        setSpeechPill('speaking', state.voiceEnabled ? 'Diego Neural · Spiegazione attiva…' : 'Modalità muta (timeline sincronizzata)');
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            // Autoplay bloccato o file non ancora pronto: prosegue fluido con clock sincronizzato
+            state.audioErrorFallback = true;
+            setSpeechPill('idle', 'Premi Play per attivare l’audio');
+          });
+        }
+      } else {
+        audio.pause();
+        setSpeechPill('idle', 'Premi Play per ascoltare Diego Neural');
+      }
+    }
+
+    function seekInsideCurrentStep(localSec, forceBeatIdx = null) {
+      const timing = stepTimings[state.stepIdx];
+      if (!timing) return;
+      const clamped = clamp(localSec, 0, Math.max(0, timing.duration - 0.04));
+      state.fallbackClockSec = clamped;
+      if (useMp3 && audio) applyAudioSeek(clamped);
+      if (state.tl) state.tl.time(clamped);
+
+      const newBeat = forceBeatIdx !== null ? forceBeatIdx : findBeatIndexAtLocalTime(timing, clamped);
+      const changed = newBeat !== state.beatIdx;
+      const revealedNew = newBeat > state.maxRevealedBeat;
+      state.beatIdx = newBeat;
+      if (revealedNew) state.maxRevealedBeat = newBeat;
+      if (revealedNew) renderBeats(false);
+      else if (changed) updateBeatHighlightAndCaption();
+      else syncScrubberUI();
+    }
+
+    function startFallbackOrLegacyPlayback() {
+      clearLegacyTimers();
+      if (!state.isPlaying) return;
+      setSpeechPill('speaking', 'Spiegazione attiva…');
+    }
+
+    function onStepEnded() {
+      if (!state.isPlaying) return;
+      if (state.autoNext && state.stepIdx < STEPS.length - 1) {
         setSpeechPill('idle', 'Passo allo step successivo…');
+        const tok = state.playbackToken;
         state.timerId = setTimeout(() => {
-          if (token !== state.playbackToken || !state.isPlaying) return;
-          goToStep(state.stepIdx + 1, true);
-        }, 900);
+          if (tok !== state.playbackToken || !state.isPlaying) return;
+          goToStep(state.stepIdx + 1, true, 0, true);
+        }, 550);
       } else {
         state.isPlaying = false;
-        setSpeechPill('idle', state.stepIdx === STEPS.length - 1 ? 'Videolezione completata!' : 'Step completato');
+        setSpeechPill('idle', state.stepIdx === STEPS.length - 1 ? 'Videolezione completata! ✓' : 'Step completato');
         updateChrome();
       }
     }
 
-    function speakCurrentBeat() {
-      clearTimersAndSpeech();
-      if (!state.isPlaying) return;
-
-      const token = state.playbackToken;
-      const step = STEPS[state.stepIdx];
-      const beat = step.beats[state.beatIdx];
-      const spokenText = prepareSpokenItalian(beat.speak || beat.text);
-
-      // Modalità muta (Voce OFF o browser senza sintesi)
-      if (!state.voiceEnabled || !hasSpeech) {
-        setSpeechPill('idle', 'Modalità muta (auto-avanza)');
-        const ms = Math.max(4200, Math.round((spokenText.length * 60) / state.rate));
-        state.timerId = setTimeout(() => onBeatFinished(token), ms);
-        return;
-      }
-
-      if (!state.bestVoice) {
-        loadBestItalianVoice();
-      }
-
-      const chunks = splitIntoFluidChunks(spokenText, 215);
-      if (!chunks.length) {
-        onBeatFinished(token);
-        return;
-      }
-
-      // Cadenza umana morbida: a 1.0x leggermente rilassata (0.98) per non suonare frettolosa
-      const effectiveRate = clamp(state.rate * 0.98, 0.75, 1.5);
-      let chunkIdx = 0;
-
-      // Heartbeat anti-freeze di Chrome sulle voci cloud
-      state.keepAliveId = setInterval(() => {
-        if (token !== state.playbackToken || !state.isPlaying) return;
-        try {
-          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-          }
-        } catch (_) {}
-      }, 9500);
-
-      function speakNextChunk() {
-        if (token !== state.playbackToken || !state.isPlaying) return;
-        if (chunkIdx >= chunks.length) {
-          onBeatFinished(token);
-          return;
+    if (audio) {
+      audio.addEventListener('loadedmetadata', () => {
+        if (state.pendingSeekSec !== null) {
+          try { audio.currentTime = clamp(state.pendingSeekSec, 0, Math.max(0, (audio.duration || 999) - 0.05)); } catch (_) {}
+          state.pendingSeekSec = null;
         }
-
-        const piece = chunks[chunkIdx];
-        chunkIdx += 1;
-
-        try {
-          const utter = new SpeechSynthesisUtterance(piece);
-          utter.lang = (state.bestVoice && state.bestVoice.lang) || 'it-IT';
-          utter.rate = effectiveRate;
-          utter.pitch = 1.0;
-          utter.volume = 1.0;
-          if (state.bestVoice) {
-            utter.voice = state.bestVoice;
-          }
-
-          utter.onstart = () => {
-            if (token === state.playbackToken) {
-              setSpeechPill('speaking', 'Spiegazione vocale attiva…');
-            }
-          };
-
-          utter.onend = () => {
-            if (token !== state.playbackToken) return;
-            if (state.safetyTimerId) {
-              clearTimeout(state.safetyTimerId);
-              state.safetyTimerId = null;
-            }
-            if (chunkIdx < chunks.length) {
-              // Handoff quasi immediato tra frasi dello stesso passaggio: flusso continuo naturale!
-              state.timerId = setTimeout(speakNextChunk, 25);
-            } else {
-              onBeatFinished(token);
-            }
-          };
-
-          utter.onerror = (ev) => {
-            if (token !== state.playbackToken) return;
-            if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-            if (state.safetyTimerId) {
-              clearTimeout(state.safetyTimerId);
-              state.safetyTimerId = null;
-            }
-            setSpeechPill('idle', 'Voce non disponibile · proseguo con timer');
-            const remainingChars = chunks.slice(chunkIdx - 1).join(' ').length;
-            const ms = Math.max(3800, Math.round((remainingChars * 58) / state.rate));
-            state.timerId = setTimeout(() => onBeatFinished(token), ms);
-          };
-
-          setSpeechPill('speaking', 'Spiegazione vocale attiva…');
-          window.speechSynthesis.speak(utter);
-
-          // Rete di sicurezza tarata sul singolo chunk (mai tagli prematuri!)
-          const safetyMs = Math.max(14000, Math.round((piece.length * 145) / effectiveRate));
-          state.safetyTimerId = setTimeout(() => {
-            if (token !== state.playbackToken || !state.isPlaying) return;
-            try { window.speechSynthesis.cancel(); } catch (_) {}
-            speakNextChunk();
-          }, safetyMs);
-        } catch (_) {
-          setSpeechPill('idle', 'Timer automatico attivo');
-          const ms = Math.max(4000, Math.round((spokenText.length * 58) / state.rate));
-          state.timerId = setTimeout(() => onBeatFinished(token), ms);
+      });
+      audio.addEventListener('ended', onStepEnded);
+      audio.addEventListener('error', () => {
+        state.audioErrorFallback = true;
+        if (state.isPlaying) {
+          setSpeechPill('idle', 'Audio non raggiungibile · animazione attiva');
         }
-      }
-
-      speakNextChunk();
+      });
     }
 
-    /* --- Controlli trasporto e scrubbing --- */
     function play() {
       if (state.isPlaying) return;
       state.isPlaying = true;
       updateChrome();
-      speakCurrentBeat();
+      if (useMp3 && audio && !state.audioErrorFallback) {
+        audio.playbackRate = state.rate;
+        audio.muted = !state.voiceEnabled;
+        const timing = stepTimings[state.stepIdx];
+        if (timing && audio.currentTime >= timing.duration - 0.1) {
+          applyAudioSeek(0);
+          if (state.tl) state.tl.time(0);
+          state.beatIdx = 0;
+          updateBeatHighlightAndCaption();
+        }
+        setSpeechPill('speaking', state.voiceEnabled ? 'Diego Neural · Spiegazione attiva…' : 'Modalità muta (timeline sincronizzata)');
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { state.audioErrorFallback = true; });
+        }
+      } else {
+        startFallbackOrLegacyPlayback();
+      }
     }
 
     function pause() {
       state.isPlaying = false;
-      clearTimersAndSpeech();
+      clearLegacyTimers();
+      if (audio) audio.pause();
       setSpeechPill('idle', 'In pausa');
       updateChrome();
     }
@@ -896,26 +1024,36 @@
       else play();
     }
 
-    function goToStep(idx, autoStart, targetBeat = 0, animate = true) {
+    function goToStep(idx, autoStart, targetBeat = 0, animate = true, explicitLocalSec = null) {
       const target = clamp(idx, 0, STEPS.length - 1);
       const bTarget = clamp(targetBeat, 0, STEPS[target].beats.length - 1);
-      const stepChanged = target !== state.stepIdx || state.stepElapsed === 0;
-      clearTimersAndSpeech();
+      const stepChanged = target !== state.stepIdx || !state.tl;
+      clearLegacyTimers();
+
+      const timing = stepTimings[target];
+      const startSec = explicitLocalSec !== null
+        ? clamp(explicitLocalSec, 0, Math.max(0, timing.duration - 0.04))
+        : ((timing && timing.beats[bTarget]) ? timing.beats[bTarget].start : 0);
+
       state.stepIdx = target;
       state.beatIdx = bTarget;
       state.maxRevealedBeat = stepChanged ? bTarget : Math.max(state.maxRevealedBeat, bTarget);
-      if (stepChanged) state.stepElapsed = 0;
+      state.stepElapsed = startSec;
       state.beatElapsed = 0;
-      state.beatSpeechSec = 0;
+      state.fallbackClockSec = startSec;
       state.visited.add(target);
       state.isPlaying = Boolean(autoStart);
+
+      if (stepChanged || useSvgGsap) {
+        buildStepSvgScene(target, startSec);
+      } else if (state.tl) {
+        state.tl.time(startSec);
+      }
 
       renderStepHeader();
       renderBeats(animate);
       updateChrome();
-
-      if (state.isPlaying) speakCurrentBeat();
-      else setSpeechPill('idle', 'Premi Play per ascoltare');
+      loadStepAudio(target, startSec, state.isPlaying);
     }
 
     function stepBeatDelta(delta) {
@@ -923,16 +1061,23 @@
       const nextFlat = clamp(curFlat + delta, 0, timelineSegs.length - 1);
       if (nextFlat === curFlat) return;
       const seg = timelineSegs[nextFlat];
-      goToStep(seg.stepIdx, state.isPlaying, seg.beatIdx, false);
+      if (seg.stepIdx === state.stepIdx) {
+        seekInsideCurrentStep(seg.localStart, seg.beatIdx);
+      } else {
+        goToStep(seg.stepIdx, state.isPlaying, seg.beatIdx, false);
+      }
     }
 
+    /* --- Scrubber YouTube Tooltip --- */
     function showScrubberTooltip(frac) {
       if (!scrubberTooltip || !scrubberWrap || !timelineSegs.length) return;
-      const { seg, targetSec } = findSegmentAtFraction(frac);
+      const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
+      const flat = getFlatIndex(tgt.stepIdx, tgt.beatIdx);
+      const seg = timelineSegs[flat >= 0 ? flat : 0];
       const w = scrubberWrap.clientWidth || 300;
       const px = clamp(frac * w, 86, Math.max(86, w - 86));
       scrubberTooltip.style.left = `${px.toFixed(1)}px`;
-      scrubberTooltip.innerHTML = `<strong>${formatTime(targetSec / state.rate)}</strong>Step ${seg.stepIdx + 1} · ${seg.beatLabel}`;
+      scrubberTooltip.innerHTML = `<strong>${formatTime(tgt.globalSec / state.rate)}</strong>Step ${seg.stepIdx + 1} · ${seg.beatLabel}`;
       scrubberTooltip.classList.add('is-visible');
     }
 
@@ -940,8 +1085,9 @@
       if (scrubberTooltip) scrubberTooltip.classList.remove('is-visible');
     }
 
-    /* --- Canvas HiDPI Resize & Loop 60fps --- */
+    /* --- Legacy Canvas Resize (solo se non in SVG+GSAP mode) --- */
     function resizeCanvas() {
+      if (useSvgGsap || !canvas || !ctx) return;
       const rect = canvas.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -952,45 +1098,86 @@
       state.H = rect.height;
     }
 
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeCanvas).observe(canvas);
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    if (!useSvgGsap && canvas) {
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeCanvas).observe(canvas);
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    }
 
+    /* --- Loop 60fps: Sincronizzazione 1-a-1 audio.currentTime -> GSAP Timeline --- */
     function animationLoop(ts) {
       const dt = Math.min(0.08, (ts - state.lastFrameTs) / 1000);
       state.lastFrameTs = ts;
-      const speedMul = state.isPlaying ? 1.0 : 0.35;
-      state.animTime += dt * speedMul;
-      state.stepElapsed += dt;
-      state.beatElapsed += dt;
-      if (state.isPlaying && !state.isScrubbing) {
-        state.beatSpeechSec += dt;
-        syncScrubberUI();
+
+      if (useSvgGsap) {
+        const timing = stepTimings[state.stepIdx];
+        if (state.isPlaying && !state.isScrubbing && timing) {
+          let localT = 0;
+          if (useMp3 && audio && !state.audioErrorFallback && !audio.paused) {
+            localT = audio.currentTime;
+          } else if (!useMp3 || state.audioErrorFallback) {
+            state.fallbackClockSec += dt * state.rate;
+            localT = state.fallbackClockSec;
+            if (localT >= timing.duration) {
+              localT = timing.duration;
+              onStepEnded();
+            }
+          } else {
+            localT = getCurrentLocalTime();
+          }
+
+          // SINCRONIZZAZIONE ESATTA GSAP <-> MP3 currentTime!
+          if (state.tl) state.tl.time(clamp(localT, 0, timing.duration));
+
+          const activeBeat = findBeatIndexAtLocalTime(timing, localT);
+          if (activeBeat !== state.beatIdx) {
+            state.beatIdx = activeBeat;
+            const isNew = activeBeat > state.maxRevealedBeat;
+            if (isNew) {
+              state.maxRevealedBeat = activeBeat;
+              renderBeats(true);
+            } else {
+              updateBeatHighlightAndCaption();
+            }
+          } else {
+            syncScrubberUI();
+          }
+        }
+      } else if (ctx) {
+        // Legacy Canvas fallback per vecchi capitoli archivio
+        const speedMul = state.isPlaying ? 1.0 : 0.35;
+        state.animTime += dt * speedMul;
+        state.stepElapsed += dt;
+        state.beatElapsed += dt;
+        if (state.isPlaying && !state.isScrubbing) {
+          state.fallbackClockSec += dt * state.rate;
+          syncScrubberUI();
+        }
+        const step = STEPS[state.stepIdx];
+        if (step && typeof step.draw === 'function' && state.W > 20 && state.H > 20) {
+          const curBeat = step.beats[state.beatIdx];
+          const visualBeat = (curBeat && typeof curBeat.phase === 'number') ? curBeat.phase : state.beatIdx;
+          step.draw(ctx, state.W, state.H, {
+            beat: visualBeat,
+            rawBeat: state.beatIdx,
+            time: state.animTime,
+            stepElapsed: state.stepElapsed,
+            beatElapsed: state.beatElapsed,
+            isPlaying: state.isPlaying
+          });
+        }
       }
 
-      const step = STEPS[state.stepIdx];
-      if (step && typeof step.draw === 'function' && state.W > 20 && state.H > 20) {
-        const curBeat = step.beats[state.beatIdx];
-        const visualBeat = (curBeat && typeof curBeat.phase === 'number') ? curBeat.phase : state.beatIdx;
-        step.draw(ctx, state.W, state.H, {
-          beat: visualBeat,
-          rawBeat: state.beatIdx,
-          time: state.animTime,
-          stepElapsed: state.stepElapsed,
-          beatElapsed: state.beatElapsed,
-          isPlaying: state.isPlaying
-        });
-      }
       requestAnimationFrame(animationLoop);
     }
 
     /* --- Event Listeners --- */
-    playBtn.addEventListener('click', togglePlay);
-    prevBtn.addEventListener('click', () => goToStep(state.stepIdx - 1, state.isPlaying));
-    nextBtn.addEventListener('click', () => goToStep(state.stepIdx + 1, state.isPlaying));
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    if (prevBtn) prevBtn.addEventListener('click', () => goToStep(state.stepIdx - 1, state.isPlaying));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToStep(state.stepIdx + 1, state.isPlaying));
     if (backBeatBtn) backBeatBtn.addEventListener('click', () => stepBeatDelta(-1));
     if (fwdBeatBtn) fwdBeatBtn.addEventListener('click', () => stepBeatDelta(1));
-    replayBtn.addEventListener('click', () => goToStep(state.stepIdx, true));
+    if (replayBtn) replayBtn.addEventListener('click', () => goToStep(state.stepIdx, true, 0, true, 0));
 
     if (scrubberWrap && scrubberInput) {
       scrubberWrap.addEventListener('mousemove', (ev) => {
@@ -1010,31 +1197,36 @@
           scrubberWrap.classList.add('is-dragging');
           if (state.isPlaying) {
             state.isPlaying = false;
-            clearTimersAndSpeech();
+            if (audio) audio.pause();
           }
         }
         const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
-        const { seg, targetSec } = findSegmentAtFraction(frac);
-        if (scrubberFill) scrubberFill.style.width = `${(frac * 100).toFixed(2)}%`;
-        if (progressFill) progressFill.style.width = `${(frac * 100).toFixed(2)}%`;
-        if (timeCurEl) timeCurEl.textContent = formatTime(targetSec / state.rate);
+        const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
+        syncScrubberUI(tgt.globalSec);
         showScrubberTooltip(frac);
 
-        if (seg.stepIdx !== state.stepIdx || seg.beatIdx !== state.beatIdx) {
-          goToStep(seg.stepIdx, false, seg.beatIdx, false);
+        if (tgt.stepIdx !== state.stepIdx) {
+          goToStep(tgt.stepIdx, false, tgt.beatIdx, false, tgt.localSec);
+        } else {
+          seekInsideCurrentStep(tgt.localSec, tgt.beatIdx);
         }
       });
 
       const commitScrub = () => {
         if (!state.isScrubbing) return;
         const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
-        const { seg } = findSegmentAtFraction(frac);
+        const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
         const resume = state.wasPlayingBeforeScrub;
         state.isScrubbing = false;
         state.wasPlayingBeforeScrub = false;
         scrubberWrap.classList.remove('is-dragging');
         hideScrubberTooltip();
-        goToStep(seg.stepIdx, resume, seg.beatIdx, false);
+        if (tgt.stepIdx !== state.stepIdx) {
+          goToStep(tgt.stepIdx, resume, tgt.beatIdx, false, tgt.localSec);
+        } else {
+          seekInsideCurrentStep(tgt.localSec, tgt.beatIdx);
+          if (resume) play();
+        }
       };
 
       scrubberInput.addEventListener('change', commitScrub);
@@ -1048,18 +1240,25 @@
       });
     }
 
-    voiceToggleBtn.addEventListener('click', () => {
-      state.voiceEnabled = !state.voiceEnabled;
-      updateChrome();
-      if (state.isPlaying) speakCurrentBeat();
-      else setSpeechPill('idle', state.voiceEnabled ? 'Voce IT pronta' : 'Audio disattivato');
-    });
+    if (voiceToggleBtn) {
+      voiceToggleBtn.addEventListener('click', () => {
+        state.voiceEnabled = !state.voiceEnabled;
+        if (audio) audio.muted = !state.voiceEnabled;
+        updateChrome();
+        setSpeechPill(
+          state.isPlaying ? 'speaking' : 'idle',
+          state.voiceEnabled
+            ? (state.isPlaying ? 'Diego Neural · Spiegazione attiva…' : 'Diego Neural pronto')
+            : 'Audio disattivato (timeline attiva)'
+        );
+      });
+    }
 
     if (rateSelect) {
       rateSelect.addEventListener('change', () => {
         state.rate = parseFloat(rateSelect.value) || 1.0;
+        if (audio) audio.playbackRate = state.rate;
         syncScrubberUI();
-        if (state.isPlaying) speakCurrentBeat();
       });
     }
 
@@ -1074,7 +1273,7 @@
         const active = player.classList.toggle('is-cinema');
         cinemaBtn.textContent = active ? '✕ Esci da Cinema' : '⛶ Modalità Cinema';
         document.body.style.overflow = active ? 'hidden' : '';
-        setTimeout(resizeCanvas, 60);
+        if (!useSvgGsap) setTimeout(resizeCanvas, 60);
       });
     }
 
@@ -1083,7 +1282,7 @@
         ev.preventDefault();
         const sec = document.getElementById('sec-videolezione');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => { if (!state.isPlaying) play(); }, 350);
+        setTimeout(() => { if (!state.isPlaying) play(); }, 300);
       });
     }
 
@@ -1092,7 +1291,6 @@
         player.classList.remove('is-cinema');
         if (cinemaBtn) cinemaBtn.textContent = '⛶ Modalità Cinema';
         document.body.style.overflow = '';
-        setTimeout(resizeCanvas, 60);
         return;
       }
       const tag = (ev.target && ev.target.tagName) || '';
@@ -1105,25 +1303,26 @@
     });
 
     window.addEventListener('beforeunload', () => {
-      if (hasSpeech) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
+      if (audio) { try { audio.pause(); } catch (_) {} }
+      if (state.tl) { try { state.tl.kill(); } catch (_) {} }
     });
 
-    buildTimeline();
-    buildScrubberTimeline();
-    goToStep(0, false);
+    updateVoiceBadge();
+    buildTimelineDots();
+    buildTimingsAndScrubber();
+    goToStep(0, false, 0, true, 0);
     requestAnimationFrame(animationLoop);
   }
 
   window.TDSVideoLesson = {
-    mount(STEPS) {
+    mount(STEPS, opts) {
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => mountVideoLesson(STEPS));
+        document.addEventListener('DOMContentLoaded', () => mountVideoLesson(STEPS, opts));
       } else {
-        mountVideoLesson(STEPS);
+        mountVideoLesson(STEPS, opts);
       }
     },
+    svg: SVG_KIT,
     gfx: {
       COL,
       clamp,
