@@ -38,6 +38,7 @@ MODULES = [
     ("mod-1b", ROOT / "esame" / "videolezione-t03.js"),
     ("mod-2",  ROOT / "esame" / "videolezione-t04-05.js"),
     ("mod-3",  ROOT / "esame" / "videolezione-t06-07.js"),
+    ("mod-4a", ROOT / "esame" / "videolezione-t08-09.js"),
 ]
 
 

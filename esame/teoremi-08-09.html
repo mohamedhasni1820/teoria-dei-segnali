@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 4A — Teoremi 8 e 9: Dalla Serie alla Trasformata &amp; Trasformata in L¹ | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 4A — Teorema 8 (Deduzione euristica dalla Serie alla Trasformata di Fourier, chiesto 4× all'orale!) e Teorema 9 (Trasformata in L¹: limitatezza e continuità con II Teorema di Lebesgue), spiegati da zero senza abbreviazioni, 4 refusi dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab T → ∞ live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 4A -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-4a/manifest.js"></script>
+  <script defer src="videolezione-t08-09.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 4A (Th. 8–9)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-06-07.html">← Mod. 3 (Serie Fourier)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-intro-zero">Da Zero</a>
+      <a href="#sec-th8">Teorema 8 🔥</a>
+      <a href="#sec-th9">Teorema 9 (L¹)</a>
+      <a href="#sec-lab">Lab $T \to \infty$</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 4A">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 4A · Capitolo 4 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Cos'è la Trasformata? (Da Zero)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th8"><span class="sidebar-num">T8</span><span>Teorema 8 · Deduzione Euristica 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th9"><span class="sidebar-num">T9</span><span>Teorema 9 · Trasformata in $\Lone$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-coppie"><span class="sidebar-num">★</span><span>Coppie Notevoli &amp; Proprietà</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Limite $T \to \infty$ dal Vivo</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 8–9, pp. 13–15)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (pp. 1–2)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Th. 8 chiesto 4×!)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo Cap. 4 (§§4.1–4.6, pp. 49–67)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (Es. 4 &amp; Es. 6.2)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 4A · Modalità Esame</span>
+            <span class="badge badge-oral">🔥 Teorema 8 chiesto 4× all'orale!</span>
+            <span class="badge badge-core">Capitolo 4 · Trasformata di Fourier</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab $T \to \infty$</span>
+          </div>
+          <h1>Teoremi 8 e 9: Dalla Serie alla Trasformata &amp; Trasformata in $\mathcal{L}^1(\R)$</h1>
+          <p class="hero-subtitle">
+            Nel Modulo 3 abbiamo scomposto segnali <em>periodici</em> (che si ripetono all'infinito). Ora facciamo il salto più famoso di tutta l'ingegneria: cosa succede a un segnale <strong>NON periodico</strong> (un impulso singolo, un segnale reale di energia finita)? Qui impari la <strong>Deduzione Euristica (Teorema 8 — chiesta ben 4 volte agli orali!)</strong>, le proprietà rigorose in $\Lone(\R)$ con il <strong>II Teorema di Lebesgue (Teorema 9)</strong>, correggiamo <strong>4 refusi seri dei PDF ufficiali</strong> e ti alleni su <strong>6 esercizi veri d'esame</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine dei Teoremi 8 e 9">
+            <span class="formula-chip">$S(f) = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$</span>
+            <span class="formula-chip">$s(t) = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$</span>
+            <span class="formula-chip">$s \in \Lone(\R) \implies |S(f)| \le \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$ e $S(f)$ continua</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th8">📖 Vai subito al Teorema 8 (4× Orale) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 4A">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · DALLA SERIE ALLA TRASFORMATA</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Che cosa cambia quando un segnale NON è periodico?</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata dei Teoremi 8 e 9.</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 4A (Teoremi 8 &amp; 9)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — SPIEGATO DA ZERO: COS'È LA TRASFORMATA DI FOURIER?
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Spiegato da Zero: che differenza c'è tra Serie e Trasformata di Fourier?</h2>
+          <p>
+            Se vieni dal Modulo 3, sai già cos'è la <strong>Serie di Fourier</strong>: prende un segnale <strong>periodico</strong> di periodo $T$ e lo scompone in una <em>somma</em> di frequenze discrete $f_n = \frac{n}{T}$, separate tra loro da un passo $\Delta f = \frac{1}{T}$ (tante "bacchette" equidistanti sull'asse delle frequenze).
+          </p>
+          <p>
+            Ma nella vita reale quasi nessun messaggio è periodico! Un impulso radio, una parola pronunciata al microfono, un singolo lampo luminoso accadono <strong>una volta sola</strong> e poi si spengono ($s(t) \in \Ltwo(\R)$ o $\Lone(\R)$, <strong>NON periodico</strong>). Come troviamo la sua "ricetta in frequenza"?
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🚂 Modulo 3 · Serie di Fourier (Periodico)</h4>
+              <ul style="margin-bottom:0;">
+                <li>Segnale: treno infinito di vagoni ogni $T$ secondi.</li>
+                <li>Frequenze presenti: solo i multipli discreti $f_n = \frac{n}{T}$ (passo $\Delta f = \frac{1}{T}$).</li>
+                <li>Sintesi: una <strong>somma discreta</strong> $\sum_{n=-\infty}^{+\infty} S_n e^{j2\pi \frac{n}{T}t}$.</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>⚡ Modulo 4A · Trasformata di Fourier (Aperiodico)</h4>
+              <ul style="margin-bottom:0;">
+                <li>Segnale: un singolo impulso isolato (allontaniamo gli altri vagoni facendo <strong>$T \to \infty$</strong>!).</li>
+                <li>Frequenze presenti: <strong>TUTTE</strong> le frequenze reali $f \in \R$ ($\Delta f = \frac{1}{T} \to \dd f$)!</li>
+                <li>Sintesi: le bacchette si fondono in una curva continua $S(f)$ e la somma diventa un <strong>integrale</strong> $\int_{-\infty}^{+\infty} S(f)e^{j2\pi f t}\dd f$!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 4 Refusi / Errori Reali nei PDF Ufficiali (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 8 — ERRORE ALGEBRICO GRAVE!):</strong> scrive <em>"impongo $S(n/T) = \alpha_n$ e ci inglobo anche il $\frac{1}{\sqrt{T}}$ esterno"</em>. <strong>FALSO!</strong> Poiché $\alpha_n = \frac{1}{\sqrt{T}}\int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$, bisogna porre <strong>$S\!\left(\frac{n}{T}\right) \triangleq \sqrt{T}\,\alpha_n = \int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$</strong>, lasciando il fattore $\frac{1}{\sqrt{T}}\cdot\frac{1}{\sqrt{T}} = \mathbf{\frac{1}{T}}$ <strong>FUORI</strong> da $S(n/T)$, proprio perché quel $\frac{1}{T} = \Delta f$ dovrà diventare $\dd f$ al limite!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 8 — ERRORE NOTAZIONALE):</strong> scrive <em>"$\frac{1}{T} = f$ tende a $0$"</em>. <strong>NO!</strong> $\frac{1}{T} = \Delta f$ (la spaziatura tra righe spettrali vicine!), mentre la variabile continua $f$ è il limite di $f_n = \frac{n}{T}$!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 9 — OMISSIONI CRITICHE):</strong> riporta solo una riga sul Teorema di Lebesgue e dimentica completamente: (a) tutta la dimostrazione della limitatezza $|S(f)| \le \int |s(t)|\dd t &lt; \infty$, e (b) la verifica della funzione dominante $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone(\R)$ richiesta dal <strong>II Teorema di Lebesgue</strong>!</li>
+              <li><strong>Garbo (<code>Lezioni</code> §4.1, p. 50 / PDF p. 56, eq. 4.1.9,b — REFUSO DI STAMPA):</strong> nell'antitrasformata stampa $s(t) = \int_{-\infty}^{\infty} s(t) e^{j2\pi f t}\dd f$ invece di <strong>$S(f)\,e^{j2\pi f t}\dd f$</strong>!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 8 — DEDUZIONE EURISTICA DALLA SERIE ALLA TRASFORMATA (4× ORALE!)
+             ================================================================ -->
+        <section id="sec-th8">
+          <h2><span class="sec-num">T8</span> 🏆 Teorema 8 — Dallo Sviluppo in Serie alla Trasformata di Fourier <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 4× all'orale!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 09/07/2021 (p. 3), 17/09/2021 (p. 4, <strong>2 volte</strong> nello stesso appello!), 12/11/2021 (p. 5). È una delle domande più sicure dell'intero esame orale!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato &amp; Impostazione — Teorema 8 (Garbo §4.1, pp. 49–50 · Teoremi teoria, pp. 13–14)</div>
+            <p style="margin-bottom:0;">
+              Sia $s(t)$ un segnale <strong>non periodico</strong>, sommabile e ad energia finita ($s(t) \in \Lone(\R) \cap \Ltwo(\R)$), e sia il suo <strong>troncamento</strong> sull'intervallo $(-T/2, T/2)$:
+              $$s_T(t) \triangleq s(t)\,\Pi\!\left(\frac{t}{T}\right) \in S_T \subset \Ltwo(\R)$$
+              dove $S_T$ è il sottospazio dei segnali di $\Ltwo(\R)$ nulli fuori da $(-T/2, T/2)$. Vogliamo ricavare <strong>euristicamente</strong> (passando al limite per $T \to \infty$) la coppia <strong>Trasformata / Antitrasformata di Fourier</strong>:
+              $$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t, \qquad s(t) = \F^{-1}[S(f)] = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione (Deduzione Euristica) Completa in 6 Passi (Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Base ortonormale di $S_T$ (dal Modulo 3!):</strong> nel sottospazio $S_T$ scegliamo la base ortonormale completa di esponenziali troncati:
+                $$u_n(t) = \frac{1}{\sqrt{T}}\,e^{j2\pi n \frac{t}{T}}\,\Pi\!\left(\frac{t}{T}\right), \qquad n = 0, \pm 1, \pm 2, \dots$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sviluppo di $s_T(t)$ nella base $\{u_n(t)\}$ e calcolo di $\alpha_n$:</strong> poiché $s_T(t) \in S_T$, lo sviluppiamo in serie:
+                $$s_T(t) = \sum_{n=-\infty}^{+\infty} \alpha_n\,u_n(t) = \frac{1}{\sqrt{T}}\,\Pi\!\left(\frac{t}{T}\right)\sum_{n=-\infty}^{+\infty} \alpha_n\,e^{j2\pi n \frac{t}{T}}$$
+                dove i coefficienti $\alpha_n$ sono le proiezioni $\inner{s_T}{u_n}$ (ricordando il segno $-$ dal coniugato $u_n^*(\tau)$ e gli estremi ristretti da $\Pi(\tau/T)$):
+                $$\alpha_n = \inner{s_T}{u_n} = \int_{-\infty}^{+\infty} s_T(\tau)\,u_n^*(\tau)\dd\tau = \frac{1}{\sqrt{T}}\int_{-T/2}^{T/2} s(\tau)\,e^{-j2\pi n \frac{\tau}{T}}\dd\tau$$
+              </li>
+              <li>
+                <strong>Passo 3 — Sostituzione di $\alpha_n$ nella serie (fusione delle due radici $\frac{1}{\sqrt{T}}\cdot\frac{1}{\sqrt{T}} = \frac{1}{T}$!):</strong> inseriamo la formula integrale di $\alpha_n$ dentro lo sviluppo di $s_T(t)$:
+                $$s_T(t) = \Pi\!\left(\frac{t}{T}\right)\sum_{n=-\infty}^{+\infty} \frac{1}{T}\left[\int_{-T/2}^{T/2} s(\tau)\,e^{-j2\pi n \frac{\tau}{T}}\dd\tau\right] e^{j2\pi n \frac{t}{T}}$$
+                <span class="step-why">Guarda bene dove sta quel $\frac{1}{T}$: nasce dalla moltiplicazione tra il $\frac{1}{\sqrt{T}}$ davanti alla somma e il $\frac{1}{\sqrt{T}}$ dentro $\alpha_n$!</span>
+              </li>
+              <li>
+                <strong>Passo 4 — Definizione della funzione spettrale ausiliaria $S\!\left(\frac{n}{T}\right)$ (OCCHIO AL REFUSO PDF!):</strong> definiamo:
+                $$S\!\left(\frac{n}{T}\right) \triangleq \int_{-T/2}^{T/2} s(\tau)\,e^{-j2\pi n \frac{\tau}{T}}\dd\tau \qquad \big(= \sqrt{T}\,\alpha_n\big)$$
+                Lasciando $\frac{1}{T}$ <strong>FUORI</strong> da $S\!\left(\frac{n}{T}\right)$, lo sviluppo di $s_T(t)$ si riscrive in modo limpidissimo:
+                $$s_T(t) = \Pi\!\left(\frac{t}{T}\right)\sum_{n=-\infty}^{+\infty} \frac{1}{T}\,S\!\left(\frac{n}{T}\right)\,e^{j2\pi \frac{n}{T}t}$$
+              </li>
+              <li>
+                <strong>Passo 5 — Passaggio euristico al limite per $T \to \infty$:</strong> ora allarghiamo la finestra $T \to \infty$ e osserviamo cosa succede a ogni singolo pezzo:
+                <ul>
+                  <li>$s_T(t) = s(t)\Pi(t/T) \longrightarrow s(t)$ e $\Pi(t/T) \longrightarrow 1$ puntualmente per ogni $t \in \R$.</li>
+                  <li>Gli estremi di integrazione $[-T/2, T/2] \longrightarrow (-\infty, +\infty)$.</li>
+                  <li>Le frequenze discrete $f_n = \frac{n}{T}$ si infittiscono sempre di più perché la loro distanza $\Delta f = f_{n+1} - f_n = \frac{1}{T} \longrightarrow 0$:</li>
+                </ul>
+                $$\frac{n}{T} \;\longrightarrow\; f \text{ (variabile continua)}, \qquad \frac{1}{T} = \Delta f \;\longrightarrow\; \dd f, \qquad \sum_{n=-\infty}^{+\infty} (\,\cdot\,)\,\frac{1}{T} \;\longrightarrow\; \int_{-\infty}^{+\infty} (\,\cdot\,)\dd f$$
+              </li>
+              <li>
+                <strong>Passo 6 — Risultato finale (Coppia Trasformata &amp; Antitrasformata di Fourier):</strong>
+                $$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t \qquad\text{(Trasformata diretta)}$$
+                $$s(t) = \F^{-1}[S(f)] = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f \qquad\text{(Antitrasformata)}$$
+                <span class="step-why"><strong>Domanda classica d'orale: "Perché si chiama deduzione EURISTICA?"</strong> Perché NON abbiamo dimostrato rigorosamente che è lecito scambiare il limite $T \to \infty$ con la sommatoria/integrale! Inoltre un segnale di $\Ltwo(\R)$ potrebbe non essere in $\Lone(\R)$ (es. $\sinc(t)$), quindi l'integrale diretto potrebbe nemmeno esistere secondo Lebesgue! Per questo la teoria rigorosa si costruisce in due tappe: prima in $\Lone(\R)$ (<strong>Teorema 9</strong>) e poi in $\Ltwo(\R)$ (Plancherel, Modulo 4B).</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 9 — TRASFORMATA DI FOURIER IN L¹(R) + II TEOREMA DI LEBESGUE
+             ================================================================ -->
+        <section id="sec-th9">
+          <h2><span class="sec-num">T9</span> 🏆 Teorema 9 — Trasformata di Fourier in $\mathcal{L}^1(\R)$ (Esistenza, Limitatezza &amp; Continuità)</h2>
+          <p>
+            Adesso rendiamo <strong>rigorosa</strong> la Trasformata di Fourier almeno per i segnali <strong>sommabili</strong> ($s(t) \in \Lone(\R)$, che nei libri di Garbo si indica anche $\mathcal{L}(\R)$). Per dimostrare la continuità ci serve un solo strumento del Capitolo 1: il <strong>II Teorema di Lebesgue</strong> (Convergenza Dominata). Lo ripassiamo subito in 3 righe!
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">🧰 Prerequisito Lampo — II Teorema di Lebesgue (Convergenza Dominata · Garbo §1.8, p. 12)</div>
+            <p style="margin-bottom:0;">
+              Sia $\{f_n(t)\}_{n=1}^{\infty}$ una successione di funzioni sommabili su $E$ che converge quasi ovunque a $f(t)$. Se esiste un <strong>"tetto fisso"</strong> sommabile $\varphi(t) \in \Lone(E)$ (che <strong>NON dipende da $n$</strong>!) tale che $|f_n(t)| \le \varphi(t)$ per ogni $n$, allora possiamo <strong>portare il limite dentro l'integrale</strong>:
+              $$\lim_{n\to\infty} \int_E f_n(t)\dd t = \int_E \left(\lim_{n\to\infty} f_n(t)\right)\dd t = \int_E f(t)\dd t$$
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato — Teorema 9 (Garbo §4.2, p. 50 · Teoremi teoria, p. 15)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Lone(\R)$, cioè $\displaystyle\int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$.<br>
+              <strong>Tesi:</strong> Allora la sua Trasformata di Fourier $S(f) = \displaystyle\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$ soddisfa due proprietà fondamentali:
+            </p>
+            <ul style="margin-top:0.45rem;margin-bottom:0;">
+              <li><strong>(a) Esistenza e limitatezza uniforme:</strong> $S(f)$ esiste finita per ogni $f \in \R$ ed è limitata: $|S(f)| \le \int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$.</li>
+              <li><strong>(b) Continuità:</strong> $S(f)$ è una funzione <strong>continua</strong> in ogni punto $f_0 \in \R$, cioè $\lim_{f \to f_0} S(f) = S(f_0)$.</li>
+            </ul>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Completa in 2 Parti (Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Parte (a) — Esistenza e limitatezza ($|S(f)| &lt; \infty$):</strong> per ogni frequenza fissata $f \in \R$, ricordiamo che l'esponenziale complesso $e^{-j2\pi f t} = \cos(2\pi f t) - j\sin(2\pi f t)$ giace sulla circonferenza unitaria, quindi ha modulo <strong>identicamente uguale a $1$</strong>:
+                $$\left|e^{-j2\pi f t}\right| = \sqrt{\cos^2(2\pi f t) + \sin^2(2\pi f t)} = 1 \qquad \forall\,f, t \in \R$$
+                Applicando la disuguaglianza triangolare integrale $\left|\int g(t)\dd t\right| \le \int |g(t)|\dd t$:
+                $$|S(f)| = \left|\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t\right| \;\le\; \int_{-\infty}^{+\infty} \left|s(t)\,e^{-j2\pi f t}\right|\dd t = \int_{-\infty}^{+\infty} |s(t)|\underbrace{\left|e^{-j2\pi f t}\right|}_{=\,1}\dd t = \int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$$
+                Poiché per ipotesi $s(t) \in \Lone(\R)$, l'integrale di $s(t)e^{-j2\pi f t}$ converge assolutamente per ogni $f \in \R$, quindi $S(f)$ <strong>esiste ed è uniformemente limitata</strong> dalla costante $k_0 = \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$! $\checkmark$
+              </li>
+              <li>
+                <strong>Parte (b) — Continuità di $S(f)$ tramite il II Teorema di Lebesgue:</strong> fissiamo una qualunque frequenza $f_0 \in \R$. Per dimostrare che $S(f)$ è continua in $f_0$ dobbiamo provare che $\lim_{f \to f_0} S(f) = S(f_0)$.<br>
+                Controlliamo <strong>esplicitamente</strong> le due ipotesi del II Teorema di Lebesgue per la famiglia di integrande $g_f(t) = s(t)\,e^{-j2\pi f t}$:
+                <ul>
+                  <li><strong>Convergenza puntuale:</strong> per ogni $t \in \R$ fissato, la funzione $f \mapsto e^{-j2\pi f t}$ è continua, quindi $\lim_{f \to f_0} s(t)\,e^{-j2\pi f t} = s(t)\,e^{-j2\pi f_0 t}$.</li>
+                  <li><strong>Funzione dominante ("tetto fisso" indipendente da $f$!):</strong>
+                    $$\left|s(t)\,e^{-j2\pi f t}\right| = |s(t)|\cdot 1 = |s(t)| \in \Lone(\R) \qquad \forall\,f \in \R$$
+                    Il tetto $\varphi(t) = |s(t)|$ è sommabile per ipotesi e <strong>non dipende da $f$</strong>!</li>
+                </ul>
+                Per il <strong>II Teorema di Lebesgue</strong> è quindi lecito portare il limite sotto il segno di integrale:
+                $$\lim_{f \to f_0} S(f) = \lim_{f \to f_0} \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t \;\stackrel{\text{II Th. Leb.}}{=}\; \int_{-\infty}^{+\infty} \left(\lim_{f \to f_0} s(t)\,e^{-j2\pi f t}\right)\dd t = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f_0 t}\dd t = S(f_0) \quad \blacksquare$$
+                Dunque $S(f)$ è continua in ogni punto $f_0 \in \R$!
+              </li>
+            </ol>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🔥 Osservazione Cruciale d'Orale: $\mathcal{L}^1(\R)$ NON è chiuso rispetto a $\F$!</div>
+            <p style="margin-bottom:0;">
+              Attenzione: anche se $s(t) \in \Lone(\R)$, <strong>non è affatto garantito che la sua trasformata $S(f)$ appartenga a $\Lone(\R)$!</strong><br>
+              <strong>Controesempio classico (Garbo §4.2, p. 50):</strong> il rettangolo $s(t) = \Pi(t/T)$ è certamente in $\Lone(\R)$ (la sua area è $T &lt; \infty$), ma la sua trasformata è $S(f) = T\sinc(fT)$, che <strong>NON appartiene a $\Lone(\R)$</strong> ($\int_{-\infty}^{+\infty} |T\sinc(fT)|\dd f = \infty$)!<br>
+              <em>Conseguenza:</em> in $\Lone(\R)$ la trasformata diretta esiste sempre, ma l'antitrasformata potrebbe non esistere secondo Lebesgue! Per avere una corrispondenza biunivoca perfetta tra tempo e frequenza dovremo lavorare in <strong>$\Ltwo(\R)$</strong> (Teoremi 10–12 nel Modulo 4B)!
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE COPPIE NOTEVOLI & PROPRIETÀ IN L¹(R) (PER GLI ESERCIZI!)
+             ================================================================ -->
+        <section id="sec-coppie">
+          <h2><span class="sec-num">★</span> Coppie Notevoli in $\mathcal{L}^1(\R)$ &amp; Proprietà Fondamentali (Garbo Tab. 4.1)</h2>
+          <p>
+            Allo scritto e all'orale quasi nessun integrale di Trasformata di Fourier si fa "a forza bruta": si combinano queste <strong>6 coppie notevoli</strong> con le <strong>proprietà di Garbo Tabella 4.1</strong>!
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>1. Le 6 Coppie Fondamentali (Garbo Cap. 4)</h4>
+              <ul style="margin-bottom:0;">
+                <li><strong>Rettangolo:</strong> $\Pi\!\left(\frac{t}{T}\right) \;\longleftrightarrow\; T\,\sinc(fT)$</li>
+                <li><strong>Triangolo ($\operatorname{tri}$ su $[-T, T]$):</strong> $\operatorname{tri}\!\left(\frac{t}{T}\right) \;\longleftrightarrow\; T\,\sinc^2(fT)$</li>
+                <li><strong>Esponenziale causale ($a &gt; 0$):</strong> $e^{-at}u(t) \;\longleftrightarrow\; \dfrac{1}{a + j2\pi f}$</li>
+                <li><strong>Esponenziale bilatero ($a &gt; 0$):</strong> $e^{-a|t|} \;\longleftrightarrow\; \dfrac{2a}{a^2 + (2\pi f)^2}$</li>
+                <li><strong>Gaussiana ($\alpha &gt; 0$):</strong> $e^{-\alpha t^2} \;\longleftrightarrow\; \sqrt{\dfrac{\pi}{\alpha}}\,e^{-\frac{\pi^2 f^2}{\alpha}}$</li>
+                <li><strong>Semionda coseno:</strong> $\cos\!\left(\frac{\pi t}{T}\right)\Pi\!\left(\frac{t}{T}\right) \;\longleftrightarrow\; \dfrac{2T}{\pi}\dfrac{\cos(\pi f T)}{1 - (2fT)^2}$</li>
+              </ul>
+              <p style="margin:0.55rem 0 0;font-size:0.84rem;color:var(--accent-amber);">
+                <strong>⚠️ Attenzione alla convenzione del triangolo!</strong> Garbo usa $\Lambda(t) = (1 - |2t|)\Pi(t)$ (base $1$, su $[-1/2, 1/2] \implies \Lambda(t/T) \leftrightarrow \frac{T}{2}\sinc^2(fT/2)$); Mangione usa $\operatorname{tri}(t) = (1-|t|)\Pi(t/2)$ (base $2$, su $[-1, 1] \implies \operatorname{tri}(t/T) \leftrightarrow T\sinc^2(fT)$). Specifica sempre il supporto $[-T, T]$!
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>2. Proprietà Chiave (Garbo Tabella 4.1, p. 65)</h4>
+              <ul style="margin-bottom:0;">
+                <li><strong>Dualità / Simmetria:</strong> $s(t) \leftrightarrow S(f) \;\implies\; S(t) \leftrightarrow s(-f)$</li>
+                <li><strong>Traslazione nel tempo:</strong> $s(t - t_0) \;\longleftrightarrow\; e^{-j2\pi f t_0}\,S(f)$</li>
+                <li><strong>Modulazione (traslazione in $f$):</strong> $e^{j2\pi f_0 t}\,s(t) \;\longleftrightarrow\; S(f - f_0)$</li>
+                <li><strong>Cambiamento di scala ($a \neq 0$):</strong> $s(at) \;\longleftrightarrow\; \dfrac{1}{|a|}\,S\!\left(\dfrac{f}{a}\right)$</li>
+                <li><strong>Derivazione nel tempo:</strong> $s^{(n)}(t) \;\longleftrightarrow\; (j2\pi f)^n\,S(f)$</li>
+                <li><strong>Derivazione in frequenza:</strong> $(-j2\pi t)^n\,s(t) \;\longleftrightarrow\; S^{(n)}(f)$</li>
+                <li><strong>Valore in $0$:</strong> $S(0) = \int_{-\infty}^{+\infty} s(t)\dd t$ (<strong>test salva-errore!</strong>)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: LIMITE T -> INFINITO (DA SERIE A TRASFORMATA)
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Vedi dal Vivo il Teorema 8 ($T \to \infty$)</h2>
+          <p>
+            Trascina lo slider del periodo $T$ da $T = 1.5$ verso $T = 16$: nel grafico superiore vedi gli impulsi rettangolari vicini allontanarsi fino a lasciare un solo impulso isolato $\Pi(t/\tau)$ (con $\tau = 1$); nel grafico inferiore vedi le righe discrete della Serie di Fourier $S(n/T) = T \cdot S_n$ (spaziate di $\Delta f = 1/T$) <strong>infittirsi fino a fondersi sulla curva continua della Trasformata di Fourier $\sinc(f)$</strong>!
+          </p>
+
+          <div id="lab-tinf" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title">Deduzione Euristica dal Vivo — Da Serie di Fourier ($\Delta f = 1/T$) a Trasformata ($T \to \infty$)</div>
+                <div class="lab-sub">Impulso base $\Pi(t)$ ($\tau = 1$) ripetuto ogni $T$ secondi · Spettro inviluppo continuo $S(f) = \sinc(f)$</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="tinfSlider">Periodo $T$: <strong id="tinfOut">3.0</strong> s</label>
+                <input id="tinfSlider" type="range" min="1.5" max="16" step="0.5" value="3.0">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn" type="button" data-tval="1.5">T = 1.5 (righe rade)</button>
+                <button class="lab-preset-btn is-active" type="button" data-tval="3.0">T = 3.0</button>
+                <button class="lab-preset-btn" type="button" data-tval="8.0">T = 8.0 (fitte)</button>
+                <button class="lab-preset-btn" type="button" data-tval="16.0">T = 16 (quasi continuo!)</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasTInf" aria-label="Laboratorio interattivo Teorema 8 limite T verso infinito"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span>Periodo $T$</span><strong id="tinfTVal" style="color:#38bdf8;">3.0 s</strong></div>
+              <div class="readout-item"><span>Passo spettrale $\Delta f = 1/T$</span><strong id="tinfDfVal" style="color:#fbbf24;">0.333 Hz</strong></div>
+              <div class="readout-item"><span>Righe nel lobo $[-1, 1]$</span><strong id="tinfLinesVal" style="color:#34d399;">5 righe</strong></div>
+              <div class="readout-item"><span>Limite $T \to \infty$</span><strong id="tinfModeVal" style="color:#a78bfa;">Somma discreta</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI CAP. 4)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Trasformata di Fourier in $\Lone$)</h2>
+          <p>
+            Tutti tratti direttamente dalle fonti ufficiali del corso: <strong>Soluzioni Mangione (Esercitazione 4 &amp; Es. 6.2)</strong>, <strong>Garbo (Esempio 4.6)</strong> e <strong>Domande Orale (appello 25/06/2021)</strong>. Prova a impostarli su carta prima di aprire la soluzione!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Mangione Es. 4.2 · Modulazione &amp; Eulero</span>
+              <h3>Coseno Smorzato Causale $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ ($\sigma &gt; 0$)</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sia $\sigma &gt; 0$. Verificare che $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ appartiene a $\Lone(\R)$ e calcolarne la Trasformata di Fourier $S(f) = \F[s(t)]$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Verifica $s(t) \in \Lone(\R)$:</strong> poiché $|\cos(\omega_0 t + \varphi_0)| \le 1$, si ha:
+                    $$\int_{-\infty}^{+\infty} |s(t)|\dd t = \int_{0}^{+\infty} e^{-\sigma t}|\cos(\omega_0 t + \varphi_0)|\dd t \le \int_{0}^{+\infty} e^{-\sigma t}\dd t = \frac{1}{\sigma} &lt; \infty \;\implies\; s(t) \in \Lone(\R) \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>Segnale base $g(t) = e^{-\sigma t}u(t)$:</strong> dalla coppia notevole dell'esponenziale causale:
+                    $$G(f) = \F\!\left[e^{-\sigma t}u(t)\right] = \int_{0}^{+\infty} e^{-(\sigma + j2\pi f)t}\dd t = \frac{1}{\sigma + j2\pi f}$$
+                  </li>
+                  <li>
+                    <strong>Espandiamo il coseno con Eulero:</strong>
+                    $$s(t) = g(t)\,\frac{e^{j(\omega_0 t + \varphi_0)} + e^{-j(\omega_0 t + \varphi_0)}}{2} = \frac{e^{j\varphi_0}}{2}\,e^{j2\pi f_0 t}g(t) + \frac{e^{-j\varphi_0}}{2}\,e^{-j2\pi f_0 t}g(t)$$
+                    dove abbiamo posto $f_0 = \frac{\omega_0}{2\pi}$ (così $\omega_0 t = 2\pi f_0 t$!).
+                  </li>
+                  <li>
+                    <strong>Applichiamo linearità e proprietà di modulazione ($\F[e^{\pm j2\pi f_0 t}g(t)] = G(f \mp f_0)$):</strong>
+                    $$S(f) = \frac{e^{j\varphi_0}}{2}\,G(f - f_0) + \frac{e^{-j\varphi_0}}{2}\,G(f + f_0) = \mathbf{\frac{e^{j\varphi_0}}{2}\frac{1}{\sigma + j(2\pi f - \omega_0)} + \frac{e^{-j\varphi_0}}{2}\frac{1}{\sigma + j(2\pi f + \omega_0)}}$$
+                    <span class="step-why">Verifica lampo di Simmetria Hermitiana (segnale reale!): sostituendo $f \to -f$, il primo termine diventa esattamente il coniugato del secondo, quindi $S(-f) = S^*(f)$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Garbo Esempio 4.6 · Classico d'Orale!</span>
+              <h3>Trasformata dell'Impulso Gaussiano $s(t) = e^{-\alpha t^2}$ ($\alpha &gt; 0$) tramite EDO</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Calcolare $\F\!\left[e^{-\alpha t^2}\right]$ ($\alpha &gt; 0$) sfruttando le proprietà di <strong>derivazione nel tempo</strong> e <strong>derivazione in frequenza</strong> (senza integrali nel piano complesso!).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Deriviamo $s(t) = e^{-\alpha t^2}$ rispetto al tempo $t$:</strong>
+                    $$s'(t) = -2\alpha\,t\,e^{-\alpha t^2} = -2\alpha\,t\,s(t)$$
+                  </li>
+                  <li>
+                    <strong>Trasformiamo entrambi i membri usando le 2 proprietà di derivazione:</strong>
+                    <ul>
+                      <li>A sinistra: $\F[s'(t)] = j2\pi f\,S(f)$.</li>
+                      <li>A destra: da $\F[-j2\pi t\,s(t)] = S'(f)$ dividiamo per $-j2\pi$ (ricordando $\frac{1}{-j} = +j$!), quindi $\F[t\,s(t)] = \frac{j}{2\pi}S'(f)$!</li>
+                    </ul>
+                    Uguagliando i due membri:
+                    $$j2\pi f\,S(f) = -2\alpha\cdot\frac{j}{2\pi}\,S'(f)$$
+                  </li>
+                  <li>
+                    <strong>Semplifichiamo la $j$ e risolviamo l'equazione differenziale a variabili separabili:</strong>
+                    $$2\pi f\,S(f) = -\frac{\alpha}{\pi}\frac{\dd S(f)}{\dd f} \;\implies\; \frac{\dd S(f)}{S(f)} = -\frac{2\pi^2 f}{\alpha}\dd f$$
+                    Integrando entrambi i lati: $\ln S(f) = -\frac{\pi^2 f^2}{\alpha} + C \implies S(f) = A\,e^{-\frac{\pi^2 f^2}{\alpha}}$!
+                  </li>
+                  <li>
+                    <strong>Determiniamo la costante $A = S(0)$ (usando l'integrale gaussiano noto $\int_{-\infty}^{+\infty} e^{-x^2}\dd x = \sqrt{\pi}$):</strong>
+                    $$A = S(0) = \int_{-\infty}^{+\infty} e^{-\alpha t^2}\dd t \;\stackrel{x = \sqrt{\alpha}\,t}{=}\; \frac{1}{\sqrt{\alpha}}\int_{-\infty}^{+\infty} e^{-x^2}\dd x = \sqrt{\frac{\pi}{\alpha}}$$
+                    $$S(f) = \F\!\left[e^{-\alpha t^2}\right] = \mathbf{\sqrt{\frac{\pi}{\alpha}}\,e^{-\frac{\pi^2 f^2}{\alpha}}}$$
+                    <span class="step-why">Risultato celeberrimo: la Trasformata di Fourier di una Gaussiana è <strong>ancora una Gaussiana</strong>! (E se $\alpha = \pi$, $e^{-\pi t^2}$ è identica alla propria trasformata!)</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Mangione Es. 6.2 · Dualità &amp; Scaling</span>
+              <h3>Segnale Lorentziano $s(t) = \dfrac{1}{1 + 100 t^2} \in \Lone(\R)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Calcolare la Trasformata di Fourier $S(f)$ del segnale reale pari $s(t) = \dfrac{1}{1 + 100 t^2}$ sfruttando la <strong>proprietà di dualità</strong> a partire dall'esponenziale bilatero $e^{-a|t|}$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Partiamo dalla coppia notevole dell'esponenziale bilatero ($a &gt; 0$):</strong>
+                    $$g(t) = e^{-a|t|} \;\longleftrightarrow\; G(f) = \frac{2a}{a^2 + (2\pi f)^2}$$
+                  </li>
+                  <li>
+                    <strong>Applichiamo la Proprietà di Dualità ($G(t) \longleftrightarrow g(-f) = g(f)$ perché $g$ è pari!):</strong>
+                    $$\F\!\left[\frac{2a}{a^2 + 4\pi^2 t^2}\right] = e^{-a|f|}$$
+                  </li>
+                  <li>
+                    <strong>Scegliamo il parametro $a &gt; 0$ per far comparire esattamente $1 + 100 t^2$:</strong> raccogliamo $a^2$ al denominatore:
+                    $$\frac{2a}{a^2 + 4\pi^2 t^2} = \frac{2}{a}\cdot\frac{1}{1 + \left(\frac{2\pi}{a}\right)^2 t^2}$$
+                    Imponiamo $\frac{2\pi}{a} = 10 \implies \mathbf{a = \frac{2\pi}{10} = \frac{\pi}{5}}$! Sostituendo $a = \frac{\pi}{5}$ otteniamo $\frac{2}{a} = \frac{10}{\pi}$, cioè:
+                    $$\F\!\left[\frac{10}{\pi}\cdot\frac{1}{1 + 100 t^2}\right] = e^{-\frac{\pi}{5}|f|}$$
+                  </li>
+                  <li>
+                    <strong>Dividiamo entrambi i membri per $\frac{10}{\pi}$ (per linearità):</strong>
+                    $$S(f) = \F\!\left[\frac{1}{1 + 100 t^2}\right] = \mathbf{\frac{\pi}{10}\,e^{-\frac{\pi}{5}|f|}}$$
+                    <span class="step-why">Controllo anti-errore in $f = 0$: $S(0) = \int_{-\infty}^{+\infty}\frac{\dd t}{1 + (10t)^2} = \frac{1}{10}[\arctan(10t)]_{-\infty}^{+\infty} = \frac{1}{10}\left(\frac{\pi}{2} - (-\frac{\pi}{2})\right) = \frac{\pi}{10}$ ✓! Perfetto!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · DOMANDA ORALE REALE (25/06/2021)</span>
+              <h3>Segnale Pari a "V": $s(t) = \dfrac{t}{T}\Pi\!\left(\dfrac{t - T/2}{T}\right) - \dfrac{t}{T}\Pi\!\left(\dfrac{t + T/2}{T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto all'orale il 25/06/2021, <code>Domande Orale</code> p. 2):</strong> Disegnare il segnale $s(t) = \frac{t}{T}\Pi\!\left(\frac{t - T/2}{T}\right) - \frac{t}{T}\Pi\!\left(\frac{t + T/2}{T}\right)$ e calcolarne la Trasformata di Fourier $S(f)$ in <strong>due modi indipendenti</strong> (derivazione e scomposizione geometrica).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (2 metodi + controllo!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Disegno del profilo di $s(t)$:</strong>
+                    <ul>
+                      <li>Su $[0, T]$ è attivo il primo rettangolo $\implies s(t) = \frac{t}{T}$ (sale da $0$ a $1$).</li>
+                      <li>Su $[-T, 0]$ è attivo il secondo rettangolo $\implies s(t) = -\frac{t}{T} = \frac{|t|}{T}$ (scende da $1$ a $0$).</li>
+                      <li>Fuori da $[-T, T]$ vale $0$. È dunque il segnale pari a "V" $s(t) = \frac{|t|}{T}\Pi\!\left(\frac{t}{2T}\right)$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Metodo 1 — Scomposizione Geometrica Lampo (preferito all'esame!):</strong> guarda il profilo a "V" alto $1$ su $[-T, T]$: è esattamente un <strong>rettangolo largo $2T$</strong> MENO il <strong>triangolo $\operatorname{tri}(t/T)$</strong> (che vale $1 - \frac{|t|}{T}$ su $[-T, T]$)!
+                    $$s(t) = \Pi\!\left(\frac{t}{2T}\right) - \operatorname{tri}\!\left(\frac{t}{T}\right)$$
+                    Usando subito le 2 coppie notevoli ($\Pi(t/2T) \leftrightarrow 2T\sinc(2fT)$ e $\operatorname{tri}(t/T) \leftrightarrow T\sinc^2(fT)$):
+                    $$S(f) = \mathbf{2T\,\sinc(2fT) - T\,\sinc^2(fT)}$$
+                  </li>
+                  <li>
+                    <strong>Metodo 2 — Derivazione distribuzionale (se non vedi subito la scomposizione):</strong> $s(t)$ ha salto $+1$ in $t = -T$, pendenza $-\frac{1}{T}$ su $(-T, 0)$, pendenza $+\frac{1}{T}$ su $(0, T)$, e salto $-1$ in $t = +T$:
+                    $$s'(t) = \delta(t + T) - \frac{1}{T}\Pi\!\left(\frac{t + T/2}{T}\right) + \frac{1}{T}\Pi\!\left(\frac{t - T/2}{T}\right) - \delta(t - T)$$
+                    Trasformando con traslazione temporale:
+                    $$j2\pi f\,S(f) = \left(e^{j2\pi f T} - e^{-j2\pi f T}\right) + \sinc(fT)\left(e^{-j\pi f T} - e^{j\pi f T}\right) = 2j\sin(2\pi f T) - 2j\,\sinc(fT)\sin(\pi f T)$$
+                    Dividendo per $j2\pi f$:
+                    $$S(f) = \frac{\sin(2\pi f T)}{\pi f} - \sinc(fT)\frac{\sin(\pi f T)}{\pi f} = \mathbf{2T\,\sinc(2fT) - T\,\sinc^2(fT)} \;\checkmark$$
+                    <span class="step-why">Controllo $S(0)$: area dei 2 triangolini = $2\cdot\frac{T\cdot 1}{2} = T$; dalla formula $S(0) = 2T(1) - T(1) = T$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Mangione Es. 4.1 · Derivazione del 2° Ordine</span>
+              <h3>Segnale Parabolico Troncato $s(t) = \left(\dfrac{t^2}{T^2} - 1\right)\Pi\!\left(\dfrac{t}{2T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Calcolare la Trasformata di Fourier del segnale continuo parabolico troncato $s(t) = \left(\frac{t^2}{T^2} - 1\right)\Pi\!\left(\frac{t}{2T}\right)$ sfruttando la derivata seconda!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Derivata prima $s'(t)$:</strong> controlliamo i bordi $t = \pm T$: $s(\pm T) = (1 - 1) = 0$! Poiché $s(t)$ è <strong>continuo</strong> anche nei bordi, la derivata prima NON ha impulsi $\delta$:
+                    $$s'(t) = \frac{2t}{T^2}\,\Pi\!\left(\frac{t}{2T}\right)$$
+                  </li>
+                  <li>
+                    <strong>Derivata seconda $s''(t)$:</strong> ora $s'(t)$ ha <strong>due salti</strong>! In $t = -T$ salta da $0$ a $-\frac{2}{T}$ (salto $= -\frac{2}{T}$); in $t = +T$ salta da $+\frac{2}{T}$ a $0$ (salto $= -\frac{2}{T}$); dentro $(-T, T)$ la derivata è costante $\frac{2}{T^2}$:
+                    $$s''(t) = -\frac{2}{T}\delta(t + T) - \frac{2}{T}\delta(t - T) + \frac{2}{T^2}\Pi\!\left(\frac{t}{2T}\right)$$
+                  </li>
+                  <li>
+                    <strong>Trasformiamo usando $\F[s''(t)] = (j2\pi f)^2 S(f) = -4\pi^2 f^2 S(f)$:</strong>
+                    $$-4\pi^2 f^2\,S(f) = -\frac{2}{T}\left(e^{j2\pi f T} + e^{-j2\pi f T}\right) + \frac{2}{T^2}\cdot 2T\,\sinc(2fT) = \frac{4}{T}\Big[\sinc(2fT) - \cos(2\pi f T)\Big]$$
+                  </li>
+                  <li>
+                    <strong>Dividiamo per $-4\pi^2 f^2$ (il meno inverte la parentesi!):</strong>
+                    $$S(f) = \mathbf{\frac{\cos(2\pi f T) - \sinc(2fT)}{\pi^2 f^2 T}}$$
+                    <span class="step-why">Controllo $S(0)$: $\int_{-T}^{T}(\frac{t^2}{T^2}-1)\dd t = 2\left[\frac{t^3}{3T^2}-t\right]_0^T = -\frac{4}{3}T$; sviluppando $\cos(x) - \frac{\sin x}{x} \approx -\frac{x^2}{3}$ per $x = 2\pi f T$, si ottiene $\frac{-4\pi^2 f^2 T^2 / 3}{\pi^2 f^2 T} = -\frac{4}{3}T$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Mangione Es. 4.4 · Derivazione &amp; Semifase</span>
+              <h3>Dente di Sega Discontinuo a Due Rami su $[-T, T]$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sia $s(t)$ nullo per $|t| &gt; T$, lineare da $(-T, 0)$ a $(0^-, -A)$, con salto $+A$ in $t = 0$, lineare da $(0^+, 0)$ a $(T^-, A)$, con salto $-A$ in $t = T$. Calcolare $S(f) = \F[s(t)]$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Scriviamo la derivata distribuzionale $s'(t)$:</strong> pendenza $-\frac{A}{T}$ su $(-T, 0)$, salto $+A$ in $t = 0$, pendenza $+\frac{A}{T}$ su $(0, T)$, salto $-A$ in $t = T$:
+                    $$s'(t) = -\frac{A}{T}\Pi\!\left(\frac{t + T/2}{T}\right) + A\delta(t) + \frac{A}{T}\Pi\!\left(\frac{t - T/2}{T}\right) - A\delta(t - T)$$
+                  </li>
+                  <li>
+                    <strong>Trasformiamo usando $\F[s'(t)] = j2\pi f S(f)$ e la traslazione temporale:</strong>
+                    $$j2\pi f\,S(f) = -A\sinc(fT)e^{j\pi f T} + A\sinc(fT)e^{-j\pi f T} + A\left(1 - e^{-j2\pi f T}\right)$$
+                  </li>
+                  <li>
+                    <strong>Usiamo Eulero + trucco della semifase ($1 - e^{-j2\pi f T} = e^{-j\pi f T}\cdot 2j\sin(\pi f T)$!):</strong>
+                    <ul>
+                      <li>Primi due termini: $A\sinc(fT)\left(e^{-j\pi f T} - e^{j\pi f T}\right) = -2j A\sinc(fT)\sin(\pi f T)$.</li>
+                      <li>Ultimi due termini: $A\left(1 - e^{-j2\pi f T}\right) = 2j A\sin(\pi f T)\,e^{-j\pi f T}$.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Dividiamo entrambi i termini per $j2\pi f$ (semplificando $2j$ e riconoscendo $\frac{\sin(\pi f T)}{\pi f} = T\sinc(fT)$!):</strong>
+                    $$S(f) = -A\sinc(fT)\cdot T\sinc(fT) + A\,T\sinc(fT)\,e^{-j\pi f T} = \mathbf{AT\,\sinc(fT)\,e^{-j\pi f T} - AT\,\sinc^2(fT)}$$
+                    <span class="step-why">Controllo $S(0)$: area del ramo negativo $= -\frac{AT}{2}$, area del ramo positivo $= +\frac{AT}{2}$, somma $= 0$; dalla formula $S(0) = AT(1)(1) - AT(1) = 0$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 8 E TH. 9)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Teorema 8 — Deduzione Euristica (🔥 4× Orale):</strong> (1) Tronco $s_T(t) = s(t)\Pi(t/T) \in S_T$ → (2) Sviluppo $s_T(t) = \sum \alpha_n u_n(t)$ nella base $u_n(t) = \frac{1}{\sqrt{T}}e^{j2\pi n \frac{t}{T}}\Pi(\frac{t}{T})$ con $\alpha_n = \frac{1}{\sqrt{T}}\int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$ → (3) Sostituisco $\alpha_n$ fondendo $\frac{1}{\sqrt{T}}\cdot\frac{1}{\sqrt{T}} = \frac{1}{T}$ → (4) Pongo <strong>$S(\frac{n}{T}) = \sqrt{T}\,\alpha_n = \int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n\frac{\tau}{T}}\dd\tau$</strong> lasciando $\frac{1}{T}$ FUORI → (5) Limite euristico $T \to \infty$: $\Pi(t/T)\to 1$, $\frac{n}{T} \to f$, $\frac{1}{T} = \Delta f \to \dd f$, $\sum (\cdot)\frac{1}{T} \to \int_{-\infty}^{+\infty} (\cdot)\dd f$ → (6) Coppia $S(f)$ e $s(t)$ + spiego perché è <em>euristica</em>!</li>
+            <li><strong>Teorema 9 — Trasformata in $\Lone(\R)$:</strong> (a) <em>Limitatezza:</em> $|S(f)| \le \int |s(t)|\underbrace{|e^{-j2\pi f t}|}_{=1}\dd t = \int |s(t)|\dd t &lt; \infty$. (b) <em>Continuità:</em> la famiglia $s(t)e^{-j2\pi f t}$ converge puntualmente a $s(t)e^{-j2\pi f_0 t}$ ed è dominata dal tetto fisso $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone(\R)$ indipendente da $f$ $\implies$ per il <strong>II Teorema di Lebesgue</strong> porto $\lim_{f\to f_0}$ dentro l'integrale e ottengo $S(f_0)$! Ricordo infine che $\Lone(\R)$ NON è chiuso ($\Pi \leftrightarrow \sinc \notin \Lone$)!</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="8"><span><strong>Teorema 8 (Deduzione Euristica 🔥 4×) pronto per l'orale!</strong> So fare i 6 passi lasciando $\frac{1}{T}$ fuori da $S(n/T)$ e spiegare perché è euristica!</span></label></li>
+            <li><label><input type="checkbox" data-th="9"><span><strong>Teorema 9 (Trasformata in $\Lone$) pronto per l'orale!</strong> So dimostrare sia limitatezza ($|e^{-j2\pi ft}|=1$) sia continuità verificando il tetto $|s(t)|$ del II Teorema di Lebesgue!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-06-07.html">← Precedente: Modulo 3 (Serie di Fourier — Th. 6–7)</a>
+          <a class="btn btn-primary" href="../index.html#mod-4b">Prossimo: Modulo 4B — Parseval &amp; Trasformata in $\Ltwo$ (Th. 10–12) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 4A (Teoremi 8 &amp; 9 — Trasformata di Fourier)</div>
+          <div>Fonti: Garbo Cap. 4 (§§4.1–4.6, pp. 49–67), Teoremi teoria (Th. 8–9, pp. 13–15), Domande Orale (Th. 8 ×4), Soluzioni Mangione (Es. 4 &amp; Es. 6.2)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo T -> Infinito + Sync Checklist con Home -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function sinc(x) {
+      if (Math.abs(x) < 1e-6) return 1;
+      return Math.sin(Math.PI * x) / (Math.PI * x);
+    }
+
+    function initLabTInf() {
+      const canvas = document.getElementById('canvasTInf');
+      const sl = document.getElementById('tinfSlider');
+      const out = document.getElementById('tinfOut');
+      const tEl = document.getElementById('tinfTVal');
+      const dfEl = document.getElementById('tinfDfVal');
+      const linesEl = document.getElementById('tinfLinesVal');
+      const modeEl = document.getElementById('tinfModeVal');
+      const btns = Array.from(document.querySelectorAll('#lab-tinf [data-tval]'));
+      if (!canvas || !sl) return;
+
+      function render() {
+        const T = parseFloat(sl.value) || 3.0;
+        const df = 1 / T;
+        out.textContent = T.toFixed(1);
+        tEl.textContent = `${T.toFixed(1)} s`;
+        dfEl.textContent = `${df.toFixed(3)} Hz`;
+        const linesInLobe = 2 * Math.floor(T - 1e-6) + 1;
+        linesEl.textContent = `${linesInLobe} righe`;
+        modeEl.textContent = T >= 12 ? 'Quasi continuo → ∫ S(f)df!' : (T >= 6 ? 'Righe fitte (Δf piccolo)' : 'Serie discreta (Δf largo)');
+        modeEl.style.color = T >= 12 ? '#34d399' : '#a78bfa';
+
+        btns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.tval) - T) < 0.05));
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 310);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        // TOP PANEL: Dominio del Tempo — treno di impulsi rettangolari larghi 1 ripetuti ogni T
+        const padL = 48, padR = 32, span = w - padL - padR;
+        const tBaseY = 112, tH = 62;
+        const tMax = 10;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * span;
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, tBaseY); ctx.lineTo(w - padR + 8, tBaseY);
+        ctx.moveTo(tx(0), 34); ctx.lineTo(tx(0), tBaseY + 12);
+        ctx.stroke();
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`DOMINIO DEL TEMPO: impulsi Π(t) ripetuti ogni T = ${T.toFixed(1)} s`, padL, 22);
+
+        const maxM = Math.ceil((tMax + 1) / T);
+        for (let m = -maxM; m <= maxM; m++) {
+          const c = m * T;
+          if (c + 0.5 < -tMax || c - 0.5 > tMax) continue;
+          const x1 = Math.max(padL, tx(c - 0.5));
+          const x2 = Math.min(w - padR, tx(c + 0.5));
+          ctx.fillStyle = m === 0 ? 'rgba(56,189,248,0.28)' : 'rgba(148,163,184,0.16)';
+          ctx.strokeStyle = m === 0 ? '#38bdf8' : 'rgba(148,163,184,0.55)';
+          ctx.lineWidth = m === 0 ? 2.4 : 1.5;
+          ctx.fillRect(x1, tBaseY - tH, x2 - x1, tH);
+          ctx.strokeRect(x1, tBaseY - tH, x2 - x1, tH);
+        }
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), tBaseY + 16);
+        if (T <= tMax) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillText(`+T`, tx(T), tBaseY + 16);
+          ctx.fillText(`-T`, tx(-T), tBaseY + 16);
+        }
+
+        // BOTTOM PANEL: Dominio della Frequenza — righe S(n/T) = sinc(n/T) con passo Δf = 1/T
+        const fBaseY = 264, fScY = 82;
+        const fMax = 3.2;
+        const fx = (f) => padL + ((f + fMax) / (2 * fMax)) * span;
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, fBaseY); ctx.lineTo(w - padR + 8, fBaseY);
+        ctx.moveTo(fx(0), 166); ctx.lineTo(fx(0), 296);
+        ctx.stroke();
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(`DOMINIO DELLA FREQUENZA: righe S(n/T) distanti Δf = 1/T = ${df.toFixed(3)} Hz → inviluppo sinc(f)`, padL, 154);
+
+        // Curva inviluppo continuo S(f) = sinc(f)
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52,211,153,0.72)'; ctx.lineWidth = 2.0; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const f = -fMax + (2 * fMax * i) / 320;
+          const py = fBaseY - sinc(f) * fScY;
+          if (i === 0) ctx.moveTo(fx(f), py); else ctx.lineTo(fx(f), py);
+        }
+        ctx.stroke(); ctx.restore();
+
+        // Righe discrete S(n/T)
+        const nMax = Math.floor(fMax * T);
+        for (let n = -nMax; n <= nMax; n++) {
+          const f = n / T;
+          const val = sinc(f);
+          const px = fx(f), py = fBaseY - val * fScY;
+          ctx.strokeStyle = n === 0 ? '#fbbf24' : '#38bdf8';
+          ctx.lineWidth = T > 10 ? 1.5 : 2.3;
+          ctx.beginPath(); ctx.moveTo(px, fBaseY); ctx.lineTo(px, py); ctx.stroke();
+          ctx.fillStyle = n === 0 ? '#fbbf24' : '#38bdf8';
+          ctx.beginPath(); ctx.arc(px, py, T > 10 ? 2.1 : 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        for (const ft of [-3, -2, -1, 0, 1, 2, 3]) {
+          ctx.fillText(String(ft), fx(ft), 298);
+        }
+      }
+
+      sl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { sl.value = b.dataset.tval; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabTInf();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

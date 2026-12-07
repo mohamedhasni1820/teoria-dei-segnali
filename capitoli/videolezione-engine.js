@@ -1404,6 +1404,29 @@
       if (attempt < 15) setTimeout(() => renderMathSafe(el, attempt + 1), 180);
     }
 
+    function fitFormulaToBox() {
+      if (formulaBoxEl && formulaMathEl) {
+        formulaMathEl.style.fontSize = '';
+        const avail = formulaBoxEl.clientWidth - 28;
+        const natural = formulaMathEl.scrollWidth;
+        if (avail > 80 && natural > avail) {
+          const basePx = parseFloat(window.getComputedStyle(formulaMathEl).fontSize) || 22;
+          const fitted = Math.max(11.5, Math.floor(basePx * (avail / natural) * 0.96 * 10) / 10);
+          formulaMathEl.style.fontSize = `${fitted}px`;
+        }
+      }
+      if (prevFormulaWrap && prevFormulaMath && prevFormulaWrap.classList.contains('has-prev')) {
+        prevFormulaWrap.style.fontSize = '';
+        const maxW = (centerEl ? centerEl.clientWidth : 800) - 24;
+        const nat = prevFormulaWrap.scrollWidth;
+        if (maxW > 80 && nat > maxW) {
+          const basePx = parseFloat(window.getComputedStyle(prevFormulaWrap).fontSize) || 13.5;
+          const fitted = Math.max(10, Math.floor(basePx * (maxW / nat) * 0.95 * 10) / 10);
+          prevFormulaWrap.style.fontSize = `${fitted}px`;
+        }
+      }
+    }
+
     function renderFormulaTex(container, tex, displayMode = true) {
       if (!container) return;
       if (typeof window.katex !== 'undefined' && typeof window.katex.render === 'function') {
@@ -1414,11 +1437,13 @@
             throwOnError: false,
             strict: 'ignore'
           });
+          requestAnimationFrame(fitFormulaToBox);
           return;
         } catch (_) {}
       }
       container.textContent = displayMode ? `$$${tex}$$` : `$${tex}$`;
       renderMathSafe(container);
+      setTimeout(fitFormulaToBox, 260);
     }
 
     function buildTimings() {
@@ -1636,12 +1661,14 @@
         }
       }
 
-      // FORMULA PROTAGONISTA UNICA AL CENTRO
+      // FORMULA PROTAGONISTA UNICA AL CENTRO (sempre auto-adattata, ZERO scrollbar!)
       if (formulaBoxEl && formulaMathEl) {
         applyThemeClass(formulaBoxEl, theme);
         const tex = beat.tex || (beat.formula && beat.formula.tex) || '';
         renderFormulaTex(formulaMathEl, tex, true);
       }
+      requestAnimationFrame(fitFormulaToBox);
+      setTimeout(fitFormulaToBox, 180);
 
       if (takeawayEl) {
         takeawayEl.innerHTML = beat.takeaway || (beat.formula && beat.formula.meaning) || '';
@@ -1933,8 +1960,11 @@
         const active = player.classList.toggle('is-cinema');
         cinemaBtn.textContent = active ? '✕ Esci' : '⛶ Cinema';
         document.body.style.overflow = active ? 'hidden' : '';
+        requestAnimationFrame(fitFormulaToBox);
+        setTimeout(fitFormulaToBox, 120);
       });
     }
+    window.addEventListener('resize', () => { requestAnimationFrame(fitFormulaToBox); });
     if (heroStartBtn) {
       heroStartBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
