@@ -1314,13 +1314,711 @@
     requestAnimationFrame(animationLoop);
   }
 
+  /* ------------------------------------------------------------------------
+     5. MOTORE CINEMA WIDESCREEN 16:9 (1 FORMULA PER VOLTA + SVG GSAP + MP3)
+     ------------------------------------------------------------------------ */
+  function mountCinemaLesson(STEPS, opts = {}) {
+    const player = document.getElementById('vlcPlayer');
+    if (!player || !Array.isArray(STEPS) || !STEPS.length) return;
+
+    const manifest = opts.audioManifest || (typeof window !== 'undefined' ? window.TDS_AUDIO_MANIFEST : null);
+    const useMp3 = Boolean(manifest && Array.isArray(manifest.steps) && manifest.steps.length === STEPS.length);
+    const hasGsap = typeof window !== 'undefined' && typeof window.gsap !== 'undefined';
+
+    const screenEl = document.getElementById('vlcScreen');
+    const stepPillEl = document.getElementById('vlcStepPill');
+    const slidePillEl = document.getElementById('vlcSlidePill');
+    const voicePillEl = document.getElementById('vlcVoicePill');
+    const voiceLabelEl = document.getElementById('vlcVoiceLabel');
+
+    const centerEl = document.getElementById('vlcStageCenter');
+    const eyebrowEl = document.getElementById('vlcEyebrow');
+    const headlineEl = document.getElementById('vlcHeadline');
+    const svgSlotEl = document.getElementById('vlcSvgSlot');
+    const svgElNode = document.getElementById('vlcSvg');
+    const prevFormulaWrap = document.getElementById('vlcPrevFormula');
+    const prevFormulaMath = document.getElementById('vlcPrevMath');
+    const formulaBoxEl = document.getElementById('vlcFormulaBox');
+    const formulaMathEl = document.getElementById('vlcFormulaMath');
+    const takeawayEl = document.getElementById('vlcTakeaway');
+    const subtitleEl = document.getElementById('vlcSubtitle');
+    const slideDotsEl = document.getElementById('vlcSlideDots');
+    const playOverlayEl = document.getElementById('vlcPlayOverlay');
+    const bigPlayBtn = document.getElementById('vlcBigPlayBtn');
+
+    const scrubberWrap = document.getElementById('vlScrubberWrap');
+    const scrubberInput = document.getElementById('vlScrubber');
+    const scrubberFill = document.getElementById('vlScrubberFill');
+    const scrubberChapters = document.getElementById('vlScrubberChapters');
+    const scrubberTooltip = document.getElementById('vlScrubberTooltip');
+    const timeCurEl = document.getElementById('vlTimeCur');
+    const timeTotalEl = document.getElementById('vlTimeTotal');
+
+    const playBtn = document.getElementById('vlPlayBtn');
+    const backBeatBtn = document.getElementById('vlBackBeatBtn');
+    const fwdBeatBtn = document.getElementById('vlFwdBeatBtn');
+    const replayBtn = document.getElementById('vlReplayBtn');
+    const voiceToggleBtn = document.getElementById('vlVoiceToggle');
+    const ccBtn = document.getElementById('vlcCcBtn');
+    const rateSelect = document.getElementById('vlRateSelect');
+    const autoNextCheck = document.getElementById('vlAutoNext');
+    const cinemaBtn = document.getElementById('vlCinemaBtn');
+    const chaptersBar = document.getElementById('vlcChaptersBar');
+    const indexGrid = document.getElementById('vlcIndexGrid');
+    const heroStartBtn = document.getElementById('vlHeroStart');
+
+    const audio = useMp3 ? new Audio() : null;
+    if (audio) audio.preload = 'auto';
+
+    const state = {
+      stepIdx: 0,
+      beatIdx: 0,
+      isPlaying: false,
+      hasStarted: false,
+      voiceEnabled: true,
+      showCc: true,
+      autoNext: true,
+      rate: 1.0,
+      slideTl: null,
+      loadedSrc: '',
+      pendingSeekSec: null,
+      audioFallback: false,
+      fallbackClockSec: 0,
+      isScrubbing: false,
+      wasPlayingBeforeScrub: false,
+      playbackToken: 0,
+      timerId: null,
+      lastFrameTs: performance.now()
+    };
+
+    const stepTimings = [];
+    const flatSlides = [];
+    let totalBaseSec = 1;
+
+    function renderMathSafe(el, attempt = 0) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === 'function' && typeof window.renderTDSMath === 'function') {
+        window.renderTDSMath(el);
+        return;
+      }
+      if (attempt < 15) setTimeout(() => renderMathSafe(el, attempt + 1), 180);
+    }
+
+    function renderFormulaTex(container, tex, displayMode = true) {
+      if (!container) return;
+      if (typeof window.katex !== 'undefined' && typeof window.katex.render === 'function') {
+        try {
+          window.katex.render(tex, container, {
+            displayMode,
+            macros: (window.TDS_MATH_CONFIG && window.TDS_MATH_CONFIG.macros) || {},
+            throwOnError: false,
+            strict: 'ignore'
+          });
+          return;
+        } catch (_) {}
+      }
+      container.textContent = displayMode ? `$$${tex}$$` : `$${tex}$`;
+      renderMathSafe(container);
+    }
+
+    function buildTimings() {
+      stepTimings.length = 0;
+      flatSlides.length = 0;
+      let globalCursor = 0;
+
+      STEPS.forEach((step, sIdx) => {
+        const mStep = useMp3 ? manifest.steps[sIdx] : null;
+        const localBeats = [];
+        let localCursor = 0;
+
+        step.beats.forEach((b, bIdx) => {
+          const mb = (mStep && mStep.beats && mStep.beats[bIdx]) ? mStep.beats[bIdx] : null;
+          const bStart = mb ? mb.start : localCursor;
+          const bDur = mb ? Math.max(0.5, mb.dur) : estimateBeatBaseSec(b);
+          const bEnd = mb ? mb.end : (bStart + bDur);
+          localBeats.push({ start: bStart, end: bEnd, dur: bDur });
+          flatSlides.push({
+            flatIdx: flatSlides.length,
+            stepIdx: sIdx,
+            beatIdx: bIdx,
+            globalStart: globalCursor + bStart,
+            globalEnd: globalCursor + bEnd,
+            localStart: bStart,
+            localEnd: bEnd,
+            dur: bDur,
+            stepShort: step.shortTitle || stripPlainText(step.title),
+            headline: stripPlainText(b.headline || b.label || '')
+          });
+          localCursor = bEnd + 0.45;
+        });
+
+        const stepDur = mStep ? Math.max(1, mStep.duration) : Math.max(1, localCursor);
+        stepTimings.push({
+          stepIdx: sIdx,
+          src: mStep ? mStep.src : '',
+          globalStart: globalCursor,
+          duration: stepDur,
+          beats: localBeats
+        });
+        globalCursor += stepDur;
+      });
+
+      totalBaseSec = Math.max(1, globalCursor);
+
+      if (scrubberChapters) {
+        scrubberChapters.innerHTML = '';
+        stepTimings.forEach((st, idx) => {
+          if (idx === 0) return;
+          const notch = document.createElement('span');
+          notch.className = 'vl-scrubber-notch';
+          notch.style.left = `${((st.globalStart / totalBaseSec) * 100).toFixed(2)}%`;
+          scrubberChapters.appendChild(notch);
+        });
+      }
+      if (timeTotalEl) timeTotalEl.textContent = formatTime(totalBaseSec / state.rate);
+    }
+
+    function buildChaptersAndIndex() {
+      if (chaptersBar) {
+        chaptersBar.innerHTML = '';
+        STEPS.forEach((step, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vlc-chap-btn';
+          btn.innerHTML = `<span class="vlc-chap-num">${idx + 1}</span><span>${step.shortTitle || stripPlainText(step.topic)}</span>`;
+          btn.addEventListener('click', () => goToSlide(idx, 0, state.isPlaying));
+          chaptersBar.appendChild(btn);
+        });
+      }
+      if (indexGrid) {
+        indexGrid.innerHTML = '';
+        flatSlides.forEach((sl) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vlc-idx-item';
+          btn.dataset.flat = String(sl.flatIdx);
+          btn.innerHTML = `<span class="vlc-idx-time">${formatTime(sl.globalStart)}</span><span>${sl.headline}</span>`;
+          btn.addEventListener('click', () => goToSlide(sl.stepIdx, sl.beatIdx, true));
+          indexGrid.appendChild(btn);
+        });
+      }
+    }
+
+    function getFlatIndex(sIdx, bIdx) {
+      return flatSlides.findIndex((sl) => sl.stepIdx === sIdx && sl.beatIdx === bIdx);
+    }
+
+    function getCurrentLocalTime() {
+      if (useMp3 && audio && !state.audioFallback && !isNaN(audio.currentTime)) {
+        return audio.currentTime;
+      }
+      return state.fallbackClockSec;
+    }
+
+    function findBeatAtLocal(timing, localSec) {
+      if (!timing || !timing.beats.length) return 0;
+      let idx = 0;
+      for (let i = 0; i < timing.beats.length; i++) {
+        if (localSec >= timing.beats[i].start - 0.05) idx = i;
+      }
+      return idx;
+    }
+
+    function findTargetAtGlobalSec(globalSec) {
+      const clamped = clamp(globalSec, 0, Math.max(0, totalBaseSec - 0.05));
+      for (let i = 0; i < stepTimings.length; i++) {
+        const st = stepTimings[i];
+        if (clamped < st.globalStart + st.duration || i === stepTimings.length - 1) {
+          const localSec = clamp(clamped - st.globalStart, 0, Math.max(0, st.duration - 0.05));
+          const beatIdx = findBeatAtLocal(st, localSec);
+          return { stepIdx: i, beatIdx, localSec, globalSec: clamped };
+        }
+      }
+      return { stepIdx: 0, beatIdx: 0, localSec: 0, globalSec: 0 };
+    }
+
+    function syncScrubberUI(overrideGlobalSec = null) {
+      const st = stepTimings[state.stepIdx];
+      if (!st) return;
+      const curGlobal = overrideGlobalSec !== null
+        ? overrideGlobalSec
+        : st.globalStart + clamp(getCurrentLocalTime(), 0, st.duration);
+      const frac = clamp(curGlobal / totalBaseSec, 0, 1);
+
+      if (scrubberFill) scrubberFill.style.width = `${(frac * 100).toFixed(2)}%`;
+      if (scrubberInput && !state.isScrubbing) scrubberInput.value = String(Math.round(frac * 1000));
+      if (timeCurEl) timeCurEl.textContent = formatTime(curGlobal / state.rate);
+      if (timeTotalEl) timeTotalEl.textContent = formatTime(totalBaseSec / state.rate);
+    }
+
+    function applyThemeClass(el, theme) {
+      if (!el) return;
+      el.classList.remove('theme-cyan', 'theme-emerald', 'theme-violet', 'theme-amber', 'theme-coral');
+      if (theme) el.classList.add('theme-' + theme);
+    }
+
+    function buildSlideDots() {
+      if (!slideDotsEl) return;
+      const step = STEPS[state.stepIdx];
+      slideDotsEl.innerHTML = '';
+      step.beats.forEach((b, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'vlc-slide-dot';
+        if (i === state.beatIdx) dot.classList.add('is-active');
+        else if (i < state.beatIdx) dot.classList.add('is-done');
+        dot.title = stripPlainText(b.headline || b.label || `Slide ${i + 1}`);
+        dot.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const timing = stepTimings[state.stepIdx];
+          const sec = (timing && timing.beats[i]) ? timing.beats[i].start : 0;
+          seekCurrentStep(sec, i);
+        });
+        slideDotsEl.appendChild(dot);
+      });
+    }
+
+    function renderActiveSlide(animateIn = true, offsetInBeat = 0) {
+      const step = STEPS[state.stepIdx];
+      const beat = step.beats[state.beatIdx];
+      const timing = stepTimings[state.stepIdx];
+      const beatMeta = (timing && timing.beats[state.beatIdx]) || { start: 0, dur: 10 };
+      const theme = beat.theme || 'cyan';
+
+      if (state.slideTl) {
+        try { state.slideTl.kill(); } catch (_) {}
+        state.slideTl = null;
+      }
+
+      if (stepPillEl) stepPillEl.textContent = `STEP ${state.stepIdx + 1}/${STEPS.length} · ${step.shortTitle || step.topic}`;
+      if (slidePillEl) slidePillEl.textContent = `Formula ${state.beatIdx + 1} / ${step.beats.length}`;
+
+      if (eyebrowEl) {
+        eyebrowEl.textContent = beat.eyebrow || `PASSAGGIO ${state.beatIdx + 1}`;
+        applyThemeClass(eyebrowEl, theme);
+      }
+      if (headlineEl) {
+        headlineEl.innerHTML = beat.headline || beat.label || '';
+        renderMathSafe(headlineEl);
+      }
+
+      // SVG vettoriale opzionale (solo nelle slide con grafico!)
+      if (svgSlotEl && svgElNode) {
+        if (typeof beat.buildSvg === 'function') {
+          svgSlotEl.classList.add('has-svg');
+          if (hasGsap) {
+            try {
+              const tl = beat.buildSvg(svgElNode, window.gsap, beatMeta.dur, SVG_KIT);
+              if (tl && typeof tl.time === 'function') {
+                if (tl.duration() < beatMeta.dur) tl.to({}, { duration: 0.01 }, beatMeta.dur);
+                tl.pause();
+                tl.time(clamp(offsetInBeat, 0, beatMeta.dur));
+                state.slideTl = tl;
+              }
+            } catch (err) {
+              console.error('[TDSVideoLesson Cinema] buildSvg error:', err);
+            }
+          }
+        } else {
+          svgSlotEl.classList.remove('has-svg');
+          while (svgElNode.firstChild) svgElNode.removeChild(svgElNode.firstChild);
+        }
+      }
+
+      // Piccola formula precedente opzionale (per mostrare da dove arriviamo)
+      if (prevFormulaWrap && prevFormulaMath) {
+        if (beat.prevTex) {
+          prevFormulaWrap.classList.add('has-prev');
+          renderFormulaTex(prevFormulaMath, beat.prevTex, false);
+        } else {
+          prevFormulaWrap.classList.remove('has-prev');
+          prevFormulaMath.textContent = '';
+        }
+      }
+
+      // FORMULA PROTAGONISTA UNICA AL CENTRO
+      if (formulaBoxEl && formulaMathEl) {
+        applyThemeClass(formulaBoxEl, theme);
+        const tex = beat.tex || (beat.formula && beat.formula.tex) || '';
+        renderFormulaTex(formulaMathEl, tex, true);
+      }
+
+      if (takeawayEl) {
+        takeawayEl.innerHTML = beat.takeaway || (beat.formula && beat.formula.meaning) || '';
+        renderMathSafe(takeawayEl);
+      }
+
+      if (subtitleEl) {
+        subtitleEl.innerHTML = beat.subtitle || beat.speak || '';
+        subtitleEl.classList.toggle('is-hidden', !state.showCc);
+      }
+
+      buildSlideDots();
+      updateChrome();
+
+      // Transizione fluida GSAP (vecchia formula sparisce -> nuova entra pulita!)
+      if (animateIn && hasGsap && centerEl) {
+        const targets = [eyebrowEl, headlineEl, formulaBoxEl, takeawayEl].filter(Boolean);
+        window.gsap.killTweensOf(targets);
+        window.gsap.fromTo(targets,
+          { opacity: 0, y: 14, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.42, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+    }
+
+    function updateChrome() {
+      const flatNow = getFlatIndex(state.stepIdx, state.beatIdx);
+      if (backBeatBtn) backBeatBtn.disabled = flatNow <= 0;
+      if (fwdBeatBtn) fwdBeatBtn.disabled = flatNow >= flatSlides.length - 1;
+      if (playBtn) {
+        playBtn.classList.toggle('is-playing', state.isPlaying);
+        playBtn.textContent = state.isPlaying ? '⏸ Pausa' : '▶ Play';
+      }
+      if (voiceToggleBtn) voiceToggleBtn.textContent = state.voiceEnabled ? '🔊' : '🔇';
+      if (ccBtn) ccBtn.classList.toggle('is-active', state.showCc);
+      if (voicePillEl && voiceLabelEl) {
+        voicePillEl.classList.toggle('is-speaking', state.isPlaying && state.voiceEnabled);
+        voiceLabelEl.textContent = useMp3
+          ? (state.isPlaying ? 'Diego Neural · In corso…' : 'Diego Neural · MP3 HD')
+          : 'Modalità visiva';
+      }
+      if (playOverlayEl) {
+        playOverlayEl.classList.toggle('is-hidden', state.isPlaying || state.hasStarted);
+      }
+      if (chaptersBar) {
+        chaptersBar.querySelectorAll('.vlc-chap-btn').forEach((b, i) => {
+          b.classList.toggle('is-active', i === state.stepIdx);
+        });
+      }
+      if (indexGrid) {
+        indexGrid.querySelectorAll('.vlc-idx-item').forEach((b) => {
+          b.classList.toggle('is-active', Number(b.dataset.flat) === flatNow);
+        });
+      }
+      syncScrubberUI();
+    }
+
+    function applyAudioSeek(sec) {
+      if (!audio) return;
+      const target = Math.max(0, sec);
+      if (audio.readyState >= 1) {
+        try { audio.currentTime = target; } catch (_) {}
+        state.pendingSeekSec = null;
+      } else {
+        state.pendingSeekSec = target;
+      }
+    }
+
+    function loadStepAudio(sIdx, startSec, autoPlay) {
+      const timing = stepTimings[sIdx];
+      state.fallbackClockSec = startSec;
+      state.audioFallback = false;
+
+      if (!useMp3 || !audio || !timing || !timing.src) return;
+
+      if (state.loadedSrc !== timing.src) {
+        state.loadedSrc = timing.src;
+        audio.src = timing.src;
+        audio.load();
+      }
+      audio.playbackRate = state.rate;
+      audio.muted = !state.voiceEnabled;
+      applyAudioSeek(startSec);
+
+      if (autoPlay) {
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { state.audioFallback = true; });
+        }
+      } else {
+        audio.pause();
+      }
+    }
+
+    function seekCurrentStep(localSec, forceBeat = null) {
+      const timing = stepTimings[state.stepIdx];
+      if (!timing) return;
+      const clamped = clamp(localSec, 0, Math.max(0, timing.duration - 0.04));
+      state.fallbackClockSec = clamped;
+      if (useMp3 && audio) applyAudioSeek(clamped);
+
+      const newBeat = forceBeat !== null ? forceBeat : findBeatAtLocal(timing, clamped);
+      const offsetInBeat = Math.max(0, clamped - (timing.beats[newBeat] ? timing.beats[newBeat].start : 0));
+
+      if (newBeat !== state.beatIdx) {
+        state.beatIdx = newBeat;
+        renderActiveSlide(true, offsetInBeat);
+      } else {
+        if (state.slideTl) state.slideTl.time(offsetInBeat);
+        syncScrubberUI();
+      }
+    }
+
+    function goToSlide(sIdx, bIdx, autoStart, explicitLocalSec = null) {
+      state.playbackToken += 1;
+      if (state.timerId) { clearTimeout(state.timerId); state.timerId = null; }
+
+      const targetS = clamp(sIdx, 0, STEPS.length - 1);
+      const targetB = clamp(bIdx, 0, STEPS[targetS].beats.length - 1);
+      const timing = stepTimings[targetS];
+      const beatStart = (timing && timing.beats[targetB]) ? timing.beats[targetB].start : 0;
+      const startSec = explicitLocalSec !== null
+        ? clamp(explicitLocalSec, 0, Math.max(0, timing.duration - 0.04))
+        : beatStart;
+
+      state.stepIdx = targetS;
+      state.beatIdx = targetB;
+      state.fallbackClockSec = startSec;
+      state.isPlaying = Boolean(autoStart);
+      if (autoStart) state.hasStarted = true;
+
+      renderActiveSlide(true, Math.max(0, startSec - beatStart));
+      loadStepAudio(targetS, startSec, state.isPlaying);
+    }
+
+    function play() {
+      if (state.isPlaying) return;
+      state.isPlaying = true;
+      state.hasStarted = true;
+      updateChrome();
+      if (useMp3 && audio && !state.audioFallback) {
+        audio.playbackRate = state.rate;
+        audio.muted = !state.voiceEnabled;
+        const timing = stepTimings[state.stepIdx];
+        if (timing && audio.currentTime >= timing.duration - 0.1) {
+          seekCurrentStep(0, 0);
+        }
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => { state.audioFallback = true; });
+      }
+    }
+
+    function pause() {
+      state.isPlaying = false;
+      state.playbackToken += 1;
+      if (state.timerId) { clearTimeout(state.timerId); state.timerId = null; }
+      if (audio) audio.pause();
+      updateChrome();
+    }
+
+    function togglePlay() {
+      if (state.isPlaying) pause();
+      else play();
+    }
+
+    function stepSlideDelta(delta) {
+      const curFlat = getFlatIndex(state.stepIdx, state.beatIdx);
+      const nextFlat = clamp(curFlat + delta, 0, flatSlides.length - 1);
+      if (nextFlat === curFlat) return;
+      const sl = flatSlides[nextFlat];
+      if (sl.stepIdx === state.stepIdx) {
+        seekCurrentStep(sl.localStart, sl.beatIdx);
+      } else {
+        goToSlide(sl.stepIdx, sl.beatIdx, state.isPlaying);
+      }
+    }
+
+    function onStepEnded() {
+      if (!state.isPlaying) return;
+      if (state.autoNext && state.stepIdx < STEPS.length - 1) {
+        const tok = state.playbackToken;
+        state.timerId = setTimeout(() => {
+          if (tok !== state.playbackToken || !state.isPlaying) return;
+          goToSlide(state.stepIdx + 1, 0, true);
+        }, 420);
+      } else {
+        state.isPlaying = false;
+        updateChrome();
+      }
+    }
+
+    if (audio) {
+      audio.addEventListener('loadedmetadata', () => {
+        if (state.pendingSeekSec !== null) {
+          try { audio.currentTime = clamp(state.pendingSeekSec, 0, Math.max(0, (audio.duration || 999) - 0.05)); } catch (_) {}
+          state.pendingSeekSec = null;
+        }
+      });
+      audio.addEventListener('ended', onStepEnded);
+      audio.addEventListener('error', () => { state.audioFallback = true; });
+    }
+
+    function showScrubberTooltip(frac) {
+      if (!scrubberTooltip || !scrubberWrap || !flatSlides.length) return;
+      const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
+      const flat = getFlatIndex(tgt.stepIdx, tgt.beatIdx);
+      const sl = flatSlides[flat >= 0 ? flat : 0];
+      const w = scrubberWrap.clientWidth || 300;
+      const px = clamp(frac * w, 86, Math.max(86, w - 86));
+      scrubberTooltip.style.left = `${px.toFixed(1)}px`;
+      scrubberTooltip.innerHTML = `<strong>${formatTime(tgt.globalSec / state.rate)}</strong>${sl.headline}`;
+      scrubberTooltip.classList.add('is-visible');
+    }
+
+    function hideScrubberTooltip() {
+      if (scrubberTooltip) scrubberTooltip.classList.remove('is-visible');
+    }
+
+    function loop(ts) {
+      const dt = Math.min(0.08, (ts - state.lastFrameTs) / 1000);
+      state.lastFrameTs = ts;
+      const timing = stepTimings[state.stepIdx];
+
+      if (state.isPlaying && !state.isScrubbing && timing) {
+        let localT = 0;
+        if (useMp3 && audio && !state.audioFallback && !audio.paused) {
+          localT = audio.currentTime;
+        } else if (!useMp3 || state.audioFallback) {
+          state.fallbackClockSec += dt * state.rate;
+          localT = state.fallbackClockSec;
+          if (localT >= timing.duration) {
+            localT = timing.duration;
+            onStepEnded();
+          }
+        } else {
+          localT = getCurrentLocalTime();
+        }
+
+        const activeBeat = findBeatAtLocal(timing, localT);
+        const beatMeta = timing.beats[activeBeat] || { start: 0, dur: 10 };
+        const offsetInBeat = Math.max(0, localT - beatMeta.start);
+
+        if (activeBeat !== state.beatIdx) {
+          state.beatIdx = activeBeat;
+          renderActiveSlide(true, offsetInBeat);
+        } else {
+          if (state.slideTl) state.slideTl.time(clamp(offsetInBeat, 0, beatMeta.dur));
+          syncScrubberUI();
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    // Event listeners
+    if (screenEl) screenEl.addEventListener('click', togglePlay);
+    if (bigPlayBtn) bigPlayBtn.addEventListener('click', (ev) => { ev.stopPropagation(); play(); });
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    if (backBeatBtn) backBeatBtn.addEventListener('click', () => stepSlideDelta(-1));
+    if (fwdBeatBtn) fwdBeatBtn.addEventListener('click', () => stepSlideDelta(1));
+    if (replayBtn) replayBtn.addEventListener('click', () => goToSlide(state.stepIdx, state.beatIdx, true));
+
+    if (voiceToggleBtn) {
+      voiceToggleBtn.addEventListener('click', () => {
+        state.voiceEnabled = !state.voiceEnabled;
+        if (audio) audio.muted = !state.voiceEnabled;
+        updateChrome();
+      });
+    }
+    if (ccBtn) {
+      ccBtn.addEventListener('click', () => {
+        state.showCc = !state.showCc;
+        if (subtitleEl) subtitleEl.classList.toggle('is-hidden', !state.showCc);
+        updateChrome();
+      });
+    }
+    if (rateSelect) {
+      rateSelect.addEventListener('change', () => {
+        state.rate = parseFloat(rateSelect.value) || 1.0;
+        if (audio) audio.playbackRate = state.rate;
+        syncScrubberUI();
+      });
+    }
+    if (autoNextCheck) {
+      autoNextCheck.addEventListener('change', () => { state.autoNext = autoNextCheck.checked; });
+    }
+    if (cinemaBtn) {
+      cinemaBtn.addEventListener('click', () => {
+        const active = player.classList.toggle('is-cinema');
+        cinemaBtn.textContent = active ? '✕ Esci' : '⛶ Cinema';
+        document.body.style.overflow = active ? 'hidden' : '';
+      });
+    }
+    if (heroStartBtn) {
+      heroStartBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const sec = document.getElementById('sec-videolezione');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => { if (!state.isPlaying) play(); }, 280);
+      });
+    }
+
+    if (scrubberWrap && scrubberInput) {
+      scrubberWrap.addEventListener('mousemove', (ev) => {
+        const rect = scrubberWrap.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        showScrubberTooltip(clamp((ev.clientX - rect.left) / rect.width, 0, 1));
+      });
+      scrubberWrap.addEventListener('mouseleave', () => { if (!state.isScrubbing) hideScrubberTooltip(); });
+
+      scrubberInput.addEventListener('input', () => {
+        if (!state.isScrubbing) {
+          state.isScrubbing = true;
+          state.wasPlayingBeforeScrub = state.isPlaying;
+          scrubberWrap.classList.add('is-dragging');
+          if (state.isPlaying) { state.isPlaying = false; if (audio) audio.pause(); }
+        }
+        const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
+        const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
+        syncScrubberUI(tgt.globalSec);
+        showScrubberTooltip(frac);
+        if (tgt.stepIdx !== state.stepIdx) goToSlide(tgt.stepIdx, tgt.beatIdx, false, tgt.localSec);
+        else seekCurrentStep(tgt.localSec, tgt.beatIdx);
+      });
+
+      const commitScrub = () => {
+        if (!state.isScrubbing) return;
+        const frac = clamp(parseFloat(scrubberInput.value) / 1000, 0, 1);
+        const tgt = findTargetAtGlobalSec(frac * totalBaseSec);
+        const resume = state.wasPlayingBeforeScrub;
+        state.isScrubbing = false;
+        state.wasPlayingBeforeScrub = false;
+        scrubberWrap.classList.remove('is-dragging');
+        hideScrubberTooltip();
+        if (tgt.stepIdx !== state.stepIdx) goToSlide(tgt.stepIdx, tgt.beatIdx, resume, tgt.localSec);
+        else { seekCurrentStep(tgt.localSec, tgt.beatIdx); if (resume) play(); }
+      };
+
+      scrubberInput.addEventListener('change', commitScrub);
+      scrubberInput.addEventListener('pointerup', commitScrub);
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && player.classList.contains('is-cinema')) {
+        player.classList.remove('is-cinema');
+        if (cinemaBtn) cinemaBtn.textContent = '⛶ Cinema';
+        document.body.style.overflow = '';
+        return;
+      }
+      const tag = (ev.target && ev.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+      if (player.classList.contains('is-cinema')) {
+        if (ev.code === 'Space') { ev.preventDefault(); togglePlay(); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepSlideDelta(-1); }
+        else if (ev.key === 'ArrowRight') { ev.preventDefault(); stepSlideDelta(1); }
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (audio) { try { audio.pause(); } catch (_) {} }
+      if (state.slideTl) { try { state.slideTl.kill(); } catch (_) {} }
+    });
+
+    buildTimings();
+    buildChaptersAndIndex();
+    goToSlide(0, 0, false, 0);
+    requestAnimationFrame(loop);
+  }
+
   window.TDSVideoLesson = {
     mount(STEPS, opts) {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => mountVideoLesson(STEPS, opts));
-      } else {
-        mountVideoLesson(STEPS, opts);
-      }
+      const boot = () => {
+        if (document.getElementById('vlcPlayer')) mountCinemaLesson(STEPS, opts);
+        else mountVideoLesson(STEPS, opts);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
     },
     svg: SVG_KIT,
     gfx: {
