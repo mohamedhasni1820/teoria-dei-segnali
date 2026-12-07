@@ -1,38 +1,38 @@
 window.TDS_AUDIO_MANIFEST = {
   "module": "mod-1a",
   "voice": "it-IT-DiegoNeural",
-  "rate": "-4%",
-  "totalDuration": 608.592,
+  "rate": "-14%",
+  "totalDuration": 820.68,
   "steps": [
     {
       "index": 0,
       "id": "prerequisiti-lampo",
       "src": "../audio/mod-1a/step-01.mp3",
-      "duration": 105.672,
+      "duration": 146.832,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 27.792,
-          "dur": 27.792
+          "end": 36.192,
+          "dur": 36.192
         },
         {
           "index": 1,
-          "start": 28.272,
-          "end": 51.12,
-          "dur": 22.848
+          "start": 37.032,
+          "end": 72.144,
+          "dur": 35.112
         },
         {
           "index": 2,
-          "start": 51.6,
-          "end": 75.744,
-          "dur": 24.144
+          "start": 72.984,
+          "end": 105.624,
+          "dur": 32.64
         },
         {
           "index": 3,
-          "start": 76.224,
-          "end": 105.672,
-          "dur": 29.448
+          "start": 106.464,
+          "end": 146.832,
+          "dur": 40.368
         }
       ]
     },
@@ -40,31 +40,31 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 1,
       "id": "teorema-1-parte-1",
       "src": "../audio/mod-1a/step-02.mp3",
-      "duration": 119.352,
+      "duration": 154.992,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 30.912,
-          "dur": 30.912
+          "end": 40.128,
+          "dur": 40.128
         },
         {
           "index": 1,
-          "start": 31.392,
-          "end": 56.52,
-          "dur": 25.128
+          "start": 40.968,
+          "end": 75.504,
+          "dur": 34.536
         },
         {
           "index": 2,
-          "start": 57.0,
-          "end": 87.456,
-          "dur": 30.456
+          "start": 76.344,
+          "end": 115.608,
+          "dur": 39.264
         },
         {
           "index": 3,
-          "start": 87.936,
-          "end": 119.352,
-          "dur": 31.416
+          "start": 116.448,
+          "end": 154.992,
+          "dur": 38.544
         }
       ]
     },
@@ -72,31 +72,31 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 2,
       "id": "teorema-1-parte-2",
       "src": "../audio/mod-1a/step-03.mp3",
-      "duration": 115.464,
+      "duration": 154.56,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 31.92,
-          "dur": 31.92
+          "end": 39.744,
+          "dur": 39.744
         },
         {
           "index": 1,
-          "start": 32.4,
-          "end": 60.0,
-          "dur": 27.6
+          "start": 40.584,
+          "end": 79.368,
+          "dur": 38.784
         },
         {
           "index": 2,
-          "start": 60.48,
-          "end": 88.032,
-          "dur": 27.552
+          "start": 80.208,
+          "end": 116.328,
+          "dur": 36.12
         },
         {
           "index": 3,
-          "start": 88.512,
-          "end": 115.464,
-          "dur": 26.952
+          "start": 117.168,
+          "end": 154.56,
+          "dur": 37.392
         }
       ]
     },
@@ -104,25 +104,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 3,
       "id": "teorema-2-parte-1",
       "src": "../audio/mod-1a/step-04.mp3",
-      "duration": 94.296,
+      "duration": 132.648,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 30.048,
-          "dur": 30.048
+          "end": 39.912,
+          "dur": 39.912
         },
         {
           "index": 1,
-          "start": 30.528,
-          "end": 61.344,
-          "dur": 30.816
+          "start": 40.752,
+          "end": 84.0,
+          "dur": 43.248
         },
         {
           "index": 2,
-          "start": 61.824,
-          "end": 94.296,
-          "dur": 32.472
+          "start": 84.84,
+          "end": 132.648,
+          "dur": 47.808
         }
       ]
     },
@@ -130,25 +130,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 4,
       "id": "teorema-2-parte-2",
       "src": "../audio/mod-1a/step-05.mp3",
-      "duration": 104.376,
+      "duration": 136.632,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 36.816,
-          "dur": 36.816
+          "end": 48.576,
+          "dur": 48.576
         },
         {
           "index": 1,
-          "start": 37.296,
-          "end": 76.104,
-          "dur": 38.808
+          "start": 49.416,
+          "end": 98.304,
+          "dur": 48.888
         },
         {
           "index": 2,
-          "start": 76.584,
-          "end": 104.376,
-          "dur": 27.792
+          "start": 99.144,
+          "end": 136.632,
+          "dur": 37.488
         }
       ]
     },
@@ -156,19 +156,19 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 5,
       "id": "schema-orale-esercizi",
       "src": "../audio/mod-1a/step-06.mp3",
-      "duration": 69.432,
+      "duration": 95.016,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 34.44,
-          "dur": 34.44
+          "end": 46.656,
+          "dur": 46.656
         },
         {
           "index": 1,
-          "start": 34.92,
-          "end": 69.432,
-          "dur": 34.512
+          "start": 47.496,
+          "end": 95.016,
+          "dur": 47.52
         }
       ]
     }

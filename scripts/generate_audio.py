@@ -26,8 +26,9 @@ import edge_tts
 from mutagen.mp3 import MP3
 
 VOICE = "it-IT-DiegoNeural"
-RATE = "-4%"   # Leggermente più calmo e scandito per spiegazioni matematiche chiare
-PITCH = "+0Hz"
+RATE = "-14%"   # Ritmo calmo, disteso e chiaro come una spiegazione di un professore in aula
+PITCH = "-2Hz"  # Timbro leggermente più caldo e posato
+PAUSE_SEC = 0.85  # Respiro naturale tra una formula e la successiva
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_ROOT = ROOT / "audio"
@@ -157,7 +158,7 @@ async def generate_module(mod_id: str, js_path: Path):
     out_dir = AUDIO_ROOT / mod_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    silence_gap = make_silence_mp3_24k_48k(0.48)
+    silence_gap = make_silence_mp3_24k_48k(PAUSE_SEC)
     gap_dur = measure_mp3_duration(silence_gap)
     manifest_steps = []
 

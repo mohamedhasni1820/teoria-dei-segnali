@@ -124,70 +124,55 @@
         </header>
 
         <!-- ================================================================
-             VIDEOLEZIONE INTERATTIVA GUIDATA (4 STEP MIRATI)
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
              ================================================================ -->
-        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione interattiva Teorema 3">
-          <div id="vlPlayer" class="vl-player">
-            <div class="vl-topbar">
-              <div class="vl-topbar-left">
-                <span class="vl-live-badge">▶ Videolezione Esame</span>
-                <span id="vlStepCounter" class="vl-step-counter">Step 1 / 4</span>
-                <span id="vlTopicChip" class="vl-topic-chip">Prodotto scalare &amp; Forma hermitiana</span>
-              </div>
-              <div class="vl-topbar-right">
-                <div id="vlSpeechPill" class="vl-speech-pill" aria-live="polite">
-                  <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span id="vlSpeechLabel">Premi Play per ascoltare</span>
-                </div>
-                <button id="vlRevealAllBtn" class="vl-icon-btn" type="button" title="Mostra subito tutti i passaggi">Mostra tutto lo step</button>
-                <button id="vlCinemaBtn" class="vl-icon-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Modalità Cinema</button>
-              </div>
-            </div>
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Teorema 3">
+          <div id="vlcPlayer" class="vlc-player">
 
-            <div class="vl-timeline">
-              <div id="vlStepDots" class="vl-step-dots" role="tablist" aria-label="Step della videolezione"></div>
-              <div class="vl-progress-track" aria-hidden="true">
-                <div id="vlProgressFill" class="vl-progress-fill"></div>
-              </div>
-            </div>
-
-            <div class="vl-stage">
-              <div class="vl-visual-col">
-                <div class="vl-canvas-bar">
-                  <span id="vlCanvasTag" class="vl-canvas-tag">Lavagna animata</span>
-                  <span class="vl-canvas-hint">Grafico sincronizzato con la voce</span>
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/4 · Assiomi</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
                 </div>
-                <div class="vl-canvas-frame">
-                  <canvas id="vlCanvas" aria-label="Grafico animato dello step corrente"></canvas>
-                </div>
-
-                <div class="vl-caption-box" aria-live="polite">
-                  <div class="vl-caption-label">
-                    <span>🎙️ Sottotitoli in diretta</span>
-                    <span id="vlCaptionBeat">Passaggio 1</span>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
                   </div>
-                  <p id="vlCaptionText" class="vl-caption-text">Premi Play qui sotto per iniziare la spiegazione del Teorema 3.</p>
-                </div>
-
-                <div class="vl-jump-hint">
-                  <span>💡 Clicca su qualsiasi passaggio a destra per riascoltarlo!</span>
-                  <a id="vlJumpLink" href="#sec-th3">Vai al Teorema 3 ↓</a>
                 </div>
               </div>
 
-              <div class="vl-board-col">
-                <div class="vl-step-header">
-                  <span class="vl-easy-tag">🎯 Modalità Esame · spiegato da zero</span>
-                  <h2 id="vlStepTitle" class="vl-step-title">Prodotto Scalare su $\C$ e Forme Hermitiane</h2>
-                  <p id="vlStepAnalogy" class="vl-step-analogy"></p>
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">PREREQUISITO 1 · PRODOTTO SCALARE SU ℂ</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">I 4 assiomi del prodotto scalare $\inner{\mathbf{x}}{\mathbf{y}}$</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
                 </div>
 
-                <div id="vlBeatsList" class="vl-beats-list"></div>
-                <div id="vlTipSlot"></div>
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata del Teorema 3.</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (12 formule guidate)</button>
               </div>
             </div>
 
-            <!-- Barra temporale slide stile YouTube -->
             <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
               <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
               <div id="vlScrubberWrap" class="vl-scrubber-wrap">
@@ -203,29 +188,38 @@
 
             <div class="vl-controls">
               <div class="vl-transport">
-                <button id="vlPrevBtn" class="vl-btn" type="button">⏮ Step</button>
-                <button id="vlBackBeatBtn" class="vl-btn" type="button">⏪ -1</button>
                 <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
-                <button id="vlFwdBeatBtn" class="vl-btn" type="button">+1 ⏩</button>
-                <button id="vlNextBtn" class="vl-btn" type="button">Step ⏭</button>
-                <button id="vlReplayBtn" class="vl-btn" type="button">↺ Ripeti</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
               </div>
 
               <div class="vl-voice-controls">
-                <button id="vlVoiceToggle" class="vl-btn" type="button">🔊 Voce ON</button>
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
                 <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
-                  <option value="0.85">0.85× (Più lenta)</option>
-                  <option value="1" selected>1.0× (Normale)</option>
-                  <option value="1.15">1.15× (Vivace)</option>
-                  <option value="1.3">1.3× (Veloce)</option>
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
                 </select>
-                <span id="vlVoiceBadge" class="vl-voice-badge">🎙️ Caricamento voce IT…</span>
                 <label class="vl-toggle-check">
                   <input id="vlAutoNext" type="checkbox" checked>
                   <span>Auto-avanza</span>
                 </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
               </div>
             </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 12 formule del Teorema 3</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
           </div>
         </section>
 

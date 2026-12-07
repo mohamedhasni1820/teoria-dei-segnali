@@ -1,26 +1,32 @@
 window.TDS_AUDIO_MANIFEST = {
   "module": "mod-3",
   "voice": "it-IT-DiegoNeural",
-  "rate": "-4%",
-  "totalDuration": 863.136,
+  "rate": "-14%",
+  "totalDuration": 784.104,
   "steps": [
     {
       "index": 0,
       "id": "fourier-da-zero",
       "src": "../audio/mod-3/step-01.mp3",
-      "duration": 111.192,
+      "duration": 97.56,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 54.864,
-          "dur": 54.864
+          "end": 40.896,
+          "dur": 40.896
         },
         {
           "index": 1,
-          "start": 55.344,
-          "end": 111.192,
-          "dur": 55.848
+          "start": 41.736,
+          "end": 71.712,
+          "dur": 29.976
+        },
+        {
+          "index": 2,
+          "start": 72.552,
+          "end": 97.56,
+          "dur": 25.008
         }
       ]
     },
@@ -28,19 +34,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 1,
       "id": "base-ortonormale-un",
       "src": "../audio/mod-3/step-02.mp3",
-      "duration": 119.808,
+      "duration": 117.984,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 57.912,
-          "dur": 57.912
+          "end": 43.44,
+          "dur": 43.44
         },
         {
           "index": 1,
-          "start": 58.392,
-          "end": 119.808,
-          "dur": 61.416
+          "start": 44.28,
+          "end": 72.696,
+          "dur": 28.416
+        },
+        {
+          "index": 2,
+          "start": 73.536,
+          "end": 117.984,
+          "dur": 44.448
         }
       ]
     },
@@ -48,19 +60,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 2,
       "id": "teorema6-parte1",
       "src": "../audio/mod-3/step-03.mp3",
-      "duration": 105.72,
+      "duration": 91.704,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 63.552,
-          "dur": 63.552
+          "end": 27.912,
+          "dur": 27.912
         },
         {
           "index": 1,
-          "start": 64.032,
-          "end": 105.72,
-          "dur": 41.688
+          "start": 28.752,
+          "end": 63.312,
+          "dur": 34.56
+        },
+        {
+          "index": 2,
+          "start": 64.152,
+          "end": 91.704,
+          "dur": 27.552
         }
       ]
     },
@@ -68,19 +86,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 3,
       "id": "teorema6-parte2",
       "src": "../audio/mod-3/step-04.mp3",
-      "duration": 115.32,
+      "duration": 98.616,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 64.656,
-          "dur": 64.656
+          "end": 34.296,
+          "dur": 34.296
         },
         {
           "index": 1,
-          "start": 65.136,
-          "end": 115.32,
-          "dur": 50.184
+          "start": 35.136,
+          "end": 66.336,
+          "dur": 31.2
+        },
+        {
+          "index": 2,
+          "start": 67.176,
+          "end": 98.616,
+          "dur": 31.44
         }
       ]
     },
@@ -88,19 +112,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 4,
       "id": "teorema7-parte1",
       "src": "../audio/mod-3/step-05.mp3",
-      "duration": 113.808,
+      "duration": 106.848,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 56.064,
-          "dur": 56.064
+          "end": 31.992,
+          "dur": 31.992
         },
         {
           "index": 1,
-          "start": 56.544,
-          "end": 113.808,
-          "dur": 57.264
+          "start": 32.832,
+          "end": 62.76,
+          "dur": 29.928
+        },
+        {
+          "index": 2,
+          "start": 63.6,
+          "end": 106.848,
+          "dur": 43.248
         }
       ]
     },
@@ -108,19 +138,25 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 5,
       "id": "teorema7-parte2",
       "src": "../audio/mod-3/step-06.mp3",
-      "duration": 103.752,
+      "duration": 98.376,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 44.88,
-          "dur": 44.88
+          "end": 39.648,
+          "dur": 39.648
         },
         {
           "index": 1,
-          "start": 45.36,
-          "end": 103.752,
-          "dur": 58.392
+          "start": 40.488,
+          "end": 78.456,
+          "dur": 37.968
+        },
+        {
+          "index": 2,
+          "start": 79.296,
+          "end": 98.376,
+          "dur": 19.08
         }
       ]
     },
@@ -128,19 +164,19 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 6,
       "id": "reali-simmetrie-parseval",
       "src": "../audio/mod-3/step-07.mp3",
-      "duration": 123.096,
+      "duration": 90.864,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 55.104,
-          "dur": 55.104
+          "end": 36.768,
+          "dur": 36.768
         },
         {
           "index": 1,
-          "start": 55.584,
-          "end": 123.096,
-          "dur": 67.512
+          "start": 37.608,
+          "end": 90.864,
+          "dur": 53.256
         }
       ]
     },
@@ -148,13 +184,19 @@ window.TDS_AUDIO_MANIFEST = {
       "index": 7,
       "id": "riepilogo-orale-esercizi",
       "src": "../audio/mod-3/step-08.mp3",
-      "duration": 70.44,
+      "duration": 82.152,
       "beats": [
         {
           "index": 0,
           "start": 0.0,
-          "end": 70.44,
-          "dur": 70.44
+          "end": 47.4,
+          "dur": 47.4
+        },
+        {
+          "index": 1,
+          "start": 48.24,
+          "end": 82.152,
+          "dur": 33.912
         }
       ]
     }

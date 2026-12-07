@@ -25,7 +25,7 @@
           tex: 'f(x) \\in \\mathcal{L}(E) \\quad\\Longleftrightarrow\\quad \\int_E |f(x)|\\dd x < \\infty',
           takeaway: '💡 L’area racchiusa dal valore assoluto $|f(x)|$ sull’insieme $E$ è un numero <strong>finito</strong>.',
           subtitle: 'Una funzione sta in L di E se l’integrale del suo valore assoluto è un numero finito.',
-          speak: 'Benvenuto nella videolezione del Capitolo uno, dedicata ai Teoremi uno e due! Partiamo da zero assoluto con quattro mattoncini velocissimi. Primo mattoncino: quando vedi scritto f di x appartiene a L di E, significa semplicemente che l’area del valore assoluto di f di x sull’insieme E è un numero finito. In parole semplici, si dice che la funzione è sommabile.',
+          speak: 'Benvenuto nella videolezione del Capitolo uno, dedicata ai Teoremi uno e due. Prendiamoci il tempo necessario e partiamo davvero da zero, con quattro piccoli mattoncini molto semplici. Primo mattoncino: quando vedi scritto f di x appartiene ad L di E, come nella formula qui al centro, significa semplicemente che l’area del valore assoluto di f di x sull’insieme E è un numero finito. In termini matematici, si dice che la funzione è sommabile.',
           buildSvg: svgL1Area
         },
         {
@@ -36,7 +36,7 @@
           tex: 'f(x) \\in \\mathcal{L}^2(E) \\quad\\Longleftrightarrow\\quad \\int_E |f(x)|^2\\dd x < \\infty',
           takeaway: '💡 Qui eleviamo il modulo <strong>al quadrato</strong>: su $E = \\R$, significa <strong>segnale di energia finita</strong>!',
           subtitle: 'Una funzione sta in L due di E se è finito l’integrale del suo modulo al quadrato: è l’energia del segnale!',
-          speak: 'Secondo mattoncino, il protagonista assoluto del corso: lo spazio L due di E! Una funzione appartiene ad L due di E se l’integrale del suo modulo al quadrato è finito. Quando l’insieme E è tutta la retta dei tempi, questo integrale è esattamente l’energia del segnale: quindi stare in L due vuol dire avere energia finita!',
+          speak: 'Secondo mattoncino, che è il vero protagonista di tutto il corso: lo spazio L due di E. Osserva la differenza rispetto a prima: qui eleviamo il modulo al quadrato. Una funzione appartiene ad L due di E se l’integrale del suo modulo al quadrato è un numero finito. Quando l’insieme E è tutta la retta dei tempi, questo integrale rappresenta esattamente l’energia del segnale. Dire che un segnale sta in L due significa quindi dire che ha energia finita.',
           buildSvg: svgL2Decay
         },
         {
@@ -46,7 +46,7 @@
           tex: '|w|^2 = w \\cdot w^* \\ge 0, \\qquad (w_1 \\pm w_2)^* = w_1^* \\pm w_2^*',
           takeaway: '💡 E ricorda: la somma di un numero complesso e del suo coniugato $z + z^* = 2\\operatorname{Re}(z)$ è <strong>sempre reale</strong>!',
           subtitle: 'Per ogni numero complesso w, il modulo al quadrato è w per w coniugato, sempre maggiore o uguale a zero.',
-          speak: 'Terzo mattoncino, semplicissimo ma fondamentale per il Teorema uno: per qualunque numero complesso w, il suo modulo al quadrato è uguale a w moltiplicato per il suo complesso coniugato w asterisco, ed è sempre un numero reale maggiore o uguale a zero. E il coniugato di una somma o di una differenza è la somma o la differenza dei coniugati!'
+          speak: 'Terzo mattoncino, semplicissimo ma fondamentale per capire il Teorema uno senza esitazioni. Per qualunque numero complesso w, il suo modulo al quadrato è uguale al prodotto tra w e il suo complesso coniugato w asterisco, ed è sempre un numero reale maggiore o uguale a zero. Inoltre, il coniugato di una somma è la somma dei coniugati, e il coniugato di una differenza è la differenza dei coniugati.',
         },
         {
           eyebrow: 'MATTONCINO 4 · ENERGIA vs POTENZA (PER GLI ESERCIZI)',
@@ -55,7 +55,7 @@
           tex: 'E_s = \\int_{-\\infty}^{+\\infty} |s(t)|^2\\dd t, \\qquad P_s = \\lim_{T\\to\\infty}\\frac{1}{T}\\int_{-T/2}^{T/2} |s(t)|^2\\dd t',
           takeaway: '💡 Un segnale che si spegne ha <strong>energia finita</strong>; una sinusoide infinita ha <strong>potenza media finita</strong>!',
           subtitle: 'Segnale di energia: area totale finita e potenza zero. Segnale di potenza: durata infinita e media quadratica finita.',
-          speak: 'Quarto e ultimo mattoncino, indispensabile per gli esercizi del Capitolo uno: Energia contro Potenza media! Se il segnale si spegne nel tempo e l’area del modulo al quadrato è finita, è un segnale di energia e la sua potenza media vale zero. Se invece il segnale continua all’infinito come una sinusoide, l’energia è infinita ma la potenza media resta finita e diversa da zero. Ora siamo pronti per il Teorema uno!',
+          speak: 'Quarto e ultimo mattoncino, molto utile per gli esercizi del Capitolo uno: la distinzione tra Energia e Potenza media. Se il segnale si spegne nel tempo e l’area del modulo al quadrato è finita, come nel grafico a sinistra, si tratta di un segnale di energia e la sua potenza media vale zero. Se invece il segnale continua all’infinito come una sinusoide, a destra, la sua energia totale è infinita, ma la potenza media resta un numero finito e diverso da zero. Ora abbiamo tutto ciò che ci serve per affrontare il Teorema uno.',
           buildSvg: svgEnergyVsPower
         }
       ]
@@ -77,7 +77,7 @@
           tex: 'f_1(x),\\,f_2(x) \\in \\mathcal{L}^2(E) \\;\\Longrightarrow\\; \\int_E |f_1(x)+f_2(x)|^2\\dd x \\le 2\\int_E |f_1(x)|^2\\dd x + 2\\int_E |f_2(x)|^2\\dd x < \\infty',
           takeaway: '💡 All’orale inizia sempre scrivendo bene ipotesi, tesi e la $(x)$ esplicita su ogni funzione!',
           subtitle: 'Ipotesi: f uno e f due stanno in L due di E. Tesi: anche la loro somma sta in L due di E con il fattore due.',
-          speak: 'Cominciamo il Teorema uno: la chiusura di L due di E rispetto alla somma! All’orale comincia sempre enunciando ipotesi e tesi in modo limpido. Ipotesi: abbiamo due funzioni f uno di x ed f due di x appartenenti ad L due di E. Tesi: vogliamo dimostrare che anche la loro somma f uno di x più f due di x appartiene ad L due di E, e che l’integrale del modulo al quadrato della somma è minore o uguale al doppio della somma dei due integrali singoli.'
+          speak: 'Iniziamo dunque il Teorema uno: la chiusura dello spazio L due di E rispetto alla somma. All’esame orale conviene sempre iniziare enunciando ipotesi e tesi con grande ordine. Ipotesi: abbiamo due funzioni f uno di x ed f due di x appartenenti ad L due di E. Tesi: vogliamo dimostrare che anche la loro somma, f uno di x più f due di x, appartiene ad L due di E, e in particolare che l’integrale del modulo al quadrato della somma è minore o uguale al doppio della somma dei due integrali singoli.',
         },
         {
           eyebrow: 'PERCHÉ NON POSSIAMO INTEGRARE SUBITO?',
@@ -86,7 +86,7 @@
           tex: '|f_1(x) + f_2(x)|^2 = |f_1(x)|^2 + |f_2(x)|^2 + \\underbrace{\\big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\\big)}_{\\text{non conosciamo questo integrale!}}',
           takeaway: '💡 Per ipotesi conosciamo solo $|f_1(x)|^2$ e $|f_2(x)|^2$: dobbiamo <strong>maggiorare la parentesi mista</strong>!',
           subtitle: 'Non possiamo integrare subito perché per ipotesi non conosciamo l’integrale dei termini incrociati.',
-          speak: 'Fermati un secondo a guardare perché serve una dimostrazione! Se sviluppi subito il modulo al quadrato della somma, escono sì i due moduli al quadrato che conosciamo per ipotesi, ma escono anche i due termini incrociati tra f uno ed f due! Di quei termini misti non sappiamo ancora nulla: dobbiamo quindi trovare un trucco per maggiorarli usando solo i quadrati singoli.'
+          speak: 'Fermiamoci un secondo a capire perché serva una dimostrazione e non si possa integrare subito. Guardiamo la formula al centro: se sviluppiamo il modulo al quadrato della somma, compaiono sì i due moduli al quadrato che conosciamo per ipotesi, ma compaiono anche i due termini incrociati tra f uno ed f due. Di questi termini misti non conosciamo ancora l’integrale: dobbiamo quindi trovare una piccola strategia per maggiorarli usando soltanto i due quadrati singoli.',
         },
         {
           eyebrow: 'PASSO 1 · LA MOSSA DA JUDO',
@@ -95,7 +95,7 @@
           tex: '0 \\le |f_1(x) - f_2(x)|^2 = \\big(f_1(x)-f_2(x)\\big)\\big(f_1^*(x)-f_2^*(x)\\big) = |f_1(x)|^2 + |f_2(x)|^2 - \\Big(f_1(x)f_2^*(x) + f_2(x)f_1^*(x)\\Big)',
           takeaway: '💡 Abbiamo applicato $|w|^2 = w\\cdot w^*$ e svolto tutti e 4 i prodotti uno per uno!',
           subtitle: 'Fissato x in E, zero è minore o uguale al modulo al quadrato della differenza: svolgiamo i quattro prodotti.',
-          speak: 'Ecco la mossa geniale del Passo uno! Fissiamo un punto x qualsiasi in E e partiamo dal modulo al quadrato della differenza f uno di x meno f due di x: essendo un modulo al quadrato, è sicuramente maggiore o uguale a zero! Scriviamolo come differenza per il suo coniugato e facciamo tutti e quattro i prodotti con calma: otteniamo modulo di f uno al quadrato, più modulo di f due al quadrato, meno la parentesi coi due termini incrociati.'
+          speak: 'Ecco l’idea del Passo uno. Fissiamo un generico punto x nell’insieme E e partiamo dal modulo al quadrato della differenza tra f uno di x ed f due di x. Poiché è un modulo al quadrato, sappiamo per certo che è maggiore o uguale a zero. Ora lo riscriviamo come prodotto tra la differenza e il suo complesso coniugato, ed eseguiamo tutti e quattro i prodotti con calma. Otteniamo il modulo di f uno al quadrato, più il modulo di f due al quadrato, meno la parentesi che contiene proprio i due termini incrociati.',
         },
         {
           eyebrow: 'RISULTATO CHIAVE (★)',
@@ -105,7 +105,7 @@
           tex: 'f_1(x)f_2^*(x) + f_2(x)f_1^*(x) \\;\\le\\; |f_1(x)|^2 + |f_2(x)|^2 \\qquad (\\star)',
           takeaway: '💡 Siccome i due termini a sinistra sono complessi coniugati, la loro somma è <strong>reale</strong> ⇒ il verso $\\le$ ha senso!',
           subtitle: 'Spostando a sinistra la parentesi negativa, la somma dei termini incrociati è sempre minore o uguale alla somma dei quadrati.',
-          speak: 'Un solo gesto algebrico ed è fatta: porta a sinistra del minore o uguale la parentesi col segno meno! Cambiando lato diventa positiva e nasce la disuguaglianza stellina: la somma dei due termini incrociati è sempre minore o uguale a modulo di f uno al quadrato più modulo di f due al quadrato! E nota un dettaglio da trenta all’orale: possiamo scrivere minore o uguale perché quei due termini sono uno il coniugato dell’altro, quindi la loro somma è sempre un numero reale.'
+          speak: 'Adesso basta un solo passaggio algebrico. Prendiamo la parentesi con il segno meno e portiamola a sinistra della disuguaglianza. Cambiando membro diventa positiva, e otteniamo la relazione chiave stellina: la somma dei due termini incrociati è sempre minore o uguale alla somma dei due moduli al quadrato. Notiamo anche un dettaglio molto importante: possiamo scrivere il simbolo di minore o uguale perché i due addendi a sinistra sono uno il complesso coniugato dell’altro, quindi la loro somma è certamente un numero reale.',
         }
       ]
     },
@@ -127,7 +127,7 @@
           tex: '|f_1(x) + f_2(x)|^2 = |f_1(x)|^2 + |f_2(x)|^2 + \\underbrace{f_1(x)f_2^*(x) + f_2(x)f_1^*(x)}_{\\le\\,|f_1(x)|^2 + |f_2(x)|^2} \\;\\le\\; 2|f_1(x)|^2 + 2|f_2(x)|^2',
           takeaway: '💡 Sostituendo $(\\star)$ otteniamo due copie identiche di $|f_1(x)|^2 + |f_2(x)|^2$ ⇒ <strong>fattore $2$</strong>!',
           subtitle: 'Sostituendo stellina dentro il quadrato della somma otteniamo esattamente 2|f₁(x)|² + 2|f₂(x)|².',
-          speak: 'Adesso chiudiamo il Teorema uno in un attimo! Passo due: riprendiamo il modulo al quadrato della somma e al posto della parentesi coi termini incrociati sostituiamo la maggiorazione stellina appena trovata. Otteniamo modulo di f uno al quadrato più modulo di f due al quadrato, più un’altra copia identica di modulo di f uno al quadrato più modulo di f due al quadrato: in totale fa esattamente due volte modulo di f uno al quadrato più due volte modulo di f due al quadrato!'
+          speak: 'Adesso chiudiamo con calma il Teorema uno. Passo due: torniamo allo sviluppo del modulo al quadrato della somma, e al posto della parentesi con i termini incrociati sostituiamo la maggiorazione stellina appena dimostrata. Otteniamo modulo di f uno al quadrato più modulo di f due al quadrato, sommato a una seconda copia identica di modulo di f uno al quadrato più modulo di f due al quadrato. Raccogliendo, otteniamo esattamente due volte modulo di f uno al quadrato più due volte modulo di f due al quadrato.',
         },
         {
           eyebrow: '🚨 ATTENZIONE AL REFUSO DEL PDF!',
@@ -136,7 +136,7 @@
           tex: 'f_1 = f_2 = 1 \\;\\Longrightarrow\\; |1 + 1|^2 = 4 \\;\\not\\le\\; 1^2 + 1^2 = 2 \\qquad\\text{ma}\\qquad 4 \\le 2(1^2) + 2(1^2) = 4 \\;\\checkmark',
           takeaway: '💡 Con $f_1 = f_2 = 1$ vedi subito a occhio perché senza il $2$ la disuguaglianza è <strong>FALSA</strong>!',
           subtitle: 'Controesempio immediato: se f₁ = f₂ = 1, (1+1)² fa 4, che NON è minore o uguale a 2, ma è uguale a 2(1²+1²).',
-          speak: 'Fermati un attimo su questo avviso preziosissimo: nel PDF riassuntivo Blocco Teoremi a pagina uno manca per errore di stampa il fattore due! Guarda sul grafico il controesempio con f uno uguale f due uguale uno: il quadrato della somma fa quattro, che è più grande di due! Con il fattore due invece quattro è minore o uguale a quattro ed è perfetto. All’orale scrivi sempre il due!',
+          speak: 'Qui è bene fare una piccola pausa per segnalare un errore di stampa presente nel PDF Blocco Teoremi a pagina uno, dove manca il fattore due. Osserviamo il grafico con il controesempio più semplice possibile, f uno uguale uno ed f due uguale uno. Il quadrato della somma vale quattro, che ovviamente non è minore o uguale a due. Con il fattore due davanti, invece, otteniamo quattro minore o uguale a quattro, che è corretto. Ricordiamoci dunque di scrivere sempre il fattore due.',
           buildSvg: svgFactor2Bars
         },
         {
@@ -147,7 +147,7 @@
           tex: '\\int_E |f_1(x) + f_2(x)|^2\\dd x \\;\\le\\; 2\\int_E |f_1(x)|^2\\dd x + 2\\int_E |f_2(x)|^2\\dd x < \\infty',
           takeaway: '💡 A destra abbiamo somma di due numeri finiti ⇒ anche l’integrale a sinistra è finito ⇒ <strong>$f_1(x)+f_2(x) \\in \\mathcal{L}^2(E)$</strong>!',
           subtitle: 'Integrando su E e portando fuori il 2, il lato destro è finito per ipotesi: quindi anche la somma sta in L²(E)!',
-          speak: 'Passo tre: integriamo entrambi i membri rispetto ad x sull’insieme E! Il fattore due esce fuori dall’integrale per linearità, e a destra restano i due integrali dei quadrati di f uno e di f due, che per ipotesi sono entrambi numeri finiti. Per il criterio del confronto anche l’integrale a sinistra è finito: dunque la somma f uno di x più f due di x appartiene ancora ad L due di E!'
+          speak: 'Passo tre: integriamo entrambi i membri rispetto alla variabile x sull’insieme E. Per linearità dell’integrale il fattore due esce davanti, e a destra restano i due integrali dei moduli al quadrato di f uno e di f due. Per ipotesi entrambi sono numeri finiti. Pertanto, per il criterio del confronto, anche l’integrale a sinistra è finito: abbiamo così dimostrato che la somma f uno di x più f due di x appartiene ancora allo spazio L due di E.',
         },
         {
           eyebrow: 'BONUS DA 30 ALL’ORALE · SPAZIO VETTORIALE',
@@ -156,7 +156,7 @@
           tex: '\\int_E |\\alpha f_1(x)|^2\\dd x = |\\alpha|^2\\int_E |f_1(x)|^2\\dd x < \\infty \\;\\Longrightarrow\\; \\alpha f_1(x) + \\beta f_2(x) \\in \\mathcal{L}^2(E) \\;\\blacksquare',
           takeaway: '💡 Somma chiusa + prodotto per scalari chiuso ⇒ <strong>$\\mathcal{L}^2(E)$ è uno spazio vettoriale!</strong>',
           subtitle: 'Con una riga sul prodotto per uno scalare complesso α dimostri che L²(E) è uno spazio vettoriale completo.',
-          speak: 'Aggiungi infine questa frase bonus per prendere trenta all’orale: moltiplicando f uno di x per una costante complessa alfa, il modulo al quadrato di alfa esce fuori dall’integrale come numero finito. Unendo chiusura rispetto alla somma e rispetto al prodotto per scalari, ogni combinazione lineare resta in L due di E, cioè L due di E è uno spazio vettoriale! Teorema uno completato!'
+          speak: 'Per completare nel migliore dei modi il Teorema uno all’esame orale, aggiungiamo un’ultima osservazione sul prodotto per uno scalare. Se moltiplichiamo f uno di x per una costante complessa alfa, il modulo al quadrato di alfa esce fuori dall’integrale come numero finito. Unendo la chiusura rispetto alla somma e rispetto al prodotto per uno scalare, ogni combinazione lineare resta in L due di E: ciò significa che L due di E è uno spazio vettoriale. Il Teorema uno è così concluso.',
         }
       ]
     },
@@ -177,7 +177,7 @@
           tex: 'f(x),\\,g(x) \\in \\mathcal{L}^2(E) \\;\\Longrightarrow\\; \\int_E |f(x)\\,g(x)|\\dd x \\;\\le\\; \\left(\\int_E |f(x)|^2\\dd x\\right)^{\\!\\frac{1}{2}}\\left(\\int_E |g(x)|^2\\dd x\\right)^{\\!\\frac{1}{2}} < \\infty',
           takeaway: '💡 Dimostra <strong>due cose insieme</strong>: il prodotto $f(x)g(x)$ è sommabile ($\\in \\mathcal{L}(E)$) e vale la stima di Schwarz!',
           subtitle: 'Se f e g stanno in L²(E), l’integrale del modulo del prodotto è minore o uguale al prodotto delle due norme.',
-          speak: 'Passiamo al Teorema due: la famosissima Disuguaglianza di Schwarz integrale, chiesta ben due volte negli appelli d’orale raccolti! Ipotesi: abbiamo due funzioni f di x e g di x appartenenti ad L due di E. Tesi: il loro prodotto f di x per g di x è sommabile, cioè sta in L di E, e l’integrale del modulo di f di x per g di x è minore o uguale al prodotto delle radici quadrate dei due integrali dei quadrati!'
+          speak: 'Passiamo adesso al Teorema due: la Disuguaglianza di Schwarz integrale in L due di E, un teorema molto richiesto all’esame orale. Leggiamo con attenzione ipotesi e tesi. Ipotesi: siano f di x e g di x due funzioni appartenenti ad L due di E. Tesi: allora il loro prodotto f di x per g di x è una funzione sommabile, cioè appartiene ad L di E, e l’integrale del modulo di f di x per g di x è minore o uguale al prodotto delle radici quadrate dei due integrali dei moduli al quadrato.',
         },
         {
           eyebrow: 'PASSO 1 · MAI DIVIDERE PER ZERO!',
@@ -186,7 +186,7 @@
           tex: 'N_f \\triangleq \\left(\\int_E |f(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}} > 0, \\qquad N_g \\triangleq \\left(\\int_E |g(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}} > 0',
           takeaway: '💡 Se una delle due è nulla q.o., viene $0 \\le 0$ (vera!). Altrimenti $N_f, N_g > 0$ e possiamo dividere!',
           subtitle: 'Escludendo il caso banale nullo quasi ovunque, le norme N_f e N_g sono strettamente positive: dividere è lecito!',
-          speak: 'Passo uno, il dettaglio da studente preparatissimo: siccome tra poco dovremo dividere per le norme di f e di g, escludiamo subito il caso banale! Se almeno una delle due funzioni è nulla quasi ovunque su E, allora sia a sinistra sia a destra viene zero, e zero minore o uguale a zero è banalmente vera. Da ora possiamo quindi assumere entrambe non nulle quasi ovunque: i due numeri N con f ed N con g sono strettamente positivi e finiti!'
+          speak: 'Cominciamo la dimostrazione con un controllo preliminare fondamentale: il caso banale. Poiché nei passaggi successivi dovremo dividere per le norme di f e di g, dobbiamo assicurarci che non siano nulle. Se almeno una delle due funzioni è nulla quasi ovunque su E, allora sia l’integrale a sinistra sia il prodotto a destra valgono zero, e la disuguaglianza zero minore o uguale a zero è banalmente soddisfatta. Possiamo quindi supporre d’ora in avanti che nessuna delle due sia nulla quasi ovunque: le due norme N con f ed N con g sono allora strettamente positive e finite.',
         },
         {
           eyebrow: 'PASSO 2 · LA LEVA ALGEBRICA (🚨 REFUSO PDF #2!)',
@@ -195,7 +195,7 @@
           tex: '(a - b)^2 \\ge 0 \\;\\Longrightarrow\\; 2ab \\le a^2 + b^2 \\;\\Longrightarrow\\; a\\,b \\;\\le\\; \\frac{a^2}{2} + \\frac{b^2}{2} \\qquad (\\forall\\,a,b \\ge 0)',
           takeaway: '💡 🚨 In <code>Blocco Teoremi</code> p. 1 il verso è stampato sbagliato ($\\ge$)! Controllo lampo: con $a=1, b=0$ è $0 \\le \\frac{1}{2}$ ✓!',
           subtitle: 'Per ogni coppia di numeri reali non negativi a e b, il prodotto ab è sempre minore o uguale ad a²/2 + b²/2.',
-          speak: 'Passo due: prepariamo una disuguaglianza elementare ma potentissima! Presi due numeri reali non negativi a e b, il quadrato di a meno b è maggiore o uguale a zero. Sviluppando esce due a b minore o uguale ad a quadro più b quadro, e dividendo per due otteniamo a per b minore o uguale ad a quadro mezzi più b quadro mezzi! Attento al secondo refuso del PDF Blocco Teoremi, dove il verso era stampato al contrario: verifica sempre con a uguale uno e b uguale zero!',
+          speak: 'Passo due: richiamiamo una disuguaglianza algebrica elementare ma molto potente. Dati due numeri reali non negativi a e b, il quadrato della loro differenza a meno b è sempre maggiore o uguale a zero. Sviluppando questo quadrato e spostando il termine due a b, si ottiene che a per b è minore o uguale ad a al quadrato diviso due più b al quadrato diviso due. Come vediamo anche sul grafico, la curva a quadro più b quadro tutto diviso due sta sempre al di sopra del prodotto a per b. Attenzione al secondo refuso nel PDF Blocco Teoremi, dove il verso è stampato al contrario: il verso corretto è sempre minore o uguale.',
           buildSvg: svgAbIneq
         }
       ]
@@ -218,7 +218,7 @@
           tex: '\\frac{|f(x)\\,g(x)|}{\\left(\\int_E |f(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}}\\left(\\int_E |g(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}}} \\;\\le\\; \\frac{|f(x)|^2}{2\\int_E |f(y)|^2\\dd y} + \\frac{|g(x)|^2}{2\\int_E |g(y)|^2\\dd y}',
           takeaway: '💡 La lettera <strong>$y$</strong> al denominatore ti ricorda che è una <strong>COSTANTE numerica</strong> (non dipende da $x$)!',
           subtitle: 'Elevando al quadrato a destra le radici spariscono; i denominatori con la variabile muta y sono costanti rispetto a x.',
-          speak: 'Ecco il colpo di genio del Teorema due! Passo tre: fissato un generico punto x in E, scegliamo a uguale al modulo di f di x diviso la norma N con f, e b uguale al modulo di g di x diviso la norma N con g. Nota perché scriviamo la lettera y dentro gli integrali al denominatore: in un integrale definito la variabile è muta, e usare y ci fa vedere subito che quei denominatori sono costanti che non dipendono da x! Infilando a e b nella disuguaglianza del passo due, a destra le radici quadrate spariscono!'
+          speak: 'Arriviamo ora al passaggio centrale del Teorema due. Passo tre: fissato un generico punto x in E, scegliamo come numero a il rapporto tra il modulo di f di x e la norma N con f, e in modo analogo scegliamo b per la funzione g. Osserviamo con cura perché abbiamo scritto la variabile y negli integrali al denominatore. In un integrale definito la variabile di integrazione è muta, e scrivere y ci ricorda immediatamente che quei denominatori sono semplici costanti numeriche che non dipendono da x. Sostituendo a e b nella disuguaglianza del passo precedente, a destra le radici quadrate ai denominatori si eliminano elevando al quadrato.',
         },
         {
           eyebrow: 'PASSO 4 · IL MOMENTO MAGICO!',
@@ -227,7 +227,7 @@
           tex: '\\frac{\\int_E |f(x)\\,g(x)|\\dd x}{\\left(\\int_E |f(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}}\\left(\\int_E |g(y)|^2\\dd y\\right)^{\\!\\frac{1}{2}}} \\;\\le\\; \\frac{\\cancel{\\int_E |f(x)|^2\\dd x}}{2\\cancel{\\int_E |f(y)|^2\\dd y}} + \\frac{\\cancel{\\int_E |g(x)|^2\\dd x}}{2\\cancel{\\int_E |g(y)|^2\\dd y}} = \\frac{1}{2} + \\frac{1}{2} = \\mathbf{1}',
           takeaway: '💡 $\\int_E |f(x)|^2\\dd x$ e $\\int_E |f(y)|^2\\dd y$ sono lo <strong>STESSO numero positivo</strong> ⇒ si elidono!',
           subtitle: 'Portando fuori i denominatori costanti, ogni frazione a destra si semplifica a 1/2: e 1/2 + 1/2 fa esattamente 1!',
-          speak: 'Passo quattro, il momento più bello della dimostrazione! Integriamo entrambi i membri rispetto ad x sull’insieme E. Siccome i denominatori sono costanti, escono fuori dagli integrali! Adesso guarda a destra: sopra hai l’integrale in de x di modulo di f di x al quadrato, e sotto hai due volte lo stesso identico integrale scritto con la variabile muta y! Sono esattamente lo stesso numero positivo, quindi si cancellano lasciando un mezzo! Identica cosa per g: rimane un mezzo! E un mezzo più un mezzo fa esattamente uno!'
+          speak: 'Passo quattro, il momento più elegante della dimostrazione. Integriamo entrambi i membri rispetto ad x sull’insieme E. Poiché tutti i denominatori sono costanti, possiamo portarli fuori dagli integrali in de x. Guardiamo adesso cosa resta a destra: nella prima frazione, al numeratore abbiamo l’integrale in de x del modulo di f di x al quadrato, e al denominatore abbiamo due volte lo stesso identico integrale scritto nella variabile muta y. Poiché rappresentano esattamente lo stesso numero positivo, si semplificano lasciando un mezzo. Lo stesso accade per la seconda frazione relativa a g. E un mezzo più un mezzo fa esattamente uno.',
         },
         {
           eyebrow: 'PASSO 5 · CONCLUSIONE DEL TEOREMA 2 ■',
@@ -237,7 +237,7 @@
           tex: '\\int_E |f(x)\\,g(x)|\\dd x \\;\\le\\; \\left(\\int_E |f(x)|^2\\dd x\\right)^{\\!\\frac{1}{2}}\\left(\\int_E |g(x)|^2\\dd x\\right)^{\\!\\frac{1}{2}} < \\infty \\quad \\blacksquare',
           takeaway: '💡 Uguaglianza esatta $\\iff a = b$ q.o., cioè quando $|f(x)|$ e $|g(x)|$ sono <strong>proporzionali</strong>!',
           subtitle: 'Moltiplicando per il denominatore positivo (il verso ≤ non cambia) otteniamo esattamente la Disuguaglianza di Schwarz!',
-          speak: 'Ultimo passaggio: moltiplichiamo entrambi i membri per il denominatore positivo di sinistra, così il verso minore o uguale resta intatto, e rinominiamo la variabile muta y in x. Otteniamo esattamente la Disuguaglianza di Schwarz, e poiché il lato destro è prodotto di due numeri finiti, abbiamo dimostrato anche che il prodotto f di x per g di x è sommabile! Dimostrazione completata da trenta e lode!'
+          speak: 'Siamo all’ultimo passaggio del Teorema due. Moltiplichiamo entrambi i membri per il denominatore di sinistra, che è un numero strettamente positivo e dunque conserva il verso minore o uguale, e rinominiamo la variabile muta y di nuovo in x. Otteniamo esattamente la tesi della Disuguaglianza di Schwarz. Inoltre, essendo il membro destro prodotto di due numeri finiti, resta dimostrato allo stesso tempo che il prodotto f di x per g di x è sommabile, ossia appartiene ad L di E.',
         }
       ]
     },
@@ -258,7 +258,7 @@
           tex: '\\text{Th. 1: } 0 \\le |f_1 - f_2|^2 \\;\\to\\; (\\star) \\;\\to\\; \\mathbf{2}|f_1|^2 + \\mathbf{2}|f_2|^2 \\qquad|\\qquad \\text{Th. 2: } ab \\le \\frac{a^2+b^2}{2} \\;\\to\\; \\frac{1}{2}+\\frac{1}{2}=1',
           takeaway: '💡 Due dimostrazioni cortissime: se ricordi queste due leve, le ricostruisci in 2 minuti all’orale!',
           subtitle: 'Teorema 1: |f₁−f₂|² ≥ 0 → stima (★) → fattore 2. Teorema 2: caso banale → ab ≤ (a²+b²)/2 → 1/2 + 1/2 = 1.',
-          speak: 'Ripasso lampo in trenta secondi! Teorema uno: parti da zero minore o uguale al quadrato della differenza f uno meno f due, isola i termini incrociati, infilali dentro il quadrato della somma ottenendo il fattore due, e integra! Teorema due, Schwarz: escludi il caso banale, parti da a per b minore o uguale ad a quadro mezzi più b quadro mezzi, sostituisci a e b normalizzati con variabile muta y, integra ottenendo un mezzo più un mezzo uguale a uno e moltiplica per il denominatore!'
+          speak: 'Facciamo infine un breve riepilogo ordinato per fissare entrambi i teoremi nella memoria. Nel Teorema uno si parte da zero minore o uguale al modulo al quadrato della differenza tra f uno ed f due, si isolano i termini incrociati nella stima stellina, la si sostituisce nel quadrato della somma ottenendo il fattore due, e infine si integra su E. Nel Teorema due si esclude prima il caso banale nullo quasi ovunque, si usa a per b minore o uguale ad a quadro mezzi più b quadro mezzi, si scelgono a e b normalizzati con variabile muta y, si integra ottenendo un mezzo più un mezzo uguale a uno, e si moltiplica per il denominatore.',
         },
         {
           eyebrow: 'PRIMA DEGLI ESERCIZI · 3 TRAPPOLE D’ESAME',
@@ -267,7 +267,7 @@
           tex: 'P_{A\\cos(2\\pi f_0 t + \\varphi)} = \\frac{A^2}{2}, \\qquad P_{A\\,u(t)} = \\frac{A^2}{2}, \\qquad \\sinc(t) \\in \\mathcal{L}^2(\\R) \\setminus \\mathcal{L}^1(\\R)',
           takeaway: '💡 Ora scorri sotto: prova il <strong>Lab interattivo</strong>, svolgi i <strong>6 esercizi d’esame</strong> e spunta Th. 1 e Th. 2!',
           subtitle: 'Cosinusoide → P = A²/2; gradino su mezzo asse → P = A²/2; sinc(t) sta in L² ma NON in L¹!',
-          speak: 'Prima di buttarti sui sei esercizi veri d’esame qui sotto, ricorda tre trappole classiche del Capitolo uno! Prima: una cosinusoide di ampiezza A ha potenza media A al quadrato diviso due. Seconda: una costante A che dura solo su metà dell’asse reale, come il gradino A per u di t, ha anch’essa potenza A quadro diviso due, non A quadro! Terza: la funzione sinc di t è il controesempio famoso dell’orale, perché sta in L due ma non sta in L uno! Buon allenamento!',
+          speak: 'Prima di passare agli esercizi qui sotto, teniamo a mente tre insidie classiche del Capitolo uno. Prima: una cosinusoide di ampiezza A ha potenza media uguale ad A al quadrato diviso due. Seconda: una costante A definita soltanto su metà dell’asse reale, come il segnale gradino A per u di t, ha anch’essa potenza media pari ad A al quadrato diviso due, e non A al quadrato. Terza: la funzione sinc di t, disegnata qui sopra, è l’esempio fondamentale richiesto all’orale, perché appartiene ad L due ma non appartiene ad L uno. Ora puoi esercitarti con il laboratorio e i sei esercizi d’esame.',
           buildSvg: svgSincTrap
         }
       ]
