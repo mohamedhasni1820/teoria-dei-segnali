@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 4B — Teoremi 10, 11 e 12: Parseval, Derivazione e Trasformata in L² | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 4B — Teorema 10 (Parseval, chiesto 2× all'orale), Teorema 11 (Derivazione in tempo e frequenza, 1× orale + 4× esercizi orali) e Teorema 12 (Trasformata di Fourier in L²: ||s̃ - s||² = 0), spiegati da zero senza abbreviazioni, 6 refusi dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab Parseval/dB live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 4B -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-4b/manifest.js"></script>
+  <script defer src="videolezione-t10-12.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 4B (Th. 10–12)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-08-09.html">← Mod. 4A (Th. 8–9)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-th10">Th. 10 Parseval 🔥</a>
+      <a href="#sec-th11">Th. 11 Derivazione</a>
+      <a href="#sec-th12">Th. 12 TF in $\Ltwo$</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 4B">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 4B · Capitolo 4 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (24 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Perché questi 3 Teoremi? (+ Refusi)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th10"><span class="sidebar-num">T10</span><span>Teorema 10 · Parseval 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th11"><span class="sidebar-num">T11</span><span>Teorema 11 · Derivazione $t$ e $f$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th12"><span class="sidebar-num">T12</span><span>Teorema 12 · TF in $\Ltwo$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Parseval &amp; Banda dB Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 10–12, pp. 16–20)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 2)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Parseval 2×, Deriv. 1×)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo (§4.2, §4.5, §7.1, pp. 50–101)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (Es. 4.3 &amp; Es. 6.2)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2006_261118_151917.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini · Esercizi 06 (Bandlimiting)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 4B · Modalità Esame</span>
+            <span class="badge badge-oral">🔥 Parseval 2× · Derivazione 1× · 4× Esercizi Orale!</span>
+            <span class="badge badge-core">Capitolo 4 · Energia, Derivate &amp; $\Ltwo$</span>
+            <span class="badge badge-lab">24 Formule Cinema 16:9 + Lab Parseval/dB</span>
+          </div>
+          <h1>Teoremi 10, 11 e 12: Parseval, Derivazione &amp; Trasformata di Fourier in $\Ltwo$</h1>
+          <p class="hero-subtitle">
+            Nel Modulo 4A abbiamo scoperto che lo spazio $\Lone$ non è chiuso rispetto alla Trasformata ($\Pi(t/T) \leftrightarrow T\sinc(fT) \notin \Lone$). Qui risolviamo tutto in <strong>3 teoremi fondamentali</strong>: il <strong>Teorema di Parseval (Th. 10)</strong> per calcolare energie e bande in frequenza senza fatica, la <strong>Derivazione in tempo e frequenza (Th. 11)</strong> per trasformare rampe e segnali a tratti in pochi secondi, e la <strong>Trasformata in $\Ltwo$ (Th. 12)</strong> che dimostra la perfetta invertibilità $\tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$! Tutto con <strong>6 refusi reali dei PDF corretti</strong>, videolezione Cinema 16:9 lenta da professore e <strong>6 esercizi ufficiali d'esame</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine dei Teoremi 10, 11 e 12">
+            <span class="formula-chip">$\int_{-\infty}^{+\infty}|s(t)|^2\dd t = \int_{-\infty}^{+\infty}|S(f)|^2\dd f$</span>
+            <span class="formula-chip">$\F[s^{(n)}(t)] = (j2\pi f)^n S(f)$</span>
+            <span class="formula-chip">$\F[(-j2\pi t)^n s(t)] = S^{(n)}(f)$</span>
+            <span class="formula-chip">$\|\tilde{s}(t) - s(t)\|^2 = 0 \implies \tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (24 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th10">📖 Vai subito al Teorema 10 (Parseval) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 4B">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/8 · Da Zero</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · PERCHÉ QUESTI 3 TEOREMI?</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Parseval, Derivazione e il salvataggio in $\Ltwo$</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata dei Teoremi 10, 11 e 12.</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (24 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 24 formule del Modulo 4B (Teoremi 10, 11 &amp; 12)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — SPIEGATO DA ZERO & AUDIT DEI 6 REFUSI PDF
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Spiegato da Zero: a cosa servono i Teoremi 10, 11 e 12?</h2>
+          <p>
+            Prima di scrivere una sola equazione, capiamo bene il senso pratico di ciascuno dei 3 teoremi di questo modulo:
+          </p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>⚡ Teorema 10 — Parseval (Energia)</h4>
+              <p style="margin-bottom:0;">
+                L'energia totale di un segnale è <strong>identica</strong> sia che la calcoli nel tempo ($\int |s(t)|^2\dd t$) sia in frequenza ($\int |S(f)|^2\dd f$)! Ti permette di calcolare integrali difficilissimi come $\int_{-\infty}^{+\infty} \sinc^2(Bt)\dd t$ trasformandoli in un banale rettangolo in frequenza, e di sapere quanta energia perdi tagliando le alte frequenze (filtri anti-aliasing in dB!).
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>📐 Teorema 11 — Derivazione ($t$ e $f$)</h4>
+              <p style="margin-bottom:0;">
+                Derivare nel <strong>tempo</strong> equivale a moltiplicare lo spettro per <strong>$+(j2\pi f)$</strong>; derivare in <strong>frequenza</strong> equivale a moltiplicare il segnale nel tempo per <strong>$-(j2\pi t)$</strong>! Attenzione a questo scambio di segno $+$ vs $-$: è la chiave di quasi tutti gli esercizi scritti e orali su rampe, trapezi e Gaussiane!
+              </p>
+            </div>
+          </div>
+          <p style="margin-top:0.8rem;">
+            <strong>E il Teorema 12 (Trasformata in $\Ltwo$)?</strong> Nel Modulo 4A abbiamo scoperto che $\sinc(t) \in \Ltwo$ ma $\sinc(t) \notin \Lone$, quindi l'integrale diretto di Lebesgue $\int_{-\infty}^{+\infty}\sinc(t)e^{-j2\pi f t}\dd t$ non converge assolutamente! Il <strong>Teorema 12</strong> risolve definitivamente il problema definendo $S(f)$ e l'antitrasformata $\tilde{s}(t)$ come limiti in media quadratica di funzioni troncate ($s_T(t)$ e $S_B(f)$) e dimostrando che l'energia dell'errore $\|\tilde{s}(t) - s(t)\|^2$ vale esattamente <strong>$0$</strong>, cioè $\tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$!
+          </p>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 6 Refusi / Errori Reali nei PDF Ufficiali su Th. 10, 11 e 12 (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Th. 10 — REFUSO TERMINOLOGICO):</strong> scrive <em>"scrivo SOLO $s(t)$ come la sua <strong>trasformata</strong>"</em>. <strong>NO!</strong> Va scritto come la sua <strong>antitrasformata</strong> $s(t) = \int_{-\infty}^{+\infty} S(f)e^{j2\pi f t}\dd f$!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Th. 11 — ERRORE GRAVE DI CALCOLO!):</strong> scrive $\frac{\dd e^{kx}}{\dd x} = \dd(kx)e^{kx}$ (falso! La derivata è $\frac{\dd e^{kx}}{\dd x} = k\,e^{kx}$!), inoltre scrive $S_1(f) = (j2\pi f)^2 S(f)$ (pedice sbagliato: per l'ordine 2 è $S_2(f)$!) e omette il <strong>segno meno</strong> di $(-j2\pi t)^n$ nella derivazione in frequenza!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Th. 12 — ERRORE GRAVISSIMO DI IPOTESI!):</strong> scrive <code>Ip: s(t) ∈ L(R)</code> invece di <strong>$s(t) \in \Ltwo$</strong>! E inverte la freccia logica finale scrivendo $\tilde{s} = s \implies \|\tilde{s}-s\|^2 = 0$ invece di $\|\tilde{s}-s\|^2 = 0 \implies \tilde{s} \stackrel{\text{q.o.}}{=} s$!</li>
+              <li><strong><code>Teoremi teoria</code> pp. 19–20 (Th. 12 — MIX PEDICI $F$ e $B$):</strong> mescola $\lim_{F\to\infty}\tilde{s}_F(t)$ a sinistra con $\lim_{B\to\infty}\int S_B(f)e^{j2\pi f t}\dd f$ a destra! Qui usiamo <strong>coerentemente $B$ ovunque</strong> ($\tilde{s}_B(t)$, $S_B(f)$, $\lim_{B\to\infty}$, come in Garbo eqs. 4.2.28–4.2.35).</li>
+              <li><strong>Garbo (<code>Lezioni</code> §4.5, p. 60 / PDF p. 66, eq. 4.5.20):</strong> stampa $\frac{\dd^n s(t)}{\dd t^n} = \int_{-\infty}^{\infty} (j2\pi f)^n S(f) e^{j2\pi f}\dd f$ dimenticando la variabile <strong>$t$</strong> all'esponente ($e^{j2\pi f t}$)!</li>
+              <li><strong>Garbo (<code>Lezioni</code> §7.1, p. 101, Esempio 7.3) &amp; Mangione (<code>Soluzioni</code> Es. 6.1, p. 19):</strong> Garbo chiama <em>"densità spettrale di potenza"</em> quella di un segnale di energia (è <strong>densità spettrale di energia</strong>!), e Mangione scrive $+j2\pi t\,p(t) = \F^{-1}[P'(f)]$ dimenticando il segno meno (che poi compensa due righe dopo)!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 10 — TEOREMA DI PARSEVAL (CONSERVAZIONE ENERGIA)
+             ================================================================ -->
+        <section id="sec-th10">
+          <h2><span class="sec-num">T10</span> 🏆 Teorema 10 — Teorema di Parseval (Conservazione dell'Energia) <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 2× all'orale!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 09/07/2021 (p. 3) e 17/09/2021 (p. 4) — richiesto come <em>"Uguaglianza di Parseval"</em>.
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato — Teorema 10 (Teoremi teoria p. 16 · Garbo §7.1 p. 99 &amp; §4.2 p. 52)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Ltwo$ un segnale ad energia finita e $S(f) = \F[s(t)]$ la sua Trasformata di Fourier.<br>
+              <strong>Tesi:</strong> L'energia del segnale nel dominio del tempo coincide esattamente con l'integrale del modulo al quadrato dello spettro nel dominio della frequenza:
+              $$E = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \int_{-\infty}^{+\infty} |S(f)|^2\dd f$$
+              La funzione non negativa $W(f) \triangleq |S(f)|^2$ si chiama <strong>densità spettrale di energia</strong> del segnale $s(t)$.
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Teoremi teoria p. 16 · Garbo §7.1 eqs. 7.1.1–7.1.2)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo l'energia tramite il prodotto con il coniugato ($|w|^2 = w \cdot w^*$):</strong>
+                $$E = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \int_{-\infty}^{+\infty} s(t)\,s^*(t)\dd t$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sostituiamo SOLO $s(t)$ (NON $s^*(t)$!) con la sua ANTITRASFORMATA di Fourier:</strong>
+                Ricordando che $s(t) = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$ (con esponente $+$!):
+                $$E = \int_{-\infty}^{+\infty} s^*(t)\left(\int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f\right)\dd t$$
+              </li>
+              <li>
+                <strong>Passo 3 — Scambiamo l'ordine di integrazione e portiamo fuori il segno di coniugazione:</strong>
+                Portando $S(f)$ fuori dall'integrale in $\dd t$ otteniamo $\int_{-\infty}^{+\infty} S(f)\left(\int_{-\infty}^{+\infty} s^*(t)\,e^{j2\pi f t}\dd t\right)\dd f$. Ora notiamo che $(e^{-j2\pi f t})^* = e^{+j2\pi f t}$, quindi $s^*(t)\,e^{j2\pi f t} = \big(s(t)\,e^{-j2\pi f t}\big)^*$! Portando l'asterisco fuori dall'integrale interno:
+                $$E = \int_{-\infty}^{+\infty} S(f)\left(\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t\right)^{\!*}\dd f$$
+              </li>
+              <li>
+                <strong>Passo 4 — Riconosciamo $S(f)$ dentro la parentesi e chiudiamo:</strong>
+                La parentesi interna è esattamente la Trasformata diretta $S(f) = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$, dunque col coniugato diventa $S^*(f)$:
+                $$E = \int_{-\infty}^{+\infty} S(f)\,S^*(f)\dd f = \int_{-\infty}^{+\infty} |S(f)|^2\dd f \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">🎓 Due Bonus da 30 e Lode all'Orale — Rigore (Nota 9 Garbo) &amp; Parseval Generalizzato</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Nota di rigore (Garbo p. 99, Nota 9 &amp; §4.2 pp. 50–52):</strong> lo scambio di integrali del Passo 3 è formale (vale direttamente per Fubini se $s, S \in \Lone$); in Garbo §4.2 lo stesso risultato è dimostrato in modo del tutto rigoroso per $s \in \Lone \cap \Ltwo$ inserendo una funzione ausiliaria smorzante $\phi(t) = e^{-t^2}$ e passando al limite con il II Teorema di Lebesgue, per poi estenderlo a tutto $\Ltwo$ per continuità!</li>
+              <li><strong>Parseval Generalizzato (Conservazione del Prodotto Scalare · Garbo eqs. 4.2.21 &amp; 7.1.8–7.1.9):</strong> sostituendo $s_1(t)$ al posto di $s(t)$ e $s_2^*(t)$ al posto di $s^*(t)$ con gli stessi identici 4 passi, otteniamo:
+                $$\inner{s_1}{s_2} = E_{12} = \int_{-\infty}^{+\infty} s_1(t)\,s_2^*(t)\dd t = \int_{-\infty}^{+\infty} S_1(f)\,S_2^*(f)\dd f = \inner{S_1}{S_2}$$
+                Cioè la Trasformata di Fourier è un'<strong>isometria</strong> di $\Ltwo$: conserva sia le energie (lunghezze) sia i prodotti scalari (angoli e ortogonalità)!</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 11 — DERIVAZIONE NEL TEMPO E NELLA FREQUENZA
+             ================================================================ -->
+        <section id="sec-th11">
+          <h2><span class="sec-num">T11</span> 🏆 Teorema 11 — Derivazione nel Dominio del Tempo e della Frequenza <span class="badge badge-oral" style="vertical-align:middle;">🔥 Chiesto 1× + 4× Esercizi Orale</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 12/11/2021 (p. 5: <em>"Trasformata della derivata"</em>), più applicato direttamente in <strong>4 esercizi d'orale</strong> (25/06/2021 p. 2 e 09/07/2021 p. 3)!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 11 (Teoremi teoria pp. 17–18 · Garbo §4.5 p. 60)</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Parte A — Derivazione nel Tempo:</strong> Se $s(t)$ è derivabile fino all'ordine $n - 1$ con derivata $(n-1)$-esima continua e derivabile quasi ovunque, e se $\dfrac{\dd^n s(t)}{\dd t^n} \in \Ltwo$, allora:
+                $$\F\!\left[\frac{\dd^n s(t)}{\dd t^n}\right] = (j2\pi f)^n\,S(f)$$</li>
+              <li><strong>Parte B — Derivazione in Frequenza:</strong> Se $S(f)$ è derivabile fino all'ordine $n - 1$ con derivata $(n-1)$-esima continua e derivabile quasi ovunque, e se $\dfrac{\dd^n S(f)}{\dd f^n} \in \Ltwo$, allora:
+                $$\F\!\left[(-j2\pi t)^n\,s(t)\right] = \frac{\dd^n S(f)}{\dd f^n} \qquad \Longleftrightarrow \qquad \F\!\left[t^n\,s(t)\right] = \left(\frac{j}{2\pi}\right)^n \frac{\dd^n S(f)}{\dd f^n}$$</li>
+            </ul>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Completa di Entrambe le Parti (Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Parte A (Tempo — 1° ordine):</strong> partiamo dall'<strong>antitrasformata</strong> di Fourier (dove la variabile $t$ compare SOLO dentro $e^{+j2\pi f t}$!):
+                $$s(t) = \F^{-1}[S(f)] = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$$
+                Derivando entrambi i membri rispetto a $t$ sotto il segno di integrale (usando $\frac{\dd}{\dd t}e^{j2\pi f t} = (j2\pi f)\,e^{j2\pi f t}$):
+                $$\frac{\dd s(t)}{\dd t} = \int_{-\infty}^{+\infty} \Big[(j2\pi f)\,S(f)\Big]\,e^{j2\pi f t}\dd f = \F^{-1}\!\big[(j2\pi f)\,S(f)\big]$$
+                Leggendo l'uguaglianza al contrario (applicando $\F$ a entrambi i membri):
+                $$\F\!\left[\frac{\dd s(t)}{\dd t}\right] = (j2\pi f)\,S(f)$$
+              </li>
+              <li>
+                <strong>Parte A (Tempo — ordine $n$):</strong> ripetendo la derivazione rispetto a $t$ esattamente $n$ volte, ad ogni passo scende un nuovo fattore $(j2\pi f)$ dall'esponenziale $e^{j2\pi f t}$:
+                $$\frac{\dd^n s(t)}{\dd t^n} = \int_{-\infty}^{+\infty} (j2\pi f)^n\,S(f)\,e^{j2\pi f t}\dd f \;\Longleftrightarrow\; \F\!\left[\frac{\dd^n s(t)}{\dd t^n}\right] = (j2\pi f)^n\,S(f) \quad \checkmark$$
+              </li>
+              <li>
+                <strong>Parte B (Frequenza — ordine $n$):</strong> ora partiamo invece dalla <strong>trasformata diretta</strong> (dove la variabile $f$ compare SOLO dentro $e^{-j2\pi f t}$, con il <strong>segno meno</strong>!):
+                $$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$$
+                Derivando $n$ volte rispetto a $f$ sotto il segno di integrale (ad ogni derivata scende un fattore <strong>$-j2\pi t$</strong> da $e^{-j2\pi f t}$!):
+                $$\frac{\dd^n S(f)}{\dd f^n} = \int_{-\infty}^{+\infty} \Big[(-j2\pi t)^n\,s(t)\Big]\,e^{-j2\pi f t}\dd t = \F\!\left[(-j2\pi t)^n\,s(t)\right] \quad \blacksquare$$
+                <span class="step-why"><strong>Forma operativa comodissima allo scritto (vedi Es. 5!):</strong> poiché $\frac{1}{-j2\pi} = +\frac{j}{2\pi}$ (perché $\frac{1}{-j} = +j$!), dividendo per $(-j2\pi)^n$ otteniamo $\F\!\left[t^n\,s(t)\right] = \left(\dfrac{j}{2\pi}\right)^n \dfrac{\dd^n S(f)}{\dd f^n}$!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>⏱️ Derivata nel TEMPO $\to$ Segno $+$</h4>
+              <p style="margin-bottom:0;">Nasce dall'<strong>antitrasformata</strong> ($e^{\mathbf{+}j2\pi f t}$): derivare $s(t)$ moltiplica $S(f)$ per <strong>$+(j2\pi f)^n$</strong> (enfatizza le alte frequenze!).</p>
+            </div>
+            <div class="compare-card">
+              <h4>📡 Derivata in FREQUENZA $\to$ Segno $-$</h4>
+              <p style="margin-bottom:0;">Nasce dalla <strong>trasformata diretta</strong> ($e^{\mathbf{-}j2\pi f t}$): derivare $S(f)$ corrisponde a moltiplicare $s(t)$ per <strong>$(-j2\pi t)^n$</strong>!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 12 — TRASFORMATA DI FOURIER IN L²(R) (INVERSIONE q.o.)
+             ================================================================ -->
+        <section id="sec-th12">
+          <h2><span class="sec-num">T12</span> 🏆 Teorema 12 — Trasformata di Fourier in $\Ltwo$ ($\tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$)</h2>
+          <p>
+            Questo è il teorema che corona tutto il Capitolo 4 (Garbo §4.2 pp. 52–54, <code>Teoremi teoria</code> pp. 19–20): se $s(t) \in \Ltwo$ (anche se NON è in $\Lone$, come $\sinc(t)$ o $\frac{1}{1+jt}$!), come definiamo la sua trasformata $S(f)$ e come dimostriamo che antitrasformando riotteniamo davvero $s(t)$ quasi ovunque?
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">🧱 Idea Chiave prima della Dimostrazione — Perché Usiamo le Troncate $s_T(t)$ e $S_B(f)$?</div>
+            <p style="margin-bottom:0;">
+              Se $s(t) \in \Ltwo$ non è sommabile, ritagliamo il segnale su $[-T/2, T/2]$: $s_T(t) = s(t)\Pi(t/T)$. Poiché ha supporto limitato ed energia finita, per la Disuguaglianza di Schwarz (Th. 2!) $s_T(t)$ è automaticamente <strong>anche in $\Lone$</strong>! Dunque la sua trasformata classica $S_T(f) = \int_{-\infty}^{+\infty} s_T(t)e^{-j2\pi f t}\dd t$ esiste sempre! Inoltre, per Parseval $\|S_{T'} - S_T\| = \|s_{T'} - s_T\| \to 0$, quindi $\{S_T(f)\}$ è di Cauchy e per <strong>completezza di $\Ltwo$</strong> converge in media quadratica a un unico spettro $S(f) = \lim_{T\to\infty} S_T(f) \in \Ltwo$! Allo stesso modo, troncando lo spettro con $S_B(f) = S(f)\Pi(f/B) \in \Lone \cap \Ltwo$, definiamo l'antitrasformata come limite in $\Ltwo$: $\tilde{s}(t) = \lim_{B\to\infty}\tilde{s}_B(t) = \lim_{B\to\infty}\int_{-\infty}^{+\infty} S_B(f)e^{j2\pi f t}\dd f$.
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato — Teorema 12 (Teoremi teoria pp. 19–20 · Garbo §4.2 eqs. 4.2.33–4.2.38)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Ltwo$, sia $S(f) = \lim_{T\to\infty} S_T(f) = \lim_{T\to\infty}\int_{-\infty}^{+\infty} s_T(t)e^{-j2\pi f t}\dd t$ la sua trasformata in $\Ltwo$ e sia $\tilde{s}(t) = \lim_{B\to\infty} \tilde{s}_B(t) = \lim_{B\to\infty}\int_{-\infty}^{+\infty} S_B(f)e^{j2\pi f t}\dd f$ la sua antitrasformata (limiti intesi in media quadratica in $\Ltwo$).<br>
+              <strong>Tesi:</strong> L'antitrasformata coincide con il segnale di partenza <strong>quasi ovunque</strong>:
+              $$\tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Completa in 6 Passi (Pedice $B$ Coerente Ovunque — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Impostiamo l'energia della differenza $\|\tilde{s}(t) - s(t)\|^2$ (equazione $(1)$):</strong>
+                Per provare che $\tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)$, calcoliamo la norma al quadrato della differenza sviluppando $|\tilde{s}(t) - s(t)|^2 = (\tilde{s}(t) - s(t))(\tilde{s}^*(t) - s^*(t))$:
+                $$\|\tilde{s}(t) - s(t)\|^2 = \int_{-\infty}^{+\infty} |s(t)|^2\dd t + \int_{-\infty}^{+\infty} |\tilde{s}(t)|^2\dd t - \int_{-\infty}^{+\infty} s(t)\,\tilde{s}^*(t)\dd t - \int_{-\infty}^{+\infty} s^*(t)\,\tilde{s}(t)\dd t \qquad (1)$$
+              </li>
+              <li>
+                <strong>Passo 2 — Applichiamo Parseval (Teorema 10) ai primi due integrali:</strong>
+                Poiché sia $s(t)$ sia $\tilde{s}(t)$ sono legati a $S(f)$ per isometria in $\Ltwo$, valgono entrambe le uguaglianze di Parseval:
+                $$\int_{-\infty}^{+\infty} |s(t)|^2\dd t = \int_{-\infty}^{+\infty} |\tilde{s}(t)|^2\dd t = \int_{-\infty}^{+\infty} |S(f)|^2\dd f$$
+              </li>
+              <li>
+                <strong>Passo 3 — Calcoliamo il primo termine misto $\int_{-\infty}^{+\infty} s(t)\,\tilde{s}^*(t)\dd t$ tramite le troncate $s_T$ e $S_B$:</strong>
+                Sostituiamo $s(t) = \lim_{T\to\infty} s_T(t)$ e $\tilde{s}(t) = \lim_{B\to\infty}\int_{-\infty}^{+\infty} S_B(f)e^{j2\pi f t}\dd f$ (usando la continuità del prodotto scalare in $\Ltwo$ per portare i limiti fuori!):
+                $$\int_{-\infty}^{+\infty} s(t)\,\tilde{s}^*(t)\dd t = \int_{-\infty}^{+\infty} \left(\lim_{T\to\infty} s_T(t)\right)\left[\lim_{B\to\infty}\int_{-\infty}^{+\infty} S_B(f)\,e^{j2\pi f t}\dd f\right]^{\!*}\dd t$$
+                Portando il coniugato dentro l'integrale interno (dove $(e^{+j2\pi f t})^* = e^{-j2\pi f t}$!) e i limiti fuori:
+                $$= \lim_{\substack{T\to\infty \\ B\to\infty}} \int_{-\infty}^{+\infty} s_T(t)\left[\int_{-\infty}^{+\infty} S_B^*(f)\,e^{-j2\pi f t}\dd f\right]\dd t$$
+              </li>
+              <li>
+                <strong>Passo 4 — Scambiamo gli integrali (Fubini, lecito perché $s_T, S_B \in \Lone$!) e riconosciamo $S_T(f)$ (equazione $(2)$):</strong>
+                $$= \lim_{\substack{T\to\infty \\ B\to\infty}} \int_{-\infty}^{+\infty} S_B^*(f)\underbrace{\left[\int_{-\infty}^{+\infty} s_T(t)\,e^{-j2\pi f t}\dd t\right]}_{=\,S_T(f)}\dd f = \lim_{\substack{T\to\infty \\ B\to\infty}} \int_{-\infty}^{+\infty} S_B^*(f)\,S_T(f)\dd f = \int_{-\infty}^{+\infty} |S(f)|^2\dd f \qquad (2)$$
+                <span class="step-why">Qui vedi perché servivano le troncate $s_T$ e $S_B$: essendo in $\Lone$, lo scambio degli integrali è 100% rigoroso per il Teorema di Fubini! E al limite $S_B^* \to S^*$ e $S_T \to S$ in $\Ltwo$, quindi $\inner{S_T}{S_B} \to \inner{S}{S} = \int |S(f)|^2\dd f$!</span>
+              </li>
+              <li>
+                <strong>Passo 5 — Secondo termine misto per coniugazione (equazione $(3)$):</strong>
+                Osserviamo che il secondo integrale misto è semplicemente il complesso coniugato del primo (che è reale positivo!):
+                $$\int_{-\infty}^{+\infty} s^*(t)\,\tilde{s}(t)\dd t = \left[\int_{-\infty}^{+\infty} s(t)\,\tilde{s}^*(t)\dd t\right]^{\!*} = \int_{-\infty}^{+\infty} |S(f)|^2\dd f \qquad (3)$$
+              </li>
+              <li>
+                <strong>Passo 6 — Sostituiamo tutto nella $(1)$ e concludiamo!</strong>
+                $$\|\tilde{s}(t) - s(t)\|^2 = \int_{-\infty}^{+\infty}|S(f)|^2\dd f + \int_{-\infty}^{+\infty}|S(f)|^2\dd f - \int_{-\infty}^{+\infty}|S(f)|^2\dd f - \int_{-\infty}^{+\infty}|S(f)|^2\dd f = \mathbf{0}$$
+                Poiché l'integrale di una funzione non negativa $|\tilde{s}(t) - s(t)|^2$ vale zero se e solo se la funzione è nulla quasi ovunque, segue necessariamente:
+                $$\|\tilde{s}(t) - s(t)\|^2 = 0 \;\Longrightarrow\; \tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t) \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: PARSEVAL & BANDA IN dB LIVE
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Parseval &amp; Energia in Banda (dB) dal Vivo</h2>
+          <p>
+            Scegli uno dei <strong>3 segnali reali d'esame</strong> (Garbo Es. 7.2, Mangione Es. 6.2 o Comitini Es. 06) e trascina la semibanda $f_m$: vedi dal vivo che l'energia nel tempo $E_t = \int |s(t)|^2\dd t$ coincide al millesimo con quella in frequenza $E_f = \int |S(f)|^2\dd f$ (<strong>Teorema 10</strong>!), quanta energia catturi dentro $[-f_m, f_m]$ (area colorata) e quando l'errore scende sotto <strong>$-20\text{ dB}$</strong> o <strong>$-30\text{ dB}$</strong>!
+          </p>
+
+          <div id="lab-parseval" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title">Bilancia di Parseval &amp; Taglio in Banda $[-f_m, f_m]$ — Verifica in Tempo Reale</div>
+                <div class="lab-sub">Sinistra: $|s(t)|^2$ (area = $E_t$) · Destra: densità spettrale di energia $W(f) = |S(f)|^2$ (verde = catturata, rosso = persa)</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="parsSig">Segnale d'esame</label>
+                <select id="parsSig" class="vl-select" style="width:100%;">
+                  <option value="exp" selected>Garbo Es. 7.2: s(t) = e⁻ᵗ u(t) (a = 1)</option>
+                  <option value="lor">Mangione Es. 6.2: s(t) = 1 / (1 + 100 t²)</option>
+                  <option value="cx">Comitini Es. 06: s(t) = 1 / (1 + j t) ∈ L² \ L¹</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="parsFm">Semibanda $f_m$: <strong id="parsFmOut">0.50</strong> Hz</label>
+                <input id="parsFm" type="range" min="0.05" max="8.0" step="0.01" value="0.50">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn" type="button" data-preset="garbo50">Garbo 50% (0.159 Hz)</button>
+                <button class="lab-preset-btn" type="button" data-preset="comitini20">Comitini −20 dB (0.366 Hz)</button>
+                <button class="lab-preset-btn" type="button" data-preset="mangione30">Mangione −30 dB (5.50 Hz)</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasParseval" aria-label="Laboratorio interattivo Bilancia di Parseval ed energia in banda"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span>Energia $E_t = E_f$ (Parseval)</span><strong id="parsEt" style="color:#38bdf8;">0.5000</strong></div>
+              <div class="readout-item"><span>Catturata in $[-f_m, f_m]$</span><strong id="parsPct" style="color:#34d399;">80.4%</strong></div>
+              <div class="readout-item"><span>Errore residuo (dB)</span><strong id="parsDb" style="color:#fbbf24;">−7.08 dB</strong></div>
+              <div class="readout-item"><span>Frequenza Nyquist $f_c = 2f_m$</span><strong id="parsFc" style="color:#a78bfa;">1.00 Hz</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI CAP. 4B)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Parseval, Derivazione &amp; Banda dB)</h2>
+          <p>
+            Tutti e 6 gli esercizi sono presi direttamente dalle fonti ufficiali del corso — <strong>Soluzioni Mangione (Es. 4.3 &amp; Es. 6.2)</strong>, <strong>Garbo (Es. 7.2)</strong>, <strong>Comitini (Esercizi 06)</strong> e <strong>Domande Orale Reali (appello 09/07/2021)</strong> — e sono completamente nuovi rispetto al Modulo 4A! Impostali prima su carta, poi apri la soluzione passo-passo!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Mangione Es. 4.3 (p. 12) · Parseval in $\Ltwo \setminus \Lone$</span>
+              <h3>Energia di $s(t) = \sinc(t)\cos(2\pi t)$ senza fare integrali impossibili nel tempo!</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Calcolare l'energia $E = \int_{-\infty}^{+\infty} |s(t)|^2\dd t$ del segnale reale $s(t) = \sinc(t)\cos(2\pi t)$ sfruttando il <strong>Teorema di Parseval (Th. 10)</strong>.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Perché Parseval qui ci salva la vita:</strong> integrare $\sinc^2(t)\cos^2(2\pi t)$ nel tempo è scomodissimo, mentre lo spettro $S(f)$ è fatto di due semplicissimi rettangoli! (Nota che $s(t) \in \Ltwo$ ma $s(t) \notin \Lone$: proprio il caso del Teorema 12!).
+                  </li>
+                  <li>
+                    <strong>Calcoliamo la trasformata di Fourier $S(f) = \F[\sinc(t)\cos(2\pi t)]$:</strong> partiamo dalla coppia fondamentale $\sinc(t) \longleftrightarrow \Pi(f)$ (che vale $1$ per $f \in [-1/2, +1/2]$ e $0$ altrove). Scrivendo $\cos(2\pi t) = \frac{e^{j2\pi(1)t} + e^{-j2\pi(1)t}}{2}$ e applicando la proprietà di modulazione ($f_0 = 1$):
+                    $$S(f) = \frac{1}{2}\,\Pi(f - 1) + \frac{1}{2}\,\Pi(f + 1)$$
+                  </li>
+                  <li>
+                    <strong>Controlliamo se i due rettangoli si sovrappongono:</strong>
+                    <ul>
+                      <li>$\Pi(f - 1)$ vive su $[1 - \frac{1}{2},\; 1 + \frac{1}{2}] = [\frac{1}{2},\; \frac{3}{2}]$ (larghezza $1$, altezza $\frac{1}{2}$).</li>
+                      <li>$\Pi(f + 1)$ vive su $[-1 - \frac{1}{2},\; -1 + \frac{1}{2}] = [-\frac{3}{2},\; -\frac{1}{2}]$ (larghezza $1$, altezza $\frac{1}{2}$).</li>
+                    </ul>
+                    I due supporti sono <strong>completamente disgiunti</strong>! Quindi il doppio prodotto è zero e $|S(f)|^2 = \frac{1}{4}\Pi(f - 1) + \frac{1}{4}\Pi(f + 1)$!
+                  </li>
+                  <li>
+                    <strong>Applichiamo il Teorema di Parseval (Th. 10):</strong>
+                    $$E = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \int_{-\infty}^{+\infty} |S(f)|^2\dd f = \int_{-3/2}^{-1/2} \frac{1}{4}\dd f + \int_{1/2}^{3/2} \frac{1}{4}\dd f = \frac{1}{4}\cdot 1 + \frac{1}{4}\cdot 1 = \mathbf{\frac{1}{2}}$$
+                    <span class="step-why">Con Parseval l'integrale diventa la somma delle aree di 2 rettangoli: 30 secondi netti!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Garbo Cap. 7 Es. 7.2 (p. 101) · Verifica Parseval &amp; Banda 50%</span>
+              <h3>Esponenziale Causale $s(t) = u(t)\,e^{-at}$ ($a &gt; 0$): Parseval + Energia in $[-a/(2\pi),\,a/(2\pi)]$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Dato $s(t) = u(t)\,e^{-at}$ con $a &gt; 0$: (a) calcolare l'energia $E$ direttamente nel tempo e verificare che coincide con l'integrale di $|S(f)|^2$ in frequenza (Parseval); (b) calcolare l'energia racchiusa nella banda di frequenze $|f| \le \dfrac{a}{2\pi}$ e la percentuale rispetto all'energia totale.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Energia nel tempo $E_t$:</strong>
+                    $$E_t = \int_{-\infty}^{+\infty} |u(t)\,e^{-at}|^2\dd t = \int_{0}^{+\infty} e^{-2at}\dd t = \left[-\frac{e^{-2at}}{2a}\right]_{0}^{+\infty} = 0 - \left(-\frac{1}{2a}\right) = \mathbf{\frac{1}{2a}}$$
+                  </li>
+                  <li>
+                    <strong>Densità spettrale di energia $W(f) = |S(f)|^2$:</strong> dalla coppia fondamentale $u(t)e^{-at} \longleftrightarrow S(f) = \frac{1}{a + j2\pi f}$:
+                    $$W(f) = |S(f)|^2 = \frac{1}{|a + j2\pi f|^2} = \frac{1}{a^2 + 4\pi^2 f^2}$$
+                  </li>
+                  <li>
+                    <strong>Verifica di Parseval in frequenza $E_f$:</strong> raccogliamo $a^2$ al denominatore e facciamo la sostituzione $x = \frac{2\pi f}{a} \implies \dd f = \frac{a}{2\pi}\dd x$:
+                    $$E_f = \int_{-\infty}^{+\infty} \frac{\dd f}{a^2\left(1 + \left(\frac{2\pi f}{a}\right)^2\right)} = \frac{1}{a^2}\cdot\frac{a}{2\pi}\int_{-\infty}^{+\infty} \frac{\dd x}{1 + x^2} = \frac{1}{2\pi a}\Big[\arctan(x)\Big]_{-\infty}^{+\infty} = \frac{1}{2\pi a}\left(\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right) = \mathbf{\frac{1}{2a}} = E_t \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>Energia nella banda $|f| \le \frac{a}{2\pi}$:</strong> con la stessa sostituzione $x = \frac{2\pi f}{a}$, gli estremi $f = \pm\frac{a}{2\pi}$ diventano esattamente $x = \pm 1$:
+                    $$E_{\text{banda}} = \int_{-a/(2\pi)}^{+a/(2\pi)} \frac{\dd f}{a^2 + 4\pi^2 f^2} = \frac{1}{2\pi a}\Big[\arctan(x)\Big]_{-1}^{+1} = \frac{1}{2\pi a}\left(\frac{\pi}{4} - \left(-\frac{\pi}{4}\right)\right) = \frac{1}{2\pi a}\cdot\frac{\pi}{2} = \mathbf{\frac{1}{4a}}$$
+                    Rapporto percentuale: $\dfrac{E_{\text{banda}}}{E} = \dfrac{1/(4a)}{1/(2a)} = \mathbf{\frac{1}{2} = 50\%}$! (Verificalo subito nel Lab sopra col preset <em>Garbo 50%</em>!).
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Comitini Es. 06 (p. 1) · Segnale Complesso in $\Ltwo \setminus \Lone$ &amp; Banda −20 dB</span>
+              <h3>Segnale $s(t) = \dfrac{1}{1 + jt}$: Spettro Unilatero, Energia Parseval e Taglio a $-20\text{ dB}$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sia il segnale complesso $s(t) = \dfrac{1}{1 + jt}$. (a) Mostrare che $s(t) \in \Ltwo$ ma $s(t) \notin \Lone$; (b) ricavare la Trasformata di Fourier $S(f)$ per dualità e scalatura; (c) verificare Parseval; (d) trovare la minima semibanda $f_m$ tale che l'energia residua fuori da $[-f_m, f_m]$ sia $\le -20\text{ dB}$ (cioè $\le 1\%$ di $E$) e la frequenza di campionamento $f_c = 2f_m$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Verifica $s(t) \in \Ltwo \setminus \Lone$:</strong> abbiamo $|s(t)| = \frac{1}{\sqrt{1+t^2}}$ e $|s(t)|^2 = \frac{1}{1+t^2}$.
+                    <ul>
+                      <li>Per $|t| \to \infty$, $|s(t)| \sim \frac{1}{|t|}$ il cui integrale diverge $\implies s(t) \notin \Lone$!</li>
+                      <li>Invece $E_t = \int_{-\infty}^{+\infty} \frac{\dd t}{1+t^2} = [\arctan(t)]_{-\infty}^{+\infty} = \mathbf{\pi} &lt; \infty \implies s(t) \in \Ltwo$ ✓!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Trasformata di Fourier $S(f)$ (Dualità + Scalatura):</strong> partiamo dalla coppia $g(t) = e^{-t}u(t) \longleftrightarrow G(f) = \frac{1}{1 + j2\pi f}$.
+                    <ul>
+                      <li>Per <strong>Dualità</strong> ($G(t) \leftrightarrow g(-f)$): $\F\!\left[\frac{1}{1 + j2\pi t}\right] = e^{+f}\,u(-f)$!</li>
+                      <li>Per ottenere $\frac{1}{1 + jt}$ sostituiamo $t \to \frac{t}{2\pi}$ (scalatura con $a = \frac{1}{2\pi}$): dalla proprietà $h(at) \leftrightarrow \frac{1}{|a|}H(f/a)$ con $\frac{1}{|a|} = 2\pi$ e $u(-2\pi f) = u(-f)$:
+                        $$S(f) = \F\!\left[\frac{1}{1 + jt}\right] = \mathbf{2\pi\,e^{2\pi f}\,u(-f)}$$
+                      </li>
+                    </ul>
+                    <span class="step-why">Nota straordinaria: poiché $s(t)$ è <strong>complesso</strong> (non reale!), lo spettro $S(f)$ NON ha simmetria Hermitiana — vive <strong>solo sulle frequenze negative $f \le 0$</strong>!</span>
+                  </li>
+                  <li>
+                    <strong>Verifica di Parseval in frequenza:</strong> $W(f) = |S(f)|^2 = 4\pi^2 e^{4\pi f}u(-f)$, quindi:
+                    $$E_f = \int_{-\infty}^{0} 4\pi^2 e^{4\pi f}\dd f = 4\pi^2 \left[\frac{e^{4\pi f}}{4\pi}\right]_{-\infty}^{0} = \mathbf{\pi} = E_t \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>Banda a $-20\text{ dB}$:</strong> siccome $S(f) = 0$ per $f &gt; 0$, l'unica energia persa fuori da $[-f_m, f_m]$ sta sulla coda $f &lt; -f_m$:
+                    $$E_{\text{err}}(f_m) = \int_{-\infty}^{-f_m} 4\pi^2 e^{4\pi f}\dd f = \pi\,e^{-4\pi f_m} \;\implies\; \frac{E_{\text{err}}(f_m)}{E} = e^{-4\pi f_m}$$
+                    Imponiamo $10\log_{10}(e^{-4\pi f_m}) \le -20 \iff e^{-4\pi f_m} \le 10^{-2}$:
+                    $$-4\pi f_m \le -2\ln 10 \;\implies\; f_m \ge \frac{2\ln 10}{4\pi} = \mathbf{\frac{\ln 10}{2\pi} \approx 0.3665\text{ Hz}}, \qquad f_c = 2f_m \ge \mathbf{\frac{\ln 10}{\pi} \approx 0.733\text{ Hz}}$$
+                    <span class="step-why">Verifica lampo nel Lab sopra cliccando <em>Comitini −20 dB</em>: errore esattamente −20.00 dB!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Classico d'Esame (Scritto &amp; Orale) · Parseval &amp; Parseval Generalizzato</span>
+              <h3>Tre Integrali "Impossibili" di $\sinc$ Risolti in 3 Righe con Parseval!</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sfruttando il Teorema di Parseval (Th. 10) e il Parseval Generalizzato ($\inner{s_1}{s_2} = \inner{S_1}{S_2}$), calcolare in forma chiusa (con $B &gt; 0$):
+              (a) $I_1 = \int_{-\infty}^{+\infty} \sinc^2(Bt)\dd t$;&ensp;
+              (b) $I_2 = \int_{-\infty}^{+\infty} \sinc^4(Bt)\dd t$;&ensp;
+              (c) $I_3 = \int_{-\infty}^{+\infty} \sinc(2t)\,\sinc(4t)\dd t$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Integrale di $\sinc^2(Bt)$:</strong> scegliamo $s(t) = \sinc(Bt)$. Dalla coppia $\sinc(t) \leftrightarrow \Pi(f)$ e dalla scalatura ($a = B &gt; 0$):
+                    $$S(f) = \frac{1}{B}\,\Pi\!\left(\frac{f}{B}\right) \qquad \text{(vale } \frac{1}{B} \text{ su } [-B/2,\; +B/2]\text{)}$$
+                    Per Parseval:
+                    $$I_1 = \int_{-\infty}^{+\infty} |\sinc(Bt)|^2\dd t = \int_{-B/2}^{+B/2} \frac{1}{B^2}\dd f = B \cdot \frac{1}{B^2} = \mathbf{\frac{1}{B}}$$
+                  </li>
+                  <li>
+                    <strong>(b) Integrale di $\sinc^4(Bt)$:</strong> scegliamo $s(t) = \sinc^2(Bt)$ (così $|s(t)|^2 = \sinc^4(Bt)$!). Dalla coppia del triangolo $\operatorname{tri}(t) = (1-|t|)\Pi(t/2) \leftrightarrow \sinc^2(f)$, per dualità e scalatura ($a = B$):
+                    $$S(f) = \frac{1}{B}\,\operatorname{tri}\!\left(\frac{f}{B}\right) = \frac{1}{B}\left(1 - \frac{|f|}{B}\right)\Pi\!\left(\frac{f}{2B}\right) \qquad \text{(supporto } [-B,\; +B]\text{)}$$
+                    Per Parseval (sfruttando la parità della funzione integranda e ponendo $u = 1 - \frac{f}{B} \implies \dd f = -B\dd u$):
+                    $$I_2 = \int_{-B}^{+B} \frac{1}{B^2}\left(1 - \frac{|f|}{B}\right)^2\dd f = \frac{2}{B^2}\int_{0}^{B} \left(1 - \frac{f}{B}\right)^2\dd f = \frac{2}{B}\int_{0}^{1} u^2\dd u = \frac{2}{B}\left[\frac{u^3}{3}\right]_{0}^{1} = \mathbf{\frac{2}{3B}}$$
+                  </li>
+                  <li>
+                    <strong>(c) Prodotto misto $\int_{-\infty}^{+\infty} \sinc(2t)\,\sinc(4t)\dd t$:</strong> qui usiamo il <strong>Parseval Generalizzato</strong> con $s_1(t) = \sinc(2t) \leftrightarrow S_1(f) = \frac{1}{2}\Pi(f/2)$ (supporto $[-1, 1]$) e $s_2(t) = \sinc(4t) \leftrightarrow S_2(f) = \frac{1}{4}\Pi(f/4)$ (supporto $[-2, 2]$). L'intersezione dei due supporti è $[-1, 1]$:
+                    $$I_3 = \inner{s_1}{s_2} = \int_{-\infty}^{+\infty} S_1(f)\,S_2^*(f)\dd f = \int_{-1}^{+1} \left(\frac{1}{2}\right)\left(\frac{1}{4}\right)\dd f = 2 \cdot \frac{1}{8} = \mathbf{\frac{1}{4}}$$
+                    <span class="step-why">Regola d'oro: con due $\sinc(B_1 t)\sinc(B_2 t)$ ($B_1, B_2 &gt; 0$), il risultato è sempre $\frac{1}{\max(B_1, B_2)}$ — qui $\frac{1}{\max(2,4)} = \frac{1}{4}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · DOMANDA ORALE REALE (09/07/2021, p. 3) · Teorema 11 in 2 Metodi!</span>
+              <h3>Segnale a Rampa Troncata $s(t) = \Pi\!\left(\dfrac{t}{T}\right)\!\left(\dfrac{t}{T} + 1\right) + \Pi\!\left(\dfrac{t}{2T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 09/07/2021, <code>Domande Orale</code> p. 3):</strong> Calcolare la Trasformata di Fourier $S(f)$ del segnale $s(t) = \Pi\!\left(\frac{t}{T}\right)\left(\frac{t}{T} + 1\right) + \Pi\!\left(\frac{t}{2T}\right)$ confrontando le due parti del <strong>Teorema 11</strong> (Derivazione in Frequenza vs Derivazione nel Tempo)!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo nei 2 metodi + test $S(0)$ (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Scomposizione lineare immediata:</strong> espandiamo il prodotto così separiamo subito i due rettangoli banali dal termine rampa $r(t) \triangleq \frac{t}{T}\Pi\!\left(\frac{t}{T}\right)$:
+                    $$s(t) = \Pi\!\left(\frac{t}{2T}\right) + \Pi\!\left(\frac{t}{T}\right) + \underbrace{\frac{t}{T}\,\Pi\!\left(\frac{t}{T}\right)}_{r(t)}$$
+                    I primi due termini danno subito $2T\,\sinc(2fT) + T\,\sinc(fT)$. Resta da trovare $R(f) = \F[r(t)]$!
+                  </li>
+                  <li>
+                    <strong>Metodo 1 — Teorema 11 Parte B (Derivazione in Frequenza — velocissimo!):</strong> poniamo $p(t) = \Pi(t/T) \longleftrightarrow P(f) = T\,\sinc(fT) = \dfrac{\sin(\pi f T)}{\pi f}$. Per la formula operativa del Th. 11 Parte B ($\F[t\,p(t)] = \frac{j}{2\pi}P'(f)$):
+                    $$P'(f) = \frac{\dd}{\dd f}\!\left[\frac{\sin(\pi f T)}{\pi f}\right] = \frac{\pi T\cos(\pi f T)\cdot (\pi f) - \sin(\pi f T)\cdot \pi}{\pi^2 f^2} = \frac{T}{f}\Big[\cos(\pi f T) - \sinc(fT)\Big]$$
+                    Moltiplicando per $\frac{1}{T}$ e per $\frac{j}{2\pi}$:
+                    $$R(f) = \frac{1}{T}\cdot\frac{j}{2\pi}\cdot\frac{T}{f}\Big[\cos(\pi f T) - \sinc(fT)\Big] = \mathbf{\frac{j}{2\pi f}\Big[\cos(\pi f T) - \sinc(fT)\Big]}$$
+                  </li>
+                  <li>
+                    <strong>Metodo 2 — Teorema 11 Parte A (Derivazione nel Tempo — controllo indipendente!):</strong> su $[-T/2, T/2]$, la rampa $r(t) = \frac{t}{T}\Pi(t/T)$ ha un salto $-\frac{1}{2}$ in $t = -\frac{T}{2}$ (da $0$ a $-\frac{1}{2}$), pendenza $+\frac{1}{T}$ su $(-T/2, T/2)$ e un salto $-\frac{1}{2}$ in $t = +\frac{T}{2}$ (da $+\frac{1}{2}$ a $0$):
+                    $$r'(t) = -\frac{1}{2}\delta\!\left(t + \frac{T}{2}\right) - \frac{1}{2}\delta\!\left(t - \frac{T}{2}\right) + \frac{1}{T}\Pi\!\left(\frac{t}{T}\right)$$
+                    Trasformando con $\F[r'(t)] = j2\pi f\,R(f)$:
+                    $$j2\pi f\,R(f) = -\frac{1}{2}\left(e^{j\pi f T} + e^{-j\pi f T}\right) + \frac{1}{T}\cdot T\sinc(fT) = -\cos(\pi f T) + \sinc(fT)$$
+                    Dividendo per $j2\pi f$ (ricordando $\frac{1}{j} = -j$!):
+                    $$R(f) = \frac{-j\big(-\cos(\pi f T) + \sinc(fT)\big)}{2\pi f} = \mathbf{\frac{j}{2\pi f}\Big[\cos(\pi f T) - \sinc(fT)\Big]} \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>Risultato finale &amp; Test $S(0)$:</strong>
+                    $$S(f) = \mathbf{2T\,\sinc(2fT) + T\,\sinc(fT) + \frac{j}{2\pi f}\Big[\cos(\pi f T) - \sinc(fT)\Big]}$$
+                    <span class="step-why">Controllo $S(0)$: area di $\Pi(t/2T)$ è $2T$; area di $\Pi(t/T)$ è $T$; area di $\frac{t}{T}\Pi(t/T)$ è $0$ (dispari!) $\implies$ area totale $= 3T$. Dalla formula, per $f \to 0$, $\cos(x) - \frac{\sin x}{x} \sim -\frac{x^2}{3}$ quindi il terzo termine tende a $0$ e $S(0) = 2T + T + 0 = 3T$ ✓! (Nota inoltre che la parte reale è pari e la parte immaginaria è dispari: Simmetria Hermitiana perfetta!).</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Mangione Es. 6.2 (p. 20) · Energia &amp; Taglio −30 dB + Nyquist</span>
+              <h3>Completamento Energetico di $s(t) = \dfrac{1}{1 + 100 t^2}$: Parseval, Errore $\le -30\text{ dB}$ e $f_c$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Riprendendo il segnale Lorentziano $s(t) = \dfrac{1}{1 + 100 t^2}$ di cui nel Modulo 4A (Es. 3) abbiamo già calcolato la trasformata $S(f) = \dfrac{\pi}{10}\,e^{-\frac{\pi}{5}|f|}$: (a) calcolare l'energia totale $E$ con Parseval; (b) determinare la semibanda minima $f_m$ affinché l'errore energetico relativo fuori da $[-f_m, f_m]$ sia $\le -30\text{ dB}$ (cioè $\le 0.1\%$); (c) indicare la frequenza di campionamento minima $f_c = 2f_m$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Densità spettrale di energia $W(f) = |S(f)|^2$:</strong>
+                    $$W(f) = |S(f)|^2 = \left(\frac{\pi}{10}\,e^{-\frac{\pi}{5}|f|}\right)^{\!2} = \frac{\pi^2}{100}\,e^{-\frac{2\pi}{5}|f|}$$
+                  </li>
+                  <li>
+                    <strong>Energia totale $E$ via Parseval (sfruttando la parità):</strong>
+                    $$E = \int_{-\infty}^{+\infty} W(f)\dd f = 2\int_{0}^{+\infty} \frac{\pi^2}{100}\,e^{-\frac{2\pi}{5}f}\dd f = \frac{\pi^2}{50}\left[-\frac{5}{2\pi}\,e^{-\frac{2\pi}{5}f}\right]_{0}^{+\infty} = \frac{\pi^2}{50}\cdot\frac{5}{2\pi} = \mathbf{\frac{\pi}{20} \approx 0.1571}$$
+                  </li>
+                  <li>
+                    <strong>Energia persa fuori da $[-f_m, f_m]$ ed errore relativo:</strong>
+                    $$E_{\text{err}}(f_m) = 2\int_{f_m}^{+\infty} \frac{\pi^2}{100}\,e^{-\frac{2\pi}{5}f}\dd f = \frac{\pi^2}{50}\cdot\frac{5}{2\pi}\,e^{-\frac{2\pi}{5}f_m} = \frac{\pi}{20}\,e^{-\frac{2\pi}{5}f_m}$$
+                    Dividendo per $E = \frac{\pi}{20}$ si semplifica tutto:
+                    $$\varepsilon(f_m) = \frac{E_{\text{err}}(f_m)}{E} = e^{-\frac{2\pi}{5}f_m}$$
+                  </li>
+                  <li>
+                    <strong>Soglia $-30\text{ dB}$ ($\varepsilon \le 10^{-3}$) e frequenza di Nyquist $f_c$:</strong>
+                    $$10\log_{10}\!\left(e^{-\frac{2\pi}{5}f_m}\right) \le -30 \;\Longleftrightarrow\; e^{-\frac{2\pi}{5}f_m} \le 10^{-3} \;\Longleftrightarrow\; \frac{2\pi}{5}f_m \ge 3\ln 10$$
+                    $$f_m \ge \mathbf{\frac{15\ln 10}{2\pi} \approx 5.50\text{ Hz}}, \qquad f_c = 2f_m \ge \mathbf{\frac{15\ln 10}{\pi} \approx 11.0\text{ Hz}}$$
+                    <span class="step-why">Verifica subito nel Lab sopra cliccando il preset <em>Mangione −30 dB</em>: catturata 99.9%, errore −30.0 dB, $f_c = 11.0\text{ Hz}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 10, 11, 12)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Teorema 10 — Parseval (🔥 2× Orale):</strong> (1) Scrivo $E = \int s(t)s^*(t)\dd t$ → (2) Sostituisco <strong>SOLO $s(t)$</strong> con la sua <strong>antitrasformata</strong> $\int S(f)e^{j2\pi ft}\dd f$ → (3) Scambio gli integrali e raccolgo il coniugato usando $(e^{-j2\pi ft})^* = e^{j2\pi ft}$ → (4) Riconosco $S^*(f)$ dentro la parentesi $\implies \int S(f)S^*(f)\dd f = \int |S(f)|^2\dd f\;\blacksquare$. (Bonus da 30L: cito la Nota 9 di Garbo e il Parseval Generalizzato $\inner{s_1}{s_2} = \inner{S_1}{S_2}$!).</li>
+            <li><strong>Teorema 11 — Derivazione (🔥 1× Orale + 4× Es. Orale):</strong> <em>Nel Tempo:</em> derivo $n$ volte l'<strong>antitrasformata</strong> ($e^{\mathbf{+}j2\pi ft}$) rispetto a $t \implies \F[s^{(n)}(t)] = (j2\pi f)^n S(f)$ (segno $+$!). <em>In Frequenza:</em> derivo $n$ volte la <strong>trasformata diretta</strong> ($e^{\mathbf{-}j2\pi ft}$) rispetto a $f \implies \F[(-j2\pi t)^n s(t)] = S^{(n)}(f) \iff \F[t^n s(t)] = (\frac{j}{2\pi})^n S^{(n)}(f)$ (segno $-$!).</li>
+            <li><strong>Teorema 12 — Trasformata in $\Ltwo$:</strong> Definisco $S = \lim_{T\to\infty} S_T$ e $\tilde{s} = \lim_{B\to\infty}\int S_B(f)e^{j2\pi ft}\dd f$ (con troncate $s_T, S_B \in \Lone \cap \Ltwo$). (1) Espando $\|\tilde{s}-s\|^2 = \int|s|^2 + \int|\tilde{s}|^2 - \int s\tilde{s}^* - \int s^*\tilde{s}$ → (2) I primi due valgono entrambi $\int|S|^2$ per Parseval → (3–4) Sul primo misto sostituisco le troncate, scambio gli integrali (Fubini rigoroso su $\Lone$!) e riconosco $S_T(f) \implies \lim \int S_B^* S_T = \int|S|^2$ → (5) Il secondo misto è il coniugato del primo $= \int|S|^2$ → (6) $E + E - E - E = 0 \implies \|\tilde{s}-s\|^2 = 0 \implies \tilde{s}(t) \stackrel{\text{q.o.}}{=} s(t)\;\blacksquare$.</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="10"><span><strong>Teorema 10 (Parseval 🔥 2×) pronto per l'orale!</strong> So fare i 4 passi (sostituendo SOLO $s(t)$ con l'antitrasformata!) + Parseval Generalizzato!</span></label></li>
+            <li><label><input type="checkbox" data-th="11"><span><strong>Teorema 11 (Derivazione $t$ e $f$) pronto per l'orale!</strong> Non confondo MAI il segno $+$ ($s^{(n)} \leftrightarrow (j2\pi f)^n S$) con il segno $-$ ($(-j2\pi t)^n s \leftrightarrow S^{(n)}$)!</span></label></li>
+            <li><label><input type="checkbox" data-th="12"><span><strong>Teorema 12 (Trasformata in $\Ltwo$) pronto per l'orale!</strong> So svolgere i 6 passi con le troncate $s_T$ e $S_B$ fino a $\|\tilde{s}-s\|^2 = 0 \implies \tilde{s} \stackrel{\text{q.o.}}{=} s$!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-08-09.html">← Precedente: Modulo 4A (Deduzione Euristica &amp; $\Lone$ — Th. 8–9)</a>
+          <a class="btn btn-primary" href="../index.html#mod-4c">Prossimo: Modulo 4C — Teorema di Wiener-Khinchine (Th. 17 🔥 5×) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 4B (Teoremi 10, 11 &amp; 12 — Parseval, Derivazione &amp; $\Ltwo$)</div>
+          <div>Fonti: Garbo (§4.2, §4.5, §7.1, pp. 50–101), Teoremi teoria (Th. 10–12, pp. 16–20), Domande Orale (Parseval 2×, Deriv. 1× + 4× Es.), Soluzioni Mangione (Es. 4.3 &amp; 6.2), Comitini Es. 06</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo Parseval & Banda dB + Sync Checklist con Home -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    const SIGNALS = {
+      exp: {
+        name: 's(t) = e⁻ᵗ u(t)  [Garbo Es. 7.2]',
+        tMin: -1.0, tMax: 4.5,
+        fMax: 2.2,
+        E: 0.5,
+        timeSq: (t) => (t >= 0 ? Math.exp(-2 * t) : 0),
+        specSq: (f) => 1 / (1 + 4 * Math.PI * Math.PI * f * f),
+        specPeak: 1.0,
+        capturedFrac: (fm) => (2 / Math.PI) * Math.atan(2 * Math.PI * fm),
+        sliderMax: 2.2,
+        defaultFm: 0.16,
+      },
+      lor: {
+        name: 's(t) = 1 / (1 + 100 t²)  [Mangione Es. 6.2]',
+        tMin: -0.6, tMax: 0.6,
+        fMax: 8.0,
+        E: Math.PI / 20,
+        timeSq: (t) => 1 / Math.pow(1 + 100 * t * t, 2),
+        specSq: (f) => (Math.PI * Math.PI / 100) * Math.exp(-(2 * Math.PI / 5) * Math.abs(f)),
+        specPeak: Math.PI * Math.PI / 100,
+        capturedFrac: (fm) => 1 - Math.exp(-(2 * Math.PI / 5) * fm),
+        sliderMax: 8.0,
+        defaultFm: 5.50,
+      },
+      cx: {
+        name: 's(t) = 1 / (1 + j t)  [Comitini Es. 06]',
+        tMin: -5.0, tMax: 5.0,
+        fMax: 1.2,
+        E: Math.PI,
+        timeSq: (t) => 1 / (1 + t * t),
+        specSq: (f) => (f <= 0 ? 4 * Math.PI * Math.PI * Math.exp(4 * Math.PI * f) : 0),
+        specPeak: 4 * Math.PI * Math.PI,
+        capturedFrac: (fm) => 1 - Math.exp(-4 * Math.PI * fm),
+        sliderMax: 1.2,
+        defaultFm: 0.37,
+      },
+    };
+
+    function initLabParseval() {
+      const canvas = document.getElementById('canvasParseval');
+      const sigSel = document.getElementById('parsSig');
+      const fmSl = document.getElementById('parsFm');
+      const fmOut = document.getElementById('parsFmOut');
+      const etEl = document.getElementById('parsEt');
+      const pctEl = document.getElementById('parsPct');
+      const dbEl = document.getElementById('parsDb');
+      const fcEl = document.getElementById('parsFc');
+      const presets = Array.from(document.querySelectorAll('#lab-parseval [data-preset]'));
+      if (!canvas || !sigSel || !fmSl) return;
+
+      function syncSliderRange(keepVal) {
+        const cfg = SIGNALS[sigSel.value] || SIGNALS.exp;
+        fmSl.max = String(cfg.sliderMax);
+        fmSl.step = cfg.sliderMax > 3 ? '0.05' : '0.005';
+        if (!keepVal) fmSl.value = String(cfg.defaultFm);
+        else if (parseFloat(fmSl.value) > cfg.sliderMax) fmSl.value = String(cfg.sliderMax);
+      }
+
+      function render() {
+        const key = sigSel.value;
+        const cfg = SIGNALS[key] || SIGNALS.exp;
+        const fm = Math.max(0.01, parseFloat(fmSl.value) || cfg.defaultFm);
+
+        const frac = Math.min(0.9999999, Math.max(0, cfg.capturedFrac(fm)));
+        const err = Math.max(1e-7, 1 - frac);
+        const errDb = 10 * Math.log10(err);
+
+        fmOut.textContent = fm.toFixed(fm < 1 ? 3 : 2);
+        etEl.textContent = `${cfg.E.toFixed(4)} = E_f`;
+        pctEl.textContent = `${(frac * 100).toFixed(2)}%`;
+        dbEl.textContent = `${errDb.toFixed(2)} dB`;
+        dbEl.style.color = errDb <= -20 ? '#34d399' : (errDb <= -10 ? '#fbbf24' : '#fb7185');
+        fcEl.textContent = `${(2 * fm).toFixed(fm < 1 ? 3 : 2)} Hz`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        // Divisore centrale "=" di Parseval
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(418, 22); ctx.lineTo(418, h - 18); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(418, 138, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '800 16px Inter, sans-serif'; ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'center';
+        ctx.fillText('=', 418, 144);
+
+        // SINISTRA: Dominio del tempo |s(t)|^2
+        const lL = 34, lR = 392, lBase = 236, lTop = 58, lH = lBase - lTop;
+        const tx = (t) => lL + ((t - cfg.tMin) / (cfg.tMax - cfg.tMin)) * (lR - lL);
+        const ty = (v) => lBase - Math.min(1.02, v) * lH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`TEMPO: |s(t)|²   (Area blu = E_t = ${cfg.E.toFixed(4)})`, lL, 24);
+        ctx.font = '500 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8';
+        ctx.fillText(cfg.name, lL, 41);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lL - 6, lBase); ctx.lineTo(lR + 6, lBase);
+        ctx.moveTo(tx(0), lTop - 6); ctx.lineTo(tx(0), lBase + 10);
+        ctx.stroke();
+
+        // Area blu sotto |s(t)|^2
+        ctx.fillStyle = 'rgba(56,189,248,0.22)';
+        ctx.beginPath();
+        ctx.moveTo(lL, lBase);
+        for (let i = 0; i <= 220; i++) {
+          const t = cfg.tMin + ((cfg.tMax - cfg.tMin) * i) / 220;
+          ctx.lineTo(tx(t), ty(cfg.timeSq(t)));
+        }
+        ctx.lineTo(lR, lBase); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 220; i++) {
+          const t = cfg.tMin + ((cfg.tMax - cfg.tMin) * i) / 220;
+          const py = ty(cfg.timeSq(t));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), lBase + 16);
+        ctx.fillText('t', lR + 2, lBase + 16);
+
+        // DESTRA: Dominio della frequenza W(f) = |S(f)|^2
+        const rL = 446, rR = 812, rBase = 236, rTop = 58, rH = rBase - rTop;
+        const fx = (f) => rL + ((f + cfg.fMax) / (2 * cfg.fMax)) * (rR - rL);
+        const fy = (v) => rBase - Math.min(1.02, v / cfg.specPeak) * rH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(`FREQUENZA: W(f) = |S(f)|²   (Area = E_f = ${cfg.E.toFixed(4)})`, rL, 24);
+        ctx.font = '500 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#fbbf24';
+        ctx.fillText(`Banda [-${fm.toFixed(fm < 1 ? 3 : 2)}, +${fm.toFixed(fm < 1 ? 3 : 2)}] Hz  ·  Err = ${errDb.toFixed(1)} dB`, rL, 41);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(rL - 6, rBase); ctx.lineTo(rR + 6, rBase);
+        ctx.moveTo(fx(0), rTop - 6); ctx.lineTo(fx(0), rBase + 10);
+        ctx.stroke();
+
+        // Area verde DENTRO [-fm, fm] e rossa FUORI
+        const N = 260;
+        for (let i = 0; i < N; i++) {
+          const f1 = -cfg.fMax + (2 * cfg.fMax * i) / N;
+          const f2 = -cfg.fMax + (2 * cfg.fMax * (i + 1)) / N;
+          const fMid = 0.5 * (f1 + f2);
+          const v = cfg.specSq(fMid);
+          if (v <= 1e-6) continue;
+          const inside = Math.abs(fMid) <= fm;
+          ctx.fillStyle = inside ? 'rgba(52,211,153,0.34)' : 'rgba(251,113,133,0.34)';
+          const x1 = fx(f1), x2 = fx(f2), yTop = fy(v);
+          ctx.fillRect(x1, yTop, Math.max(1.2, x2 - x1 + 0.5), rBase - yTop);
+        }
+
+        // Contorno curva W(f)
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const f = -cfg.fMax + (2 * cfg.fMax * i) / 260;
+          const py = fy(cfg.specSq(f));
+          if (i === 0) ctx.moveTo(fx(f), py); else ctx.lineTo(fx(f), py);
+        }
+        ctx.stroke();
+
+        // Linee verticali tratteggiate ±fm
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        for (const edge of [-fm, fm]) {
+          if (Math.abs(edge) <= cfg.fMax) {
+            ctx.beginPath(); ctx.moveTo(fx(edge), rTop - 4); ctx.lineTo(fx(edge), rBase + 2); ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('0', fx(0), rBase + 16);
+        ctx.fillText('f', rR + 2, rBase + 16);
+        if (fm <= cfg.fMax) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillText(`+f_m`, fx(fm), rBase + 28);
+          ctx.fillText(`-f_m`, fx(-fm), rBase + 28);
+        }
+
+        // Legenda in basso
+        ctx.font = '600 10.5px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#34d399'; ctx.fillText(`■ Catturata (${(frac * 100).toFixed(1)}%)`, rL, h - 10);
+        ctx.fillStyle = '#fb7185'; ctx.fillText(`■ Persa (${(err * 100).toFixed(2)}%)`, rL + 165, h - 10);
+      }
+
+      sigSel.addEventListener('change', () => { syncSliderRange(false); render(); });
+      fmSl.addEventListener('input', render);
+      presets.forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = b.dataset.preset;
+          if (p === 'garbo50') { sigSel.value = 'exp'; syncSliderRange(false); fmSl.value = (1 / (2 * Math.PI)).toFixed(3); }
+          else if (p === 'comitini20') { sigSel.value = 'cx'; syncSliderRange(false); fmSl.value = (Math.log(10) / (2 * Math.PI)).toFixed(3); }
+          else if (p === 'mangione30') { sigSel.value = 'lor'; syncSliderRange(false); fmSl.value = '5.50'; }
+          render();
+        });
+      });
+
+      syncSliderRange(false);
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabParseval();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

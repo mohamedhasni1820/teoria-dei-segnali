@@ -67,6 +67,7 @@
           <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
           <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
           <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
         </ul>
       </div>
 
@@ -109,13 +110,13 @@
           </div>
           <h1>Teoremi 8 e 9: Dalla Serie alla Trasformata &amp; Trasformata in $\mathcal{L}^1(\R)$</h1>
           <p class="hero-subtitle">
-            Nel Modulo 3 abbiamo scomposto segnali <em>periodici</em> (che si ripetono all'infinito). Ora facciamo il salto più famoso di tutta l'ingegneria: cosa succede a un segnale <strong>NON periodico</strong> (un impulso singolo, un segnale reale di energia finita)? Qui impari la <strong>Deduzione Euristica (Teorema 8 — chiesta ben 4 volte agli orali!)</strong>, le proprietà rigorose in $\Lone(\R)$ con il <strong>II Teorema di Lebesgue (Teorema 9)</strong>, correggiamo <strong>4 refusi seri dei PDF ufficiali</strong> e ti alleni su <strong>6 esercizi veri d'esame</strong>!
+            Nel Modulo 3 abbiamo scomposto segnali <em>periodici</em> (che si ripetono all'infinito). Ora facciamo il salto più famoso di tutta l'ingegneria: cosa succede a un segnale <strong>NON periodico</strong> (un impulso singolo, un segnale reale di energia finita)? Qui impari la <strong>Deduzione Euristica (Teorema 8 — chiesta ben 4 volte agli orali!)</strong>, le proprietà rigorose in $\Lone$ con il <strong>II Teorema di Lebesgue (Teorema 9)</strong>, correggiamo <strong>4 refusi seri dei PDF ufficiali</strong> e ti alleni su <strong>6 esercizi veri d'esame</strong>!
           </p>
 
           <div class="hero-formulas" aria-label="Formule cardine dei Teoremi 8 e 9">
             <span class="formula-chip">$S(f) = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$</span>
             <span class="formula-chip">$s(t) = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$</span>
-            <span class="formula-chip">$s \in \Lone(\R) \implies |S(f)| \le \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$ e $S(f)$ continua</span>
+            <span class="formula-chip">$s \in \Lone \implies |S(f)| \le \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$ e $S(f)$ continua</span>
           </div>
 
           <div class="hero-cta-row">
@@ -233,7 +234,7 @@
             Se vieni dal Modulo 3, sai già cos'è la <strong>Serie di Fourier</strong>: prende un segnale <strong>periodico</strong> di periodo $T$ e lo scompone in una <em>somma</em> di frequenze discrete $f_n = \frac{n}{T}$, separate tra loro da un passo $\Delta f = \frac{1}{T}$ (tante "bacchette" equidistanti sull'asse delle frequenze).
           </p>
           <p>
-            Ma nella vita reale quasi nessun messaggio è periodico! Un impulso radio, una parola pronunciata al microfono, un singolo lampo luminoso accadono <strong>una volta sola</strong> e poi si spengono ($s(t) \in \Ltwo(\R)$ o $\Lone(\R)$, <strong>NON periodico</strong>). Come troviamo la sua "ricetta in frequenza"?
+            Ma nella vita reale quasi nessun messaggio è periodico! Un impulso radio, una parola pronunciata al microfono, un singolo lampo luminoso accadono <strong>una volta sola</strong> e poi si spengono ($s(t) \in \Ltwo$ o $\Lone$, <strong>NON periodico</strong>). Come troviamo la sua "ricetta in frequenza"?
           </p>
 
           <div class="compare-grid">
@@ -260,7 +261,7 @@
             <ol style="margin-bottom:0;">
               <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 8 — ERRORE ALGEBRICO GRAVE!):</strong> scrive <em>"impongo $S(n/T) = \alpha_n$ e ci inglobo anche il $\frac{1}{\sqrt{T}}$ esterno"</em>. <strong>FALSO!</strong> Poiché $\alpha_n = \frac{1}{\sqrt{T}}\int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$, bisogna porre <strong>$S\!\left(\frac{n}{T}\right) \triangleq \sqrt{T}\,\alpha_n = \int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$</strong>, lasciando il fattore $\frac{1}{\sqrt{T}}\cdot\frac{1}{\sqrt{T}} = \mathbf{\frac{1}{T}}$ <strong>FUORI</strong> da $S(n/T)$, proprio perché quel $\frac{1}{T} = \Delta f$ dovrà diventare $\dd f$ al limite!</li>
               <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 8 — ERRORE NOTAZIONALE):</strong> scrive <em>"$\frac{1}{T} = f$ tende a $0$"</em>. <strong>NO!</strong> $\frac{1}{T} = \Delta f$ (la spaziatura tra righe spettrali vicine!), mentre la variabile continua $f$ è il limite di $f_n = \frac{n}{T}$!</li>
-              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 9 — OMISSIONI CRITICHE):</strong> riporta solo una riga sul Teorema di Lebesgue e dimentica completamente: (a) tutta la dimostrazione della limitatezza $|S(f)| \le \int |s(t)|\dd t &lt; \infty$, e (b) la verifica della funzione dominante $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone(\R)$ richiesta dal <strong>II Teorema di Lebesgue</strong>!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Teorema 9 — OMISSIONI CRITICHE):</strong> riporta solo una riga sul Teorema di Lebesgue e dimentica completamente: (a) tutta la dimostrazione della limitatezza $|S(f)| \le \int |s(t)|\dd t &lt; \infty$, e (b) la verifica della funzione dominante $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone$ richiesta dal <strong>II Teorema di Lebesgue</strong>!</li>
               <li><strong>Garbo (<code>Lezioni</code> §4.1, p. 50 / PDF p. 56, eq. 4.1.9,b — REFUSO DI STAMPA):</strong> nell'antitrasformata stampa $s(t) = \int_{-\infty}^{\infty} s(t) e^{j2\pi f t}\dd f$ invece di <strong>$S(f)\,e^{j2\pi f t}\dd f$</strong>!</li>
             </ol>
           </div>
@@ -278,9 +279,9 @@
           <div class="theorem-box">
             <div class="callout-title">🏆 Enunciato &amp; Impostazione — Teorema 8 (Garbo §4.1, pp. 49–50 · Teoremi teoria, pp. 13–14)</div>
             <p style="margin-bottom:0;">
-              Sia $s(t)$ un segnale <strong>non periodico</strong>, sommabile e ad energia finita ($s(t) \in \Lone(\R) \cap \Ltwo(\R)$), e sia il suo <strong>troncamento</strong> sull'intervallo $(-T/2, T/2)$:
-              $$s_T(t) \triangleq s(t)\,\Pi\!\left(\frac{t}{T}\right) \in S_T \subset \Ltwo(\R)$$
-              dove $S_T$ è il sottospazio dei segnali di $\Ltwo(\R)$ nulli fuori da $(-T/2, T/2)$. Vogliamo ricavare <strong>euristicamente</strong> (passando al limite per $T \to \infty$) la coppia <strong>Trasformata / Antitrasformata di Fourier</strong>:
+              Sia $s(t)$ un segnale <strong>non periodico</strong>, sommabile e ad energia finita ($s(t) \in \Lone \cap \Ltwo$), e sia il suo <strong>troncamento</strong> sull'intervallo $(-T/2, T/2)$:
+              $$s_T(t) \triangleq s(t)\,\Pi\!\left(\frac{t}{T}\right) \in S_T \subset \Ltwo$$
+              dove $S_T$ è il sottospazio dei segnali di $\Ltwo$ nulli fuori da $(-T/2, T/2)$. Vogliamo ricavare <strong>euristicamente</strong> (passando al limite per $T \to \infty$) la coppia <strong>Trasformata / Antitrasformata di Fourier</strong>:
               $$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t, \qquad s(t) = \F^{-1}[S(f)] = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f$$
             </p>
           </div>
@@ -322,7 +323,7 @@
                 <strong>Passo 6 — Risultato finale (Coppia Trasformata &amp; Antitrasformata di Fourier):</strong>
                 $$S(f) = \F[s(t)] = \int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t \qquad\text{(Trasformata diretta)}$$
                 $$s(t) = \F^{-1}[S(f)] = \int_{-\infty}^{+\infty} S(f)\,e^{j2\pi f t}\dd f \qquad\text{(Antitrasformata)}$$
-                <span class="step-why"><strong>Domanda classica d'orale: "Perché si chiama deduzione EURISTICA?"</strong> Perché NON abbiamo dimostrato rigorosamente che è lecito scambiare il limite $T \to \infty$ con la sommatoria/integrale! Inoltre un segnale di $\Ltwo(\R)$ potrebbe non essere in $\Lone(\R)$ (es. $\sinc(t)$), quindi l'integrale diretto potrebbe nemmeno esistere secondo Lebesgue! Per questo la teoria rigorosa si costruisce in due tappe: prima in $\Lone(\R)$ (<strong>Teorema 9</strong>) e poi in $\Ltwo(\R)$ (Plancherel, Modulo 4B).</span>
+                <span class="step-why"><strong>Domanda classica d'orale: "Perché si chiama deduzione EURISTICA?"</strong> Perché NON abbiamo dimostrato rigorosamente che è lecito scambiare il limite $T \to \infty$ con la sommatoria/integrale! Inoltre un segnale di $\Ltwo$ potrebbe non essere in $\Lone$ (es. $\sinc(t)$), quindi l'integrale diretto potrebbe nemmeno esistere secondo Lebesgue! Per questo la teoria rigorosa si costruisce in due tappe: prima in $\Lone$ (<strong>Teorema 9</strong>) e poi in $\Ltwo$ (Plancherel, Modulo 4B).</span>
               </li>
             </ol>
           </div>
@@ -334,7 +335,7 @@
         <section id="sec-th9">
           <h2><span class="sec-num">T9</span> 🏆 Teorema 9 — Trasformata di Fourier in $\mathcal{L}^1(\R)$ (Esistenza, Limitatezza &amp; Continuità)</h2>
           <p>
-            Adesso rendiamo <strong>rigorosa</strong> la Trasformata di Fourier almeno per i segnali <strong>sommabili</strong> ($s(t) \in \Lone(\R)$, che nei libri di Garbo si indica anche $\mathcal{L}(\R)$). Per dimostrare la continuità ci serve un solo strumento del Capitolo 1: il <strong>II Teorema di Lebesgue</strong> (Convergenza Dominata). Lo ripassiamo subito in 3 righe!
+            Adesso rendiamo <strong>rigorosa</strong> la Trasformata di Fourier almeno per i segnali <strong>sommabili</strong> ($s(t) \in \Lone$, che nei libri di Garbo si indica anche $\mathcal{L}(\R)$). Per dimostrare la continuità ci serve un solo strumento del Capitolo 1: il <strong>II Teorema di Lebesgue</strong> (Convergenza Dominata). Lo ripassiamo subito in 3 righe!
           </p>
 
           <div class="definition-box">
@@ -348,7 +349,7 @@
           <div class="theorem-box">
             <div class="callout-title">🏆 Enunciato — Teorema 9 (Garbo §4.2, p. 50 · Teoremi teoria, p. 15)</div>
             <p style="margin-bottom:0;">
-              <strong>Ipotesi:</strong> Sia $s(t) \in \Lone(\R)$, cioè $\displaystyle\int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$.<br>
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Lone$, cioè $\displaystyle\int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$.<br>
               <strong>Tesi:</strong> Allora la sua Trasformata di Fourier $S(f) = \displaystyle\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t$ soddisfa due proprietà fondamentali:
             </p>
             <ul style="margin-top:0.45rem;margin-bottom:0;">
@@ -365,7 +366,7 @@
                 $$\left|e^{-j2\pi f t}\right| = \sqrt{\cos^2(2\pi f t) + \sin^2(2\pi f t)} = 1 \qquad \forall\,f, t \in \R$$
                 Applicando la disuguaglianza triangolare integrale $\left|\int g(t)\dd t\right| \le \int |g(t)|\dd t$:
                 $$|S(f)| = \left|\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t\right| \;\le\; \int_{-\infty}^{+\infty} \left|s(t)\,e^{-j2\pi f t}\right|\dd t = \int_{-\infty}^{+\infty} |s(t)|\underbrace{\left|e^{-j2\pi f t}\right|}_{=\,1}\dd t = \int_{-\infty}^{+\infty} |s(t)|\dd t &lt; \infty$$
-                Poiché per ipotesi $s(t) \in \Lone(\R)$, l'integrale di $s(t)e^{-j2\pi f t}$ converge assolutamente per ogni $f \in \R$, quindi $S(f)$ <strong>esiste ed è uniformemente limitata</strong> dalla costante $k_0 = \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$! $\checkmark$
+                Poiché per ipotesi $s(t) \in \Lone$, l'integrale di $s(t)e^{-j2\pi f t}$ converge assolutamente per ogni $f \in \R$, quindi $S(f)$ <strong>esiste ed è uniformemente limitata</strong> dalla costante $k_0 = \int_{-\infty}^{+\infty}|s(t)|\dd t &lt; \infty$! $\checkmark$
               </li>
               <li>
                 <strong>Parte (b) — Continuità di $S(f)$ tramite il II Teorema di Lebesgue:</strong> fissiamo una qualunque frequenza $f_0 \in \R$. Per dimostrare che $S(f)$ è continua in $f_0$ dobbiamo provare che $\lim_{f \to f_0} S(f) = S(f_0)$.<br>
@@ -373,7 +374,7 @@
                 <ul>
                   <li><strong>Convergenza puntuale:</strong> per ogni $t \in \R$ fissato, la funzione $f \mapsto e^{-j2\pi f t}$ è continua, quindi $\lim_{f \to f_0} s(t)\,e^{-j2\pi f t} = s(t)\,e^{-j2\pi f_0 t}$.</li>
                   <li><strong>Funzione dominante ("tetto fisso" indipendente da $f$!):</strong>
-                    $$\left|s(t)\,e^{-j2\pi f t}\right| = |s(t)|\cdot 1 = |s(t)| \in \Lone(\R) \qquad \forall\,f \in \R$$
+                    $$\left|s(t)\,e^{-j2\pi f t}\right| = |s(t)|\cdot 1 = |s(t)| \in \Lone \qquad \forall\,f \in \R$$
                     Il tetto $\varphi(t) = |s(t)|$ è sommabile per ipotesi e <strong>non dipende da $f$</strong>!</li>
                 </ul>
                 Per il <strong>II Teorema di Lebesgue</strong> è quindi lecito portare il limite sotto il segno di integrale:
@@ -386,9 +387,9 @@
           <div class="warning-box">
             <div class="callout-title">🔥 Osservazione Cruciale d'Orale: $\mathcal{L}^1(\R)$ NON è chiuso rispetto a $\F$!</div>
             <p style="margin-bottom:0;">
-              Attenzione: anche se $s(t) \in \Lone(\R)$, <strong>non è affatto garantito che la sua trasformata $S(f)$ appartenga a $\Lone(\R)$!</strong><br>
-              <strong>Controesempio classico (Garbo §4.2, p. 50):</strong> il rettangolo $s(t) = \Pi(t/T)$ è certamente in $\Lone(\R)$ (la sua area è $T &lt; \infty$), ma la sua trasformata è $S(f) = T\sinc(fT)$, che <strong>NON appartiene a $\Lone(\R)$</strong> ($\int_{-\infty}^{+\infty} |T\sinc(fT)|\dd f = \infty$)!<br>
-              <em>Conseguenza:</em> in $\Lone(\R)$ la trasformata diretta esiste sempre, ma l'antitrasformata potrebbe non esistere secondo Lebesgue! Per avere una corrispondenza biunivoca perfetta tra tempo e frequenza dovremo lavorare in <strong>$\Ltwo(\R)$</strong> (Teoremi 10–12 nel Modulo 4B)!
+              Attenzione: anche se $s(t) \in \Lone$, <strong>non è affatto garantito che la sua trasformata $S(f)$ appartenga a $\Lone$!</strong><br>
+              <strong>Controesempio classico (Garbo §4.2, p. 50):</strong> il rettangolo $s(t) = \Pi(t/T)$ è certamente in $\Lone$ (la sua area è $T &lt; \infty$), ma la sua trasformata è $S(f) = T\sinc(fT)$, che <strong>NON appartiene a $\Lone$</strong> ($\int_{-\infty}^{+\infty} |T\sinc(fT)|\dd f = \infty$)!<br>
+              <em>Conseguenza:</em> in $\Lone$ la trasformata diretta esiste sempre, ma l'antitrasformata potrebbe non esistere secondo Lebesgue! Per avere una corrispondenza biunivoca perfetta tra tempo e frequenza dovremo lavorare in <strong>$\Ltwo$</strong> (Teoremi 10–12 nel Modulo 4B)!
             </p>
           </div>
         </section>
@@ -493,15 +494,15 @@
               <h3>Coseno Smorzato Causale $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ ($\sigma &gt; 0$)</h3>
             </div>
             <p>
-              <strong>Testo:</strong> Sia $\sigma &gt; 0$. Verificare che $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ appartiene a $\Lone(\R)$ e calcolarne la Trasformata di Fourier $S(f) = \F[s(t)]$.
+              <strong>Testo:</strong> Sia $\sigma &gt; 0$. Verificare che $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ appartiene a $\Lone$ e calcolarne la Trasformata di Fourier $S(f) = \F[s(t)]$.
             </p>
             <details class="solution-details">
               <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
               <div class="solution-body">
                 <ol class="step-list">
                   <li>
-                    <strong>Verifica $s(t) \in \Lone(\R)$:</strong> poiché $|\cos(\omega_0 t + \varphi_0)| \le 1$, si ha:
-                    $$\int_{-\infty}^{+\infty} |s(t)|\dd t = \int_{0}^{+\infty} e^{-\sigma t}|\cos(\omega_0 t + \varphi_0)|\dd t \le \int_{0}^{+\infty} e^{-\sigma t}\dd t = \frac{1}{\sigma} &lt; \infty \;\implies\; s(t) \in \Lone(\R) \;\checkmark$$
+                    <strong>Verifica $s(t) \in \Lone$:</strong> poiché $|\cos(\omega_0 t + \varphi_0)| \le 1$, si ha:
+                    $$\int_{-\infty}^{+\infty} |s(t)|\dd t = \int_{0}^{+\infty} e^{-\sigma t}|\cos(\omega_0 t + \varphi_0)|\dd t \le \int_{0}^{+\infty} e^{-\sigma t}\dd t = \frac{1}{\sigma} &lt; \infty \;\implies\; s(t) \in \Lone \;\checkmark$$
                   </li>
                   <li>
                     <strong>Segnale base $g(t) = e^{-\sigma t}u(t)$:</strong> dalla coppia notevole dell'esponenziale causale:
@@ -568,7 +569,7 @@
           <article class="exercise-card">
             <div class="exercise-head">
               <span class="exercise-num">Esercizio 3 · Mangione Es. 6.2 · Dualità &amp; Scaling</span>
-              <h3>Segnale Lorentziano $s(t) = \dfrac{1}{1 + 100 t^2} \in \Lone(\R)$</h3>
+              <h3>Segnale Lorentziano $s(t) = \dfrac{1}{1 + 100 t^2} \in \Lone$</h3>
             </div>
             <p>
               <strong>Testo:</strong> Calcolare la Trasformata di Fourier $S(f)$ del segnale reale pari $s(t) = \dfrac{1}{1 + 100 t^2}$ sfruttando la <strong>proprietà di dualità</strong> a partire dall'esponenziale bilatero $e^{-a|t|}$.
@@ -723,7 +724,7 @@
           <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
           <ul>
             <li><strong>Teorema 8 — Deduzione Euristica (🔥 4× Orale):</strong> (1) Tronco $s_T(t) = s(t)\Pi(t/T) \in S_T$ → (2) Sviluppo $s_T(t) = \sum \alpha_n u_n(t)$ nella base $u_n(t) = \frac{1}{\sqrt{T}}e^{j2\pi n \frac{t}{T}}\Pi(\frac{t}{T})$ con $\alpha_n = \frac{1}{\sqrt{T}}\int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n \frac{\tau}{T}}\dd\tau$ → (3) Sostituisco $\alpha_n$ fondendo $\frac{1}{\sqrt{T}}\cdot\frac{1}{\sqrt{T}} = \frac{1}{T}$ → (4) Pongo <strong>$S(\frac{n}{T}) = \sqrt{T}\,\alpha_n = \int_{-T/2}^{T/2} s(\tau)e^{-j2\pi n\frac{\tau}{T}}\dd\tau$</strong> lasciando $\frac{1}{T}$ FUORI → (5) Limite euristico $T \to \infty$: $\Pi(t/T)\to 1$, $\frac{n}{T} \to f$, $\frac{1}{T} = \Delta f \to \dd f$, $\sum (\cdot)\frac{1}{T} \to \int_{-\infty}^{+\infty} (\cdot)\dd f$ → (6) Coppia $S(f)$ e $s(t)$ + spiego perché è <em>euristica</em>!</li>
-            <li><strong>Teorema 9 — Trasformata in $\Lone(\R)$:</strong> (a) <em>Limitatezza:</em> $|S(f)| \le \int |s(t)|\underbrace{|e^{-j2\pi f t}|}_{=1}\dd t = \int |s(t)|\dd t &lt; \infty$. (b) <em>Continuità:</em> la famiglia $s(t)e^{-j2\pi f t}$ converge puntualmente a $s(t)e^{-j2\pi f_0 t}$ ed è dominata dal tetto fisso $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone(\R)$ indipendente da $f$ $\implies$ per il <strong>II Teorema di Lebesgue</strong> porto $\lim_{f\to f_0}$ dentro l'integrale e ottengo $S(f_0)$! Ricordo infine che $\Lone(\R)$ NON è chiuso ($\Pi \leftrightarrow \sinc \notin \Lone$)!</li>
+            <li><strong>Teorema 9 — Trasformata in $\Lone$:</strong> (a) <em>Limitatezza:</em> $|S(f)| \le \int |s(t)|\underbrace{|e^{-j2\pi f t}|}_{=1}\dd t = \int |s(t)|\dd t &lt; \infty$. (b) <em>Continuità:</em> la famiglia $s(t)e^{-j2\pi f t}$ converge puntualmente a $s(t)e^{-j2\pi f_0 t}$ ed è dominata dal tetto fisso $|s(t)e^{-j2\pi f t}| = |s(t)| \in \Lone$ indipendente da $f$ $\implies$ per il <strong>II Teorema di Lebesgue</strong> porto $\lim_{f\to f_0}$ dentro l'integrale e ottengo $S(f_0)$! Ricordo infine che $\Lone$ NON è chiuso ($\Pi \leftrightarrow \sinc \notin \Lone$)!</li>
           </ul>
           <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
           <ul id="examThChecklist" class="checklist">
@@ -735,7 +736,7 @@
         <!-- Navigazione -->
         <nav class="chapter-nav" aria-label="Navigazione moduli esame">
           <a class="btn" href="teoremi-06-07.html">← Precedente: Modulo 3 (Serie di Fourier — Th. 6–7)</a>
-          <a class="btn btn-primary" href="../index.html#mod-4b">Prossimo: Modulo 4B — Parseval &amp; Trasformata in $\Ltwo$ (Th. 10–12) →</a>
+          <a class="btn btn-primary" href="teoremi-10-12.html">Prossimo: Modulo 4B — Parseval, Derivazione &amp; $\Ltwo$ (Th. 10–12) →</a>
         </nav>
 
         <footer class="site-footer">

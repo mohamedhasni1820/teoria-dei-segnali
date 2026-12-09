@@ -29,9 +29,9 @@
         },
         {
           eyebrow: 'IPOTESI DEL TEOREMA 8 (🔥 CHIESTO 4× ALL’ORALE!)',
-          headline: 'Partiamo da $s(t) \\in \\Lone(\\R) \\cap \\Ltwo(\\R)$ e dal suo troncamento $s_T(t)$',
+          headline: 'Partiamo da $s(t) \\in \\Lone \\cap \\Ltwo$ e dal suo troncamento $s_T(t)$',
           theme: 'violet',
-          tex: 's_T(t) \\triangleq s(t)\\,\\Pi\\!\\left(\\frac{t}{T}\\right) \\in S_T \\subset \\Ltwo(\\R)',
+          tex: 's_T(t) \\triangleq s(t)\\,\\Pi\\!\\left(\\frac{t}{T}\\right) \\in S_T \\subset \\Ltwo',
           takeaway: '💡 $s_T(t)$ coincide con $s(t)$ dentro $(-T/2, T/2)$ e vale $0$ fuori: quando $T \\to \\infty$, $s_T(t) \\to s(t)$!',
           subtitle: 'Ritagliamo il segnale aperiodico s(t) con una finestra larga T: così s_T(t) vive nel sottospazio S_T del Modulo 3.',
           speak: 'Vediamo ora come impostare il Teorema otto, uno dei più richiesti in assoluto all’esame orale, comparso ben quattro volte negli appelli raccolti. Prendiamo un segnale non periodico s di t, sommabile e ad energia finita, e consideriamo il suo troncamento s con pedice T di t, ottenuto moltiplicando s di t per la finestra rettangolare larga T. Questo segnale troncato vive nel sottospazio S grande T, dove sappiamo già usare la Serie di Fourier.'
@@ -118,9 +118,9 @@
         },
         {
           eyebrow: 'DOMANDA CLASSICA D’ORALE · PERCHÉ È EURISTICA?',
-          headline: 'Non abbiamo dimostrato rigorosamente il limite (e $\\Ltwo(\\R) \\not\\subset \\Lone(\\R)$!)',
+          headline: 'Non abbiamo dimostrato rigorosamente il limite (e $\\Ltwo \\not\\subset \\Lone$!)',
           theme: 'amber',
-          tex: '\\text{Deduzione euristica} \\;\\Longrightarrow\\; \\text{serve teoria rigorosa: prima } \\Lone(\\R) \\text{ (Th. 9), poi } \\Ltwo(\\R) \\text{ (Plancherel)}',
+          tex: '\\text{Deduzione euristica} \\;\\Longrightarrow\\; \\text{serve teoria rigorosa: prima } \\Lone \\text{ (Th. 9), poi } \\Ltwo \\text{ (Plancherel)}',
           takeaway: '💡 Dire spontaneamente questo commento al termine del Teorema 8 ti fa guadagnare subito punti preziosi all’orale!',
           subtitle: 'Il passaggio al limite non è dimostrato rigorosamente e per s ∈ L² \\ L¹ l’integrale diretto può non esistere.',
           speak: 'Alla fine della dimostrazione il professore chiede spesso perché si parli di deduzione euristica. La risposta è chiarissima: non abbiamo dimostrato rigorosamente che sia lecito scambiare il limite per T che tende a infinito con la sommatoria e con l’integrale; inoltre, un segnale di energia finita in L due potrebbe non essere sommabile in L uno, quindi l’integrale diretto potrebbe nemmeno esistere secondo Lebesgue. Ecco perché adesso studiamo la teoria rigorosa, iniziando dallo spazio L uno nel Teorema nove.'
@@ -139,10 +139,10 @@
       beats: [
         {
           eyebrow: 'TEOREMA 9 · ENUNCIATO (TRASFORMATA IN L¹)',
-          headline: 'Se $s(t) \\in \\Lone(\\R)$, allora $S(f)$ esiste, è <strong>limitata</strong> ed è <strong>continua</strong>!',
+          headline: 'Se $s(t) \\in \\Lone$, allora $S(f)$ esiste, è <strong>limitata</strong> ed è <strong>continua</strong>!',
           theme: 'cyan',
-          tex: 's(t) \\in \\Lone(\\R) \\;\\Longrightarrow\\; \\text{(a) } |S(f)| < \\infty \\;\\;\\forall f \\in \\R, \\qquad \\text{(b) } S(f) \\text{ continua su } \\R',
-          takeaway: '💡 Ricorda: $s(t) \\in \\Lone(\\R)$ significa semplicemente $\\int_{-\\infty}^{+\\infty} |s(t)|\\dd t < \\infty$!',
+          tex: 's(t) \\in \\Lone \\;\\Longrightarrow\\; \\text{(a) } |S(f)| < \\infty \\;\\;\\forall f \\in \\R, \\qquad \\text{(b) } S(f) \\text{ continua su } \\R',
+          takeaway: '💡 Ricorda: $s(t) \\in \\Lone$ significa semplicemente $\\int_{-\\infty}^{+\\infty} |s(t)|\\dd t < \\infty$!',
           subtitle: 'Per ogni segnale sommabile s(t) ∈ L¹(ℝ), la sua Trasformata di Fourier S(f) esiste, è limitata ed è continua.',
           speak: 'Passiamo al Teorema nove, dedicato alla Trasformata di Fourier nello spazio L uno dei segnali sommabili. Ipotesi: sia s di t una funzione sommabile su tutta la retta reale, cioè con integrale del valore assoluto finito. Tesi: vogliamo dimostrare rigorosamente due proprietà fondamentali: primo, che la Trasformata S di f esiste ed è limitata per ogni frequenza f; secondo, che S di f è una funzione continua in ogni punto f con zero.'
         },
@@ -179,9 +179,9 @@
       beats: [
         {
           eyebrow: 'DIMOSTRAZIONE PARTE (b) · VERIFICA DEL TETTO FISSO',
-          headline: 'La nostra integranda $s(t)e^{-j2\\pi f t}$ è dominata dal tetto fisso $|s(t)| \\in \\Lone(\\R)$!',
+          headline: 'La nostra integranda $s(t)e^{-j2\\pi f t}$ è dominata dal tetto fisso $|s(t)| \\in \\Lone$!',
           theme: 'amber',
-          tex: '\\left|s(t)\\,e^{-j2\\pi f t}\\right| = |s(t)| \\cdot 1 = |s(t)| \\in \\Lone(\\R) \\qquad \\forall\\,f \\in \\R',
+          tex: '\\left|s(t)\\,e^{-j2\\pi f t}\\right| = |s(t)| \\cdot 1 = |s(t)| \\in \\Lone \\qquad \\forall\\,f \\in \\R',
           takeaway: '💡 Il tetto $\\varphi(t) = |s(t)|$ è sommabile per ipotesi e <strong>non dipende dalla frequenza $f$</strong>!',
           subtitle: 'Verifichiamo sempre esplicitamente l’ipotesi di dominazione del II Teorema di Lebesgue prima di scambiare limite e integrale!',
           speak: 'Applichiamo subito il Secondo Teorema di Lebesgue alla nostra integranda s di t per e alla meno j due pi greco f t. Prima di scambiare limite e integrale, verifichiamo esplicitamente il tetto fisso: il modulo di s di t per l’esponenziale è sempre uguale al modulo di s di t, che per ipotesi è una funzione sommabile in L uno e non dipende affatto dalla frequenza f. Tutte le ipotesi del Secondo Teorema di Lebesgue sono quindi verificate.',
@@ -191,7 +191,7 @@
           eyebrow: 'DIMOSTRAZIONE PARTE (b) · PASSAGGIO AL LIMITE ■',
           headline: 'Portiamo $\\lim_{f \\to f_0}$ dentro l’integrale e otteniamo $S(f_0)$!',
           theme: 'emerald',
-          prevTex: '\\left|s(t)e^{-j2\\pi f t}\\right| = |s(t)| \\in \\Lone(\\R)',
+          prevTex: '\\left|s(t)e^{-j2\\pi f t}\\right| = |s(t)| \\in \\Lone',
           tex: '\\lim_{f \\to f_0} S(f) = \\lim_{f \\to f_0}\\int_{-\\infty}^{+\\infty} s(t)\\,e^{-j2\\pi f t}\\dd t \\stackrel{\\text{II Th. Leb.}}{=} \\int_{-\\infty}^{+\\infty}\\left(\\lim_{f \\to f_0} s(t)\\,e^{-j2\\pi f t}\\right)\\dd t = S(f_0) \\;\\blacksquare',
           takeaway: '💡 Poiché $f \\mapsto e^{-j2\\pi f t}$ è continua, il limite interno vale $s(t)e^{-j2\\pi f_0 t}$ ⇒ $S(f)$ è continua in ogni $f_0 \\in \\R$!',
           subtitle: 'Portando il limite dentro l’integrale otteniamo esattamente S(f₀): dunque S(f) è continua su tutta la retta reale.',
@@ -199,10 +199,10 @@
         },
         {
           eyebrow: '🔥 LIMITE DI L¹(ℝ) · CONTROESEMPIO FONDAMENTALE',
-          headline: '$\\Lone(\\R)$ NON è chiuso rispetto a $\\F$: il rettangolo sta in $\\Lone$, ma $\\sinc$ NO!',
+          headline: '$\\Lone$ NON è chiuso rispetto a $\\F$: il rettangolo sta in $\\Lone$, ma $\\sinc$ NO!',
           theme: 'coral',
-          tex: 's(t) = \\Pi\\!\\left(\\frac{t}{T}\\right) \\in \\Lone(\\R) \\quad\\xleftrightarrow{\\;\\F\\;}\\quad S(f) = T\\,\\sinc(fT) \\notin \\Lone(\\R)',
-          takeaway: '💡 Ecco perché nel Modulo 4B estenderemo la Trasformata a <strong>$\\Ltwo(\\R)$ (Plancherel)</strong>, che invece è perfettamente simmetrico!',
+          tex: 's(t) = \\Pi\\!\\left(\\frac{t}{T}\\right) \\in \\Lone \\quad\\xleftrightarrow{\\;\\F\\;}\\quad S(f) = T\\,\\sinc(fT) \\notin \\Lone',
+          takeaway: '💡 Ecco perché nel Modulo 4B estenderemo la Trasformata a <strong>$\\Ltwo$ (Plancherel)</strong>, che invece è perfettamente simmetrico!',
           subtitle: 'Il rettangolo è sommabile, ma la sua trasformata T sinc(fT) non sta in L¹(ℝ): per l’inversione perfetta servirà L²(ℝ)!',
           speak: 'Concludiamo il Teorema nove con un’osservazione fondamentale per il collegamento al modulo successivo. Lo spazio L uno non è chiuso rispetto alla Trasformata di Fourier. Guarda l’esempio più celebre del corso: l’impulso rettangolare sta sicuramente in L uno perché ha area finita T, ma la sua trasformata è T per sinc di f T, il cui valore assoluto ha area infinita e dunque non sta in L uno. Ecco perché, per avere una corrispondenza biunivoca perfetta tra tempo e frequenza, nel Modulo quattro B costruiremo la trasformata in L due.',
           buildSvg: svgRectToSinc

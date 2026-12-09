@@ -67,6 +67,7 @@
           <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
           <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
           <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Trasformata in $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
         </ul>
       </div>
 
@@ -533,20 +534,20 @@
           <article class="exercise-card">
             <div class="exercise-head">
               <span class="exercise-num">Esercizio 4 · Domanda d'Orale Celebre</span>
-              <h3>Dimostrare che $\sinc(t) \in \Ltwo(\R)$ ma $\sinc(t) \notin \Lone(\R)$</h3>
+              <h3>Dimostrare che $\sinc(t) \in \Ltwo$ ma $\sinc(t) \notin \Lone$</h3>
             </div>
-            <p><strong>Testo (chiesto spesso all'orale per verificare se hai capito $\Lone$ vs $\Ltwo$!):</strong> È vero che ogni segnale ad energia finita ($\in \Ltwo(\R)$) ha anche area assoluta finita ($\in \Lone(\R)$)? Rispondi usando $\sinc(t) = \frac{\sin(\pi t)}{\pi t}$ e dimostrandolo con triangoli inscritti e rettangoli circoscritti!</p>
+            <p><strong>Testo (chiesto spesso all'orale per verificare se hai capito $\Lone$ vs $\Ltwo$!):</strong> È vero che ogni segnale ad energia finita ($\in \Ltwo$) ha anche area assoluta finita ($\in \Lone$)? Rispondi usando $\sinc(t) = \frac{\sin(\pi t)}{\pi t}$ e dimostrandolo con triangoli inscritti e rettangoli circoscritti!</p>
             <details class="solution-details">
               <summary>Mostra svolgimento completo passo-passo</summary>
               <div class="solution-body">
-                <p><strong>Risposta secca: NO!</strong> $\sinc(t)$ sta in $\Ltwo(\R)$ (ha energia finita!) ma NON sta in $\Lone(\R)$ (la somma delle aree dei suoi lobi diverge a $+\infty$!). Ecco i due passaggi rapidi da fare alla lavagna:</p>
+                <p><strong>Risposta secca: NO!</strong> $\sinc(t)$ sta in $\Ltwo$ (ha energia finita!) ma NON sta in $\Lone$ (la somma delle aree dei suoi lobi diverge a $+\infty$!). Ecco i due passaggi rapidi da fare alla lavagna:</p>
                 <ol>
-                  <li><strong>Perché $\sinc(t) \notin \Lone(\R)$ (triangoli inscritti):</strong> per ogni intero $n \ge 1$, sull'intervallo $[n, n+1]$ il lobo $|\sinc(t)|$ si annulla agli estremi $n$ e $n+1$, mentre al punto medio $t = n + \frac{1}{2}$ vale $|\sin(\pi(n+1/2))| = 1$, quindi ha altezza $\frac{1}{\pi(n+1/2)}$. Un triangolo inscritto di base $1$ e altezza $\frac{1}{\pi(n+1/2)}$ ha area $\frac{1}{2\pi(n+1/2)}$ e sta tutto sotto la curva! Sommando su tutti gli $n \ge 1$:
+                  <li><strong>Perché $\sinc(t) \notin \Lone$ (triangoli inscritti):</strong> per ogni intero $n \ge 1$, sull'intervallo $[n, n+1]$ il lobo $|\sinc(t)|$ si annulla agli estremi $n$ e $n+1$, mentre al punto medio $t = n + \frac{1}{2}$ vale $|\sin(\pi(n+1/2))| = 1$, quindi ha altezza $\frac{1}{\pi(n+1/2)}$. Un triangolo inscritto di base $1$ e altezza $\frac{1}{\pi(n+1/2)}$ ha area $\frac{1}{2\pi(n+1/2)}$ e sta tutto sotto la curva! Sommando su tutti gli $n \ge 1$:
                     $$\int_{0}^{+\infty} |\sinc(t)|\dd t \;\ge\; \sum_{n=1}^{+\infty} \frac{1}{2\pi(n + 1/2)} = +\infty$$
                     perché è asintotica alla <strong>serie armonica</strong> $\sum \frac{1}{n}$ che diverge!</li>
-                  <li><strong>Perché $\sinc(t) \in \Ltwo(\R)$ (rettangoli circoscritti):</strong> su $[0, 1]$ vale $\sinc^2(t) \le 1$; su ogni $[n, n+1]$ ($n \ge 1$), siccome $|\sin(\pi t)| \le 1$ e $t \ge n$, vale $\sinc^2(t) = \frac{\sin^2(\pi t)}{\pi^2 t^2} \le \frac{1}{\pi^2 n^2}$. Circoscrivendo rettangoli di base $1$ e altezza $\frac{1}{\pi^2 n^2}$ (e moltiplicando per $2$ per parità):
+                  <li><strong>Perché $\sinc(t) \in \Ltwo$ (rettangoli circoscritti):</strong> su $[0, 1]$ vale $\sinc^2(t) \le 1$; su ogni $[n, n+1]$ ($n \ge 1$), siccome $|\sin(\pi t)| \le 1$ e $t \ge n$, vale $\sinc^2(t) = \frac{\sin^2(\pi t)}{\pi^2 t^2} \le \frac{1}{\pi^2 n^2}$. Circoscrivendo rettangoli di base $1$ e altezza $\frac{1}{\pi^2 n^2}$ (e moltiplicando per $2$ per parità):
                     $$\int_{-\infty}^{+\infty} \sinc^2(t)\dd t \;\le\; 2\left(1 + \frac{1}{\pi^2}\sum_{n=1}^{+\infty} \frac{1}{n^2}\right) < \infty$$
-                    perché la serie armonica generalizzata $\sum \frac{1}{n^2}$ converge (vale $\frac{\pi^2}{6}$)! Dunque $\sinc(t) \in \Ltwo(\R)$!</li>
+                    perché la serie armonica generalizzata $\sum \frac{1}{n^2}$ converge (vale $\frac{\pi^2}{6}$)! Dunque $\sinc(t) \in \Ltwo$!</li>
                 </ol>
               </div>
             </details>
