@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 4C — Teorema 17: Wiener-Khinchine &amp; Autocorrelazione | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 4C — Teorema 17 (Teorema di Wiener-Khinchine, Fascia S: chiesto 5× su 5 appelli!), funzione di autocorrelazione γ(τ) e tutte le sue proprietà, densità spettrale di energia W(f) = |S(f)|², mutua correlazione vs convoluzione, 5 refusi reali dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab interattivo live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 4C -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-4c/manifest.js"></script>
+  <script defer src="videolezione-t17.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 4C (Th. 17 🔥 5/5)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-10-12.html">← Mod. 4B (Th. 10–12)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-prop">Proprietà $\gamma(\tau)$</a>
+      <a href="#sec-th17">Th. 17 Wiener 🔥</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 4C">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 4C · Fascia S 🔥 5/5</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Cos'è $\gamma(\tau)$? (+ 5 Refusi PDF)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-prop"><span class="sidebar-num">P</span><span>Proprietà di $\gamma(\tau)$ e $\gamma_{12}(\tau)$</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th17"><span class="sidebar-num">T17</span><span>Teorema 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Scorrimento $\gamma(\tau)$ &amp; $W(f)$ Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 17, p. 27)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 3)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Wiener 5/5 appelli!)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo Cap. 7 (§§7.1–7.5, pp. 99–106)</span></a></li>
+          <li><a class="sidebar-link" href="../Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Esercizi Garbo (Es. 1, 3, 18, 28)</span></a></li>
+          <li><a class="sidebar-link" href="../FORMULARIO%20ESERCIZI%20GARBO%20FINALE_261118_151355.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Formulario Esercizi Garbo (pp. 2–5)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 4C · Fascia S</span>
+            <span class="badge badge-hot">🔥 Chiesto 5× su 5 Appelli (100%!)</span>
+            <span class="badge badge-core">Cap. 4 / Garbo Cap. 7 · Autocorrelazione &amp; Energia</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab Scorrimento Live</span>
+          </div>
+          <h1>Teorema 17 — Teorema di Wiener-Khinchine, Autocorrelazione $\gamma(\tau)$ &amp; Densità Spettrale $W(f)$</h1>
+          <p class="hero-subtitle">
+            Questo è uno dei teoremi <strong>più richiesti in assoluto all'esame orale</strong> del Prof. Garbo: è uscito in <strong>5 appelli su 5</strong> (25/06, 09/07, 17/09, 12/11/2021 e 21/01/2022), spesso abbinato alla domanda <em>"Definizione di funzione di autocorrelazione e sue proprietà"</em> e a un esercizio pratico di convoluzione o mutua correlazione! Qui lo impari da zero con zero salti, correggiamo <strong>5 refusi critici dei PDF ufficiali</strong> (incluso il celebre errore del "ritardo" in <code>Blocco Teoremi</code> e il coseno sbagliato in <code>Esercizi Garbo</code>!), e ti alleni su <strong>6 esercizi reali d'esame</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Teorema 17">
+            <span class="formula-chip">$\gamma(\tau) = \int_{-\infty}^{+\infty} s(t+\tau)\,s^*(t)\dd t = s(\tau) * s^*(-\tau)$</span>
+            <span class="formula-chip">$\F[\gamma(\tau)] = |S(f)|^2 = W(f)$</span>
+            <span class="formula-chip">$|\gamma(\tau)| \le \gamma(0) = E$</span>
+            <span class="formula-chip">$W_y(f) = |H(f)|^2 W_x(f)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th17">📖 Vai subito al Teorema 17 (Wiener-Khinchine) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 4C">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · COS'È L'AUTOCORRELAZIONE?</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Misurare quanto un segnale somiglia a sé stesso spostato di $\tau$</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata del Teorema 17 (Wiener-Khinchine).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 4C (Teorema 17 · Wiener-Khinchine)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — SPIEGATO DA ZERO & AUDIT DEI 5 REFUSI REALI DEI PDF
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Spiegato da Zero: che cos'è la Funzione di Autocorrelazione $\gamma(\tau)$?</h2>
+          <p>
+            Immagina di avere un segnale di energia finita $s(t) \in \Ltwo$ (per esempio un impulso radar o un breve suono). Prendi una sua copia identica, falla scorrere lungo l'asse dei tempi di uno spostamento $\tau$, moltiplica le due curve punto per punto e calcola l'area del prodotto: quello è esattamente il numero $\gamma(\tau)$!
+          </p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🔍 Cosa misura $\gamma(\tau)$ nel Tempo</h4>
+              <p style="margin-bottom:0;">
+                Misura la <strong>somiglianza</strong> tra il segnale $s(t)$ e sé stesso spostato di $\tau$! Se $\tau = 0$, il segnale si sovrappone perfettamente a sé stesso e la somiglianza è massima: $\gamma(0) = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = E$ (tutta l'energia!). Più il segnale varia velocemente, più la curva $\gamma(\tau)$ si stringe attorno a $\tau = 0$.
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>⚡ Il Ponte Magico di Wiener-Khinchine</h4>
+              <p style="margin-bottom:0;">
+                Che cosa succede se calcoliamo la <strong>Trasformata di Fourier</strong> di $\gamma(\tau)$ rispetto alla variabile di spostamento $\tau$? Il <strong>Teorema 17</strong> dimostra che otteniamo esattamente la <strong>densità spettrale di energia</strong> $W(f) = |S(f)|^2$! Dunque $\gamma(\tau)$ e $W(f)$ sono una coppia di Fourier: $\gamma(\tau) \longleftrightarrow W(f)$!
+              </p>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 5 Refusi / Errori Critici nei PDF Ufficiali sul Modulo 4C (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 3 (voce 17 — ERRORE CONCETTUALE CRITICO!):</strong> scrive <em>"mi esce fuori come <strong>ritardo</strong> di $t$ un'esponenziale: $S(f)e^{j2\pi f t}$"</em>. <strong>FALSO!</strong> Come funzione di $\tau$, il segnale $s(\tau + t) = s(\tau - (-t))$ è un <strong>ANTICIPO</strong> di $t$ (cioè un ritardo di $-t$)! È proprio l'anticipo che genera l'esponente <strong>positivo $+j2\pi f t$</strong>; un ritardo $s(\tau - t)$ darebbe $e^{-j2\pi f t}$ e non permetterebbe di chiudere in $S(f)S^*(f) = |S(f)|^2$!</li>
+              <li><strong><code>FORMULARIO ESERCIZI GARBO FINALE</code> p. 5 (IMPRECISIONE CONCETTUALE):</strong> scrive <em>"Per il teorema di Wiener-Khinchine: $W(f) = |S(f)|^2$"</em>. <strong>Attenzione all'orale!</strong> $W(f) \triangleq |S(f)|^2$ è la <strong>definizione</strong> di densità spettrale di energia (che nasce da Parseval); il Teorema di Wiener-Khinchine dimostra il ponte <strong>$\F[\gamma(\tau)] = W(f)$</strong>!</li>
+              <li><strong>Garbo (<code>Lezioni</code> Cap. 7, §7.4 eq. 7.4.8, p. 105 — ERRORE DI SEGNO):</strong> nella dimostrazione di $\gamma_y = \gamma_h * \gamma_x$ stampa $\int \gamma_h(\mu')\gamma_x(\mu' - \tau)\dd\mu'$ invece di <strong>$\gamma_x(\tau - \mu')$</strong> (perché $\gamma_x^*(\mu' - \tau) = \gamma_x(\tau - \mu')$, che dà davvero la convoluzione!).</li>
+              <li><strong>Garbo (<code>Lezioni</code> Cap. 7, §7.2 Es. 7.4 p. 103 &amp; §7.5 Es. 7.5 p. 106):</strong> nell'Es. 7.4 scrive il differenziale $\dd\tau$ al posto di $\dd t$ nell'integrale finale; nell'Es. 7.5 scrive $u(\frac{-\tau}{T_0} + \frac{1}{2})$ al posto di <strong>$u(\frac{-\tau}{T_0} - \frac{1}{2})$</strong>!</li>
+              <li><strong><code>Esercizi Garbo</code> Es. 3 / ES 5 BL (p. 4 — ERRORE GRAVISSIMO DI CONIUGAZIONE!):</strong> oltre al refuso $|S(f)|^3$ a sinistra, nel fare $S(f)S^*(f)$ <strong>dimentica di coniugare $e^{-j2\pi f T}$</strong> e ottiene $\cos(\pi f T)$ invece di <strong>$\cos(3\pi f T)$</strong> — sbagliando $W(0)$ di un fattore $9$ ($\frac{1}{4}T^2$ anziché $\frac{9}{4}T^2$)! Nell'<strong>Esercizio 1</strong> qui sotto ti mostriamo come sventare questo errore in 5 secondi!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 1 — DEFINIZIONE & TUTTE LE PROPRIETÀ DI γ(τ) E γ₁₂(τ)
+             ================================================================ -->
+        <section id="sec-prop">
+          <h2><span class="sec-num">P</span> Definizione di $\gamma(\tau)$ e Tutte le Sue Proprietà (Domanda Orale 25/06/2021!)</h2>
+          <p>
+            Nell'appello del <strong>25/06/2021</strong> (<code>Domande Orale</code> p. 2) il professore ha chiesto letteralmente: <em>"Definizione di funzione di autocorrelazione e sue proprietà"</em>. Eccole tutte dimostrate passo-passo (Garbo §7.2–§7.5, pp. 102–106):
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">📌 Definizione Ufficiale — Funzione di Autocorrelazione $\gamma(\tau)$ (Garbo §7.2 eq. 7.2.1)</div>
+            <p style="margin-bottom:0;">
+              Dato un segnale determinato ad energia finita $s(t) \in \Ltwo$, si definisce <strong>funzione di autocorrelazione</strong> di $s(t)$ la funzione della variabile di spostamento $\tau \in \R$:
+              $$\gamma(\tau) \triangleq \int_{-\infty}^{+\infty} s(t + \tau)\,s^*(t)\dd t \;\stackrel{u = t + \tau}{=}\; \int_{-\infty}^{+\infty} s(u)\,s^*(u - \tau)\dd u$$
+              <span style="display:block;margin-top:0.45rem;color:var(--text-secondary);font-size:0.9rem;">
+                Le due forme sono identiche (basta porre $u = t + \tau \implies t = u - \tau,\;\dd t = \dd u$): nella prima forma l'anticipo $+\tau$ sta sul fattore non coniugato; nella seconda il ritardo $-\tau$ sta sul fattore coniugato.
+              </span>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✅ Le 6 Proprietà Fondamentali di $\gamma(\tau)$ (con Dimostrazione Rapida per l'Orale)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Valore nell'origine = Energia totale (Garbo eq. 7.2.2):</strong> ponendo $\tau = 0$ nella definizione:
+                $$\gamma(0) = \int_{-\infty}^{+\infty} s(t)\,s^*(t)\dd t = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = E \ge 0 \qquad (\text{sempre reale e non negativo!})$$
+              </li>
+              <li>
+                <strong>Simmetria Hermitiana (Garbo eqs. 7.2.3–7.2.5):</strong> calcoliamo $\gamma(-\tau)$ e cambiamo variabile $t' = t - \tau \implies t = t' + \tau,\;\dd t = \dd t'$:
+                $$\gamma(-\tau) = \int_{-\infty}^{+\infty} s(t - \tau)\,s^*(t)\dd t = \int_{-\infty}^{+\infty} s(t')\,s^*(t' + \tau)\dd t' = \left[\int_{-\infty}^{+\infty} s(t' + \tau)\,s^*(t')\dd t'\right]^{\!*} = \gamma^*(\tau)$$
+                <span class="step-why"><strong>Caso fondamentale — Segnale reale:</strong> se $s(t) \in \R$, il coniugato scompare, quindi $\gamma(-\tau) = \gamma(\tau)$: <strong>l'autocorrelazione di un segnale reale è sempre REALE e PARI!</strong></span>
+              </li>
+              <li>
+                <strong>Massimo in modulo nell'origine (tramite Cauchy-Schwarz, Th. 2 — Garbo eqs. 7.2.6–7.2.7):</strong>
+                $$|\gamma(\tau)| = \left|\int_{-\infty}^{+\infty} s(t+\tau)\,s^*(t)\dd t\right| \stackrel{\text{Schwarz}}{\le} \sqrt{\int_{-\infty}^{+\infty}|s(t+\tau)|^2\dd t}\,\sqrt{\int_{-\infty}^{+\infty}|s(t)|^2\dd t} = \sqrt{E \cdot E} = E = \gamma(0)$$
+                <span class="step-why">Nessuno spostamento $\tau \neq 0$ può mai far superare in modulo la sovrapposizione perfetta in $\tau = 0$! (Inoltre per segnali reali vale l'identità della distanza quadratica: $d^2(\tau) = \int [s(t)-s(t+\tau)]^2\dd t = 2[\gamma(0) - \gamma(\tau)] \ge 0 \implies \gamma(\tau) \le \gamma(0)$!).</span>
+              </li>
+              <li>
+                <strong>Legame d'oro con la Convoluzione (fondamentale per gli esercizi!):</strong> definendo il segnale ribaltato e coniugato $\tilde{s}(t) \triangleq s^*(-t)$ e usando la seconda forma di $\gamma(\tau)$:
+                $$\gamma(\tau) = \int_{-\infty}^{+\infty} s(u)\,s^*(u - \tau)\dd u = \int_{-\infty}^{+\infty} s(u)\,\tilde{s}(\tau - u)\dd u = \big(s * \tilde{s}\big)(\tau) = s(\tau) * s^*(-\tau)$$
+                <span class="step-why">Se $s(t)$ è <strong>reale e pari</strong> ($s^*(-\tau) = s(\tau)$), allora l'autocorrelazione coincide direttamente con l'autoconvoluzione: $\gamma(\tau) = (s * s)(\tau)$!</span>
+              </li>
+              <li>
+                <strong>Invarianza rispetto alle traslazioni nel tempo:</strong> se trasliamo il segnale in $s_1(t) = s(t - t_0)$, allora $S_1(f) = S(f)e^{-j2\pi f t_0}$, perciò $|S_1(f)|^2 = |S(f)|^2$ e anche $\gamma_1(\tau) = \gamma(\tau)$ restano <strong>identiche</strong>! (In $\gamma(\tau)$ e $W(f)$ si perde l'informazione di fase / posizione temporale!).
+              </li>
+              <li>
+                <strong>Mutua correlazione $\gamma_{12}(\tau)$ tra due segnali $s_1, s_2 \in \Ltwo$ (Garbo §7.5):</strong>
+                $$\gamma_{12}(\tau) \triangleq \int_{-\infty}^{+\infty} s_1(t+\tau)\,s_2^*(t)\dd t = s_1(\tau) * s_2^*(-\tau), \qquad \F[\gamma_{12}(\tau)] = W_{12}(f) = S_1(f)\,S_2^*(f)$$
+                <ul>
+                  <li><strong>ATTENZIONE alla simmetria:</strong> $\gamma_{12}(\tau)$ <strong>NON</strong> è pari! Vale invece $\gamma_{12}(\tau) = \gamma_{21}^*(-\tau)$ (per segnali reali: $\gamma_{12}(\tau) = \gamma_{21}(-\tau)$).</li>
+                  <li><strong>Valore in $0$ e Schwarz:</strong> $\gamma_{12}(0) = E_{12} = \inner{s_1}{s_2}$ e $|\gamma_{12}(\tau)|^2 \le E_1 E_2$.</li>
+                  <li><strong>Quando coincide con la convoluzione $(s_1 * s_2)(\tau)$?</strong> Se e solo se $s_2(t)$ è <strong>reale e pari</strong> ($s_2^*(-\tau) = s_2(\tau)$)! Se $s_2$ NON è pari, DEVI ribaltare $s_2$ prima di convolvere (vedi Esercizio 4!).</li>
+                  <li><strong>Scorrelati vs Ortogonali:</strong> <em>scorrelati</em> vuol dire $\gamma_{12}(\tau) \equiv 0\;\forall\tau \iff W_{12}(f) \equiv 0$ (spettri disgiunti); <em>ortogonali</em> vuol dire solo $\gamma_{12}(0) = E_{12} = 0$. Scorrelati $\implies$ ortogonali, ma <strong>NON viceversa</strong>!</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 17 — TEOREMA DI WIENER-KHINCHINE (FASCIA S · 5/5 APPELLI!)
+             ================================================================ -->
+        <section id="sec-th17">
+          <h2><span class="sec-num">T17</span> 🏆 Teorema 17 — Teorema di Wiener-Khinchine <span class="badge badge-hot" style="vertical-align:middle;">🔥 Fascia S · 5× su 5 Appelli (100%!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 25/06/2021 (p. 2), 09/07/2021 (p. 3), 17/09/2021 (p. 4), 12/11/2021 (p. 5), 21/01/2022 (p. 6) — uscito letteralmente in <strong>TUTTI i 5 appelli</strong>!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 17 (Teoremi teoria p. 27 · Garbo §7.3 p. 104)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Ltwo$ un segnale determinato ad energia finita (con Trasformata di Fourier $S(f) = \F[s(t)]$, densità spettrale di energia $W(f) \triangleq |S(f)|^2$ e funzione di autocorrelazione $\gamma(\tau) = \int_{-\infty}^{+\infty} s(t+\tau)\,s^*(t)\dd t$; per il rigore dello scambio integrale si dimostra prima per $s \in \Lone \cap \Ltwo$ e si estende per densità a $\Ltwo$).<br>
+              <strong>Tesi:</strong> La Trasformata di Fourier della funzione di autocorrelazione $\gamma(\tau)$ (rispetto alla variabile di spostamento $\tau$) coincide esattamente con la densità spettrale di energia $W(f)$:
+              $$\F[\gamma(\tau)] = \int_{-\infty}^{+\infty} \gamma(\tau)\,e^{-j2\pi f \tau}\dd\tau = |S(f)|^2 = W(f)$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Teoremi teoria p. 27 · Garbo §7.3 eqs. 7.3.1–7.3.5 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo la definizione di Trasformata di Fourier di $\gamma(\tau)$ rispetto a $\tau$:</strong>
+                $$\F[\gamma(\tau)] = \int_{-\infty}^{+\infty} \gamma(\tau)\,e^{-j2\pi f \tau}\dd\tau$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sostituiamo la definizione di autocorrelazione $\gamma(\tau) = \int_{-\infty}^{+\infty} s(t+\tau)\,s^*(t)\dd t$:</strong>
+                $$\F[\gamma(\tau)] = \int_{-\infty}^{+\infty} e^{-j2\pi f \tau}\left(\int_{-\infty}^{+\infty} s(t+\tau)\,s^*(t)\dd t\right)\dd\tau$$
+              </li>
+              <li>
+                <strong>Passo 3 — Scambiamo l'ordine di integrazione (Teorema di Fubini) isolando $s^*(t)$ fuori dall'integrale in $\dd\tau$:</strong>
+                Poiché $s^*(t)$ dipende solo da $t$ (e non da $\tau$), possiamo portarlo fuori dall'integrale interno rispetto a $\tau$:
+                $$\F[\gamma(\tau)] = \int_{-\infty}^{+\infty} s^*(t)\left(\int_{-\infty}^{+\infty} s(t+\tau)\,e^{-j2\pi f \tau}\dd\tau\right)\dd t$$
+              </li>
+              <li>
+                <strong>Passo 4 — Calcoliamo l'integrale interno in $\dd\tau$ (l'ANTICIPO di $t$, NON ritardo!):</strong>
+                Guardiamo la parentesi interna come la trasformata rispetto a $\tau$ del segnale <strong>anticipato</strong> $s(\tau + t)$. Facciamo esplicitamente il cambio di variabile $u = t + \tau \implies \tau = u - t,\;\dd\tau = \dd u$ (così non si può sbagliare il segno!):
+                $$\int_{-\infty}^{+\infty} s(t+\tau)\,e^{-j2\pi f \tau}\dd\tau \;\stackrel{u = t + \tau}{=}\; \int_{-\infty}^{+\infty} s(u)\,e^{-j2\pi f (u - t)}\dd u = e^{+j2\pi f t}\underbrace{\int_{-\infty}^{+\infty} s(u)\,e^{-j2\pi f u}\dd u}_{=\,S(f)} = S(f)\,e^{+j2\pi f t}$$
+                <span class="step-why"><strong>Ecco smentito il refuso di <code>Blocco Teoremi</code> p. 3:</strong> il fattore $e^{+j2\pi f t}$ nasce col segno <strong>$+$</strong> perché $s(\tau + t)$ è un <strong>anticipo</strong> di $t$ rispetto a $\tau$ (cioè $\tau = u - t \implies -j2\pi f(u - t) = -j2\pi fu \mathbf{+} j2\pi ft$)!</span>
+              </li>
+              <li>
+                <strong>Passo 5 — Portiamo $S(f)$ fuori dall'integrale in $\dd t$ e raccogliamo il complesso coniugato:</strong>
+                Sostituendo il risultato del Passo 4 e portando $S(f)$ (che non dipende da $t$!) fuori dall'integrale in $\dd t$:
+                $$\F[\gamma(\tau)] = \int_{-\infty}^{+\infty} s^*(t)\,S(f)\,e^{+j2\pi f t}\dd t = S(f)\int_{-\infty}^{+\infty} s^*(t)\,e^{+j2\pi f t}\dd t$$
+                Ora usiamo l'identità dei numeri complessi $(e^{-j2\pi f t})^* = e^{+j2\pi f t}$ per portare il segno di coniugazione fuori dall'intero integrale:
+                $$\F[\gamma(\tau)] = S(f)\left[\int_{-\infty}^{+\infty} s(t)\,e^{-j2\pi f t}\dd t\right]^{\!*}$$
+              </li>
+              <li>
+                <strong>Passo 6 — Riconosciamo $S^*(f)$ e chiudiamo con $W(f) = |S(f)|^2$:</strong>
+                Dentro la parentesi quadra c'è esattamente la Trasformata di Fourier diretta $S(f)$, quindi col coniugato diventa $S^*(f)$:
+                $$\F[\gamma(\tau)] = S(f)\,S^*(f) = |S(f)|^2 = W(f) \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">🎓 Tre Bonus da 30 e Lode all'Orale — Prova in 2 Righe, Parseval &amp; Sistemi LTI</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Prova alternativa lampo via Convoluzione:</strong> poiché $\gamma(\tau) = s(\tau) * s^*(-\tau)$ e $\F[s^*(-\tau)] = S^*(f)$, per il teorema della convoluzione segue immediatamente $\F[\gamma(\tau)] = \F[s(\tau)]\cdot\F[s^*(-\tau)] = S(f)S^*(f) = |S(f)|^2 = W(f)$! (All'orale fai prima la dimostrazione integrale in 6 passi di <code>Teoremi teoria</code>, e se il professore ti chiede il legame con la convoluzione sfoderi anche questa!).</li>
+              <li><strong>Parseval come corollario immediato di Wiener-Khinchine:</strong> antitrasformando $\gamma(\tau) = \int_{-\infty}^{+\infty} W(f)e^{j2\pi f \tau}\dd f$ e valutando in $\tau = 0$, si ritrova subito $\gamma(0) = E = \int_{-\infty}^{+\infty} W(f)\dd f = \int_{-\infty}^{+\infty} |S(f)|^2\dd f$!</li>
+              <li><strong>Uscita di un Sistema LTI (Garbo §7.4, pp. 104–105):</strong> se un segnale $x(t)$ entra in un sistema LTI con risposta impulsiva $h(t)$ e risposta in frequenza $H(f)$, allora $y(t) = (h * x)(t) \implies Y(f) = H(f)X(f)$, da cui:
+                $$W_y(f) = |Y(f)|^2 = |H(f)|^2\,|X(f)|^2 = |H(f)|^2\,W_x(f) \qquad \Longleftrightarrow \qquad \gamma_y(\tau) = (\gamma_h * \gamma_x)(\tau)$$
+                (Usatissima negli esercizi di filtraggio energetico — vedi Esercizio 5 qui sotto!).</li>
+            </ul>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: SCORRIMENTO AUTOCORRELAZIONE γ(τ) & W(f)
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Vedi dal Vivo $\gamma(\tau)$ e $W(f) = \F[\gamma(\tau)]$</h2>
+          <p>
+            Scegli un segnale classico d'esame e trascina lo slider dello spostamento $\tau$: nel grafico in alto vedi <strong>$s(t)$ (azzurro)</strong> e la sua copia anticipata <strong>$s(t+\tau)$ (ambra)</strong> scorrere una sull'altra — l'<strong>area verde</strong> sotto il prodotto è esattamente $\gamma(\tau)$! In basso vedi formarsi il punto sulla curva $\gamma(\tau)$ (sempre pari e col massimo in $\tau = 0$!) e la sua Trasformata di Fourier <strong>$W(f) = |S(f)|^2$</strong> (<strong>Teorema 17</strong>!).
+          </p>
+
+          <div id="lab-wiener" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title">Scorrimento Live di Autocorrelazione $\gamma(\tau)$ &amp; Coppia di Wiener-Khinchine $\gamma(\tau) \longleftrightarrow W(f)$</div>
+                <div class="lab-sub">In alto: prodotto $s(t+\tau)s(t)$ · In basso a sinistra: $\gamma(\tau)$ col tetto $\gamma(0) = E$ · In basso a destra: $W(f) = |S(f)|^2$</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label for="wkSig">Segnale $s(t)$</label>
+                <select id="wkSig" class="vl-select" style="width:100%;">
+                  <option value="rect" selected>Impulso rettangolare: s(t) = Π(t)  →  γ(τ) = tri(τ)</option>
+                  <option value="exp">Esponenziale causale: s(t) = e⁻ᵗ u(t)  →  γ(τ) = ½ e⁻|τ|</option>
+                  <option value="tri">Impulso triangolare: s(t) = tri(t)  →  W(f) = sinc⁴(f)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="wkTau">Spostamento $\tau$: <strong id="wkTauOut">0.00</strong> s</label>
+                <input id="wkTau" type="range" min="-2.2" max="2.2" step="0.02" value="0.00">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn is-active" type="button" data-tau="0">τ = 0 (Massimo E!)</button>
+                <button class="lab-preset-btn" type="button" data-tau="0.5">τ = +0.5</button>
+                <button class="lab-preset-btn" type="button" data-tau="-0.5">τ = −0.5 (Parità!)</button>
+                <button class="lab-preset-btn" type="button" data-tau="1.4">τ = +1.4</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasWiener" aria-label="Laboratorio interattivo Teorema 17 autocorrelazione e densità spettrale di energia"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span>Spostamento $\tau$</span><strong id="wkTauVal" style="color:#fbbf24;">0.00 s</strong></div>
+              <div class="readout-item"><span>Autocorrelazione $\gamma(\tau)$</span><strong id="wkGamVal" style="color:#34d399;">1.0000</strong></div>
+              <div class="readout-item"><span>Massimo $\gamma(0) = E$</span><strong id="wkEVal" style="color:#38bdf8;">1.0000</strong></div>
+              <div class="readout-item"><span>Verifica $|\gamma(\tau)| / \gamma(0)$</span><strong id="wkRatioVal" style="color:#a78bfa;">100.0% ≤ 1 ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI MODULO 4C)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Wiener-Khinchine, Correlazione &amp; Convoluzione)</h2>
+          <p>
+            Tutti e 6 gli esercizi vengono direttamente dalle fonti ufficiali del corso — <strong>Esercizi Garbo (Es. 1, 3, 18, 28)</strong>, <strong>Garbo Cap. 7 (Es. 7.4)</strong>, <strong>Esercitazioni Mangione (Es. 5.4 LTI)</strong> e <strong>Domande Orale Reali (09/07/2021)</strong> — e sono al 100% nuovi rispetto ai moduli precedenti! Nota bene la convenzione unificata del triangolo usata in tutti gli esercizi: $\operatorname{tri}(x) \triangleq (1 - |x|)\Pi(x/2)$ (supporto $[-1, 1]$, base $2$, altezza $1$, trasformata $\operatorname{tri}(t/T) \leftrightarrow T\sinc^2(fT)$).
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Esercizi Garbo Es. 3 &amp; Es. 28 · Caccia al Refuso d'Esame!</span>
+              <h3>Densità Spettrale di Energia $W(f) = |S(f)|^2$ della Rampa-Pianerottolo &amp; Errore di Coniugazione</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>Esercizi Garbo</code> Es. 3 p. 4 &amp; Es. 28 p. 40 · <code>comitini/esercizi 04–05</code>):</strong> Calcolare la densità spettrale di energia $W(f) = |S(f)|^2$, il valore $W(0)$ e l'energia totale $E$ del segnale reale:
+              $$s(t) = \left(\frac{t}{T} + 1\right)\Pi\!\left(\frac{t + T/2}{T}\right) + \Pi\!\left(\frac{t - T/2}{T}\right)$$
+              (rampa da $0$ a $1$ su $[-T, 0]$, pianerottolo costante $1$ su $[0, T]$). Mostrare inoltre perché il risultato $\cos(\pi f T)$ presente in <code>Esercizi Garbo</code> p. 4 è sbagliato!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo + controllo $W(0)$ anti-refuso!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Calcoliamo prima $S(0)$ (area) ed $E$ nel tempo — i nostri due test salva-voto!</strong>
+                    <ul>
+                      <li>Area di $s(t)$: triangolo su $[-T, 0]$ di area $\frac{T\cdot 1}{2} = \frac{T}{2}$, più rettangolo su $[0, T]$ di area $T \implies S(0) = \frac{3}{2}T \implies \mathbf{W(0) = |S(0)|^2 = \frac{9}{4}T^2}$!</li>
+                      <li>Energia nel tempo: $E = \int_{-T}^{0}\left(\frac{t}{T}+1\right)^2\dd t + \int_{0}^{T} 1^2\dd t = \frac{T}{3} + T = \mathbf{\frac{4}{3}T}$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Calcoliamo $S(f)$ tramite derivazione nel tempo (Th. 11!):</strong> il segnale è continuo in $t = -T$ (vale $0$) e in $t = 0$ (vale $1$), ha pendenza $+\frac{1}{T}$ su $(-T, 0)$, pendenza $0$ su $(0, T)$ e un salto $-1$ in $t = +T$:
+                    $$s'(t) = \frac{1}{T}\,\Pi\!\left(\frac{t + T/2}{T}\right) - \delta(t - T)$$
+                    Trasformando entrambi i membri ($\F[s'(t)] = j2\pi f\,S(f)$):
+                    $$j2\pi f\,S(f) = \frac{1}{T}\cdot T\,\sinc(fT)\,e^{+j\pi f T} - e^{-j2\pi f T} \;\implies\; S(f) = \frac{\sinc(fT)\,e^{+j\pi f T} - e^{-j2\pi f T}}{j2\pi f}$$
+                  </li>
+                  <li>
+                    <strong>Scriviamo il complesso coniugato $S^*(f)$ (ATTENZIONE a coniugare OGNI $j$!):</strong>
+                    $$S^*(f) = \frac{\sinc(fT)\,e^{-j\pi f T} - e^{+j2\pi f T}}{-j2\pi f}$$
+                    <span class="step-why"><strong>Ecco dov'era il refuso in <code>Esercizi Garbo</code> p. 4!</strong> Lì lo studente cambia $+j\pi f T \to -j\pi f T$ ma si <em>dimentica</em> di cambiare $-j2\pi f T \to +j2\pi f T$!</span>
+                  </li>
+                  <li>
+                    <strong>Moltiplichiamo $W(f) = S(f)\,S^*(f)$:</strong> al denominatore $(j2\pi f)(-j2\pi f) = 4\pi^2 f^2$; al numeratore i due termini misti hanno esponente $e^{+j\pi f T}\cdot e^{+j2\pi f T} = \mathbf{e^{+j3\pi f T}}$ e il suo coniugato $e^{-j3\pi f T}$, la cui somma fa $2\cos(3\pi f T)$:
+                    $$W(f) = |S(f)|^2 = \mathbf{\frac{\sinc^2(fT) - 2\,\sinc(fT)\cos(3\pi f T) + 1}{4\pi^2 f^2}}$$
+                    <span class="step-why"><strong>Test $W(0)$ di controllo (ponendo $x = \pi f T$):</strong> $\sinc^2 = 1 - \frac{x^2}{3}$, $\sinc\cdot\cos(3x) = (1-\frac{x^2}{6})(1-\frac{9x^2}{2}) = 1 - \frac{28}{6}x^2$, quindi il numeratore vale $(-\frac{2}{6}+\frac{56}{6})x^2 = 9x^2$, diviso per $\frac{4x^2}{T^2}$ dà esattamente $\mathbf{\frac{9}{4}T^2 = |S(0)|^2}$ ✓! (Con il refuso $\cos(\pi f T)$ verrebbe $\frac{1}{4}T^2$ — sbagliato di un fattore 9!). Nota infine che in <code>Esercizi Garbo</code> Es. 28 p. 40 lo stesso segnale è traslato di $+T$ e ha <strong>identica $W(f)$</strong> per invarianza alle traslazioni!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Garbo Cap. 7 Es. 7.4 (p. 103) · Autocorrelazione della Derivata!</span>
+              <h3>Autocorrelazione del Rettangolo $\Pi(t/T)$ + Dimostrazione e Uso di $\gamma_{s's'}(\tau) = -\gamma''_{ss}(\tau)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> (a) Per $x(t) = A\,\Pi(t/T)$, calcolare $\gamma_x(\tau)$ e verificare il Teorema di Wiener-Khinchine; (b) dimostrare l'identità di Garbo (Es. 7.4, p. 103) $\gamma_{s's'}(\tau) = -\dfrac{\dd^2\gamma_{ss}(\tau)}{\dd\tau^2}$ sia nel tempo sia in frequenza; (c) applicarla al triangolo $s(t) = \operatorname{tri}(t/T)$ per ottenere subito l'autocorrelazione del segnale bipolare $s'(t)$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Rettangolo $x(t) = A\,\Pi(t/T)$:</strong> poiché $x(t)$ è reale e pari, $\gamma_x(\tau) = (x * x)(\tau) = A^2 T\left(1 - \frac{|\tau|}{T}\right)\Pi\!\left(\frac{\tau}{2T}\right) = \mathbf{A^2 T\,\operatorname{tri}\!\left(\frac{\tau}{T}\right)}$!
+                    <ul>
+                      <li>Verifica proprietà: $\gamma_x(0) = A^2 T = E$, pari, $|\gamma_x(\tau)| \le A^2 T$ ✓!</li>
+                      <li>Verifica Wiener-Khinchine: $\F[\gamma_x(\tau)] = A^2 T\cdot T\sinc^2(fT) = A^2 T^2\sinc^2(fT) = |A T\sinc(fT)|^2 = W_x(f)$ ✓!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(b) Dimostrazione di $\gamma_{s's'}(\tau) = -\gamma''_{ss}(\tau)$ (2 modi!):</strong>
+                    <ul>
+                      <li><em>Nel tempo (per parti):</em> derivando $\gamma_{ss}(\tau) = \int_{-\infty}^{+\infty} s(t+\tau)s^*(t)\dd t$ due volte rispetto a $\tau$, otteniamo $\gamma''_{ss}(\tau) = \int_{-\infty}^{+\infty} s''(t+\tau)s^*(t)\dd t$. Integrando per parti rispetto a $t$ (con $u = s^*(t)$ e $\dd v = s''(t+\tau)\dd t$, e termini ai bordi $\pm\infty$ nulli per $s \in \Ltwo$):
+                        $$\gamma''_{ss}(\tau) = -\int_{-\infty}^{+\infty} s'(t+\tau)\,s'^*(t)\dd t = -\gamma_{s's'}(\tau) \;\implies\; \mathbf{\gamma_{s's'}(\tau) = -\gamma''_{ss}(\tau)} \;\checkmark$$
+                      </li>
+                      <li><em>In frequenza (fulminea con Wiener-Khinchine + Th. 11!):</em>
+                        $$\F[\gamma_{s's'}(\tau)] = |S'(f)|^2 = |j2\pi f\,S(f)|^2 = 4\pi^2 f^2\,W_s(f) = -(j2\pi f)^2\,W_s(f) = \F\!\left[-\gamma''_{ss}(\tau)\right] \;\checkmark$$
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(c) Applicazione al triangolo $s(t) = \operatorname{tri}(t/T)$:</strong> la derivata è l'onda bipolare $s'(t) = \frac{1}{T}\Pi\!\left(\frac{t+T/2}{T}\right) - \frac{1}{T}\Pi\!\left(\frac{t-T/2}{T}\right)$ (energia $E_{s'} = \frac{2}{T}$). Poiché $\F[s'(t)] = j2\pi f\cdot T\sinc^2(fT)$, oppure sviluppando direttamente $\gamma_{s's'} = s' * \tilde{s}'$ con $\Pi * \Pi = T\operatorname{tri}$:
+                    $$\gamma_{s's'}(\tau) = \mathbf{\frac{1}{T}\left[2\,\operatorname{tri}\!\left(\frac{\tau}{T}\right) - \operatorname{tri}\!\left(\frac{\tau + T}{T}\right) - \operatorname{tri}\!\left(\frac{\tau - T}{T}\right)\right]}$$
+                    <span class="step-why">Controlli lampo: $\gamma_{s's'}(0) = \frac{2}{T} = E_{s'}$ ✓; in $\tau = \pm T$ vale $-\frac{1}{T}$ (negativa perché il lobo positivo si sovrappone a quello negativo!); supporto $[-2T, 2T]$; pari ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Esercizi Garbo Es. 1 (pp. 1–2) &amp; Formulario · $s_2$ Reale e PARI</span>
+              <h3>Mutua Correlazione $\gamma_{12}(\tau) = (s_1 * s_2)(\tau)$ con Metodo della Derivata</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>Esercizi Garbo</code> Es. 1, pp. 1–2 · <code>Formulario</code> pp. 2–3):</strong> Calcolare la funzione di mutua correlazione $\gamma_{12}(\tau)$ tra:
+              $$s_1(t) = (t + 1)\,\Pi\!\left(t + \frac{1}{2}\right) + (1 - t)\,\Pi\!\left(\frac{t - 1}{2}\right) \quad (\text{vertici } (-1,0)\to(0,1)\to(1,0)\to(2,-1)), \qquad s_2(t) = \Pi\!\left(\frac{t}{2}\right)$$
+              sfruttando Wiener-Khinchine incrociato e il metodo della derivata!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Ponte con la convoluzione:</strong> da $\gamma_{12}(\tau) = s_1(\tau) * s_2^*(-\tau)$, notiamo che $s_2(t) = \Pi(t/2)$ (supporto $[-1, 1]$) è <strong>reale e PARI</strong>! Quindi $s_2^*(-\tau) = s_2(\tau)$ e possiamo calcolare direttamente:
+                    $$\gamma_{12}(\tau) = (s_1 * s_2)(\tau)$$
+                    Supporto di $\gamma_{12}(\tau)$: $[-1, 2] + [-1, 1] = \mathbf{[-2, 3]}$.
+                  </li>
+                  <li>
+                    <strong>Deriviamo il segnale più semplice ($s_2$) per usare $(s_1 * s_2)' = s_1 * s'_2$:</strong>
+                    $$s'_2(\tau) = \delta(\tau + 1) - \delta(\tau - 1) \;\implies\; \gamma'_{12}(\tau) = s_1(\tau + 1) - s_1(\tau - 1)$$
+                    Scriviamo l'espressione esplicita di $\gamma'_{12}(\tau)$ intervallo per intervallo su $[-2, 3]$:
+                    <ul>
+                      <li>Su $[-2, -1]$: attivo solo $s_1(\tau+1) = \tau + 2 \implies \gamma'_{12}(\tau) = \tau + 2$.</li>
+                      <li>Su $[-1, 0]$: $s_1(\tau+1) = -\tau$, mentre $s_1(\tau-1) = 0 \implies \gamma'_{12}(\tau) = -\tau$.</li>
+                      <li>Su $[0, 1]$: $s_1(\tau+1) = -\tau$ e $s_1(\tau-1) = \tau \implies \gamma'_{12}(\tau) = -\tau - \tau = -2\tau$.</li>
+                      <li>Su $[1, 3]$: $s_1(\tau+1) = 0$ e $s_1(\tau-1) = 2 - \tau \implies \gamma'_{12}(\tau) = -(2 - \tau) = \tau - 2$.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Integriamo $\gamma'_{12}(\tau)$ partendo da $\gamma_{12}(-2) = 0$ (e raccordando con continuità ai nodi!):</strong>
+                    $$\gamma_{12}(\tau) = \begin{cases} \dfrac{1}{2}(\tau + 2)^2 & -2 \le \tau \le -1 \\[6pt] 1 - \dfrac{1}{2}\tau^2 & -1 \le \tau \le 0 \\[6pt] 1 - \tau^2 & 0 \le \tau \le 1 \\[6pt] \dfrac{1}{2}(\tau - 2)^2 - \dfrac{1}{2} & 1 \le \tau \le 3 \\[6pt] 0 & \text{altrove} \end{cases}$$
+                    <span class="step-why">Controlli anti-errore: $\gamma_{12}(-2) = 0$, $\gamma_{12}(-1) = \frac{1}{2}$ (raccordato!), $\gamma_{12}(0) = 1 = E_{12}$, $\gamma_{12}(1) = 0$ (raccordato!), $\gamma_{12}(2) = -\frac{1}{2}$, $\gamma_{12}(3) = 0$ (chiude perfettamente a $0$!) e Schwarz $|\gamma_{12}| \le \sqrt{E_1 E_2} = \sqrt{1\cdot 2} = \sqrt{2} \approx 1.414$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Esercizi Garbo Es. 18 (pp. 24–25) · TRAPPOLA $s_2$ NON PARI!</span>
+              <h3>Mutua Correlazione $\gamma_{12}(\tau) = s_1(\tau) * s_2(-\tau)$ vs Convoluzione $(s_1 * s_2)(\tau)$</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>Esercizi Garbo</code> Es. 18 / ES 7 BL, pp. 24–25):</strong> Dati i segnali reali:
+              $$s_1(t) = \Pi\!\left(\frac{t + T/2}{T}\right) - \Pi\!\left(\frac{t - T/2}{T}\right) \quad (\text{supp. } [-T, T]), \qquad s_2(t) = \Pi\!\left(\frac{t - 5T/2}{T}\right) \quad (\text{supp. } [2T, 3T])$$
+              calcolare la mutua correlazione $\gamma_{12}(\tau)$ e confrontarne il supporto con quello della convoluzione $(s_1 * s_2)(\tau)$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>ATTENZIONE! $s_2(t)$ NON è pari (vive su $[2T, 3T]$!):</strong> nella mutua correlazione $\gamma_{12}(\tau) = s_1(\tau) * s_2(-\tau)$ dobbiamo <strong>ribaltare $s_2$ rispetto all'asse verticale</strong>!
+                    $$\tilde{s}_2(\tau) \triangleq s_2(-\tau) = \Pi\!\left(\frac{-\tau - 5T/2}{T}\right) = \Pi\!\left(\frac{\tau + 5T/2}{T}\right) \qquad (\text{supporto } \mathbf{[-3T, -2T]}\text{!})$$
+                  </li>
+                  <li>
+                    <strong>Confronto immediato dei supporti:</strong>
+                    <ul>
+                      <li><strong>Mutua correlazione $\gamma_{12}(\tau) = s_1 * \tilde{s}_2$:</strong> supporto $[-T, T] + [-3T, -2T] = \mathbf{[-4T, -T]}$!</li>
+                      <li><strong>Convoluzione $(s_1 * s_2)(\tau)$:</strong> supporto $[-T, T] + [2T, 3T] = \mathbf{[+T, +4T]}$ (completamente dall'altra parte dell'asse!)</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Calcolo di $\gamma_{12}(\tau)$ con il metodo della derivata su $\tilde{s}_2$:</strong>
+                    $$\tilde{s}'_2(\tau) = \delta(\tau + 3T) - \delta(\tau + 2T) \;\implies\; \gamma'_{12}(\tau) = s_1(\tau + 3T) - s_1(\tau + 2T)$$
+                    Oppure direttamente per linearità usando $\Pi\!\left(\frac{\tau - a}{T}\right) * \Pi\!\left(\frac{\tau - b}{T}\right) = T\,\operatorname{tri}\!\left(\frac{\tau - (a+b)}{T}\right)$:
+                    <ul>
+                      <li>Primo rettangolo ($a = -T/2$) con $\tilde{s}_2$ ($b = -5T/2$): $a + b = -3T \implies +T\,\operatorname{tri}\!\left(\frac{\tau + 3T}{T}\right)$.</li>
+                      <li>Secondo rettangolo con segno meno ($a = +T/2$) con $\tilde{s}_2$ ($b = -5T/2$): $a + b = -2T \implies -T\,\operatorname{tri}\!\left(\frac{\tau + 2T}{T}\right)$.</li>
+                    </ul>
+                    $$\gamma_{12}(\tau) = \mathbf{T\left[\operatorname{tri}\!\left(\frac{\tau + 3T}{T}\right) - \operatorname{tri}\!\left(\frac{\tau + 2T}{T}\right)\right]}$$
+                    <span class="step-why">Profilo su $[-4T, -T]$: sale da $0$ a $+T$ in $\tau = -3T$, scende dritto a $0$ in $\tau = -\frac{5}{2}T$ e a $-T$ in $\tau = -2T$, risale a $0$ in $\tau = -T$! Verifica Schwarz: $|\gamma_{12}| \le \sqrt{E_1 E_2} = \sqrt{2T\cdot T} = \sqrt{2}\,T \approx 1.414 T$, e il picco vale $T$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Mangione Esercitazione 5 Es. 4 (pp. 73–75) · Uscita LTI &amp; $W_y(f)$</span>
+              <h3>Filtraggio di $x(t) = \sinc^2(2Bt)$ con Passabasso $H(f) = \Pi\!\left(\dfrac{f}{2B}\right)$: $W_y(f)$, $E_y / E_x$ e $y(t)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Il segnale $x(t) = \sinc^2(2Bt)$ ($B &gt; 0$) entra in un filtro passabasso ideale $H(f) = \Pi\!\left(\frac{f}{2B}\right)$ (banda passante $[-B, +B]$). Determinare: (a) $X(f)$, $W_x(f)$ ed energia $E_x$; (b) $W_y(f) = |H(f)|^2 W_x(f)$, energia $E_y$ e frazione $E_y / E_x$; (c) l'uscita $y(t)$ nel dominio del tempo!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Spettro $X(f)$, $W_x(f)$ ed energia $E_x$:</strong> dalla coppia del triangolo $\operatorname{tri}(t) \leftrightarrow \sinc^2(f)$, per dualità e scalatura ($a = 2B$):
+                    $$X(f) = \frac{1}{2B}\,\operatorname{tri}\!\left(\frac{f}{2B}\right) = \frac{1}{2B}\left(1 - \frac{|f|}{2B}\right)\Pi\!\left(\frac{f}{4B}\right) \qquad (\text{supporto } [-2B, +2B])$$
+                    Quindi $W_x(f) = |X(f)|^2 = \frac{1}{4B^2}\left(1 - \frac{|f|}{2B}\right)^2\Pi\!\left(\frac{f}{4B}\right)$. Con la sostituzione $u = 1 - \frac{f}{2B} \implies \dd f = -2B\dd u$:
+                    $$E_x = 2\int_{0}^{2B} \frac{1}{4B^2}\left(1 - \frac{f}{2B}\right)^2\dd f = \frac{1}{B}\int_{0}^{1} u^2\dd u = \mathbf{\frac{1}{3B}}$$
+                  </li>
+                  <li>
+                    <strong>(b) Uscita $W_y(f) = |H(f)|^2 W_x(f)$ ed energia trasmessa $E_y$:</strong> il filtro taglia tutto fuori da $[-B, +B]$ (dove $u = 1 - \frac{f}{2B}$ va da $1$ a $\frac{1}{2}$!):
+                    $$W_y(f) = \frac{1}{4B^2}\left(1 - \frac{|f|}{2B}\right)^2\Pi\!\left(\frac{f}{2B}\right), \qquad E_y = \frac{1}{B}\int_{1/2}^{1} u^2\dd u = \frac{1}{3B}\left(1 - \frac{1}{8}\right) = \mathbf{\frac{7}{24B}}$$
+                    Percentuale di energia trasmessa: $\dfrac{E_y}{E_x} = \dfrac{7/(24B)}{1/(3B)} = \mathbf{\frac{7}{8} = 87.5\%}$! (Tagliando metà banda del triangolo, perdi solo il $12.5\%$ di energia!).
+                  </li>
+                  <li>
+                    <strong>(c) Segnale d'uscita $y(t) = \F^{-1}[Y(f)]$:</strong> $Y(f) = X(f)\Pi\!\left(\frac{f}{2B}\right)$ è un <strong>trapezio</strong> su $[-B, B]$ che vale $\frac{1}{4B}$ agli estremi $f = \pm B$ e $\frac{1}{2B}$ al centro $f = 0$: lo scomponiamo nella somma di un rettangolo di base alto $\frac{1}{4B}$ più un triangolino superiore alto $\frac{1}{4B}$ su $[-B, B]$:
+                    $$Y(f) = \frac{1}{4B}\,\Pi\!\left(\frac{f}{2B}\right) + \frac{1}{4B}\,\operatorname{tri}\!\left(\frac{f}{B}\right)$$
+                    Antitrasformando termine a termine ($\Pi(f/(2B)) \leftrightarrow 2B\sinc(2Bt)$ e $\operatorname{tri}(f/B) \leftrightarrow B\sinc^2(Bt)$):
+                    $$y(t) = \frac{1}{4B}\cdot 2B\,\sinc(2Bt) + \frac{1}{4B}\cdot B\,\sinc^2(Bt) = \mathbf{\frac{1}{2}\,\sinc(2Bt) + \frac{1}{4}\,\sinc^2(Bt)}$$
+                    <span class="step-why">Controllo $y(0)$: $y(0) = \frac{1}{2} + \frac{1}{4} = \frac{3}{4}$; area del trapezio $Y(f) = 2B\cdot\frac{\frac{1}{2B}+\frac{1}{4B}}{2} = \frac{3}{4}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · DOMANDA ORALE REALE (09/07/2021, p. 3) · Convoluzione = Correlazione!</span>
+              <h3>Convoluzione di 3 Rettangoli: $s_1(t) = \Pi\!\left(\dfrac{t}{3T}\right) + \Pi\!\left(\dfrac{t}{2T}\right) + \Pi\!\left(\dfrac{t}{T}\right)$ con $s_2(t) = \Pi\!\left(\dfrac{t}{3T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 09/07/2021, <code>Domande Orale</code> p. 3):</strong> Calcolare e disegnare la convoluzione $(s_1 * s_2)(\tau)$ (che coincide con la mutua correlazione $\gamma_{12}(\tau)$ poiché $s_2$ è reale e pari!) tra $s_1(t) = \Pi\!\left(\frac{t}{3T}\right) + \Pi\!\left(\frac{t}{2T}\right) + \Pi\!\left(\frac{t}{T}\right)$ e $s_2(t) = \Pi\!\left(\frac{t}{3T}\right)$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (2 metodi + controllo area!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Simmetria e Supporto:</strong> sia $s_1$ sia $s_2$ sono <strong>reali e pari</strong> $\implies$ il risultato $y(\tau) = (s_1 * s_2)(\tau) = \gamma_{12}(\tau)$ è anch'esso <strong>reale e PARI</strong>! Ci basta calcolarlo per $\tau \ge 0$ e specchiarlo! Supporto: $[-\frac{3T}{2}, \frac{3T}{2}] + [-\frac{3T}{2}, \frac{3T}{2}] = \mathbf{[-3T, +3T]}$.
+                  </li>
+                  <li>
+                    <strong>Metodo Lampo all'Orale (somma di 3 figure elementari su $\tau \ge 0$):</strong>
+                    <ul>
+                      <li>$y_1(\tau) = \Pi(\frac{t}{3T}) * \Pi(\frac{t}{3T}) = 3T\,\operatorname{tri}(\frac{\tau}{3T})$: parte da $3T$ in $\tau = 0$, pendenza $-1$ su $[0, 3T]$.</li>
+                      <li>$y_2(\tau) = \Pi(\frac{t}{2T}) * \Pi(\frac{t}{3T})$: trapezio di altezza $2T$, piatto su $[0, \frac{T}{2}]$, pendenza $-1$ su $[\frac{T}{2}, \frac{5T}{2}]$.</li>
+                      <li>$y_3(\tau) = \Pi(\frac{t}{T}) * \Pi(\frac{t}{3T})$: trapezio di altezza $T$, piatto su $[0, T]$, pendenza $-1$ su $[T, 2T]$.</li>
+                    </ul>
+                    Sommando le pendenze intervallo per intervallo su $[0, 3T]$ (ottenibile identicamente con $y'(\tau) = s_1(\tau+\frac{3T}{2}) - s_1(\tau-\frac{3T}{2})$!):
+                    <ul>
+                      <li>In $\tau = 0$: altezza iniziale $y(0) = 3T + 2T + T = \mathbf{6T}$.</li>
+                      <li>$[0, \frac{T}{2}]$: pendenza $-1$ $\to$ scende da $6T$ a $\frac{11}{2}T$.</li>
+                      <li>$[\frac{T}{2}, T]$: pendenza $-1 - 1 = -2$ $\to$ scende da $\frac{11}{2}T$ a $\frac{9}{2}T$.</li>
+                      <li>$[T, 2T]$: pendenza $-1 - 1 - 1 = -3$ $\to$ scende da $\frac{9}{2}T$ a $\frac{3}{2}T$.</li>
+                      <li>$[2T, \frac{5T}{2}]$: pendenza $-1 - 1 = -2$ $\to$ scende da $\frac{3}{2}T$ a $\frac{1}{2}T$.</li>
+                      <li>$[\frac{5T}{2}, 3T]$: pendenza $-1$ $\to$ scende da $\frac{1}{2}T$ a $0$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Espressione analitica compatta (valida per ogni $\tau \in \R$ grazie alla parità!):</strong>
+                    $$(s_1 * s_2)(\tau) = \gamma_{12}(\tau) = \begin{cases} 6T - |\tau| & 0 \le |\tau| \le \frac{T}{2} \\ \frac{13}{2}T - 2|\tau| & \frac{T}{2} \le |\tau| \le T \\ \frac{15}{2}T - 3|\tau| & T \le |\tau| \le 2T \\ \frac{11}{2}T - 2|\tau| & 2T \le |\tau| \le \frac{5T}{2} \\ 3T - |\tau| & \frac{5T}{2} \le |\tau| \le 3T \\ 0 & |\tau| \ge 3T \end{cases}$$
+                    <span class="step-why"><strong>Test salva-voto dell'area (Teorema della Convoluzione in $f = 0$!):</strong> $\text{Area}(s_1) = 3T + 2T + T = 6T$, $\text{Area}(s_2) = 3T \implies \text{Area}(s_1 * s_2) = 6T \cdot 3T = \mathbf{18T^2}$! Calcoliamo il doppio dell'area dei 5 trapezi su $[0, 3T]$: $2\left[\frac{6+5.5}{2}(0.5) + \frac{5.5+4.5}{2}(0.5) + \frac{4.5+1.5}{2}(1) + \frac{1.5+0.5}{2}(0.5) + \frac{0.5+0}{2}(0.5)\right]T^2 = 2\,[2.875 + 2.5 + 3 + 0.5 + 0.125]\,T^2 = 2\,(9T^2) = \mathbf{18T^2}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 17)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Definizione &amp; Proprietà di $\gamma(\tau)$ (chieste il 25/06/2021):</strong> $\gamma(\tau) = \int s(t+\tau)s^*(t)\dd t = s(\tau)*s^*(-\tau)$. (1) $\gamma(0) = E \ge 0$; (2) Simmetria Hermitiana $\gamma(-\tau) = \gamma^*(\tau)$ (per reali: reale e pari); (3) Massimo in $0$ via Schwarz: $|\gamma(\tau)| \le \gamma(0) = E$; (4) Invariante per traslazioni temporali; (5) Mutua correlazione: $\gamma_{12}(\tau) = \gamma_{21}^*(-\tau)$ e coincide con $s_1 * s_2$ SOLO se $s_2$ è reale e pari!</li>
+            <li><strong>Teorema 17 — Wiener-Khinchine (🔥 5× su 5 appelli!):</strong> (1) Scrivo $\F[\gamma(\tau)] = \int \gamma(\tau)e^{-j2\pi f\tau}\dd\tau$ → (2) Sostituisco $\gamma(\tau) = \int s(t+\tau)s^*(t)\dd t$ → (3) Scambio gli integrali portando $s^*(t)$ fuori da $\dd\tau$ → (4) Cambio variabile $u = t + \tau$ (è un <strong>ANTICIPO</strong> di $t$, NON un ritardo!): l'integrale interno fa $S(f)\,e^{\mathbf{+}j2\pi f t}$ → (5) Porto $S(f)$ fuori e raccolgo il coniugato usando $(e^{-j2\pi ft})^* = e^{+j2\pi ft}$ → (6) Riconosco $S^*(f)$ dentro le quadre $\implies S(f)S^*(f) = |S(f)|^2 = W(f)\;\blacksquare$. (Bonus 30L: corollario Parseval in $\tau = 0$ + prova in 2 righe via $s * s^*(-\tau)$ + uscita LTI $W_y(f) = |H(f)|^2 W_x(f)$!).</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="17"><span><strong>Teorema 17 (Wiener-Khinchine 🔥 5/5 Appelli) pronto per l'orale!</strong> So dimostrare sia le proprietà di $\gamma(\tau)$ sia tutti i 6 passi di $\F[\gamma(\tau)] = W(f)$ spiegando perché $s(\tau+t)$ è un anticipo ($+j2\pi ft$)!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-10-12.html">← Precedente: Modulo 4B (Parseval, Derivazione &amp; $\Ltwo$ — Th. 10–12)</a>
+          <a class="btn btn-primary" href="../index.html#mod-5a">Prossimo Fascia S: Modulo 5A — Formula di Poisson (Th. 14 🔥 6× · 5/5 Appelli) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 4C (Teorema 17 — Wiener-Khinchine &amp; Autocorrelazione)</div>
+          <div>Fonti: Garbo Cap. 7 (§§7.1–7.5, pp. 99–106), Teoremi teoria (Th. 17, p. 27), Domande Orale (Wiener 5/5 appelli + 09/07/2021), Esercizi Garbo (Es. 1, 3, 18, 28), Mangione Es. 5.4</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo Autocorrelazione & Wiener-Khinchine + Sync Checklist -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function sinc(x) {
+      if (Math.abs(x) < 1e-5) return 1;
+      return Math.sin(Math.PI * x) / (Math.PI * x);
+    }
+
+    const SIGNALS = {
+      rect: {
+        label: 's(t) = Π(t)  ↔  γ(τ) = tri(τ)  ↔  W(f) = sinc²(f)',
+        tMin: -2.6, tMax: 2.6,
+        tauMax: 2.2, fMax: 3.0,
+        E: 1.0,
+        s: (t) => (Math.abs(t) <= 0.5 ? 1 : 0),
+        gamma: (tau) => Math.max(0, 1 - Math.abs(tau)),
+        W: (f) => { const v = sinc(f); return v * v; },
+        wPeak: 1.0,
+      },
+      exp: {
+        label: 's(t) = e⁻ᵗ u(t)  ↔  γ(τ) = ½ e⁻|τ|  ↔  W(f) = 1/(1+4π²f²)',
+        tMin: -2.2, tMax: 3.4,
+        tauMax: 2.4, fMax: 1.8,
+        E: 0.5,
+        s: (t) => (t >= 0 ? Math.exp(-t) : 0),
+        gamma: (tau) => 0.5 * Math.exp(-Math.abs(tau)),
+        W: (f) => 1 / (1 + 4 * Math.PI * Math.PI * f * f),
+        wPeak: 1.0,
+      },
+      tri: {
+        label: 's(t) = tri(t)  ↔  γ(τ) cubica  ↔  W(f) = sinc⁴(f)',
+        tMin: -2.8, tMax: 2.8,
+        tauMax: 2.2, fMax: 2.4,
+        E: 2 / 3,
+        s: (t) => Math.max(0, 1 - Math.abs(t)),
+        gamma: (tau) => {
+          const a = Math.abs(tau);
+          if (a >= 2) return 0;
+          if (a <= 1) return 2 / 3 - a * a + 0.5 * a * a * a;
+          const u = 2 - a;
+          return (u * u * u) / 6;
+        },
+        W: (f) => { const v = sinc(f); return v * v * v * v; },
+        wPeak: 1.0,
+      },
+    };
+
+    function initLabWiener() {
+      const canvas = document.getElementById('canvasWiener');
+      const sigSel = document.getElementById('wkSig');
+      const tauSl = document.getElementById('wkTau');
+      const tauOut = document.getElementById('wkTauOut');
+      const tauVal = document.getElementById('wkTauVal');
+      const gamVal = document.getElementById('wkGamVal');
+      const eVal = document.getElementById('wkEVal');
+      const ratioVal = document.getElementById('wkRatioVal');
+      const btns = Array.from(document.querySelectorAll('#lab-wiener [data-tau]'));
+      if (!canvas || !sigSel || !tauSl) return;
+
+      function render() {
+        const cfg = SIGNALS[sigSel.value] || SIGNALS.rect;
+        const tau = parseFloat(tauSl.value) || 0;
+        const gCur = cfg.gamma(tau);
+        const ratio = cfg.E > 0 ? Math.abs(gCur) / cfg.E : 0;
+
+        tauOut.textContent = (tau >= 0 ? '+' : '') + tau.toFixed(2);
+        tauVal.textContent = `${tau >= 0 ? '+' : ''}${tau.toFixed(2)} s`;
+        gamVal.textContent = gCur.toFixed(4);
+        eVal.textContent = cfg.E.toFixed(4);
+        ratioVal.textContent = `${(ratio * 100).toFixed(1)}% ≤ 1 ✓`;
+
+        btns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.tau) - tau) < 0.03));
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 325);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        // PANNELLO SUPERIORE: Sovrapposizione s(t) e s(t + tau)
+        const tL = 36, tR = 806, tBase = 134, tTop = 44, tH = tBase - tTop;
+        const tx = (t) => tL + ((t - cfg.tMin) / (cfg.tMax - cfg.tMin)) * (tR - tL);
+        const ty = (y) => tBase - y * tH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`SCORRIMENTO NEL TEMPO: s(t) azzurro · s(t + τ) ambra (τ = ${tau >= 0 ? '+' : ''}${tau.toFixed(2)} s) · Area verde = γ(τ)`, tL, 20);
+        ctx.font = '500 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8';
+        ctx.fillText(cfg.label, tL, 35);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(tL - 6, tBase); ctx.lineTo(tR + 6, tBase);
+        ctx.moveTo(tx(0), tTop - 4); ctx.lineTo(tx(0), tBase + 10);
+        ctx.stroke();
+
+        // Area verde del prodotto s(t + tau) * s(t)
+        const N = 320;
+        ctx.fillStyle = 'rgba(52,211,153,0.32)';
+        ctx.beginPath();
+        ctx.moveTo(tL, tBase);
+        for (let i = 0; i <= N; i++) {
+          const t = cfg.tMin + ((cfg.tMax - cfg.tMin) * i) / N;
+          const prod = cfg.s(t + tau) * cfg.s(t);
+          ctx.lineTo(tx(t), ty(prod));
+        }
+        ctx.lineTo(tR, tBase); ctx.closePath(); ctx.fill();
+
+        // Curva s(t) azzurra
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const t = cfg.tMin + ((cfg.tMax - cfg.tMin) * i) / N;
+          const py = ty(cfg.s(t));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        // Curva s(t + tau) ambra tratteggiata
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const t = cfg.tMin + ((cfg.tMax - cfg.tMin) * i) / N;
+          const py = ty(cfg.s(t + tau));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke(); ctx.restore();
+
+        ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), tBase + 14);
+        ctx.fillText('t', tR + 2, tBase + 14);
+
+        // Divisore orizzontale
+        ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(24, 158); ctx.lineTo(w - 24, 158); ctx.stroke();
+
+        // BASSO SINISTRA: Autocorrelazione gamma(tau)
+        const gL = 36, gR = 392, gBase = 294, gTop = 196, gH = gBase - gTop;
+        const gx = (v) => gL + ((v + cfg.tauMax) / (2 * cfg.tauMax)) * (gR - gL);
+        const gy = (v) => gBase - (v / cfg.E) * gH;
+
+        ctx.font = '800 11px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(`AUTOCORRELAZIONE γ(τ)  [Massimo γ(0) = E = ${cfg.E.toFixed(3)}]`, gL, 178);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(gL - 6, gBase); ctx.lineTo(gR + 6, gBase);
+        ctx.moveTo(gx(0), gTop - 6); ctx.lineTo(gx(0), gBase + 8);
+        ctx.stroke();
+
+        // Tetto tratteggiato gamma(0) = E
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(gL, gy(cfg.E)); ctx.lineTo(gR, gy(cfg.E)); ctx.stroke();
+        ctx.restore();
+
+        // Curva gamma(tau)
+        ctx.fillStyle = 'rgba(52,211,153,0.16)';
+        ctx.beginPath(); ctx.moveTo(gL, gBase);
+        for (let i = 0; i <= 200; i++) {
+          const v = -cfg.tauMax + (2 * cfg.tauMax * i) / 200;
+          ctx.lineTo(gx(v), gy(cfg.gamma(v)));
+        }
+        ctx.lineTo(gR, gBase); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const v = -cfg.tauMax + (2 * cfg.tauMax * i) / 200;
+          const py = gy(cfg.gamma(v));
+          if (i === 0) ctx.moveTo(gx(v), py); else ctx.lineTo(gx(v), py);
+        }
+        ctx.stroke();
+
+        // Pallino corrente (tau, gamma(tau))
+        const px = gx(Math.max(-cfg.tauMax, Math.min(cfg.tauMax, tau)));
+        const py = gy(gCur);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(px, gBase); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', gx(0), gBase + 14);
+        ctx.fillText('τ', gR + 2, gBase + 14);
+
+        // Badge centrale Freccia F (Wiener-Khinchine)
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(420, 244, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '800 13px Inter, sans-serif'; ctx.fillStyle = '#a78bfa'; ctx.textAlign = 'center';
+        ctx.fillText('F→', 420, 249);
+
+        // BASSO DESTRA: Densità spettrale di energia W(f) = |S(f)|^2
+        const wL = 448, wR = 806, wBase = 294, wTop = 196, wH = wBase - wTop;
+        const fx = (f) => wL + ((f + cfg.fMax) / (2 * cfg.fMax)) * (wR - wL);
+        const fy = (v) => wBase - (v / cfg.wPeak) * wH;
+
+        ctx.font = '800 11px Inter, sans-serif'; ctx.fillStyle = '#a78bfa'; ctx.textAlign = 'left';
+        ctx.fillText('WIENER-KHINCHINE: W(f) = F[γ(τ)] = |S(f)|² ≥ 0', wL, 178);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(wL - 6, wBase); ctx.lineTo(wR + 6, wBase);
+        ctx.moveTo(fx(0), wTop - 6); ctx.lineTo(fx(0), wBase + 8);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(167,139,250,0.22)';
+        ctx.beginPath(); ctx.moveTo(wL, wBase);
+        for (let i = 0; i <= 220; i++) {
+          const f = -cfg.fMax + (2 * cfg.fMax * i) / 220;
+          ctx.lineTo(fx(f), fy(cfg.W(f)));
+        }
+        ctx.lineTo(wR, wBase); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 220; i++) {
+          const f = -cfg.fMax + (2 * cfg.fMax * i) / 220;
+          const pyW = fy(cfg.W(f));
+          if (i === 0) ctx.moveTo(fx(f), pyW); else ctx.lineTo(fx(f), pyW);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', fx(0), wBase + 14);
+        ctx.fillText('f', wR + 2, wBase + 14);
+      }
+
+      sigSel.addEventListener('change', render);
+      tauSl.addEventListener('input', render);
+      btns.forEach((b) => b.addEventListener('click', () => { tauSl.value = b.dataset.tau; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabWiener();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
