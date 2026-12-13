@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 5B — Teoremi 15 e 16: Trasformata di Fourier di una Distribuzione | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 5B — LA DOMANDA #1 DELL'ESAME ORALE: Teorema 15 (Trasformata di Fourier di una distribuzione, chiesta 8× su 5/5 appelli!), Spazio S delle funzioni temperate (Orale 25/06), Teorema 16 (Supporto limitato E' → C∞, Orale 17/09), F[sgn(t)], F[u(t)] e Trasformata della primitiva (Garbo Eq. 5.9.9, Orale 12/11), 6 refusi critici dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 5B -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-5b/manifest.js"></script>
+  <script defer src="videolezione-t15-16.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 5B (Th. 15–16 🔥 8× · #1!)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-13-14.html">← Mod. 5A (Poisson)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-th15">Th. 15 (#1 · 8× 🔥)</a>
+      <a href="#sec-th16">Th. 16 ($\mathcal{E}'$)</a>
+      <a href="#sec-primitiva">sgn, $u$, Primitiva</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 5B">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-13-14.html"><span class="sidebar-num">5A</span><span>Th. 13–14 · Poisson 🔥 6×</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 5B · Domanda #1 🔥 8×</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (21 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Spazio $\mathcal{S}$ &amp; 6 Refusi PDF</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th15"><span class="sidebar-num">T15</span><span>Teorema 15 · TF Distribuzioni 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th16"><span class="sidebar-num">T16</span><span>Teorema 16 · Supporto Limitato</span></a></li>
+          <li><a class="sidebar-link" href="#sec-primitiva"><span class="sidebar-num">★</span><span>$\F[\sgn]$, $\F[u]$, Primitiva &amp; Th. 18</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Spazio $\mathcal{S}$ &amp; Primitiva Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 15–16, 18, pp. 24–28)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (p. 3)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Th. 15: 8× su 5/5!)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo Cap. 5 (§§5.6–5.9, pp. 81–87)</span></a></li>
+          <li><a class="sidebar-link" href="../Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Esercizi Garbo (Es. 55, pp. 78–79)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 5B · Fascia S #1</span>
+            <span class="badge badge-hot">🔥 DOMANDA #1 DELL'ORALE · 8× su 5/5 Appelli (100%!)</span>
+            <span class="badge badge-core">Capitolo 5 · Spazio $\mathcal{S}$, $\mathcal{S}'$, $\mathcal{E}'$ &amp; Primitiva</span>
+            <span class="badge badge-lab">21 Formule Cinema 16:9 + Lab Spazi &amp; Primitiva Live</span>
+          </div>
+          <h1>Teoremi 15 e 16: Trasformata di Fourier di una Distribuzione, Spazio $\mathcal{S}$, $\F[\sgn]$, $\F[u]$ &amp; Primitiva</h1>
+          <p class="hero-subtitle">
+            Questo è il modulo più importante dell'intera Parte I: il <strong>Teorema 15 (Trasformata di Fourier di una distribuzione)</strong> è uscito <strong>8 volte in 5 appelli</strong> (letteralmente <strong>2 volte nello stesso giorno</strong> il 25/06, 09/07 e 17/09, e presente anche il 12/11 e il 21/01!), accompagnato dalle domande fisse su <strong>Funzioni temperate $\mathcal{S}$</strong>, <strong>Supporto limitato $\mathcal{E}'$ (Th. 16)</strong>, <strong>$\F[\sgn(t)]$</strong>, <strong>$\F[u(t)]$</strong> e <strong>Trasformata della primitiva (Garbo Eq. 5.9.9)</strong>! Qui impari tutto da zero senza un solo passaggio saltato, con <strong>6 refusi gravissimi dei PDF corretti</strong>, videolezione Cinema 16:9 da 21 formule e <strong>6 esercizi reali d'orale</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 5B">
+            <span class="formula-chip">$\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$</span>
+            <span class="formula-chip">$T \in \mathcal{E}' \implies \F[T](f) = \inner{T_t}{e^{-j2\pi ft}} \in C^\infty$</span>
+            <span class="formula-chip">$\F[u(t)] = \dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{1}{j2\pi f}\right)$</span>
+            <span class="formula-chip">$S(f) = \dfrac{s(+\infty) + s(-\infty)}{2}\delta(f) + S_D(f)\Pf\!\left(\dfrac{1}{j2\pi f}\right)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (21 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th15">📖 Vai subito al Teorema 15 (Domanda #1 · 8× 🔥) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 5B">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/7 · Spazio S</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · PERCHÉ LO SPAZIO D NON BASTA PIÙ?</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">La Trasformata di una funzione in $\mathcal{D}$ NON resta mai in $\mathcal{D}$: nasce lo spazio $\mathcal{S}$!</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata dei Teoremi 15 e 16 (Domanda #1 dell'orale!).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (21 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 21 formule del Modulo 5B (Teoremi 15 &amp; 16 · $\F[\sgn]$, $\F[u]$, Primitiva)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — DA ZERO: SPAZIO S DELLE FUNZIONI TEMPERATE & 6 REFUSI
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Spiegato da Zero: Funzioni Temperate $\mathcal{S}$ &amp; Perché $\mathcal{D}$ NON Basta! <span class="badge badge-oral" style="vertical-align:middle;">🔥 Orale 25/06/2021</span></h2>
+          <p>
+            Vogliamo calcolare la Trasformata di Fourier di segnali fondamentali che NON stanno né in $\Lone$ né in $\Ltwo$: costanti $1$, seni e coseni $\cos(2\pi f_0 t)$, gradino $u(t)$, funzione segno $\sgn(t)$, impulsi $\delta(t)$! L'idea naturale sarebbe fare come per la derivata (Teorema 13): spostare l'operatore $\F$ dalla distribuzione $T$ alla funzione di prova $\phi$, cioè scrivere $\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$ dove $\Phi_t = \F[\phi_f]$.
+          </p>
+          <p>
+            <strong>Ma c'è un ostacolo gigantesco!</strong> Se prendiamo una funzione di prova $\phi \in \mathcal{D}$ (non nulla, a supporto compatto), la sua Trasformata di Fourier $\Phi = \F[\phi]$ <strong>NON ha supporto limitato</strong> (un segnale a durata limitata non può mai essere anche a banda limitata — Garbo Cap. VIII §8.3!). Dunque $\phi \in \mathcal{D} \implies \Phi \notin \mathcal{D}$: <strong>lo spazio $\mathcal{D}$ NON è chiuso rispetto a $\F$</strong>, e $\inner{T}{\Phi_t}$ non ha senso per una generica $T \in \mathcal{D}'$!
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">🧪 La Soluzione di Schwartz — Spazio $\mathcal{S}$ delle Funzioni Temperate (Garbo §5.6 Teo. 5.1, pp. 81–82)</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Definizione di Funzione Temperata (o a decrescenza rapida, $\phi \in \mathcal{S}$):</strong> una funzione $\phi(t) \in C^\infty(\R)$ tale che essa e tutte le sue derivate decrescono all'infinito più velocemente di qualsiasi potenza inversa $|t|^{-k}$, ossia per ogni coppia di interi $k, p \in \N_0 = \{0, 1, 2, \dots\}$:
+                $$\lim_{|t|\to\infty} \left|t^k\,\phi^{(p)}(t)\right| = 0 \qquad (\text{Garbo Eq. 5.6.4})$$</li>
+              <li><strong>Teorema 5.1 di Garbo (Chiusura di $\mathcal{S}$ rispetto a $\F$):</strong> se $\phi \in \mathcal{S}$, allora la sua Trasformata $\Phi(f) = \F[\phi(t)]$ è anch'essa $C^\infty(\R)$ e soddisfa $\lim_{|f|\to\infty}|f^k\Phi^{(p)}(f)| = 0\;\forall k, p \in \N_0$, cioè <strong>$\phi \in \mathcal{S} \iff \Phi = \F[\phi] \in \mathcal{S}$</strong>! ($\F$ è un isomorfismo di $\mathcal{S}$ in sé stesso!).</li>
+              <li><strong>Gerarchia degli spazi di prova e inversione nei duali (da disegnare subito all'orale!):</strong>
+                $$\mathcal{D} \subsetneq \mathcal{S} \subsetneq \mathcal{E} = C^\infty(\R) \qquad \Longrightarrow \qquad \mathcal{E}' \subsetneq \mathcal{S}' \subsetneq \mathcal{D}'$$
+                <em>Più grande è lo spazio delle funzioni di prova, più piccolo è lo spazio delle distribuzioni!</em>
+                <ul>
+                  <li><strong>Esempio chiave di $\mathcal{S} \setminus \mathcal{D}$:</strong> la Gaussiana $e^{-t^2}$ (è $C^\infty$ e decade più veloce di ogni $t^{-k}$, ma non ha supporto compatto!).</li>
+                  <li><strong>Esempio chiave di $\mathcal{E} \setminus \mathcal{S}$:</strong> $\frac{1}{1+t^2}$ (è $C^\infty$, ma $|t^2\cdot\frac{1}{1+t^2}| \to 1 \neq 0$!).</li>
+                  <li><strong>Distribuzioni temperate $T \in \mathcal{S}'$:</strong> tutti i segnali a <em>crescita al più polinomiale</em> ($1, t^n, \cos, \sgn, u, \delta^{(k)}, \sum\delta(t-kT)$, tutte le funzioni in $\Lone, \Ltwo$ e tutte le $T \in \mathcal{E}'$).</li>
+                  <li><strong>Controesempio di distribuzione NON temperata ($\mathcal{D}' \setminus \mathcal{S}'$):</strong> $e^{t^2}$ (e $e^t$), perché su $\phi(t) = e^{-t^2} \in \mathcal{S}$ l'integrale $\int_{-\infty}^{+\infty} e^{t^2}\cdot e^{-t^2}\dd t = \int_{-\infty}^{+\infty} 1\dd t = +\infty$ diverge!</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 6 Refusi / Errori Critici nei PDF Ufficiali su Th. 15, Th. 16 e Primitiva (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Teoremi teoria</code> p. 59 (<code>Formulario</code>) — ERRORE DI SEGNO LETALE sulla Primitiva:</strong> stampa $S(f) = \frac{s(+\infty)\;\mathbf{-}\;s(-\infty)}{2}\delta(f) + \frac{\F[s']}{j2\pi f}$ con il <strong>segno meno</strong> (e senza $\Pf$)! Controprova lampo: per $s(t) = 1$, col $-$ verrebbe $\frac{1-1}{2}\delta(f) = 0$ (assurdo! $\F[1] = \delta(f)$!). La formula esatta di Garbo Eq. (5.9.12) ha il <strong>segno $+$</strong>: $\mathbf{\frac{s(+\infty) + s(-\infty)}{2}\delta(f)}$!</li>
+              <li><strong><code>FORMULARIO ESERCIZI GARBO FINALE</code> p. 7, <code>Esercizi Garbo</code> p. 7 &amp; <code>comitini/Lezione 04</code> p. 1:</strong> i primi due dimenticano completamente <strong>$\delta(f)$</strong> sommando una costante $\frac{1}{2}(s(\infty)+s(-\infty))$; Comitini scrive $+\mathbf{\pi} S(0)\delta(f)$ invece di <strong>$+\frac{1}{2}S(0)\delta(f)$</strong> (il $\pi$ vale solo in pulsazione $\omega = 2\pi f$, NON in frequenza $f$!).</li>
+              <li><strong><code>Teoremi teoria</code> p. 26 (Th. 16 — TYPO GRAVE + OMISSIONE):</strong> scrive $\F[T] \in \mathbf{\C^\infty}$ (numeri complessi!) invece di <strong>$C^\infty(\R)$</strong> (funzioni infinitamente derivabili!), e si ferma alla derivata prima dimenticando l'iterazione all'ordine $n$ di Garbo p. 82 che dimostra davvero $\F[T] \in C^\infty(\R)$!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 3 (voce 15 — IMPLICAZIONE FALSA!):</strong> scrive <code>Ip: x(t) localmente sommabile ⇒ X(f) = ∫ x(t)e^{-j2πft}dt localmente sommabile</code> — <strong>falso!</strong> ($e^{t^2}$ è localmente sommabile ma l'integrale diverge ovunque!) e omette del tutto lo spazio $\mathcal{S}$ e il Teorema 5.1!</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 5 (§5.6–§5.9):</strong> a p. 81 cita Cap. VII invece di Cap. VIII (§8.3); nell'Eq. (5.9.8) (p. 85) scrive $\F^{-1}[T^{(m)}] = (-j2\pi\mathbf{f})^m\F^{-1}[T]$ con la variabile sbagliata (deve essere <strong>$-j2\pi\mathbf{t}$</strong>!); nell'<strong>Esempio 5.4 (p. 87)</strong> sbaglia di un fattore 2 stampando $2\sinc(fT)\Pf(\frac{1}{j\pi f})$ invece di $\sinc(fT)\Pf(\frac{1}{j\pi f})$!</li>
+              <li><strong><code>Domande Orale</code> p. 2 (25/06/2021 — attenti nella ricopiatura!):</strong> nel secondo segnale dell'appello, il secondo rettangolo nella screenshot originale è <strong>$\Pi\!\left(\frac{t + T/2}{T}\right)$</strong> (centrato in $-T/2$, che rende $s(t)$ continuo a "V" in $t = 0$!), svolto al 100% nell'<strong>Esercizio 5</strong> qui sotto!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 15 — TRASFORMATA DI FOURIER DI UNA DISTRIBUZIONE (8× · #1!)
+             ================================================================ -->
+        <section id="sec-th15">
+          <h2><span class="sec-num">T15</span> 🏆 Teorema 15 — Trasformata di Fourier di una Distribuzione <span class="badge badge-hot" style="vertical-align:middle;">🔥 DOMANDA #1 · 8× su 5/5 Appelli!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 25/06/2021 (<strong>2×</strong>), 09/07/2021 (<strong>2×</strong>), 17/09/2021 (<strong>2×</strong>), 12/11/2021 (1×), 21/01/2022 (1×) — <strong>8 volte su 5 appelli (100% degli appelli!)</strong>. Saperla recitare con sicurezza totale vale mezzo orale!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato &amp; Definizione — Teorema 15 (Teoremi teoria pp. 24–25 · Garbo §5.6 pp. 81–82)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi (caso regolare di partenza):</strong> Sia $x(t) \in \Lone$ (localmente sommabile e dotata di Trasformata di Fourier classica $X(f) = \int_{-\infty}^{+\infty} x(t)\,e^{-j2\pi f t}\dd t$).<br>
+              <strong>Tesi &amp; Estensione a ogni Distribuzione Temperata $T \in \mathcal{S}'$:</strong> Assunto lo spazio $\mathcal{S}$ delle funzioni temperate come spazio di prova (chiuso rispetto a $\F$ per il Teorema 5.1 di Garbo), la Trasformata di Fourier $\F[T] \in \mathcal{S}'$ di una generica distribuzione temperata $T \in \mathcal{S}'$ (regolare o singolare!) è definita dalla relazione:
+              $$\inner{\F[T]}{\phi_f} \triangleq \inner{T}{\Phi_t} \qquad \forall\,\phi_f \in \mathcal{S}, \quad \text{dove } \Phi_t = \Phi(t) \triangleq \int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t}\dd f = \F[\phi_f] \in \mathcal{S}$$
+              <em>A parole (frase d'oro all'orale!):</em> <strong>"La trasformata $\F[T]$ agisce sulla funzione di prova $\phi_f$ esattamente come $T$ agirebbe sulla trasformata $\Phi_t$ di $\phi_f$!"</strong>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Teoremi teoria pp. 24–25 · Garbo §5.6 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Distribuzione regolare associata a $X(f) = \F[x(t)]$:</strong>
+                Partiamo da un segnale classico $x(t) \in \Lone$ la cui trasformata $X(f) = \int_{-\infty}^{+\infty} x(t)e^{-j2\pi f t}\dd t$ è continua e limitata (Th. 9!), quindi genera una distribuzione regolare nello spazio delle frequenze:
+                $$\inner{X(f)}{\phi_f} = \inner{\F[x(t)]}{\phi_f} = \int_{-\infty}^{+\infty} X(f)\,\phi(f)\dd f$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sostituiamo $X(f)$ e scambiamo l'ordine di integrazione (Teorema di Fubini — equazione $(1)$):</strong>
+                $$\inner{\F[x(t)]}{\phi_f} = \int_{-\infty}^{+\infty} \phi(f)\left(\int_{-\infty}^{+\infty} x(t)\,e^{-j2\pi f t}\dd t\right)\dd f = \int_{-\infty}^{+\infty} x(t)\left(\int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t}\dd f\right)\dd t \qquad (1)$$
+              </li>
+              <li>
+                <strong>Passo 3 — Riconosciamo la struttura dell'integrale interno (NON i nomi delle variabili!):</strong>
+                Guarda la parentesi interna in $\dd f$: ha <strong>esponente $-j2\pi f t$</strong>! È dunque la <strong>Trasformata di Fourier diretta</strong> della funzione di prova $\phi(f)$, solo valutata nella variabile $t$ anziché $f$:
+                $$\Phi(t) \triangleq \int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t}\dd f = \F[\phi_f] \;\Longrightarrow\; \inner{\F[x(t)]}{\phi_f} = \int_{-\infty}^{+\infty} x(t)\,\Phi(t)\dd t = \inner{x(t)}{\Phi_t}$$
+                <span class="step-why"><strong>Attenzione al segno!</strong> Non confondere $\Phi(t)$ con un'antitrasformata solo perché dipende da $t$: l'esponente è <strong>$-j2\pi f t$</strong>, quindi è proprio la trasformata diretta $\F[\phi_f]$!</span>
+              </li>
+              <li>
+                <strong>Passo 4 — L'ostacolo in $\mathcal{D}$ e il passaggio allo spazio $\mathcal{S}$ (Teorema 5.1 di Garbo):</strong>
+                Se $\phi_f \in \mathcal{D}$ ($\phi_f \not\equiv 0$, supporto compatto), la sua trasformata $\Phi_t$ <strong>NON ha supporto limitato</strong> ($\Phi_t \notin \mathcal{D}$!), quindi $\inner{T}{\Phi_t}$ non sarebbe ben definita su $\mathcal{D}'$! Passiamo allora allo <strong>spazio $\mathcal{S}$ delle funzioni temperate</strong> ($\phi \in C^\infty(\R)$ con $\lim_{|t|\to\infty}|t^k \phi^{(p)}(t)| = 0\;\forall k, p \in \N_0$), che per il <strong>Teorema 5.1</strong> è <strong>chiuso</strong> rispetto alla Trasformata: $\phi_f \in \mathcal{S} \iff \Phi_t = \F[\phi_f] \in \mathcal{S}$!
+              </li>
+              <li>
+                <strong>Passo 5 — Estensione per definizione a ogni distribuzione temperata $T \in \mathcal{S}'$ (e Antitrasformata!):</strong>
+                Poiché $\phi_f \in \mathcal{S} \implies \Phi_t \in \mathcal{S}$, estendiamo l'equazione $(1)$ per <strong>definizione</strong> a qualunque distribuzione temperata $T \in \mathcal{S}'$ (anche singolare!):
+                $$\inner{\F[T]}{\phi_f} \triangleq \inner{T}{\Phi_t}, \qquad \inner{\F^{-1}[T]}{\phi_t} \triangleq \inner{T}{\F^{-1}[\phi_t]} \quad \blacksquare$$
+                <span class="step-why"><strong>Verifica fulminea di invertibilità (bonus da 30L!):</strong> $\inner{\F^{-1}[\F[T]]}{\phi_t} = \inner{\F[T]}{\F^{-1}[\phi_t]} = \inner{T}{\F[\F^{-1}[\phi_t]]} = \inner{T}{\phi_t}\;\forall\phi_t \in \mathcal{S} \implies \F^{-1}[\F[T]] = T$!</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 16 — TRASFORMATA DI DISTRIBUZIONE A SUPPORTO LIMITATO E'
+             ================================================================ -->
+        <section id="sec-th16">
+          <h2><span class="sec-num">T16</span> 🏆 Teorema 16 — Trasformata di una Distribuzione a Supporto Limitato ($\mathcal{E}'$) <span class="badge badge-oral" style="vertical-align:middle;">Fascia A · Orale 17/09/2021</span></h2>
+          <p>
+            Se una distribuzione $T$ vive solo su un intervallo limitato ($T \in \mathcal{E}'$, come $\delta(t - t_0)$, $\delta'(t)$, $\Pi(t/T)$), il <strong>Teorema 16</strong> (<code>Teoremi teoria</code> p. 26 · Garbo §5.7 p. 82) ci regala un risultato straordinario: la sua Trasformata di Fourier NON è mai singolare — è sempre una <strong>funzione ordinaria liscissima di classe $C^\infty(\R)$</strong> che si calcola valutando direttamente $T$ sull'esponenziale $e^{-j2\pi f t}$!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 16 (Teoremi teoria p. 26 · Garbo §5.7 Eqs. 5.7.1–5.7.4)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $T \in \mathcal{E}'$ una distribuzione a <strong>supporto limitato</strong> (nel caso regolare di partenza: $x(t) \in \Lone$ a supporto limitato).<br>
+              <strong>Tesi:</strong>
+              (1) La Trasformata di Fourier di $T$ è una distribuzione regolare generata dalla funzione ordinaria di $f$:
+              $$\F[T](f) = \inner{T_t}{e^{-j2\pi f t}} \qquad \Big(\text{e analogamente } \F^{-1}[T](t) = \inner{T_f}{e^{+j2\pi f t}}\Big)$$
+              (2) La funzione $\F[T](f)$ appartiene a $\mathcal{E} = \mathbf{C^\infty(\R)}$ (è infinitamente derivabile su tutto $\R$, quindi in particolare continua — e NON contiene mai impulsi $\delta(f)$ né poli $1/f$!).
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Completa in 5 Passi (Correggendo $\C^\infty$ e l'Omissione di Teoremi teoria p. 26!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Caso regolare $x(t) \in \Lone$ a supporto limitato:</strong>
+                $$\inner{X(f)}{\phi_f} = \int_{-\infty}^{+\infty} \phi(f)\left(\int_{-\infty}^{+\infty} x(t)\,e^{-j2\pi f t}\dd t\right)\dd f$$
+              </li>
+              <li>
+                <strong>Passo 2 — Perché possiamo applicare $T \in \mathcal{E}'$ direttamente a $e^{-j2\pi f t}$?</strong>
+                Per ogni frequenza $f \in \R$ fissata, la funzione $t \mapsto e^{-j2\pi f t}$ è infinitamente derivabile ($e^{-j2\pi f t} \in \mathcal{E} = C^\infty(\R)$)! Anche se NON decade all'infinito, agendo su una distribuzione a <strong>supporto limitato</strong> $T \in \mathcal{E}'$ il pairing $\inner{T_t}{e^{-j2\pi f t}}$ è perfettamente definito e produce una funzione ordinaria di $f$! Generalizzando da $x(t)$ a qualsiasi $T \in \mathcal{E}'$ (anche singolare):
+                $$\F[T](f) = \inner{T_t}{e^{-j2\pi f t}} \qquad (1), \qquad \F^{-1}[T](t) = \inner{T_f}{e^{+j2\pi f t}} \qquad (2)$$
+              </li>
+              <li>
+                <strong>Passo 3 — Calcoliamo il rapporto incrementale rispetto a $f$ usando linearità di $T$:</strong>
+                $$\frac{\F[T](f + \Delta f) - \F[T](f)}{\Delta f} = \frac{\inner{T_t}{e^{-j2\pi(f+\Delta f)t}} - \inner{T_t}{e^{-j2\pi f t}}}{\Delta f} = \inner{T_t}{\frac{e^{-j2\pi(f+\Delta f)t} - e^{-j2\pi f t}}{\Delta f}}$$
+              </li>
+              <li>
+                <strong>Passo 4 — Passiamo al limite $\Delta f \to 0$ usando la continuità di $T \in \mathcal{E}'$:</strong>
+                Portando $\lim_{\Delta f \to 0}$ dentro le parentesi angolari (lecito per continuità di $T$ su $\mathcal{E}$!):
+                $$\frac{\dd}{\dd f}\F[T](f) = \inner{T_t}{\lim_{\Delta f\to 0}\frac{e^{-j2\pi(f+\Delta f)t} - e^{-j2\pi f t}}{\Delta f}} = \inner{T_t}{-j2\pi t\,e^{-j2\pi f t}}$$
+                Poiché $-j2\pi t\,e^{-j2\pi f t} \in \mathcal{E}$, il limite esiste finito per ogni $f \in \R$: $\F[T](f)$ è derivabile (e quindi continua!).
+              </li>
+              <li>
+                <strong>Passo 5 — Iterazione all'ordine $n$ (Garbo p. 82 — completa la prova di $C^\infty(\R)$!):</strong>
+                Ripetendo esattamente lo stesso ragionamento $n$ volte, per ogni $n \in \N$ la funzione $(-j2\pi t)^n e^{-j2\pi f t}$ appartiene ancora a $\mathcal{E} = C^\infty(\R)$, dunque:
+                $$\frac{\dd^n}{\dd f^n}\F[T](f) = \inner{T_t}{(-j2\pi t)^n\,e^{-j2\pi f t}} \quad \text{esiste finita } \forall\,f \in \R,\;\forall\,n \in \N \;\Longrightarrow\; \F[T] \in C^\infty(\R) \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3 — TRASFORMATE REALI D'ORALE: sgn, u, PRIMITIVA (5.9.9) & TH. 18
+             ================================================================ -->
+        <section id="sec-primitiva">
+          <h2><span class="sec-num">★</span> Domande Reali d'Orale (§5.8–§5.9): $\F[\sgn(t)]$, $\F[u(t)]$, Primitiva (Eq. 5.9.9) &amp; Box Th. 18</h2>
+          <p>
+            Negli appelli del <strong>17/09/2021</strong> e del <strong>12/11/2021</strong> il professore ha chiesto esplicitamente: <em>"Trasformata della funzione segno"</em>, <em>"Trasformata del gradino unitario"</em> e <em>"Trasformata della primitiva a partire dalla derivata (nel libro comincia in 5.9.9)"</em>! Ecco tutto in forma cristallina:
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>⚡ 1. $\F[\sgn(t)] = \Pf\!\left(\dfrac{1}{j\pi f}\right)$ (Orale 17/09)</h4>
+              <p style="margin-bottom:0;">
+                Da $\sgn'(t) = 2\delta(t) \implies j2\pi f\,S(f) = 2 \implies S(f) = \Pf\!\left(\frac{1}{j\pi f}\right) + C\delta(f)$ (perché $f\delta(f) = 0$!). Poiché $\sgn(t)$ è <strong>dispari</strong>, $S(f)$ deve essere dispari: ma $\delta(f)$ è <strong>pari</strong> $\implies \mathbf{C = 0}$! (Vedi anche dimostrazione diretta di Garbo §5.8 nell'Esercizio 2!).
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>⚡ 2. $\F[u(t)] = \dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{1}{j2\pi f}\right)$ (Orale 17/09)</h4>
+              <p style="margin-bottom:0;">
+                Scriviamo $u(t) = \frac{1}{2} + \frac{1}{2}\sgn(t)$ e trasformiamo per linearità ($\F[1] = \delta(f)$): otteniamo subito $\frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)$! Controllo: $j2\pi f\,U(f) = \frac{1}{2}\underbrace{j2\pi f\delta(f)}_{=0} + 1 = 1 = \F[\delta(t)]$ ✓!
+              </p>
+            </div>
+          </div>
+
+          <div class="proof-box" style="margin-top:1rem;">
+            <div class="callout-title">🔥 3. Trasformata della Primitiva a Partire dalla Derivata (Orale 12/11/2021 · Garbo Eqs. 5.9.9–5.9.13)</div>
+            <p>
+              <strong>Ipotesi:</strong> Sia $s(t)$ un segnale (anche a potenza finita, non nullo all'infinito!) tale che $s(-\infty)$ e $s(+\infty)$ siano finiti e la sua derivata distribuzionale $s'(t)$ abbia supporto limitato ($s' \in \mathcal{E}'$) oppure $s' \in \mathcal{S}$, con trasformata $S_D(f) \triangleq \F[s'(t)]$.
+            </p>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo $s(t)$ come convoluzione di $s'(t)$ con il gradino $u(t)$ (Garbo Eq. 5.9.9):</strong>
+                $$s(t) = \int_{-\infty}^{t} s'(\tau)\dd\tau + s(-\infty) = \int_{-\infty}^{+\infty} s'(\tau)\,u(t - \tau)\dd\tau + s(-\infty) = (s' * u)(t) + s(-\infty)$$
+              </li>
+              <li>
+                <strong>Passo 2 — Trasformiamo usando il Teorema 18 ($\F[U * V] = \F[U]\F[V]$) e $\F[u(t)]$ (Garbo Eq. 5.9.10):</strong>
+                Poiché $u \in \mathcal{S}'$ e $s' \in \mathcal{E}'$ (o $\mathcal{S}$), il prodotto di trasformate è lecito:
+                $$S(f) = S_D(f)\left[\frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)\right] + s(-\infty)\,\delta(f)$$
+              </li>
+              <li>
+                <strong>Passo 3 — Usiamo il Teorema 16 ($S_D(f) \in C^\infty \implies S_D(f)\delta(f) = S_D(0)\delta(f)$) (Garbo Eq. 5.9.11):</strong>
+                $$S(f) = \frac{1}{2}S_D(0)\,\delta(f) + S_D(f)\,\Pf\!\left(\frac{1}{j2\pi f}\right) + s(-\infty)\,\delta(f)$$
+              </li>
+              <li>
+                <strong>Passo 4 — Calcoliamo $S_D(0) = s(+\infty) - s(-\infty)$ e sommiamo i due impulsi (Garbo Eqs. 5.9.12–5.9.13):</strong>
+                $$S_D(0) = \left.\int_{-\infty}^{+\infty} s'(\tau)\,e^{-j2\pi f\tau}\dd\tau\right|_{f=0} = \int_{-\infty}^{+\infty} s'(\tau)\dd\tau = s(+\infty) - s(-\infty)$$
+                Sostituendo: $\frac{1}{2}[s(+\infty) - s(-\infty)] + s(-\infty) = \mathbf{\frac{s(+\infty) + s(-\infty)}{2}}$, da cui la formula regina:
+                $$S(f) = \mathbf{\frac{s(+\infty) + s(-\infty)}{2}\,\delta(f) + S_D(f)\,\Pf\!\left(\frac{1}{j2\pi f}\right)} \quad \blacksquare$$
+                <span class="step-why"><strong>Due corollari vitali:</strong> (a) Se $s(\pm\infty) = 0$ (energia finita), $\delta(f)$ sparisce e $S_D(0)=0$ cancella il polo $1/f \implies S(f) = \frac{S_D(f)}{j2\pi f}$! (b) Se $s(t) = \int_{-\infty}^t x(\tau)\dd\tau$ ($s(-\infty)=0$, $s(+\infty)=X(0)$): $\F\!\left[\int_{-\infty}^t x(\tau)\dd\tau\right] = \frac{1}{2}X(0)\delta(f) + X(f)\Pf\!\left(\frac{1}{j2\pi f}\right)$!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📦 Box Rapido — Teorema 18: Trasformata della Convoluzione tra Distribuzioni (0× Orale · Solo Formula Operativa!)</div>
+            <p style="margin-bottom:0;">
+              <em>(Mai uscito come dimostrazione nei 5 appelli — basta ricordare ipotesi e risultato per usarlo nella Primitiva e nel Campionamento!)</em><br>
+              <strong>Ipotesi:</strong> $U \in \mathcal{S}'$ (temperata) e $V \in \mathcal{E}'$ (supporto limitato; oppure $V$ regolare con $v \in \mathcal{S}$).<br>
+              <strong>Tesi:</strong> $\mathbf{\F[U * V] = \F[U]\cdot\F[V]}$ (e per dualità $\F[U\cdot V] = \F[U] * \F[V]$).
+              <span style="display:block;margin-top:0.35rem;color:var(--text-secondary);font-size:0.88rem;">
+                <em>Idea in 1 riga se te la chiedessero al volo:</em> $\inner{\F[U*V]}{\phi_f} \stackrel{\text{Th.15}}{=} \inner{U_\tau}{\inner{V_\vartheta}{\int \phi(f)e^{-j2\pi f(\tau+\vartheta)}\dd f}} = \inner{U_\tau}{\F[\underbrace{\inner{V_\vartheta}{e^{-j2\pi f\vartheta}}}_{\F[V]\in C^\infty\text{ (Th.16)}}\phi_f]} \stackrel{\text{Th.15}}{=} \inner{\F[U]\F[V]}{\phi_f}$!
+              </span>
+            </p>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: SPAZIO S & FORMULA DELLA PRIMITIVA LIVE
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Testa lo Spazio $\mathcal{S}$ &amp; la Formula della Primitiva (Eq. 5.9.12)</h2>
+          <p>
+            Usa le due modalità interattive: in <strong>Test Spazio $\mathcal{S}$</strong> alza l'esponente $k$ da $0$ a $8$ e guarda dal vivo che $|t^k e^{-t^2}| \to 0$ sempre (quindi $e^{-t^2} \in \mathcal{S}$!), mentre $|t^k \cdot \frac{1}{1+t^2}|$ esplode già per $k \ge 3$ ($\notin \mathcal{S}$!). In <strong>Formula della Primitiva</strong> sposta $s(-\infty)$ e $s(+\infty)$ per vedere nascere l'impulso $\frac{s(+\infty)+s(-\infty)}{2}\delta(f)$ e il salto $S_D(0) = s(+\infty) - s(-\infty)$!
+          </p>
+
+          <div id="lab-distft" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title" id="lab5bTitle">Test di Decrescenza Rapida (Garbo Eq. 5.6.4): $\lim_{|t|\to\infty} |t^k\,\phi(t)| = 0$?</div>
+                <div class="lab-sub" id="lab5bSub">Confronta $\phi(t)$ (tratteggiata) con $|t^k \phi(t)|$ (curva piena): solo le funzioni di $\mathcal{D}$ e $\mathcal{S}$ schiacciano ogni potenza $t^k$!</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets" style="width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-mode="spazioS">🧪 Modalità 1: Test Spazio $\mathcal{S}$ ($|t^k\phi(t)|$)</button>
+                <button class="lab-preset-btn" type="button" data-mode="primitiva">⚡ Modalità 2: Formula Primitiva (Garbo Eq. 5.9.12)</button>
+              </div>
+
+              <div id="sTestControls" style="display:flex;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:210px;">
+                  <label for="sFnSel">Funzione di prova $\phi(t)$</label>
+                  <select id="sFnSel" class="vl-select" style="width:100%;">
+                    <option value="gauss" selected>Gaussiana: e^(−t²)  [∈ S \ D]</option>
+                    <option value="bump">Campana: e^(1−1/(1−t²)) Π(t/2)  [∈ D ⊂ S]</option>
+                    <option value="lorentz">Lorentziana: 1 / (1 + t²)  [∈ E \ S]</option>
+                    <option value="exp2">Crescente: e^(0.35 t²)  [∈ D′ \ S′!]</option>
+                  </select>
+                </div>
+                <div class="control-group" style="flex:1;min-width:190px;">
+                  <label for="sKSlider">Potenza $k$: <strong id="sKOut">2</strong></label>
+                  <input id="sKSlider" type="range" min="0" max="8" step="1" value="2">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-k="0">k = 0</button>
+                  <button class="lab-preset-btn is-active" type="button" data-k="2">k = 2</button>
+                  <button class="lab-preset-btn" type="button" data-k="4">k = 4</button>
+                  <button class="lab-preset-btn" type="button" data-k="8">k = 8</button>
+                </div>
+              </div>
+
+              <div id="primControls" style="display:none;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:170px;">
+                  <label for="pLeft">Limite $s(-\infty)$: <strong id="pLeftOut">0.0</strong></label>
+                  <input id="pLeft" type="range" min="-2" max="2" step="0.5" value="0">
+                </div>
+                <div class="control-group" style="flex:1;min-width:170px;">
+                  <label for="pRight">Limite $s(+\infty)$: <strong id="pRightOut">1.0</strong></label>
+                  <input id="pRight" type="range" min="-2" max="2" step="0.5" value="1">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn is-active" type="button" data-pp="step">u(t) (0 → 1)</button>
+                  <button class="lab-preset-btn" type="button" data-pp="sgn">sgn(t) (−1 → +1)</button>
+                  <button class="lab-preset-btn" type="button" data-pp="es55">Es. 55 (0 → −1)</button>
+                  <button class="lab-preset-btn" type="button" data-pp="en">Energia (0 → 0)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvas5b" aria-label="Laboratorio interattivo Spazio S e Formula della Primitiva"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span id="b5L1">Limite |t^k φ(t)| (|t|→∞)</span><strong id="b5V1" style="color:#34d399;">0 ✓</strong></div>
+              <div class="readout-item"><span id="b5L2">Appartiene a D?</span><strong id="b5V2" style="color:#fbbf24;">NO (supp = ℝ)</strong></div>
+              <div class="readout-item"><span id="b5L3">Appartiene a S?</span><strong id="b5V3" style="color:#34d399;">SÌ ✓ (chiuso sotto F!)</strong></div>
+              <div class="readout-item"><span id="b5L4">Come distribuzione</span><strong id="b5V4" style="color:#38bdf8;">∈ S′ ⊂ D′ ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI MODULO 5B)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Spazio $\mathcal{S}$, Th. 15–16, $\sgn$, $u$, Primitiva &amp; Orale!)</h2>
+          <p>
+            Tutti e 6 gli esercizi sono tratti direttamente dalle fonti ufficiali del corso — inclusi <strong>4 esercizi/domande reali d'orale (25/06, 09/07, 17/09 e 12/11/2021)</strong> e <strong>Esercizi Garbo Es. 55</strong> — con zero sovrapposizioni rispetto ai moduli precedenti!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Orale 25/06/2021 ("Funzioni temperate") &amp; Garbo §5.8</span>
+              <h3>Classificazione $\mathcal{D}, \mathcal{S}, \mathcal{E}, \mathcal{E}', \mathcal{S}', \mathcal{D}'$ + 5 Trasformate Dirette dal Teorema 15</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> (a) Classificare $\phi_a(t)$, $e^{-t^2}$, $\frac{1}{1+t^2}$, $\Pi(t/T)$, $t^n$, $e^{t^2}$ e $\delta^{(k)}(t - t_0)$ rispetto agli spazi $\mathcal{D}, \mathcal{S}, \mathcal{E}$ e $\mathcal{E}', \mathcal{S}', \mathcal{D}'$.
+              <br>(b) Usando <strong>direttamente la definizione del Teorema 15</strong> ($\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$ con $\Phi(t) = \int \phi(f)e^{-j2\pi ft}\dd f$), ricavare:
+              (1) $\F[\delta(t - t_0)]$;&ensp; (2) $\F[1]$;&ensp; (3) $\F[\delta^{(k)}(t)]$;&ensp; (4) $\F[e^{j2\pi f_0 t}]$;&ensp; (5) $\F[\cos(2\pi f_0 t)]$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (tabella + 5 prove dal Th. 15!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Mappa completa degli spazi ($\mathcal{D} \subsetneq \mathcal{S} \subsetneq \mathcal{E}$ e $\mathcal{E}' \subsetneq \mathcal{S}' \subsetneq \mathcal{D}'$):</strong>
+                    <ul>
+                      <li>Campana $\phi_a(t)$: sta in <strong>tutti</strong> ($\in \mathcal{D} \subset \mathcal{S} \subset \mathcal{E}$ e $\in \mathcal{E}' \subset \mathcal{S}' \subset \mathcal{D}'$).</li>
+                      <li>Gaussiana $e^{-t^2}$: <strong>$\in \mathcal{S} \setminus \mathcal{D}$</strong> (e $\in \mathcal{S}' \setminus \mathcal{E}'$): $C^\infty$ a decrescenza rapida, mai nulla.</li>
+                      <li>$\frac{1}{1+t^2}$: <strong>$\in \mathcal{E} \setminus \mathcal{S}$</strong> ($|t^2/(1+t^2)| \to 1 \neq 0$), ma come distribuzione è in $\mathcal{S}'$ (limitata/sommabile!).</li>
+                      <li>$\Pi(t/T)$: <strong>$\notin \mathcal{E}$</strong> (discontinua!), ma come distribuzione ha supporto compatto $\implies \mathbf{\in \mathcal{E}' \subset \mathcal{S}' \subset \mathcal{D}'}$!</li>
+                      <li>Polinomi $t^n$ ($n \ge 1$): $\in \mathcal{E} \setminus \mathcal{S}$, ma crescita lenta $\implies \mathbf{\in \mathcal{S}' \subset \mathcal{D}'}$!</li>
+                      <li>$e^{t^2}$: $\in \mathcal{E} \setminus \mathcal{S}$, e come distribuzione <strong>$\in \mathcal{D}' \setminus \mathcal{S}'$</strong> (NON temperata: $\int e^{t^2}\cdot e^{-t^2}\dd t = +\infty$!).</li>
+                      <li>$\delta^{(k)}(t - t_0)$: singolare con supporto $\{t_0\}$ compatto $\implies \mathbf{\in \mathcal{E}' \subset \mathcal{S}' \subset \mathcal{D}'}$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(b1) $\F[\delta(t - t_0)] = e^{-j2\pi f t_0}$ (e per $t_0 = 0$: $\F[\delta(t)] = 1$):</strong>
+                    $$\inner{\F[\delta_{t_0}]}{\phi_f} = \inner{\delta(t - t_0)}{\Phi(t)} = \Phi(t_0) = \int_{-\infty}^{+\infty} \phi(f)\,e^{-j2\pi f t_0}\dd f = \inner{e^{-j2\pi f t_0}}{\phi_f}$$
+                  </li>
+                  <li>
+                    <strong>(b2) $\F[1] = \delta(f)$:</strong>
+                    $$\inner{\F[1]}{\phi_f} = \inner{1}{\Phi_t} = \int_{-\infty}^{+\infty} \Phi(t)\dd t = \left.\int_{-\infty}^{+\infty} \Phi(t)\,e^{+j2\pi f t}\dd t\right|_{f=0} = \F^{-1}[\Phi](0) = \phi(0) = \inner{\delta(f)}{\phi_f}$$
+                  </li>
+                  <li>
+                    <strong>(b3) $\F[\delta^{(k)}(t)] = (j2\pi f)^k$:</strong>
+                    $$\inner{\F[\delta^{(k)}]}{\phi_f} = \inner{\delta^{(k)}}{\Phi_t} = (-1)^k \Phi^{(k)}(0) = (-1)^k \left.\int_{-\infty}^{+\infty} (-j2\pi f)^k \phi(f)\,e^{-j2\pi f t}\dd f\right|_{t=0} = \int_{-\infty}^{+\infty} (j2\pi f)^k \phi(f)\dd f$$
+                  </li>
+                  <li>
+                    <strong>(b4–b5) $\F[e^{j2\pi f_0 t}] = \delta(f - f_0)$ e $\F[\cos(2\pi f_0 t)]$:</strong>
+                    $$\inner{\F[e^{j2\pi f_0 t}]}{\phi_f} = \int_{-\infty}^{+\infty} e^{+j2\pi f_0 t}\,\Phi(t)\dd t = \F^{-1}[\Phi](f_0) = \phi(f_0) = \inner{\delta(f - f_0)}{\phi_f}$$
+                    Per linearità da Eulero: $\F[\cos(2\pi f_0 t)] = \mathbf{\frac{1}{2}\big[\delta(f - f_0) + \delta(f + f_0)\big]}$ e $\F[\sin(2\pi f_0 t)] = \mathbf{\frac{1}{2j}\big[\delta(f - f_0) - \delta(f + f_0)\big]}$!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · DOMANDE ORALI REALI (17/09/2021, p. 4) · $\F[\sgn(t)]$ &amp; $\F[u(t)]$</span>
+              <h3>Dimostrazione Completa di $\F[\sgn(t)] = \Pf\!\left(\dfrac{1}{j\pi f}\right)$ e $\F[u(t)] = \dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{1}{j2\pi f}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 17/09/2021, <code>Domande Orale</code> p. 4):</strong> Dimostrare la Trasformata di Fourier della funzione segno $\sgn(t)$ (sia col metodo rapido via derivata + disparità, sia col metodo diretto di Garbo §5.8!), ricavarne $\F[u(t)]$ e verificare la coerenza con $u'(t) = \delta(t)$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo (2 metodi per $\sgn$ + $u(t)$ + controllo!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>$\F[\sgn(t)]$ — Metodo 1 (Via derivata distribuzionale + annullamento di $C\delta(f)$ per disparità):</strong>
+                    <ul>
+                      <li>$\sgn(t)$ ha un unico salto di ampiezza $+1 - (-1) = 2$ in $t = 0 \implies \sgn'(t) = 2\delta(t)$.</li>
+                      <li>Trasformando: $j2\pi f\,S(f) = 2$. In $\mathcal{S}'$, l'equazione $f\cdot X(f) = g(f)$ ha sempre un grado di libertà $+C\delta(f)$ perché $f\cdot\delta(f) = 0$! Quindi:
+                        $$S(f) = \Pf\!\left(\frac{1}{j\pi f}\right) + C\,\delta(f)$$
+                      </li>
+                      <li><strong>Come si determina $C$?</strong> Poiché $\sgn(t)$ è <strong>reale e dispari</strong>, la sua trasformata $S(f)$ deve essere <strong>dispari</strong> ($S(-f) = -S(f)$). Ma $\Pf(\frac{1}{j\pi f})$ è dispari mentre $\delta(f)$ è <strong>pari</strong> ($\delta(-f) = \delta(f)$)! Imponendo $S(-f) = -S(f)$ otteniamo $2C\,\delta(f) = 0 \implies \mathbf{C = 0}$, dunque:
+                        $$\F[\sgn(t)] = \mathbf{\Pf\!\left(\frac{1}{j\pi f}\right)}$$
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>$\F[\sgn(t)]$ — Metodo 2 (Dimostrazione ufficiale di Garbo §5.8 Eqs. 5.8.11–5.8.15 via Th. 15):</strong>
+                    $$\inner{\F[\sgn]}{\phi_f} = \int_{-\infty}^{+\infty}\sgn(t)\Phi(t)\dd t = \int_0^{+\infty}\big[\Phi(t) - \Phi(-t)\big]\dd t = \lim_{T\to\infty}\int_0^T\left[\int_{-\infty}^{+\infty}\phi(f)\big(e^{-j2\pi ft} - e^{j2\pi ft}\big)\dd f\right]\dd t$$
+                    Scambiando gli integrali su $[0, T]$ (Fubini) e integrando $-2j\sin(2\pi ft)$ (notando $j = -1/j \implies \int_0^T (-2j\sin(2\pi ft))\dd t = \frac{1 - \cos(2\pi fT)}{j\pi f}$):
+                    $$= \lim_{T\to\infty}\int_{-\infty}^{+\infty}\phi(f)\,\frac{1 - \cos(2\pi fT)}{j\pi f}\dd f = \lim_{\varepsilon\to 0^+}\int_{|f|&gt;\varepsilon}\frac{\phi(f)}{j\pi f}\dd f - \lim_{\varepsilon\to 0^+}\underbrace{\lim_{T\to\infty}\int_{|f|&gt;\varepsilon}\frac{\phi(f)}{j\pi f}\cos(2\pi fT)\dd f}_{=\,0\text{ (Lemma di Riemann-Lebesgue!)}} = \inner{\Pf\!\left(\frac{1}{j\pi f}\right)}{\phi_f} \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>$\F[u(t)]$ e Verifica $u'(t) = \delta(t)$:</strong>
+                    Scrivendo $u(t) = \frac{1}{2} + \frac{1}{2}\sgn(t)$ e usando $\F[1] = \delta(f)$:
+                    $$\F[u(t)] = \frac{1}{2}\F[1] + \frac{1}{2}\F[\sgn(t)] = \mathbf{\frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)}$$
+                    Controllo immediato: $\F[u'(t)] = j2\pi f\,U(f) = \frac{1}{2}\underbrace{j2\pi f\,\delta(f)}_{=\,0} + j2\pi f\cdot\Pf\!\left(\frac{1}{j2\pi f}\right) = 1 = \F[\delta(t)]$ ✓!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · DOMANDA ORALE REALE (12/11/2021) + Esercizi Garbo Es. 55 (pp. 78–79)</span>
+              <h3>Formula della Primitiva (Garbo Eq. 5.9.12) su un Segnale a Potenza Finita con $s(+\infty) = -1 \neq 0$</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>Esercizi Garbo</code> Es. 55, pp. 78–79 — applicazione diretta di Garbo Eq. 5.9.9–5.9.13 chiesta il 12/11/2021!):</strong> Calcolare la Trasformata di Fourier $S(f)$ del segnale a potenza finita:
+              $$s(t) = \begin{cases} 0 & t &lt; -T \\ \frac{t}{T} + 1 & -T \le t &lt; 0 \\ 1 & 0 \le t &lt; T \\ -1 & t &gt; T \end{cases}$$
+              tramite la formula della primitiva $S(f) = \frac{s(+\infty)+s(-\infty)}{2}\delta(f) + S_D(f)\Pf\!\left(\frac{1}{j2\pi f}\right)$, verificando poi il risultato con scomposizione diretta!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo + verifica indipendente!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Limiti asintotici &amp; impulso in continua:</strong>
+                    $s(-\infty) = 0$ e $s(+\infty) = -1 \implies \dfrac{s(+\infty) + s(-\infty)}{2} = \dfrac{-1 + 0}{2} = \mathbf{-\dfrac{1}{2}}$! (Attenzione: con il segno sbagliato del formulario p. 59 verrebbe uguale solo per caso qui, ma per $s(t) = 1$ fallirebbe!)
+                  </li>
+                  <li>
+                    <strong>Derivata distribuzionale $s'(t) \in \mathcal{E}'$ e sua trasformata $S_D(f)$:</strong>
+                    Il segnale è continuo in $t = -T$ ($0 \to 0$) e in $t = 0$ ($1 \to 1$), ha pendenza $+\frac{1}{T}$ su $(-T, 0)$, pendenza $0$ altrove, e un <strong>unico salto</strong> in $t = T$ da $+1$ a $-1$ ($\sigma_T = -1 - (+1) = \mathbf{-2}$):
+                    $$s'(t) = \frac{1}{T}\Pi\!\left(\frac{t + T/2}{T}\right) - 2\delta(t - T) \in \mathcal{E}' \quad (\text{supporto } [-T, T])$$
+                    Trasformando:
+                    $$S_D(f) = \F[s'(t)] = \frac{1}{T}\cdot T\sinc(fT)\,e^{+j\pi f T} - 2e^{-j2\pi f T} = e^{j\pi f T}\sinc(fT) - 2e^{-j2\pi f T}$$
+                    Controllo Eq. (5.9.13): $S_D(0) = 1 - 2 = -1 = s(+\infty) - s(-\infty) \neq 0$ (quindi $\Pf$ è indispensabile!).
+                  </li>
+                  <li>
+                    <strong>Risultato finale tramite Garbo Eq. (5.9.12):</strong>
+                    $$S(f) = \mathbf{-\frac{1}{2}\delta(f) + \Big[e^{j\pi f T}\sinc(fT) - 2e^{-j2\pi f T}\Big]\Pf\!\left(\frac{1}{j2\pi f}\right)}$$
+                  </li>
+                  <li>
+                    <strong>Verifica indipendente per scomposizione $s(t) = s_1(t) - u(t - T)$:</strong>
+                    <ul>
+                      <li>$s_1(t)$ è la rampa-pianerottolo ad energia finita su $[-T, T]$ (con salto $-1$ in $t = T$): $S_1(f) = \frac{e^{j\pi f T}\sinc(fT) - e^{-j2\pi f T}}{j2\pi f}$.</li>
+                      <li>$\F[-u(t - T)] = -e^{-j2\pi f T}\left[\frac{1}{2}\delta(f) + \Pf\!\left(\frac{1}{j2\pi f}\right)\right] = -\frac{1}{2}\delta(f) - e^{-j2\pi f T}\Pf\!\left(\frac{1}{j2\pi f}\right)$ (perché $e^{-j2\pi f T}\delta(f) = 1\cdot\delta(f)$!).</li>
+                    </ul>
+                    Sommando $S_1(f) + \F[-u(t-T)]$ si ritrova esattamente la formula sopra ✓!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Teorema 16 ($\mathcal{E}' \implies C^\infty$) · Garbo §5.7 &amp; Orale 17/09</span>
+              <h3>Calcolo Diretto via $\F[T](f) = \inner{T_t}{e^{-j2\pi f t}}$ su 4 Distribuzioni a Supporto Limitato</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sfruttando direttamente il <strong>Teorema 16</strong> ($\F[T](f) = \inner{T_t}{e^{-j2\pi ft}}$ per $T \in \mathcal{E}'$), calcolare le trasformate di:
+              (1) $\delta(t - t_0)$;&ensp; (2) $\delta'(t - t_0)$;&ensp; (3) $\Pi(t/T)$;&ensp; (4) il dipolo $\delta(t + T) - \delta(t - T)$, verificando che tutte sono funzioni ordinarie di classe $C^\infty(\R)$! Spiegare poi perché $\F[u(t)]$ e $\F[\sgn(t)]$ non sono in $C^\infty(\R)$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>$T = \delta(t - t_0)$ ($\operatorname{supp} = \{t_0\}$ compatto):</strong>
+                    $$\F[\delta(t - t_0)](f) = \inner{\delta_{t_0}}{e^{-j2\pi f t}} = \left.e^{-j2\pi f t}\right|_{t = t_0} = \mathbf{e^{-j2\pi f t_0}} \in C^\infty(\R) \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>$T = \delta'(t - t_0)$ ($\operatorname{supp} = \{t_0\}$ compatto):</strong> ricordando $\inner{\delta'_{t_0}}{\psi(t)} = -\psi'(t_0)$ applicato a $\psi(t) = e^{-j2\pi f t} \in \mathcal{E}$:
+                    $$\F[\delta'(t - t_0)](f) = -\left.\frac{\dd}{\dd t}\big(e^{-j2\pi f t}\big)\right|_{t = t_0} = -(-j2\pi f)\,e^{-j2\pi f t_0} = \mathbf{j2\pi f\,e^{-j2\pi f t_0}} \in C^\infty(\R) \;\checkmark$$
+                  </li>
+                  <li>
+                    <strong>$T = \Pi(t/T)$ ($\operatorname{supp} = [-T/2, T/2]$ compatto):</strong>
+                    $$\F[\Pi(t/T)](f) = \int_{-T/2}^{T/2} e^{-j2\pi f t}\dd t = \mathbf{T\,\sinc(fT)} = T\sum_{n=0}^{\infty}\frac{(-1)^n(\pi f T)^{2n}}{(2n+1)!} \in C^\infty(\R) \;\checkmark$$
+                    <span class="step-why">Anche se $\Pi(t/T)$ ha 2 salti, la sua trasformata $\sinc(fT)$ ha singolarità eliminabile in $f = 0$ ed è infinitamente derivabile ovunque!</span>
+                  </li>
+                  <li>
+                    <strong>Dipolo $T = \delta(t + T) - \delta(t - T)$ ($\operatorname{supp} = \{-T, +T\}$ compatto):</strong>
+                    $$\F[\delta(t+T) - \delta(t-T)](f) = e^{j2\pi f T} - e^{-j2\pi f T} = \mathbf{2j\sin(2\pi f T)} \in C^\infty(\R) \;\checkmark$$
+                    <em>Perché $u(t)$ e $\sgn(t)$ invece hanno $\delta(f)$ e $\Pf(1/f)$?</em> Perché il loro supporto è <strong>illimitato</strong> ($[0, +\infty)$ e $\R$), quindi stanno in $\mathcal{S}' \setminus \mathcal{E}'$ e NON soddisfano l'ipotesi del Teorema 16!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · DOMANDA ORALE REALE (25/06/2021, p. 2) · Disegno &amp; Trasformata!</span>
+              <h3>Segnale a "V" Asimmetrico: $s(t) = \left(\dfrac{t}{T} - 1\right)\Pi\!\left(\dfrac{t - T}{2T}\right) - \left(\dfrac{t}{T} + 1\right)\Pi\!\left(\dfrac{t + T/2}{T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo esatto verificato dalla screenshot di <code>Domande Orale</code> p. 2 (25/06/2021):</strong> Disegnare il segnale $s(t) = \left(\frac{t}{T} - 1\right)\Pi\!\left(\frac{t - T}{2T}\right) - \left(\frac{t}{T} + 1\right)\Pi\!\left(\frac{t + T/2}{T}\right)$, calcolarne la Trasformata di Fourier tramite derivazione distribuzionale e verificare il limite $S(0)$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo + controllo $S(0) = -T/2$!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Analisi grafica &amp; sorpresa sulla continuità in $t = 0$:</strong>
+                    <ul>
+                      <li>2° rettangolo $\Pi\!\left(\frac{t + T/2}{T}\right)$: vive su $[-T, 0]$, dove $s(t) = -\frac{t}{T} - 1$ (scende da $s(-T^+) = 0$ a $s(0^-) = -1$, pendenza $-\frac{1}{T}$).</li>
+                      <li>1° rettangolo $\Pi\!\left(\frac{t - T}{2T}\right)$: vive su $[0, 2T]$, dove $s(t) = \frac{t}{T} - 1$ (sale da $s(0^+) = -1$, passa per $0$ in $t = T$, arriva a $s(2T^-) = +1$, pendenza $+\frac{1}{T}$).</li>
+                    </ul>
+                    <strong>Controllo salti:</strong> continuo in $t = -T$ ($0 \to 0$) e <strong>continuo a "V" in $t = 0$ ($-1 \to -1$)</strong>! Ha un <strong>UNICO salto</strong> in $t = 2T$ da $+1$ a $0$ ($\sigma_{2T} = -1$)!
+                    <br><strong>Area geometrica = $S(0)$:</strong> triangolo su $[-T, 0]$ di area $-\frac{T}{2}$; tratto su $[0, 2T]$ antisimmetrico attorno a $t = T$ di area $0 \implies \mathbf{S(0) = -\frac{T}{2}}$!
+                  </li>
+                  <li>
+                    <strong>Derivata distribuzionale $s'(t)$ (formula dei salti):</strong>
+                    $$s'(t) = -\frac{1}{T}\Pi\!\left(\frac{t + T/2}{T}\right) + \frac{1}{T}\Pi\!\left(\frac{t - T}{2T}\right) - \delta(t - 2T)$$
+                    (Controllo integrale di $s'$: $-1 + 2 - 1 = 0$ ✓!).
+                  </li>
+                  <li>
+                    <strong>Trasformata di $s'(t)$ e divisione per $j2\pi f$ ($s$ ha energia finita, $s(\pm\infty) = 0$!):</strong>
+                    $$S_D(f) = -\sinc(fT)\,e^{j\pi f T} + 2\sinc(2fT)\,e^{-j2\pi f T} - e^{-j4\pi f T}$$
+                    $$S(f) = \mathbf{\frac{-\sinc(fT)\,e^{j\pi f T} + 2\sinc(2fT)\,e^{-j2\pi f T} - e^{-j4\pi f T}}{j2\pi f}}$$
+                    <span class="step-why"><strong>Controllo salva-voto in $f \to 0$ (Taylor al 1° ordine, $\sinc'(0) = 0$):</strong> $S_D(f) = -(1 + j\pi f T) + 2(1 - j2\pi f T) - (1 - j4\pi f T) + O(f^2) = (-1 - 4 + 4)j\pi f T + O(f^2) = -j\pi f T + O(f^2)$, diviso $j2\pi f$ dà esattamente $\mathbf{-\frac{T}{2} = S(0)}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · DOMANDA ORALE REALE (09/07/2021, p. 3) · 2 Metodi a Confronto!</span>
+              <h3>Segnale a Gradini e Rampa: $s(t) = \Pi\!\left(\dfrac{t - T}{2T}\right)\!\left(\dfrac{t}{2T} + 2\right) + \Pi\!\left(\dfrac{t - T}{4T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo esatto verificato da <code>Domande Orale</code> p. 3 (09/07/2021):</strong> Calcolare la Trasformata di Fourier di $s(t) = \Pi\!\left(\frac{t - T}{2T}\right)\left(\frac{t}{2T} + 2\right) + \Pi\!\left(\frac{t - T}{4T}\right)$ confrontando il metodo della derivazione distribuzionale con il trucco di centratura in $t = T$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo nei 2 metodi + test $S(0) = 9T$!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Profilo del segnale &amp; area $S(0)$:</strong> $\Pi\!\left(\frac{t - T}{4T}\right)$ vive su $[-T, 3T]$ (area $4T$) e contiene $\Pi\!\left(\frac{t - T}{2T}\right)$ che vive su $[0, 2T]$ (dove $\frac{t}{2T}+2$ sale da $2$ a $3$, area $\frac{2+3}{2}\cdot 2T = 5T$). Dunque:
+                    $$s(t) = \begin{cases} 1 & -T &lt; t &lt; 0 \\ \frac{t}{2T} + 3 & 0 &lt; t &lt; 2T \;(\text{da } 3 \text{ a } 4) \\ 1 & 2T &lt; t &lt; 3T \\ 0 & \text{altrove} \end{cases} \qquad \Longrightarrow \qquad \mathbf{S(0) = 4T + 5T = 9T}$$
+                  </li>
+                  <li>
+                    <strong>Metodo 1 — Derivazione distribuzionale completa:</strong>
+                    Salti: $+1$ in $-T$, $+2$ in $0$ ($1 \to 3$), $-3$ in $2T$ ($4 \to 1$), $-1$ in $3T$ ($1 \to 0$); pendenza $+\frac{1}{2T}$ su $(0, 2T)$:
+                    $$s'(t) = \delta(t + T) + 2\delta(t) + \frac{1}{2T}\Pi\!\left(\frac{t - T}{2T}\right) - 3\delta(t - 2T) - \delta(t - 3T)$$
+                    Trasformando e dividendo per $j2\pi f$:
+                    $$S(f) = \mathbf{\frac{e^{j2\pi f T} + 2 + \sinc(2fT)\,e^{-j2\pi f T} - 3e^{-j4\pi f T} - e^{-j6\pi f T}}{j2\pi f}}$$
+                  </li>
+                  <li>
+                    <strong>Metodo 2 — Trucco di centratura in $t = T$ (ultra-elegante!):</strong>
+                    Scrivendo $\frac{t}{2T} + 2 = \frac{t - T}{2T} + \frac{5}{2}$, tutti e tre gli addendi sono centrati in $t = T$: $s(t) = g(t - T)$ con $g(t) = \frac{t}{2T}\Pi\!\left(\frac{t}{2T}\right) + \frac{5}{2}\Pi\!\left(\frac{t}{2T}\right) + \Pi\!\left(\frac{t}{4T}\right)$!
+                    Per la rampa centrata $\frac{t}{2T}\Pi(\frac{t}{2T})$, con derivazione in tempo o frequenza si ottiene $\frac{\sinc(2fT) - \cos(2\pi f T)}{j2\pi f}$, dunque per traslazione $S(f) = e^{-j2\pi f T}G(f)$:
+                    $$S(f) = \mathbf{e^{-j2\pi f T}\left[\frac{\sinc(2fT) - \cos(2\pi f T)}{j2\pi f} + 5T\,\sinc(2fT) + 4T\,\sinc(4fT)\right]}$$
+                    <span class="step-why"><strong>Identità esatta &amp; controllo $S(0)$:</strong> raccogliendo $e^{-j2\pi f T}$ in Metodo 1 si ottiene algebricamente Metodo 2! E per $f \to 0$, $\frac{\sinc(2fT) - \cos(2\pi f T)}{j2\pi f} \to 0$, quindi $S(0) = 1\cdot(0 + 5T + 4T) = \mathbf{9T = \text{Area}(s)}$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 15, 16, 18)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Spazio $\mathcal{S}$ (Orale 25/06) &amp; Teorema 15 (🔥 DOMANDA #1 · 8× su 5/5 Appelli!):</strong> (1) Parto da $\inner{\F[x]}{\phi_f} = \int X(f)\phi(f)\dd f$, sostituisco $X(f) = \int x(t)e^{-j2\pi ft}\dd t$ e scambio gli integrali → (2) Riconosco $\Phi(t) = \int \phi(f)e^{-j2\pi ft}\dd f = \F[\phi_f]$ (esponente $-$, guarda la struttura, non i nomi!) → (3) Ostacolo: $\phi \in \mathcal{D} \implies \Phi \notin \mathcal{D}$ ($\mathcal{D}$ NON chiuso sotto $\F$!) → (4) Introduco $\mathcal{S}$ (funzioni temperate $C^\infty$ con $\lim_{|t|\to\infty}|t^k\phi^{(p)}(t)| = 0\;\forall k, p \in \N_0$, chiuso per Teorema 5.1; $\mathcal{D} \subsetneq \mathcal{S} \subsetneq \mathcal{E} \implies \mathcal{E}' \subsetneq \mathcal{S}' \subsetneq \mathcal{D}'$) → (5) Estendo per definizione a ogni $T \in \mathcal{S}'$: <strong>$\inner{\F[T]}{\phi_f} \triangleq \inner{T}{\Phi_t}$</strong> (e $\inner{\F^{-1}[T]}{\phi_t} = \inner{T}{\F^{-1}[\phi_t]}$)!</li>
+            <li><strong>Teorema 16 — Supporto limitato $\mathcal{E}'$ (Orale 17/09):</strong> Se $T \in \mathcal{E}'$ e $e^{-j2\pi ft} \in \mathcal{E}$, allora $\F[T](f) = \inner{T_t}{e^{-j2\pi ft}}$ (funzione ordinaria di $f$). Col rapporto incrementale $\Delta f \to 0$ (linearità + continuità di $T$) ottengo $\frac{\dd}{\dd f}\F[T](f) = \inner{T_t}{-j2\pi t\,e^{-j2\pi ft}}$; iterando $n$ volte con $(-j2\pi t)^n e^{-j2\pi ft} \in \mathcal{E}$ dimostro <strong>$\F[T] \in C^\infty(\R)$</strong> (NON $\C^\infty$!) $\blacksquare$.</li>
+            <li><strong>$\F[\sgn]$, $\F[u]$ (Orale 17/09) &amp; Primitiva (Orale 12/11 · Garbo Eq. 5.9.9–5.9.13):</strong> $\F[\sgn(t)] = \Pf(\frac{1}{j\pi f})$ ($C = 0$ per disparità!); $\F[u(t)] = \frac{1}{2}\delta(f) + \Pf(\frac{1}{j2\pi f})$; Primitiva: $s(t) = (s' * u)(t) + s(-\infty) \xrightarrow{\text{Th. 18 &amp; 16}} \mathbf{S(f) = \frac{s(+\infty) + s(-\infty)}{2}\delta(f) + S_D(f)\Pf(\frac{1}{j2\pi f})}$ (segno $+$!).</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="15"><span><strong>Teorema 15 (TF di una Distribuzione 🔥 #1 · 8×!) pronto per l'orale!</strong> So spiegare $\mathcal{D}$ vs $\mathcal{S}$, Teorema 5.1, i 5 passi fino a $\inner{\F[T]}{\phi_f} = \inner{T}{\Phi_t}$ e le trasformate $\delta, 1, \sgn, u$, Primitiva!</span></label></li>
+            <li><label><input type="checkbox" data-th="16"><span><strong>Teorema 16 (Supporto limitato $\mathcal{E}' \implies C^\infty$) pronto per l'orale!</strong> So fare il rapporto incrementale $\Delta f \to 0$ E l'iterazione all'ordine $n$!</span></label></li>
+            <li><label><input type="checkbox" data-th="18"><span><strong>Teorema 18 (Formula operativa $\F[U*V] = \F[U]\F[V]$) chiaro!</strong> Ricordo ipotesi ($U \in \mathcal{S}', V \in \mathcal{E}'$) e come entra nella formula della primitiva!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-13-14.html">← Precedente: Modulo 5A (Derivata &amp; Formula di Poisson — Th. 13–14 🔥 6×)</a>
+          <a class="btn btn-primary" href="../index.html#mod-6">Prossimo Fascia A/S: Modulo 6 — Modulo Passabasso (Th. 21 🔥 3×) &amp; Stabilità BIBO (3×) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 5B (Teoremi 15 &amp; 16 — Trasformata di Distribuzioni, Spazio $\mathcal{S}$ &amp; Primitiva)</div>
+          <div>Fonti: Garbo Cap. 5 (§§5.6–5.9, pp. 81–87), Teoremi teoria (Th. 15–16, 18, pp. 24–28), Domande Orale (Th. 15 ×8 + 25/06, 09/07, 17/09, 12/11), Esercizi Garbo Es. 55</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo Spazio S & Formula della Primitiva + Sync Checklist -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    const TEST_FNS = {
+      gauss: {
+        label: 'φ(t) = e^(−t²)  —  Gaussiana',
+        fn: (t) => Math.exp(-t * t),
+        limStr: () => '0 ✓ (esponenziale batte ogni t^k!)',
+        limOk: true,
+        inD: 'NO (supporto ℝ)',
+        inS: 'SÌ ✓ (∈ S \\ D)',
+        inSp: '∈ S′ ⊂ D′ ✓',
+      },
+      bump: {
+        label: 'φ(t) = e^(1 − 1/(1 − t²)) Π(t/2)  —  Campana',
+        fn: (t) => (Math.abs(t) >= 1 ? 0 : Math.exp(1 - 1 / (1 - t * t))),
+        limStr: () => '0 ✓ (nulla identicamente per |t| ≥ 1!)',
+        limOk: true,
+        inD: 'SÌ ✓ (supp [−1, 1])',
+        inS: 'SÌ ✓ (D ⊂ S)',
+        inSp: '∈ E′ ⊂ S′ ✓',
+      },
+      lorentz: {
+        label: 'φ(t) = 1 / (1 + t²)  —  Lorentziana',
+        fn: (t) => 1 / (1 + t * t),
+        limStr: (k) => (k < 2 ? '0 (solo per k < 2!)' : (k === 2 ? '1 ≠ 0 ✗ (fallisce!)' : '+∞ ✗ (esplode!)')),
+        limOk: false,
+        inD: 'NO (supporto ℝ)',
+        inS: 'NO ✗ (∈ E \\ S)',
+        inSp: '∈ S′ (sommabile ✓)',
+      },
+      exp2: {
+        label: 'f(t) = e^(+0.35 t²)  —  Crescita super-polinomiale',
+        fn: (t) => Math.exp(0.35 * t * t),
+        limStr: () => '+∞ ✗ (esplode più di ogni polinomio!)',
+        limOk: false,
+        inD: 'NO',
+        inS: 'NO ✗',
+        inSp: '∈ D′ \\ S′ ✗ (NON temp.!)',
+      },
+    };
+
+    function initLab5B() {
+      const canvas = document.getElementById('canvas5b');
+      const titleEl = document.getElementById('lab5bTitle');
+      const subEl = document.getElementById('lab5bSub');
+      const sBox = document.getElementById('sTestControls');
+      const pBox = document.getElementById('primControls');
+      const fnSel = document.getElementById('sFnSel');
+      const kSl = document.getElementById('sKSlider');
+      const kOut = document.getElementById('sKOut');
+      const pLeft = document.getElementById('pLeft');
+      const pRight = document.getElementById('pRight');
+      const pLeftOut = document.getElementById('pLeftOut');
+      const pRightOut = document.getElementById('pRightOut');
+      const l1 = document.getElementById('b5L1'), v1 = document.getElementById('b5V1');
+      const l2 = document.getElementById('b5L2'), v2 = document.getElementById('b5V2');
+      const l3 = document.getElementById('b5L3'), v3 = document.getElementById('b5V3');
+      const l4 = document.getElementById('b5L4'), v4 = document.getElementById('b5V4');
+      const modeBtns = Array.from(document.querySelectorAll('#lab-distft [data-mode]'));
+      const kBtns = Array.from(document.querySelectorAll('#lab-distft [data-k]'));
+      const ppBtns = Array.from(document.querySelectorAll('#lab-distft [data-pp]'));
+      if (!canvas || !fnSel || !kSl) return;
+
+      let mode = 'spazioS';
+
+      function renderSpazioS() {
+        const key = fnSel.value;
+        const cfg = TEST_FNS[key] || TEST_FNS.gauss;
+        const k = parseInt(kSl.value, 10) || 0;
+        kOut.textContent = String(k);
+        kBtns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.k, 10) === k));
+
+        l1.textContent = `lim_{|t|→∞} |t^${k} φ(t)|`;
+        v1.textContent = cfg.limStr(k);
+        v1.style.color = (cfg.limOk || (key === 'lorentz' && k < 2)) ? '#34d399' : '#fb7185';
+        l2.textContent = 'Sta in D?'; v2.textContent = cfg.inD; v2.style.color = key === 'bump' ? '#34d399' : '#fbbf24';
+        l3.textContent = 'Sta in S?'; v3.textContent = cfg.inS; v3.style.color = cfg.limOk ? '#34d399' : '#fb7185';
+        l4.textContent = 'Come distribuzione'; v4.textContent = cfg.inSp; v4.style.color = key === 'exp2' ? '#fb7185' : '#38bdf8';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 295);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 32, base = 242, topY = 48, spanH = base - topY;
+        const tMax = 4.6;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+
+        // Calcola scala Y intelligente (cap per le curve divergenti così si vede bene l'esplosione!)
+        let maxProd = 1.0;
+        const N = 340;
+        const vals = [];
+        for (let i = 0; i <= N; i++) {
+          const t = -tMax + (2 * tMax * i) / N;
+          const v = Math.pow(Math.abs(t), k) * cfg.fn(t);
+          vals.push({ t, v, base: cfg.fn(t) });
+          if (v > maxProd && v < 40) maxProd = v;
+        }
+        const yCap = Math.min(25, Math.max(1.2, maxProd * 1.15));
+        const ty = (y) => base - (Math.min(y, yCap) / yCap) * spanH;
+
+        ctx.font = '800 11.5px Inter, sans-serif';
+        ctx.fillStyle = cfg.limOk ? '#34d399' : '#fb7185';
+        ctx.textAlign = 'left';
+        ctx.fillText(`TEST SPAZIO S: ${cfg.label}   |   curva piena = |t^${k} · φ(t)|`, padL, 24);
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, base); ctx.lineTo(w - padR + 8, base);
+        ctx.moveTo(tx(0), topY - 6); ctx.lineTo(tx(0), base + 12);
+        ctx.stroke();
+
+        // Curva base phi(t) tratteggiata (scalata a 0..1 del canvas se utile)
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        vals.forEach((p, idx) => {
+          const py = base - (Math.min(p.base, 2.5) / 2.5) * (spanH * 0.65);
+          if (idx === 0) ctx.moveTo(tx(p.t), py); else ctx.lineTo(tx(p.t), py);
+        });
+        ctx.stroke(); ctx.restore();
+
+        // Curva prodotto |t^k phi(t)|
+        const col = (cfg.limOk || (key === 'lorentz' && k < 2)) ? '#34d399' : '#fb7185';
+        ctx.fillStyle = (cfg.limOk || (key === 'lorentz' && k < 2)) ? 'rgba(52,211,153,0.18)' : 'rgba(251,113,133,0.18)';
+        ctx.beginPath(); ctx.moveTo(padL, base);
+        vals.forEach((p) => ctx.lineTo(tx(p.t), ty(p.v)));
+        ctx.lineTo(w - padR, base); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        vals.forEach((p, idx) => {
+          const py = ty(p.v);
+          if (idx === 0) ctx.moveTo(tx(p.t), py); else ctx.lineTo(tx(p.t), py);
+        });
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        for (const tick of [-4, -2, -1, 0, 1, 2, 4]) ctx.fillText(String(tick), tx(tick), base + 16);
+
+        ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('-- φ(t) originale', padL, h - 10);
+        ctx.fillStyle = col; ctx.fillText(`— |t^${k} φ(t)| (${cfg.limOk ? 'decade a 0 per OGNI k ✓' : 'NON decade per tutti i k ✗'})`, padL + 150, h - 10);
+      }
+
+      function renderPrimitiva() {
+        const sL = parseFloat(pLeft.value) || 0;
+        const sR = parseFloat(pRight.value) || 0;
+        pLeftOut.textContent = (sL > 0 ? '+' : '') + sL.toFixed(1);
+        pRightOut.textContent = (sR > 0 ? '+' : '') + sR.toFixed(1);
+
+        const dcWeight = 0.5 * (sR + sL);
+        const jumpSD0 = sR - sL;
+        const wrongWeight = 0.5 * (sR - sL);
+
+        l1.textContent = 'Peso δ(f) = (s(+∞)+s(−∞))/2';
+        v1.textContent = `${dcWeight >= 0 ? '+' : ''}${dcWeight.toFixed(2)} δ(f)`;
+        v1.style.color = '#34d399';
+        l2.textContent = 'S_D(0) = s(+∞) − s(−∞)';
+        v2.textContent = `${jumpSD0 >= 0 ? '+' : ''}${jumpSD0.toFixed(2)}`;
+        v2.style.color = Math.abs(jumpSD0) < 1e-6 ? '#38bdf8' : '#fbbf24';
+        l3.textContent = 'Serve Pf(1/(j2πf))?';
+        v3.textContent = Math.abs(jumpSD0) < 1e-6 ? 'NO (polo eliminabile ✓)' : 'SÌ (polo in f = 0!)';
+        v3.style.color = Math.abs(jumpSD0) < 1e-6 ? '#34d399' : '#fbbf24';
+        l4.textContent = 'vs Refuso Form. p. 59 (−)';
+        v4.textContent = Math.abs(dcWeight - wrongWeight) < 1e-6 ? 'Coincide per caso (s(−∞)=0)' : `Refuso darebbe ${wrongWeight.toFixed(2)} ✗`;
+        v4.style.color = Math.abs(dcWeight - wrongWeight) < 1e-6 ? '#94a3b8' : '#fb7185';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 295);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        // SINISTRA: Segnale s(t) con transizione liscia da s(-inf) a s(+inf)
+        const lL = 36, lR = 396, lMid = 166, lSc = 42;
+        const tx = (t) => lL + ((t + 4) / 8) * (lR - lL);
+        const ty = (y) => lMid - y * lSc;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`TEMPO: s(−∞) = ${sL.toFixed(1)}  →  s(+∞) = ${sR.toFixed(1)}`, lL, 24);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lL - 6, lMid); ctx.lineTo(lR + 6, lMid);
+        ctx.moveTo(tx(0), 48); ctx.lineTo(tx(0), 270);
+        ctx.stroke();
+
+        // Curva s(t) = (sL+sR)/2 + (sR-sL)/2 * tanh(1.6 t)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const t = -4 + (8 * i) / 180;
+          const y = dcWeight + 0.5 * jumpSD0 * Math.tanh(1.6 * t);
+          if (i === 0) ctx.moveTo(tx(t), ty(y)); else ctx.lineTo(tx(t), ty(y));
+        }
+        ctx.stroke();
+
+        // Linea media (s(+inf)+s(-inf))/2 in verde tratteggiata
+        ctx.save();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(lL, ty(dcWeight)); ctx.lineTo(lR, ty(dcWeight)); ctx.stroke();
+        ctx.restore();
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(`media asintotica = ${dcWeight.toFixed(2)}`, lL + 6, ty(dcWeight) - 8);
+
+        // Divisore centrale
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(420, 26); ctx.lineTo(420, h - 20); ctx.stroke();
+
+        // DESTRA: Contributo in frequenza in f = 0 (Garbo Eq. 5.9.12)
+        const rL = 446, rR = 808, rMid = 166;
+        const fx = (f) => rL + ((f + 2) / 4) * (rR - rL);
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText('FREQUENZA (Eq. 5.9.12): impulso δ(f) + Pf(1/(j2πf))', rL, 24);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(rL - 6, rMid); ctx.lineTo(rR + 6, rMid);
+        ctx.moveTo(fx(0), 48); ctx.lineTo(fx(0), 270);
+        ctx.stroke();
+
+        // Parte Pf(S_D(f)/(j2πf)) (qualitativa se jumpSD0 != 0)
+        if (Math.abs(jumpSD0) > 1e-5) {
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.1;
+          for (const side of [-1, 1]) {
+            ctx.beginPath();
+            for (let i = 0; i <= 80; i++) {
+              const f = side * (0.14 + (1.86 * i) / 80);
+              const val = Math.max(-2.1, Math.min(2.1, -jumpSD0 / (2.4 * Math.PI * f) * Math.exp(-0.35 * f * f)));
+              const py = rMid - val * 42;
+              if (i === 0) ctx.moveTo(fx(f), py); else ctx.lineTo(fx(f), py);
+            }
+            ctx.stroke();
+          }
+        }
+
+        // Freccia verde dell'impulso dcWeight * delta(f)
+        if (Math.abs(dcWeight) > 1e-5) {
+          const yTip = rMid - dcWeight * 46;
+          ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.4;
+          ctx.beginPath(); ctx.moveTo(fx(0), rMid); ctx.lineTo(fx(0), yTip); ctx.stroke();
+          const dir = dcWeight > 0 ? -1 : 1;
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.moveTo(fx(0), yTip);
+          ctx.lineTo(fx(0) - 6, yTip - dir * 11);
+          ctx.lineTo(fx(0) + 6, yTip - dir * 11);
+          ctx.closePath(); ctx.fill();
+          ctx.font = '700 11.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+          ctx.fillText(`${dcWeight >= 0 ? '+' : ''}${dcWeight.toFixed(2)} δ(f)`, fx(0) + 12, yTip + 4);
+        } else {
+          ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+          ctx.fillText('Nessun impulso δ(f) in f = 0!', fx(0), 66);
+        }
+
+        ctx.font = '600 10.5px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#34d399'; ctx.fillText('▲ Impulso (s(+∞)+s(−∞))/2 · δ(f)', rL, h - 10);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('— Polo Pf(S_D(f)/(j2πf))', rL + 225, h - 10);
+      }
+
+      function render() {
+        if (mode === 'spazioS') renderSpazioS();
+        else renderPrimitiva();
+      }
+
+      modeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          sBox.style.display = mode === 'spazioS' ? 'flex' : 'none';
+          pBox.style.display = mode === 'primitiva' ? 'flex' : 'none';
+          if (mode === 'spazioS') {
+            titleEl.textContent = 'Test di Decrescenza Rapida (Garbo Eq. 5.6.4): lim |t^k φ(t)| = 0?';
+            subEl.textContent = 'Confronta φ(t) (tratteggiata) con |t^k φ(t)| (curva piena): solo D e S schiacciano ogni potenza t^k!';
+          } else {
+            titleEl.textContent = 'Formula della Primitiva dal Vivo (Garbo Eq. 5.9.12): Peso δ(f) & Polo Pf';
+            subEl.textContent = 'Sinistra: limiti asintotici s(±∞) · Destra: impulso (s(+∞)+s(−∞))/2 · δ(f) e polo Pf(S_D(f)/(j2πf))';
+          }
+          render();
+        });
+      });
+
+      fnSel.addEventListener('change', render);
+      kSl.addEventListener('input', render);
+      kBtns.forEach((b) => b.addEventListener('click', () => { kSl.value = b.dataset.k; render(); }));
+      pLeft.addEventListener('input', render);
+      pRight.addEventListener('input', render);
+      ppBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          ppBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          const p = b.dataset.pp;
+          if (p === 'step') { pLeft.value = '0'; pRight.value = '1'; }
+          else if (p === 'sgn') { pLeft.value = '-1'; pRight.value = '1'; }
+          else if (p === 'es55') { pLeft.value = '0'; pRight.value = '-1'; }
+          else if (p === 'en') { pLeft.value = '0'; pRight.value = '0'; }
+          render();
+        });
+      });
+
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLab5B();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
