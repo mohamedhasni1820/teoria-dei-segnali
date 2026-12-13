@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 5A — Teoremi 13 e 14: Derivata Distribuzionale &amp; Formula di Poisson | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 5A — Funzioni di prova D (Orale 09/07), Teorema 13 (Derivata di una distribuzione e formula dei salti), Teorema 14 (Formula di Poisson, Fascia S: chiesto 6× su 5/5 appelli!) e Condizioni sui supporti della convoluzione (Orale 21/01), 6 refusi reali dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab Poisson & Supporti Live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 5A -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-5a/manifest.js"></script>
+  <script defer src="videolezione-t13-14.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 5A (Th. 13–14 · Poisson 🔥 6×)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teorema-17.html">← Mod. 4C (Wiener)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-th13">Th. 13 Derivata</a>
+      <a href="#sec-th14">Th. 14 Poisson 🔥</a>
+      <a href="#sec-supporti">Supporti Conv.</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 5A">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 5A · Fascia S 🔥 6×</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Funzioni di Prova $\mathcal{D}$ (+ Refusi)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th13"><span class="sidebar-num">T13</span><span>Teorema 13 · Derivata &amp; Salti</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th14"><span class="sidebar-num">T14</span><span>Teorema 14 · Poisson 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-supporti"><span class="sidebar-num">S</span><span>Supporti della Convoluzione</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Poisson $f_N$ &amp; Supporti Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 13–14, pp. 21–23)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi Punti chiave (pp. 2–3)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Poisson 6× su 5/5!)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo Cap. 5 (§§5.1–5.5, pp. 71–80)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2002_261118_151914.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini · Esercizi 02 (Derivazione)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 5A · Fascia S</span>
+            <span class="badge badge-hot">🔥 Poisson 6× su 5/5 Appelli (100%!)</span>
+            <span class="badge badge-core">Capitolo 5 · Distribuzioni, Derivate &amp; Supporti</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab Poisson &amp; Supporti</span>
+          </div>
+          <h1>Teoremi 13 e 14: Derivata di una Distribuzione, Formula di Poisson &amp; Supporti della Convoluzione</h1>
+          <p class="hero-subtitle">
+            La <strong>Formula di Poisson (Teorema 14)</strong> è un altro pilastro <strong>Fascia S</strong> dell'esame del Prof. Garbo: è uscita <strong>6 volte su 5 appelli</strong> (25/06, 09/07 ×2, 17/09, 12/11/2021 e 21/01/2022) — ed è anche il motore matematico del Campionamento (Modulo 7)! In questo modulo costruiamo tutto da zero: <strong>Funzioni di prova $\mathcal{D}$</strong> (chieste il 09/07), <strong>Teorema 13</strong> (derivata distribuzionale e salti), <strong>Teorema 14</strong> in 7 passi senza un solo salto, <strong>Condizioni sui supporti della convoluzione</strong> (chieste il 21/01), <strong>6 refusi gravissimi dei PDF corretti</strong>, videolezione Cinema 16:9 e <strong>6 esercizi reali d'esame</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 5A">
+            <span class="formula-chip">$\inner{T^{(k)}}{\phi} = (-1)^k\inner{T}{\phi^{(k)}}$</span>
+            <span class="formula-chip">$\dfrac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty}\delta(t - kT)$</span>
+            <span class="formula-chip">$g'(t) = g_1'(t) + \sum_i \sigma_i\delta(t - t_i)$</span>
+            <span class="formula-chip">$\delta(at - b) = \dfrac{1}{|a|}\delta\!\left(t - \dfrac{b}{a}\right)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th14">📖 Vai subito alla Formula di Poisson (Th. 14 🔥 6×) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 5A">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero · D e δ</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · FUNZIONI DI PROVA D E DISTRIBUZIONI</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Perché servono le distribuzioni e come sono fatte le funzioni di prova $\phi \in \mathcal{D}$</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata dei Teoremi 13 e 14 (Formula di Poisson).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 5A (Teoremi 13 &amp; 14 · Formula di Poisson)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — DA ZERO: FUNZIONI DI PROVA D, δ(t) & 6 REFUSI PDF
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Spiegato da Zero: Funzioni di Prova $\mathcal{D}$ e Distribuzioni (Orale 09/07/2021!)</h2>
+          <p>
+            Nel mondo delle funzioni classiche non esiste nessuna funzione che valga $0$ ovunque tranne in $t = 0$ e abbia area $1$ (l'impulso di Dirac $\delta(t)$!), e il gradino $u(t)$ non è derivabile in $t = 0$. La <strong>Teoria delle Distribuzioni</strong> (Schwartz) risolve tutto cambiando punto di vista: invece di chiederci <em>"quanto vale $T$ nel singolo punto $t$?"</em>, misuriamo <em>"che numero produce $T$ quando agisce su una funzione di prova liscissima $\phi(t)$?"</em>!
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">🧪 Come Sono Fatte le Funzioni di Prova $\phi \in \mathcal{D}$? (Domanda Orale 09/07/2021 · Garbo §5.1–§5.2)</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Spazio $\mathcal{D}$ delle funzioni di prova (Def. 5.3, Garbo p. 71):</strong> è lo spazio vettoriale delle funzioni $\phi : \R \to \C$ (o $\R$) che soddisfano <strong>2 requisiti</strong>:
+                (1) sono <strong>infinitamente derivabili</strong> ($\phi \in C^\infty(\R)$), e (2) hanno <strong>supporto limitato</strong> (esiste un intervallo finito $[-a, a]$ fuori dal quale $\phi(t) \equiv 0$, quindi $\phi$ e tutte le sue derivate sono identicamente nulle fuori da $[-a, a]$!).</li>
+              <li><strong>Esempio canonico che dimostra $\mathcal{D} \neq \emptyset$ (funzione "campana" di Garbo Eq. 5.1.2):</strong>
+                $$\phi_a(t) = e^{\frac{a^2}{t^2 - a^2}}\,\Pi\!\left(\frac{t}{2a}\right) \qquad \Big(\text{per } a = 1:\; e^{-\frac{1}{1 - t^2}}\,\Pi\!\left(\frac{t}{2}\right),\; \operatorname{supp} = [-1, 1]\Big)$$
+                Attenzione: $e^{-t^2}$ è $C^\infty$ ma <strong>NON sta in $\mathcal{D}$</strong> perché non si annulla mai fuori da un intervallo finito!</li>
+              <li><strong>Convergenza in $\mathcal{D}$:</strong> $\phi_k \to \phi$ in $\mathcal{D}$ se tutti i supporti $\operatorname{supp}(\phi_k)$ stanno dentro uno stesso insieme limitato fisso $A$ e $\phi_k^{(n)} \rightrightarrows \phi^{(n)}$ <strong>uniformemente</strong> su $\R$ per ogni $n \ge 0$.</li>
+              <li><strong>Distribuzione $T \in \mathcal{D}'$:</strong> è un <strong>funzionale lineare e continuo</strong> su $\mathcal{D}$, indicato $T(\phi)$ oppure $\inner{T}{\phi}$!
+                <ul>
+                  <li><strong>Distribuzione regolare (generata da $f \in L^1_{\text{loc}}(\R)$):</strong> $\inner{T_f}{\phi} = \int_{-\infty}^{+\infty} f(t)\,\phi(t)\dd t$ (<strong>ATTENZIONE: SENZA complesso coniugato!</strong> Qui $\inner{T}{\phi}$ è il <em>pairing</em> duale, non il prodotto scalare di Hilbert!).</li>
+                  <li><strong>Distribuzione singolare (non rappresentabile con nessuna funzione locale):</strong> l'esempio re è la <strong>Delta di Dirac $\delta(t)$</strong>, definita da $\inner{\delta}{\phi} \triangleq \phi(0)$ (e traslata $\inner{\delta_{t_0}}{\phi} = \phi(t_0)$), limite in $\mathcal{D}'$ della sequenza regolare $n\,\Pi(nt)$! Ricorda inoltre la formula del cambio di scala: $\delta(at - b) = \dfrac{1}{|a|}\delta\!\left(t - \dfrac{b}{a}\right)$ ($a \neq 0$), da cui $\delta(-t) = \delta(t)$ (pari)!</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 6 Refusi / Errori Critici nei PDF Ufficiali su Th. 13, Th. 14 e Supporti (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 3 (Th. 14 — ERRORE GRAVISSIMO NELLA FORMULA FINALE!):</strong> stampa $\sum_{k=-\infty}^{\infty}\delta(t-kT) = \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}}$ con <strong>estremi finiti $-N, N$ e SENZA $\lim_{N\to\infty}$</strong>! Una somma finita di esponenziali è una funzione $C^\infty$, mai un pettine di Dirac: gli estremi devono essere <strong>$n = -\infty$ a $+\infty$</strong> (limite in $\mathcal{D}'$)!</li>
+              <li><strong><code>Blocco Teoremi Punti chiave</code> p. 2 (Th. 14 — DOPPIO ERRORE ALGEBRICO &amp; PEDICI):</strong> scrive $t = t' + kT \implies k = \frac{t - t'}{T}$ (sbagliato: $k \in \Z$ è l'indice di somma, si isola <strong>$t' = t - kT$</strong>!), inverte la causa degli estremi $[0, T]$, usa il pedice minuscolo <strong>$f_n$</strong> (che entra in conflitto con $n$ e non matcha $N \to \infty$!) e dimentica $\lim_{N\to\infty}$ scrivendo $\sum\phi(kT) = \inner{f_n}{\phi}$!</li>
+              <li><strong><code>Teoremi teoria</code> p. 21 &amp; Garbo Eq. (5.3.9) (Th. 13 — NOTAZIONE POTENZA vs DERIVATA):</strong> scrivono $T^k, \phi^k, \delta^k$ senza parentesi invece di <strong>$T^{(k)}, \phi^{(k)}, \delta^{(k)}$</strong>! Inoltre <code>Teoremi teoria</code> non distingue chiaramente tra <em>teorema</em> (per $f \in C^1$) e <em>definizione</em> (per ogni $T \in \mathcal{D}'$).</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 5, p. 75 (4 righe sotto Eq. 5.3.21):</strong> scrive che <em>"$g'(t)$ individua una distribuzione regolare"</em>: refuso! È <strong>$g_1'(t)$</strong> la parte regolare, mentre $g'(t) = g_1'(t) + \sigma_0\delta(t-t_0)$ contiene la parte singolare $\delta$!</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 5, Eq. (5.4.13) (p. 78) &amp; Eq. (5.2.10) (p. 73):</strong> nell'Eq. (5.4.13) scrive $\inner{T_\tau}{-\phi^{(k)}(\tau)}$ dimenticando $(-1)^k$ (il segno $-$ vale solo per $k$ dispari!); nell'Eq. (5.2.10) spezza illegittimamente il valore principale in due limiti separati che divergono!</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 5, Eq. (5.5.4) (p. 80 — Formula di Poisson!):</strong> l'integrale ha esponente <strong>$+j2\pi n t/T$</strong> (che darebbe $\tilde{S}_{T,-n}$!) ma lo uguaglia subito a $\tilde{S}_{T_n}$ saltando il cambio d'indice simmetrico <strong>$m = -n$</strong>! Qui lo mostriamo esplicitamente passo per passo!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 13 — DERIVATA DI UNA DISTRIBUZIONE & FORMULA DEI SALTI
+             ================================================================ -->
+        <section id="sec-th13">
+          <h2><span class="sec-num">T13</span> 🏆 Teorema 13 — Derivata di una Distribuzione &amp; Formula dei Salti</h2>
+          <p>
+            Il Teorema 13 (<code>Teoremi teoria</code> p. 21 · Garbo §5.3 pp. 74–76) è cortissimo (3 righe di integrazione per parti!) ma è il fondamento operativo di tutti gli esercizi di derivazione grafica, delle trasformate distribuzionali del Modulo 5B e delle convoluzioni con il metodo della derivata!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato &amp; Definizione — Teorema 13 (Teoremi teoria p. 21 · Garbo §5.3 Eqs. 5.3.7–5.3.9)</div>
+            <p style="margin-bottom:0;">
+              <strong>Teorema (per funzioni classiche $f \in C^1(\R)$):</strong> Se $f(t)$ è derivabile in $\R$ con derivata continua, allora la distribuzione regolare associata a $f'(t)$ soddisfa, per ogni funzione di prova $\phi \in \mathcal{D}$:
+              $$\inner{f'}{\phi} = \inner{f}{-\phi'}$$
+              <strong>Estensione per Definizione a ogni Distribuzione $T \in \mathcal{D}'$:</strong> Poiché $\phi \in \mathcal{D} \implies -\phi' \in \mathcal{D}$, assumiamo questa identità come <strong>definizione di derivata distribuzionale</strong> $T'$ per <em>qualsiasi</em> distribuzione $T \in \mathcal{D}'$ (anche discontinua o singolare!). Iterando $k$ volte:
+              $$\inner{T^{(k)}}{\phi} \triangleq (-1)^k \inner{T}{\phi^{(k)}} \qquad \forall\,\phi \in \mathcal{D},\;\forall\,k \in \N$$
+              <strong>Conseguenza straordinaria:</strong> ogni distribuzione $T \in \mathcal{D}'$ è <strong>infinitamente derivabile</strong> (e la derivata è un operatore continuo in $\mathcal{D}'$)!
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Passo-Passo (Teoremi teoria p. 21 · Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo la distribuzione regolare associata a $f'(t)$ ($f \in C^1$) e integriamo per parti:</strong>
+                $$\inner{f'}{\phi} = \int_{-\infty}^{+\infty} f'(t)\,\phi(t)\dd t = \Big[f(t)\,\phi(t)\Big]_{-\infty}^{+\infty} - \int_{-\infty}^{+\infty} f(t)\,\phi'(t)\dd t$$
+              </li>
+              <li>
+                <strong>Passo 2 — Perché il termine ai bordi vale IDENTICAMENTE ZERO?</strong>
+                Poiché $\phi \in \mathcal{D}$ ha <strong>supporto compatto</strong>, esiste un intervallo finito $[-M, M]$ fuori dal quale $\phi(t) \equiv 0$! Quindi il termine di bordo $f(t)\phi(t)$ è identicamente nullo agli estremi (non è nemmeno un limite indeterminato!):
+                $$\Big[f(t)\,\phi(t)\Big]_{-\infty}^{+\infty} = 0 \;\Longrightarrow\; \inner{f'}{\phi} = \int_{-\infty}^{+\infty} f(t)\,\big(-\phi'(t)\big)\dd t = \inner{f}{-\phi'} \quad \checkmark$$
+              </li>
+              <li>
+                <strong>Passo 3 — Ricorsione all'ordine $k$ per una generica $T \in \mathcal{D}'$:</strong>
+                $$\inner{T^{(k)}}{\phi} = -\inner{T^{(k-1)}}{\phi'} = (-1)^2\inner{T^{(k-2)}}{\phi''} = \dots = (-1)^k\inner{T}{\phi^{(k)}} \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">⚡ Le 3 Conseguenze Operative da Sapere a Memoria per gli Esercizi (Garbo §5.3)</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Derivata del gradino unitario $u(t)$:</strong> $\inner{u'}{\phi} = -\inner{u}{\phi'} = -\int_0^{+\infty}\phi'(t)\dd t = -[\phi(t)]_0^{+\infty} = \phi(0) = \inner{\delta}{\phi} \implies \mathbf{u'(t) = \delta(t)}$!</li>
+              <li><strong>Derivate della Delta (doppietta $\delta'$ e ordine $k$):</strong> $\inner{\delta'}{\phi} = -\phi'(0)$ e in generale $\inner{\delta^{(k)}}{\phi} = (-1)^k\phi^{(k)}(0)$ (con $\delta^{(k)}(-t) = (-1)^k\delta^{(k)}(t)$, quindi $\delta'$ è dispari!). Inoltre per $\alpha \in C^\infty$: $\alpha(t)\delta(t - t_0) = \alpha(t_0)\delta(t - t_0)$ e $\alpha(t)\delta'(t - t_0) = \alpha(t_0)\delta'(t - t_0) - \alpha'(t_0)\delta(t - t_0)$!</li>
+              <li><strong>Formula della Derivata con Discontinuità di 1ª Specie (Salti — Garbo Eqs. 5.3.17–5.3.24):</strong> se $g(t)$ è derivabile a tratti con salti finiti $\sigma_i \triangleq g(t_i^+) - g(t_i^-)$ nei punti $\{t_i\}$, decomponiamo $g(t) = g_1(t) + \sum_i \sigma_i u(t - t_i)$ (dove $g_1$ è continua!), e derivando termine a termine otteniamo:
+                $$g'(t) = g_1'(t) + \sum_i \sigma_i\,\delta(t - t_i), \qquad \sigma_i = g(t_i^+) - g(t_i^-)$$
+                (Attenzione al segno del salto: <strong>valore subito dopo MENO valore subito prima</strong>!)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 14 — FORMULA DI POISSON (FASCIA S · 6× SU 5/5 APPELLI!)
+             ================================================================ -->
+        <section id="sec-th14">
+          <h2><span class="sec-num">T14</span> 🏆 Teorema 14 — Formula di Poisson <span class="badge badge-hot" style="vertical-align:middle;">🔥 Fascia S · 6× su 5/5 Appelli (100%!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 25/06/2021 (p. 2), <strong>09/07/2021 ×2</strong> (p. 3), 17/09/2021 (p. 4), 12/11/2021 (p. 5), 21/01/2022 (p. 6) — uno dei teoremi più richiesti dell'intero corso!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 14: Formula di Poisson (Teoremi teoria pp. 22–23 · Garbo §5.5 Eq. 5.5.8)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $T &gt; 0$ un periodo fissato e sia la successione di distribuzioni regolari generate dalle somme finite di esponenziali:
+              $$f_N(t) \triangleq \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}}, \qquad N \in \N$$
+              <strong>Tesi:</strong> Nel <strong>senso delle distribuzioni ($\mathcal{D}'$)</strong> — cioè applicata a ogni funzione di prova $\phi \in \mathcal{D}$ e passando al limite per $N \to \infty$ — la serie di esponenziali converge esattamente al pettine di impulsi di Dirac di passo $T$:
+              $$\lim_{N\to\infty} f_N(t) = \frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty} \delta(t - kT) \qquad (\text{in }\mathcal{D}')$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Completa in 7 Passi (Zero Salti · 100% Rigorosa!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Applichiamo la distribuzione regolare $f_N(t)$ a una generica funzione di prova $\phi(t) \in \mathcal{D}$:</strong>
+                $$\inner{f_N}{\phi} = \int_{-\infty}^{+\infty} \phi(t)\,\frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n \frac{t}{T}}\dd t = \frac{1}{T}\sum_{n=-N}^{N} \int_{-\infty}^{+\infty} \phi(t)\,e^{j2\pi n \frac{t}{T}}\dd t$$
+                (Portare la somma finita $\sum_{n=-N}^{N}$ fuori dall'integrale è sempre lecito per linearità!)
+              </li>
+              <li>
+                <strong>Passo 2 — Spezziamo l'asse reale $\R$ in infiniti intervalli contigui di ampiezza $T$, $[kT,\,(k+1)T]$:</strong>
+                $$\inner{f_N}{\phi} = \frac{1}{T}\sum_{n=-N}^{N}\sum_{k=-\infty}^{+\infty} \int_{kT}^{(k+1)T} \phi(t)\,e^{j2\pi n \frac{t}{T}}\dd t$$
+              </li>
+              <li>
+                <strong>Passo 3 — Cambio di variabile $t' = t - kT$ (cioè $t = t' + kT,\;\dd t = \dd t'$):</strong>
+                Quando $t = kT \implies t' = 0$; quando $t = (k+1)T \implies t' = T$! All'esponente accade la magia della periodicità (per $n, k \in \Z$, $e^{j2\pi n k} = 1$!):
+                $$e^{j2\pi n \frac{t' + kT}{T}} = e^{j2\pi n \frac{t'}{T}}\cdot \underbrace{e^{j2\pi n k}}_{=\,1} = e^{j2\pi n \frac{t'}{T}}$$
+                Dunque l'integrale diventa:
+                $$\inner{f_N}{\phi} = \frac{1}{T}\sum_{n=-N}^{N}\sum_{k=-\infty}^{+\infty} \int_{0}^{T} \phi(t' + kT)\,e^{j2\pi n \frac{t'}{T}}\dd t'$$
+              </li>
+              <li>
+                <strong>Passo 4 — Scambiamo $\sum_{k=-\infty}^{+\infty}$ con $\int_{0}^{T}$, rinominiamo $t' \to t$ e isoliamo la ripetizione periodica $\tilde{\phi}_T(t)$:</strong>
+                Poiché $\phi \in \mathcal{D}$ ha <strong>supporto compatto</strong>, per $t' \in [0, T]$ solo un <strong>numero finito</strong> di termini $\phi(t' + kT)$ è diverso da zero! Quindi lo scambio tra somma su $k$ e integrale su $[0, T]$ è 100% rigoroso! Chiamando $t' = t$ e definendo la ripetizione periodica di periodo $T$:
+                $$\tilde{\phi}_T(t) \triangleq \sum_{k=-\infty}^{+\infty} \phi(t + kT) \;\Longrightarrow\; \inner{f_N}{\phi} = \frac{1}{T}\sum_{n=-N}^{N}\int_{0}^{T} \tilde{\phi}_T(t)\,e^{j2\pi n \frac{t}{T}}\dd t$$
+              </li>
+              <li>
+                <strong>Passo 5 — Sviluppo in Serie di Fourier di $\tilde{\phi}_T(t)$ e CONVERGENZA PUNTUALE in $t = 0$:</strong>
+                Poiché $\phi \in C^\infty(\R)$ e su ogni periodo la somma $\tilde{\phi}_T(t)$ ha solo finiti termini non nulli, $\tilde{\phi}_T(t)$ è <strong>periodica di periodo $T$ e di classe $C^\infty(\R)$</strong> (nessuna discontinuità!). Dunque la sua Serie di Fourier in forma esponenziale <strong>converge puntualmente ovunque</strong> (in particolare in $t = 0$!):
+                $$\tilde{\phi}_T(t) = \sum_{m=-\infty}^{+\infty} \tilde{S}_{T_m}\,e^{j2\pi m \frac{t}{T}}, \qquad \text{dove } \tilde{S}_{T_m} = \frac{1}{T}\int_{0}^{T} \tilde{\phi}_T(t)\,e^{-j2\pi m \frac{t}{T}}\dd t$$
+                Valutando in $t = 0$ (dove $e^0 = 1$): $\displaystyle \tilde{\phi}_T(0) = \sum_{m=-\infty}^{+\infty} \tilde{S}_{T_m} = \sum_{k=-\infty}^{+\infty} \phi(kT)$!
+              </li>
+              <li>
+                <strong>Passo 6 — Cambio d'indice simmetrico $m = -n$ (per far comparire il segno $-$ nell'esponenziale!):</strong>
+                Nel Passo 4 l'esponenziale aveva il segno <strong>$+$</strong> ($e^{+j2\pi n t/T}$). Poiché la somma va simmetricamente da $-N$ a $+N$, ponendo $m = -n$ gli estremi restano $-N$ e $+N$ e appare esattamente il coefficiente $\tilde{S}_{T_m}$:
+                $$\inner{f_N}{\phi} = \sum_{m=-N}^{N} \underbrace{\frac{1}{T}\int_{0}^{T} \tilde{\phi}_T(t)\,e^{-j2\pi m \frac{t}{T}}\dd t}_{=\,\tilde{S}_{T_m}} = \sum_{m=-N}^{N} \tilde{S}_{T_m}$$
+              </li>
+              <li>
+                <strong>Passo 7 — Passiamo al limite per $N \to \infty$ (convergenza in $\mathcal{D}'$) e riconosciamo il pettine di Dirac:</strong>
+                $$\lim_{N\to\infty}\inner{f_N}{\phi} = \lim_{N\to\infty}\sum_{m=-N}^{N} \tilde{S}_{T_m} = \tilde{\phi}_T(0) = \sum_{k=-\infty}^{+\infty}\phi(kT) = \inner{\sum_{k=-\infty}^{+\infty}\delta(t - kT)}{\phi} \qquad \forall\,\phi \in \mathcal{D}$$
+                Per definizione di limite nel senso delle distribuzioni ($\inner{\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n t/T}}{\phi} \triangleq \lim_{N\to\infty}\inner{f_N}{\phi}$), otteniamo la <strong>Formula di Poisson</strong>:
+                $$\mathbf{\frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n \frac{t}{T}} = \sum_{k=-\infty}^{+\infty} \delta(t - kT)} \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3 — CONVOLUZIONE & CONDIZIONI SUI SUPPORTI (ORALE 21/01!)
+             ================================================================ -->
+        <section id="sec-supporti">
+          <h2><span class="sec-num">S</span> Supporto di una Distribuzione &amp; Condizioni sui Supporti della Convoluzione <span class="badge badge-oral" style="vertical-align:middle;">🔥 Orale 17/09/2021 &amp; 21/01/2022</span></h2>
+          <p>
+            Negli appelli del <strong>17/09/2021</strong> (<em>"Supporto limitato"</em>, <em>"Proprietà della convoluzione"</em>) e del <strong>21/01/2022</strong> (<em>"Condizioni sui supporti di una convoluzione"</em>) il professore ha verificato esattamente Garbo §5.3–§5.4 (pp. 76–78)!
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">📍 Supporto $\operatorname{supp}(T)$ e Condizioni Sufficienti di Esistenza di $U * V$ (Garbo §5.4 Fig. 5.6a–d)</div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Supporto di una distribuzione $T \in \mathcal{D}'$:</strong> è il complementare in $\R$ dell'unione di tutti gli insiemi <strong>aperti</strong> $A \subset \R$ su cui $T$ si annulla (cioè $\inner{T}{\phi} = 0\;\forall\phi \in \mathcal{D}$ con $\operatorname{supp}(\phi) \subset A$). Se $\operatorname{supp}(T)$ è limitato (compatto), scriviamo $T \in \mathcal{E}'$ (es. $\operatorname{supp}(\delta) = \{0\} \implies \delta \in \mathcal{E}'$; invece $\operatorname{supp}(u) = [0, +\infty) \implies u \notin \mathcal{E}'$).</li>
+              <li><strong>Definizione di convoluzione tra distribuzioni:</strong> $\inner{U * V}{\phi} \triangleq \inner{U_\tau}{\inner{V_\vartheta}{\phi(\tau + \vartheta)}}$. Se $\operatorname{supp}(\phi) \subset (a, b)$, nel piano $(\tau, \vartheta)$ la funzione $\phi(\tau + \vartheta)$ è diversa da zero dentro la <strong>striscia obliqua</strong> $a \le \tau + \vartheta \le b$.</li>
+              <li><strong>Criterio geometrico sufficiente (Garbo Eq. 5.4.8):</strong> detti $\Omega_U = \operatorname{supp}(U)$ e $\Omega_V = \operatorname{supp}(V)$, la convoluzione $U * V$ <strong>esiste certamente</strong> se l'intersezione $(\Omega_U \times \Omega_V) \cap \{(\tau,\vartheta) : a \le \tau + \vartheta \le b\}$ è <strong>limitata in $\R^2$</strong>! Ciò si verifica in <strong>3 casi celebri</strong> da elencare subito all'orale:
+                <ol style="margin-top:0.4rem;">
+                  <li><strong>(a) Almeno una delle due distribuzioni ha supporto limitato</strong> ($\Omega_U$ compatto oppure $\Omega_V$ compatto — es. $u(t) * \Pi(t/T)$);</li>
+                  <li><strong>(b) Entrambe hanno supporto limitato inferiormente (a sinistra)</strong> ($\Omega_U \subset [c_1, +\infty)$ e $\Omega_V \subset [c_2, +\infty)$ — es. segnali causali $u(t) * u(t) = t\,u(t)$);</li>
+                  <li><strong>(c) Entrambe hanno supporto limitato superiormente (a destra)</strong> ($\Omega_U \subset (-\infty, d_1]$ e $\Omega_V \subset (-\infty, d_2]$ — es. $u(-t) * u(-t) = (-t)\,u(-t)$).</li>
+                </ol>
+              </li>
+              <li><strong>Attenzione (dettaglio da 30L!):</strong> la condizione sui supporti è <strong>SUFFICIENTE ma NON NECESSARIA</strong> (vedi Esercizio 6: $e^{-\alpha|t|} * e^{-\alpha|t|}$ ha supporti $\R \times \R$ eppure esiste perché stanno in $\Lone$, mentre $u(t) * u(-t)$ e $1 * 1$ divergono!).</li>
+              <li><strong>Le 4 proprietà chiave della convoluzione (Orale 17/09/2021):</strong>
+                (1) Commutativa $U * V = V * U$;
+                (2) Elemento neutro $T * \delta = T$ e traslazione $T * \delta_{t_0} = T_{t_0}$;
+                (3) Derivazione $(U * V)' = U' * V = U * V'$ e $T * \delta^{(k)} = T^{(k)}$ (base del metodo della derivata!);
+                (4) Supporto: $\operatorname{supp}(U * V) \subseteq \overline{\operatorname{supp}(U) + \operatorname{supp}(V)}$.</li>
+            </ul>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: POISSON f_N(t) & SUPPORTI NEL PIANO (τ, θ)
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Vedi dal Vivo Poisson ($f_N \to \sum\delta$) &amp; Supporti di Convoluzione</h2>
+          <p>
+            Usa i due pulsanti di modalità: in <strong>Formula di Poisson</strong> trascina $N$ da $1$ a $30$ per vedere la somma finita di esponenziali $f_N(t) = \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n t/T}$ concentrarsi in picchi sempre più alti e stretti esattamente su $t = kT$ (e verifica dal vivo che $\inner{f_N}{\phi} \to \sum_k \phi(kT)$!); in <strong>Supporti $(\tau, \vartheta)$</strong> guarda la figura ufficiale di Garbo Fig. 5.6 per capire in 5 secondi quando $U * V$ esiste!
+          </p>
+
+          <div id="lab-poisson" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title" id="labPoisTitle">Formula di Poisson dal Vivo — Convergenza $f_N(t) \xrightarrow{\mathcal{D}'} \sum_{k=-\infty}^{+\infty} \delta(t - kT)$</div>
+                <div class="lab-sub" id="labPoisSub">Curva azzurra: $f_N(t) = \frac{1}{T}\frac{\sin((2N+1)\pi t/T)}{\sin(\pi t/T)}$ · Frecce verdi: pettine limite $\delta(t - kT)$ · Curva ambra: funzione di prova $\phi \in \mathcal{D}$</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets" style="width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-mode="poisson">⚡ Modalità 1: Formula di Poisson ($f_N \to \sum\delta$)</button>
+                <button class="lab-preset-btn" type="button" data-mode="supporti">📐 Modalità 2: Supporti nel Piano $(\tau, \vartheta)$ (Garbo Fig. 5.6)</button>
+              </div>
+
+              <div id="poisControls" style="display:flex;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:200px;">
+                  <label for="poisN">Armoniche $N$: <strong id="poisNOut">5</strong> (<span id="poisCnt">11</span> esponenziali)</label>
+                  <input id="poisN" type="range" min="1" max="30" step="1" value="5">
+                </div>
+                <div class="control-group" style="min-width:150px;">
+                  <label for="poisT">Periodo $T$</label>
+                  <select id="poisT" class="vl-select" style="width:100%;">
+                    <option value="1.0" selected>T = 1.0 s</option>
+                    <option value="1.5">T = 1.5 s</option>
+                    <option value="2.0">T = 2.0 s</option>
+                  </select>
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-n="2">N = 2</button>
+                  <button class="lab-preset-btn is-active" type="button" data-n="5">N = 5</button>
+                  <button class="lab-preset-btn" type="button" data-n="14">N = 14</button>
+                  <button class="lab-preset-btn" type="button" data-n="30">N = 30 (Pettine!)</button>
+                </div>
+              </div>
+
+              <div id="suppControls" style="display:none;flex-wrap:wrap;gap:0.6rem;width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-case="a">(a) $\Pi * u$ — $\Omega_U$ limitato ✓</button>
+                <button class="lab-preset-btn" type="button" data-case="b">(b) $u(t) * u(t)$ — Entrambi lim. a sinistra ✓</button>
+                <button class="lab-preset-btn" type="button" data-case="c">(c) $u(-t) * u(-t)$ — Entrambi lim. a destra ✓</button>
+                <button class="lab-preset-btn" type="button" data-case="no">(✗) $u(t) * u(-t)$ — Intersezione illimitata! ✗</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasPoisson" aria-label="Laboratorio interattivo Formula di Poisson e Supporti di Convoluzione"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span id="poisL1">Altezza picco $f_N(kT)$</span><strong id="poisV1" style="color:#38bdf8;">11.00</strong></div>
+              <div class="readout-item"><span id="poisL2">$\inner{f_N}{\phi}$ calcolato</span><strong id="poisV2" style="color:#fbbf24;">1.564</strong></div>
+              <div class="readout-item"><span id="poisL3">Limite esatto $\sum\phi(kT)$</span><strong id="poisV3" style="color:#34d399;">1.564</strong></div>
+              <div class="readout-item"><span id="poisL4">Stato / Errore</span><strong id="poisV4" style="color:#a78bfa;">Converge in $\mathcal{D}'$ ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI MODULO 5A)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (Funzioni $\mathcal{D}$, Derivate, Poisson &amp; Convoluzioni)</h2>
+          <p>
+            Tutti e 6 gli esercizi provengono direttamente dalle fonti ufficiali del corso — <strong>3 domande reali d'orale (09/07/2021, 17/09/2021 e 21/01/2022)</strong>, <strong>Comitini Esercizi 02</strong> e <strong>Garbo Cap. 5 &amp; 10</strong> — e sono al 100% nuovi rispetto ai moduli precedenti! Prova sempre a impostare il grafico su carta prima di aprire la soluzione!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · DOMANDA ORALE REALE (09/07/2021) + Garbo §5.1–§5.3</span>
+              <h3>Funzioni di Prova $\mathcal{D}$ &amp; Calcoli Operativi con $\delta(t)$, $\delta'(t)$ e $\delta(at - b)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> (a) Stabilire quali tra le seguenti funzioni appartengono allo spazio $\mathcal{D}$ delle funzioni di prova (chiesto all'orale il 09/07/2021):
+              $\phi_1(t) = e^{-\frac{1}{1-t^2}}\Pi(t/2)$;&ensp; $\phi_2(t) = e^{-t^2}$;&ensp; $\phi_3(t) = (1 - t^2)\Pi(t/2)$.
+              <br>(b) Calcolare i 4 risultati operativi con la Delta:
+              (1) $I_1 = \int_{-\infty}^{+\infty}(t^2 + 3t - 1)\delta(2t - 4)\dd t$;&ensp;
+              (2) $I_2 = \int_{-\infty}^{+\infty} e^{-t}\cos(\pi t)\delta'(t - 1)\dd t$;&ensp;
+              (3) semplificare $t^2\delta'(t - 1)$;&ensp;
+              (4) $I_3 = \int_{-1}^{1}\delta(3t - 6)\dd t$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Classificazione nello spazio $\mathcal{D}$ (serve SIA $C^\infty(\R)$ SIA supporto limitato!):</strong>
+                    <ul>
+                      <li>$\phi_1(t) = e^{-\frac{1}{1-t^2}}\Pi(t/2)$: è <strong>$C^\infty(\R)$</strong> (tutte le derivate si annullano con ordine infinito in $t = \pm 1$) e ha <strong>supporto compatto $[-1, 1]$</strong> $\implies \mathbf{\phi_1 \in \mathcal{D}\;\checkmark}$!</li>
+                      <li>$\phi_2(t) = e^{-t^2}$: è $C^\infty(\R)$ e decresce rapidamente, ma è strettamente positiva ovunque ($\operatorname{supp} = \R$, illimitato!) $\implies \mathbf{\phi_2 \notin \mathcal{D}}$ (sta invece nello spazio $\mathcal{S}$ del Modulo 5B!).</li>
+                      <li>$\phi_3(t) = (1 - t^2)\Pi(t/2)$: ha supporto compatto $[-1, 1]$ ed è continua, ma nei bordi ha punti angolosi ($\phi_3'(-1^+) = +2 \neq 0$, $\phi_3'(1^-) = -2 \neq 0$, NON derivabile!) $\implies \mathbf{\phi_3 \notin \mathcal{D}}$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(b1) Cambio di scala $\delta(2t - 4)$:</strong> usando $\delta(at - b) = \frac{1}{|a|}\delta(t - \frac{b}{a})$ con $a = 2, b = 4$:
+                    $$\delta(2t - 4) = \frac{1}{2}\delta(t - 2) \;\implies\; I_1 = \frac{1}{2}\Big[t^2 + 3t - 1\Big]_{t=2} = \frac{1}{2}(4 + 6 - 1) = \mathbf{\frac{9}{2}}$$
+                  </li>
+                  <li>
+                    <strong>(b2) Azione di $\delta'(t - 1)$:</strong> ricordando $\inner{\delta'(t - t_0)}{g(t)} = -g'(t_0)$! Posto $g(t) = e^{-t}\cos(\pi t)$, deriviamo: $g'(t) = -e^{-t}\cos(\pi t) - \pi e^{-t}\sin(\pi t)$. Valutando in $t_0 = 1$ ($\cos\pi = -1, \sin\pi = 0$): $g'(1) = +e^{-1}$, quindi:
+                    $$I_2 = -g'(1) = \mathbf{-e^{-1} \approx -0.3679}$$
+                  </li>
+                  <li>
+                    <strong>(b3) Semplificazione di $t^2\delta'(t - 1)$:</strong> agiamo su una generica $\phi \in \mathcal{D}$:
+                    $$\inner{t^2\delta'(t - 1)}{\phi} = \inner{\delta'(t - 1)}{t^2\phi(t)} = -\left.\frac{\dd}{\dd t}\big[t^2\phi(t)\big]\right|_{t=1} = -\big[2t\phi(t) + t^2\phi'(t)\big]_{t=1} = -2\phi(1) - \phi'(1) = \inner{\delta'(t - 1) - 2\delta(t - 1)}{\phi}$$
+                    Dunque $\mathbf{t^2\delta'(t - 1) = \delta'(t - 1) - 2\delta(t - 1)}$ (regola generale: $\alpha(t)\delta'(t-t_0) = \alpha(t_0)\delta'(t-t_0) - \alpha'(t_0)\delta(t-t_0)$)!
+                  </li>
+                  <li>
+                    <strong>(b4) Trappola degli estremi:</strong> $\delta(3t - 6) = \frac{1}{3}\delta(t - 2)$ ha il suo unico impulso in $t = 2$, che sta <strong>fuori</strong> dall'intervallo di integrazione $[-1, 1]$ $\implies \mathbf{I_3 = 0}$!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Comitini Esercizi 02 (Grafico 4) · Teorema 13 &amp; Formula dei Salti</span>
+              <h3>Derivazione Distribuzionale $s'(t)$ e $s''(t)$ di un Segnale Dispari con Salti ai Bordi</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>comitini/esercizi 02</code>, Grafico 4):</strong> Dato il segnale dispari su $[-2T, 2T]$:
+              $$s(t) = A\,\Pi\!\left(\frac{t + \frac{3}{2}T}{T}\right) - \frac{A}{T}t\,\Pi\!\left(\frac{t}{2T}\right) - A\,\Pi\!\left(\frac{t - \frac{3}{2}T}{T}\right) = \begin{cases} +A & -2T &lt; t &lt; -T \\ -\frac{A}{T}t & -T \le t \le T \\ -A & T &lt; t &lt; 2T \\ 0 & |t| &gt; 2T \end{cases}$$
+              calcolare la derivata prima distribuzionale $s'(t)$, la derivata seconda $s''(t)$ ed eseguire la verifica su parità e integrale totale!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Individuiamo TUTTI i salti $\sigma_i = s(t_i^+) - s(t_i^-)$ (attenzione al segno in $t = +2T$!):</strong>
+                    <ul>
+                      <li>In $t = -2T$: salta da $0$ a $+A \implies \sigma_{-2T} = (+A) - 0 = \mathbf{+A}$.</li>
+                      <li>In $t = -T$: da $+A$ a $-\frac{A}{T}(-T) = +A \implies$ <strong>continuo</strong> (punto angoloso, nessun impulso $\delta$!).</li>
+                      <li>In $t = +T$: da $-\frac{A}{T}(+T) = -A$ a $-A \implies$ <strong>continuo</strong> (punto angoloso, nessun impulso $\delta$!).</li>
+                      <li>In $t = +2T$: salta da $-A$ a $0 \implies \sigma_{+2T} = 0 - (-A) = \mathbf{+A}$! (<strong>Trappola classica:</strong> il salto è <strong>verso l'alto</strong>, quindi $+A$, NON $-A$!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Derivata ordinaria nei tratti regolari + somma degli impulsi (Teorema 13 &amp; Formula dei Salti):</strong>
+                    Su $(-2T, -T)$ e $(T, 2T)$ la derivata è $0$; su $(-T, T)$ la pendenza è costante $-\frac{A}{T}$:
+                    $$s'(t) = \mathbf{A\,\delta(t + 2T) - \frac{A}{T}\,\Pi\!\left(\frac{t}{2T}\right) + A\,\delta(t - 2T)}$$
+                  </li>
+                  <li>
+                    <strong>Derivata seconda $s''(t)$:</strong> poiché $\frac{\dd}{\dd t}\Pi\!\left(\frac{t}{2T}\right) = \delta(t + T) - \delta(t - T)$ (salto $+1$ in $-T$, salto $-1$ in $+T$):
+                    $$s''(t) = \mathbf{A\,\delta'(t + 2T) - \frac{A}{T}\,\delta(t + T) + \frac{A}{T}\,\delta(t - T) + A\,\delta'(t - 2T)}$$
+                    <span class="step-why"><strong>Doppia verifica anti-errore:</strong> (1) $\int_{-\infty}^{+\infty} s'(t)\dd t = A - \frac{A}{T}(2T) + A = 0 = s(+\infty) - s(-\infty)$ ✓! (2) $s(t)$ è <em>dispari</em> $\implies s'(t)$ deve essere <em>pari</em> ($A\delta(-t+2T)=A\delta(t-2T)$ ✓!) $\implies s''(t)$ deve essere <em>dispari</em> (e poiché $\delta'(-x) = -\delta'(x)$, i due termini $A\delta'(t\pm 2T)$ hanno segni uguali e formano una distribuzione dispari ✓!).</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Garbo §5.5–§5.8 &amp; Es. 10.9 · Potenza della Formula di Poisson!</span>
+              <h3>Trasformata del Pettine di Dirac &amp; Spettro del Treno di Impulsi Rettangolari tramite Poisson</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Sfruttando direttamente la <strong>Formula di Poisson (Teorema 14)</strong>:
+              (a) dimostrare che la Trasformata di Fourier del pettine di Dirac $p_T(t) = \sum_{k=-\infty}^{+\infty}\delta(t - kT)$ è ancora un pettine di Dirac $\dfrac{1}{T}\sum_{n=-\infty}^{+\infty}\delta\!\left(f - \dfrac{n}{T}\right)$;
+              (b) ricavare in 2 righe lo spettro $X(f)$ del treno periodico di rettangoli $x(t) = \sum_{k=-\infty}^{+\infty}\Pi\!\left(\dfrac{t - kT}{\tau}\right)$ ($\tau &lt; T$) senza fare un solo integrale!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Pettine di Dirac $p_T(t) = \sum_{k=-\infty}^{+\infty}\delta(t - kT)$:</strong> applicando linearità (continuità di $\F$ in $\mathcal{S}'$) e $\F[\delta(t - kT)] = e^{-j2\pi f k T}$:
+                    $$P_T(f) = \sum_{k=-\infty}^{+\infty} e^{-j2\pi k f T} \;\stackrel{m = -k}{=}\; \sum_{m=-\infty}^{+\infty} e^{j2\pi m \frac{f}{1/T}}$$
+                    Ora scriviamo la <strong>Formula di Poisson (Th. 14)</strong> nella variabile $f$ con passo duale $F \triangleq \frac{1}{T}$:
+                    $$\frac{1}{F}\sum_{m=-\infty}^{+\infty} e^{j2\pi m \frac{f}{F}} = \sum_{n=-\infty}^{+\infty}\delta(f - nF) \;\stackrel{\cdot\,F}{\Longrightarrow}\; \sum_{m=-\infty}^{+\infty} e^{j2\pi m \frac{f}{1/T}} = \mathbf{\frac{1}{T}\sum_{n=-\infty}^{+\infty}\delta\!\left(f - \frac{n}{T}\right)}$$
+                    <span class="step-why">È la formula chiave che useremo in tutto il Modulo 7 sul Campionamento! Nota l'inverso del passo: $T$ nel tempo $\longleftrightarrow \frac{1}{T}$ in frequenza (con peso $\frac{1}{T}$)!</span>
+                  </li>
+                  <li>
+                    <strong>(b) Treno di impulsi rettangolari $x(t) = \sum_{k=-\infty}^{+\infty}\Pi\!\left(\frac{t - kT}{\tau}\right)$:</strong>
+                    Riconosciamo che $x(t)$ è la convoluzione tra l'impulso base $\Pi(t/\tau)$ (supporto compatto $\implies$ convoluzione lecita!) e il pettine $p_T(t)$:
+                    $$x(t) = \Pi\!\left(\frac{t}{\tau}\right) * \sum_{k=-\infty}^{+\infty}\delta(t - kT)$$
+                    Trasformando con il teorema della convoluzione ($\F[\Pi(t/\tau)] = \tau\sinc(f\tau)$) e la proprietà campionatrice $G(f)\delta(f - f_0) = G(f_0)\delta(f - f_0)$:
+                    $$X(f) = \tau\sinc(f\tau)\cdot \frac{1}{T}\sum_{n=-\infty}^{+\infty}\delta\!\left(f - \frac{n}{T}\right) = \mathbf{\sum_{n=-\infty}^{+\infty}\frac{\tau}{T}\,\sinc\!\left(\frac{n\tau}{T}\right)\delta\!\left(f - \frac{n}{T}\right)}$$
+                    <span class="step-why">Verifica: i pesi $\frac{\tau}{T}\sinc(\frac{n\tau}{T})$ sono identici ai coefficienti $S_n$ della Serie di Fourier del Modulo 3 — ottenuti in 2 righe senza un solo integrale!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · DOMANDA ORALE REALE (17/09/2021, p. 4) · Supporto Illimitato a Destra!</span>
+              <h3>Convoluzione di $s_1(t) = \dfrac{1}{T}\Pi\!\left(\dfrac{t - T/2}{T}\right) + u(t - T)$ con $s_2(t) = \Pi\!\left(\dfrac{t - T/2}{T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 17/09/2021, <code>Domande Orale</code> p. 4):</strong> Verificare se esiste la convoluzione $\phi(t) = (s_1 * s_2)(t)$ tra $s_1(t) = \frac{1}{T}\Pi\!\left(\frac{t - T/2}{T}\right) + u(t - T)$ e $s_2(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$ ($T &gt; 0$), calcolarla e descrivere il suo grafico al variare di $T$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo + i 3 casi per il disegno!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Controllo esistenza tramite i supporti (Sezione S!):</strong>
+                    $\operatorname{supp}(s_1) = [0, +\infty)$ (illimitato a destra, perché contiene il gradino $u(t - T)$!) e $\operatorname{supp}(s_2) = [0, T]$ (<strong>compatto!</strong>). La convoluzione <strong>esiste</strong> sia per la condizione (a) ($s_2$ a supporto limitato) sia per la condizione (b) (entrambi limitati inferiormente!). Inoltre $\operatorname{supp}(\phi) \subseteq [0, +\infty)$, cioè $\phi(t) = 0$ per ogni $t \le 0$.
+                  </li>
+                  <li>
+                    <strong>Metodo della derivata ($\phi'(t) = (s_1 * s_2')(t)$):</strong> deriviamo $s_2(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$ (salto $+1$ in $t = 0$, salto $-1$ in $t = T$):
+                    $$s_2'(t) = \delta(t) - \delta(t - T) \;\implies\; \phi'(t) = s_1(t) - s_1(t - T)$$
+                    Esplicitiamo $s_1(t)$ ($0$ per $t&lt;0$; $\frac{1}{T}$ su $(0, T)$; $1$ per $t&gt;T$) e $s_1(t - T)$ ($0$ per $t&lt;T$; $\frac{1}{T}$ su $(T, 2T)$; $1$ per $t&gt;2T$):
+                    $$\phi'(t) = \begin{cases} 0 & t &lt; 0 \\ \frac{1}{T} & 0 &lt; t &lt; T \\ 1 - \frac{1}{T} & T &lt; t &lt; 2T \\ 0 & t &gt; 2T \end{cases}$$
+                  </li>
+                  <li>
+                    <strong>Integriamo $\phi(t) = \int_{0}^{t} \phi'(\tau)\dd\tau$ (partendo da $\phi(0) = 0$):</strong>
+                    $$\phi(t) = \begin{cases} 0 & t \le 0 \\[4pt] \dfrac{t}{T} & 0 \le t \le T \\[6pt] 1 + \left(1 - \dfrac{1}{T}\right)(t - T) & T \le t \le 2T \\[6pt] T & t \ge 2T \end{cases}$$
+                    <span class="step-why"><strong>Trappola d'orale per il disegno:</strong> per $t &gt; 2T$ si ha $\phi'(t) = 0$, che NON vuol dire $\phi(t) = 0$ bensì che $\phi(t)$ resta <strong>costante al valore $T$</strong> ($= 1 \cdot \text{Area}(s_2)$)! Inoltre sul tratto centrale $[T, 2T]$ il grafico dipende dal parametro $T$: <strong>sale</strong> da $1$ a $T$ se $T &gt; 1$; è <strong>piatto $= 1$</strong> se $T = 1$ (infatti per $T=1$, $s_1(t) = u(t)$!); <strong>scende</strong> dal picco $1$ fino a $T$ se $0 &lt; T &lt; 1$!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · DOMANDA ORALE REALE (09/07/2021, p. 3) · Convoluzione con Derivata &amp; Salti!</span>
+              <h3>Convoluzione di $s_1(t) = \Pi\!\left(\dfrac{t - T/2}{T}\right)\!\left(-\dfrac{t}{T} + 1\right) + \Pi\!\left(\dfrac{t + T/2}{T}\right)\!\left(\dfrac{t}{T} - 1\right)$ con $s_2(t) = \Pi\!\left(\dfrac{t}{2T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 09/07/2021, <code>Domande Orale</code> p. 3):</strong> Disegnare bene $s_1(t)$ (attenzione ai segni!), calcolare la convoluzione $\phi(t) = (s_1 * s_2)(t)$ col metodo della derivata e verificare l'area totale!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo + verifica area (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Attenzione al profilo di $s_1(t)$ (trappola letale se leggi di fretta!):</strong>
+                    <ul>
+                      <li>Su $(-T, 0)$ è attivo il secondo pezzo $\frac{t}{T} - 1$: in $t = -T^+$ vale <strong>$-2$</strong> e in $t = 0^-$ vale <strong>$-1$</strong> (trapezio tutto NEGATIVO di area $-\frac{3}{2}T$!).</li>
+                      <li>Su $(0, T)$ è attivo il primo pezzo $-\frac{t}{T} + 1$: in $t = 0^+$ vale $+1$ e in $t = T^-$ vale $0$ (triangolo positivo di area $+\frac{1}{2}T$).</li>
+                    </ul>
+                    Supporti: $[-T, T] + [-T, T] = \mathbf{[-2T, 2T]}$. Test dell'area: $\text{Area}(s_1) = -\frac{3}{2}T + \frac{1}{2}T = -T$, $\text{Area}(s_2) = 2T \implies \int_{-2T}^{2T}\phi(t)\dd t = \mathbf{-2T^2}$!
+                  </li>
+                  <li>
+                    <strong>Deriviamo $s_2(t) = \Pi\!\left(\frac{t}{2T}\right)$:</strong> $s_2'(t) = \delta(t + T) - \delta(t - T)$, quindi $\phi'(t) = s_1(t + T) - s_1(t - T)$. I due termini hanno supporti <strong>disgiunti</strong> ($[-2T, 0]$ e $[0, 2T]$!):
+                    $$\phi'(t) = \begin{cases} \frac{t}{T} & -2T &lt; t &lt; -T \\ -\frac{t}{T} & -T &lt; t &lt; 0 \\ 2 - \frac{t}{T} & 0 &lt; t &lt; T \\ \frac{t}{T} - 2 & T &lt; t &lt; 2T \\ 0 & |t| &gt; 2T \end{cases}$$
+                  </li>
+                  <li>
+                    <strong>Integriamo $\phi(t) = \int_{-2T}^{t} \phi'(\tau)\dd\tau$ raccordando con continuità ai nodi:</strong>
+                    $$\phi(t) = \begin{cases} 0 & |t| \ge 2T \\[4pt] \dfrac{t^2}{2T} - 2T & -2T \le t \le -T \\[6pt] -T - \dfrac{t^2}{2T} & -T \le t \le 0 \\[6pt] -T + 2t - \dfrac{t^2}{2T} & 0 \le t \le T \\[6pt] \dfrac{(t - 2T)^2}{2T} & T \le t \le 2T \end{cases}$$
+                    <span class="step-why"><strong>Controlli lampo:</strong> $\phi(-2T) = 0$; minimo globale $\phi(-T) = -\frac{3}{2}T$; $\phi(0) = -T = \text{Area}(s_1)$ ✓; massimo globale $\phi(T) = +\frac{1}{2}T$; chiude a $\phi(2T) = 0$ con tangente orizzontale; integrale totale $= (- \frac{5}{6} - \frac{7}{6} - \frac{1}{6} + \frac{1}{6})T^2 = -2T^2$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · DOMANDA ORALE REALE (21/01/2022, p. 6) · Supporti della Convoluzione!</span>
+              <h3>5 Casi Pratici sulle Condizioni dei Supporti: Quando $U * V$ Esiste e Quando Diverge?</h3>
+            </div>
+            <p>
+              <strong>Testo (chiesto davvero all'orale il 21/01/2022, <code>Domande Orale</code> p. 6):</strong> Analizzare se ciascuna delle 5 convoluzioni seguenti esiste (giustificando tramite i supporti nel piano $(\tau, \vartheta)$!) e, quando esiste, calcolarla:
+              (1) $u(t) * u(t)$;&ensp; (2) $u(-t) * u(-t)$;&ensp; (3) $u(t) * u(-t)$;&ensp; (4) $u(t) * \Pi(t/T)$;&ensp; (5) $e^{-\alpha|t|} * e^{-\alpha|t|}$ ($\alpha &gt; 0$).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo dei 5 casi + commento da 30 e lode!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>$u(t) * u(t)$ — ESISTE (Condizione b: entrambi limitati inferiormente su $[0, +\infty)$):</strong> l'intersezione del 1° quadrante $[0,\infty)^2$ con la striscia $a \le \tau + \vartheta \le b$ è un triangolo/trapezio limitato!
+                    $$(u * u)(t) = \int_{-\infty}^{+\infty} u(\tau)\,u(t - \tau)\dd\tau = \begin{cases} 0 & t &lt; 0 \\ \int_0^t 1\dd\tau = t & t \ge 0 \end{cases} = \mathbf{t\,u(t)} \qquad (\text{rampa unitaria!})$$
+                  </li>
+                  <li>
+                    <strong>$u(-t) * u(-t)$ — ESISTE (Condizione c: entrambi limitati superiormente su $(-\infty, 0]$):</strong> l'intersezione del 3° quadrante $(-\infty, 0]^2$ con la striscia è limitata!
+                    $$(u(-\cdot) * u(-\cdot))(t) = \int_{t}^{0} 1\dd\tau\cdot u(-t) = \mathbf{(-t)\,u(-t)}$$
+                  </li>
+                  <li>
+                    <strong>$u(t) * u(-t)$ — NON ESISTE!</strong> $\Omega_U = [0, +\infty)$ (limitato a sinistra) e $\Omega_V = (-\infty, 0]$ (limitato a destra): nel 4° quadrante la striscia $\tau + \vartheta \in [a, b]$ scappa all'infinito lungo $\tau \to +\infty, \vartheta \to -\infty$! Infatti:
+                    $$\int_{-\infty}^{+\infty} u(\tau)\,u(\tau - t)\dd\tau = \int_{\max(0, t)}^{+\infty} 1\dd\tau = \mathbf{+\infty} \qquad \forall\,t \in \R \;\;(\text{diverge ovunque!})$$
+                  </li>
+                  <li>
+                    <strong>$u(t) * \Pi(t/T)$ — ESISTE (Condizione a: $\Pi(t/T)$ ha supporto compatto $[-T/2, T/2]$; e anche b):</strong>
+                    $$(u * \Pi(t/T))(t) = \int_{-T/2}^{\min(T/2, t)} 1\dd\tau \quad (t &gt; -T/2) = \begin{cases} 0 & t \le -T/2 \\ t + \frac{T}{2} & -T/2 \le t \le T/2 \\ T & t \ge T/2 \end{cases}$$
+                  </li>
+                  <li>
+                    <strong>Caso da 30 e lode — $e^{-\alpha|t|} * e^{-\alpha|t|}$ ($\alpha &gt; 0$):</strong> qui $\Omega_U = \Omega_V = \R$ (nessuna delle 3 condizioni a, b, c è verificata!), <strong>eppure la convoluzione ESISTE</strong> perché entrambi i segnali stanno in $\Lone$ (e decrescono rapidamente)! Per parità (con $t \ge 0$, integrando sui 3 intervalli $(-\infty, 0]$, $[0, t]$, $[t, +\infty)$):
+                    $$\big(e^{-\alpha|\cdot|} * e^{-\alpha|\cdot|}\big)(t) = \mathbf{\left(\frac{1}{\alpha} + |t|\right)e^{-\alpha|t|}}$$
+                    <span class="step-why">Questo dimostra all'orale che il criterio sui supporti di Garbo §5.4 è una condizione <strong>SUFFICIENTE ma NON NECESSARIA</strong>! (Per confronto, $1 * 1$ ha gli stessi supporti $\R \times \R$ ma diverge ovunque!)</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 13 E TH. 14)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Funzioni di Prova $\mathcal{D}$ (Orale 09/07) &amp; Teorema 13 (Derivata):</strong> $\phi \in \mathcal{D} \iff \phi \in C^\infty(\R)$ + supporto compatto (es. $e^{-1/(1-t^2)}\Pi(t/2)$; NON $e^{-t^2}$!). Per $f \in C^1$ integro per parti $\inner{f'}{\phi} = [f\phi]_{-\infty}^{+\infty} - \inner{f}{\phi'} = \inner{f}{-\phi'}$ (termine di bordo identicamente $0$ per supporto compatto!); assumo $\inner{T^{(k)}}{\phi} = (-1)^k\inner{T}{\phi^{(k)}}$ come <em>definizione</em> per ogni $T \in \mathcal{D}'$ (ogni distribuzione è $C^\infty$!) + formula dei salti $g'(t) = g_1'(t) + \sum \sigma_i\delta(t - t_i)$!</li>
+            <li><strong>Teorema 14 — Formula di Poisson (🔥 6× su 5/5 Appelli!):</strong> (1) Definisco $f_N(t) = \frac{1}{T}\sum_{n=-N}^{N} e^{j2\pi n t/T}$ e applico a $\phi \in \mathcal{D}$ → (2) Spezzo $\int_{\R} = \sum_k \int_{kT}^{(k+1)T}$ → (3) Cambio variabile <strong>$t' = t - kT$</strong>: estremi $[0, T]$ ed $e^{j2\pi nk} = 1$ → (4) Scambio $\sum_k$ e $\int_0^T$ (rigoroso per supporto compatto di $\phi$!), rinomino $t' \to t$ e isolo $\tilde{\phi}_T(t) = \sum_k \phi(t + kT) \in C^\infty$ → (5) Sviluppo $\tilde{\phi}_T$ in Serie di Fourier (converge puntualmente in $t = 0$ perché $\tilde{\phi}_T \in C^\infty$!) → (6) Cambio indice simmetrico <strong>$m = -n$</strong> per avere $e^{-j2\pi mt/T}$ e riconoscere $\tilde{S}_{T_m} \implies \inner{f_N}{\phi} = \sum_{m=-N}^{N}\tilde{S}_{T_m}$ → (7) Limite $N \to \infty$ in $\mathcal{D}'$: $\tilde{\phi}_T(0) = \sum_k \phi(kT) = \inner{\sum_k \delta(t-kT)}{\phi} \implies \frac{1}{T}\sum_{n=-\infty}^{+\infty} e^{j2\pi n t/T} = \sum_{k=-\infty}^{+\infty}\delta(t - kT)\;\blacksquare$!</li>
+            <li><strong>Condizioni sui Supporti della Convoluzione (Orale 21/01):</strong> Nel piano $(\tau, \vartheta)$, $\Omega_U \times \Omega_V$ deve intersecare la striscia $a \le \tau + \vartheta \le b$ in un insieme limitato $\impliedby$ (a) almeno uno limitato, (b) entrambi limitati a sinistra, (c) entrambi limitati a destra! (Condizione <em>sufficiente ma non necessaria</em>!)</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="13"><span><strong>Teorema 13 (Derivata di una distribuzione &amp; Salti) pronto!</strong> So fare i 3 passi per parti, distinguere teorema vs definizione e applicare la formula dei salti!</span></label></li>
+            <li><label><input type="checkbox" data-th="14"><span><strong>Teorema 14 (Formula di Poisson 🔥 6× su 5/5 Appelli!) pronto per l'orale!</strong> So fare tutti i 7 passi (inclusi $t' = t - kT$, supporto compatto, $\tilde{\phi}_T \in C^\infty$ e $m = -n$) + condizioni sui supporti!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teorema-17.html">← Precedente: Modulo 4C (Wiener-Khinchine — Th. 17 🔥 5/5)</a>
+          <a class="btn btn-primary" href="../index.html#mod-5b">Prossimo Fascia S: Modulo 5B — Trasformata di una Distribuzione (Th. 15 🔥 8× — Domanda #1!) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 5A (Teoremi 13 &amp; 14 — Derivata Distribuzionale &amp; Formula di Poisson)</div>
+          <div>Fonti: Garbo Cap. 5 (§§5.1–5.5, pp. 71–80), Teoremi teoria (Th. 13–14, pp. 21–23), Domande Orale (Poisson 6× su 5/5 + 09/07, 17/09, 21/01), Comitini Es. 02</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo Poisson & Supporti + Sync Checklist con Home -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function bumpPhi(t) {
+      const a = 1.8;
+      if (Math.abs(t) >= a) return 0;
+      return Math.exp(1 - (a * a) / (a * a - t * t));
+    }
+
+    function dirichletPoisson(t, N, T) {
+      const s = Math.sin(Math.PI * t / T);
+      if (Math.abs(s) < 1e-6) return (2 * N + 1) / T;
+      return Math.sin((2 * N + 1) * Math.PI * t / T) / (T * s);
+    }
+
+    function initLabPoisson() {
+      const canvas = document.getElementById('canvasPoisson');
+      const titleEl = document.getElementById('labPoisTitle');
+      const subEl = document.getElementById('labPoisSub');
+      const poisBox = document.getElementById('poisControls');
+      const suppBox = document.getElementById('suppControls');
+      const nSl = document.getElementById('poisN');
+      const nOut = document.getElementById('poisNOut');
+      const cntOut = document.getElementById('poisCnt');
+      const tSel = document.getElementById('poisT');
+      const l1 = document.getElementById('poisL1'), v1 = document.getElementById('poisV1');
+      const l2 = document.getElementById('poisL2'), v2 = document.getElementById('poisV2');
+      const l3 = document.getElementById('poisL3'), v3 = document.getElementById('poisV3');
+      const l4 = document.getElementById('poisL4'), v4 = document.getElementById('poisV4');
+      const modeBtns = Array.from(document.querySelectorAll('#lab-poisson [data-mode]'));
+      const nBtns = Array.from(document.querySelectorAll('#lab-poisson [data-n]'));
+      const caseBtns = Array.from(document.querySelectorAll('#lab-poisson [data-case]'));
+      if (!canvas || !nSl) return;
+
+      let mode = 'poisson';
+      let suppCase = 'a';
+
+      function renderPoisson() {
+        const N = parseInt(nSl.value, 10) || 5;
+        const T = parseFloat(tSel.value) || 1.0;
+        const peak = (2 * N + 1) / T;
+
+        nOut.textContent = String(N);
+        if (cntOut) cntOut.textContent = String(2 * N + 1);
+        nBtns.forEach((b) => b.classList.toggle('is-active', parseInt(b.dataset.n, 10) === N));
+
+        // Calcolo numerico di <f_N, phi> e limite esatto sum phi(kT)
+        let exactSum = 0;
+        for (let k = -3; k <= 3; k++) exactSum += bumpPhi(k * T);
+
+        let numInt = 0;
+        const M = 1400;
+        const a = 1.8;
+        const dt = (2 * a) / M;
+        for (let i = 0; i < M; i++) {
+          const t = -a + (i + 0.5) * dt;
+          numInt += dirichletPoisson(t, N, T) * bumpPhi(t) * dt;
+        }
+        const err = Math.abs(numInt - exactSum);
+
+        l1.textContent = 'Altezza picco f_N(kT)';
+        v1.textContent = `${peak.toFixed(2)} (larg. ${(T / (2 * N + 1)).toFixed(3)})`;
+        l2.textContent = '⟨f_N, φ⟩ calcolato';
+        v2.textContent = numInt.toFixed(5);
+        l3.textContent = 'Limite esatto Σ φ(kT)';
+        v3.textContent = exactSum.toFixed(5);
+        l4.textContent = '|⟨f_N, φ⟩ − Σ φ(kT)|';
+        v4.textContent = err < 0.0005 ? `${err.toExponential(1)} ≈ 0 ✓` : `${err.toFixed(4)}`;
+        v4.style.color = err < 0.005 ? '#34d399' : '#fbbf24';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 300);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 44, padR = 32, base = 226, topY = 44, spanH = base - topY;
+        const tMax = 2.6;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+        const yMax = Math.max(8, peak * 1.08);
+        const ty = (y) => base - (y / yMax) * spanH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`POISSON LIVE: f_${N}(t) = (1/${T.toFixed(1)}) Σ e^(j2πnt/T)  →  Σ δ(t − kT)   [Picchi strettissimi su kT!]`, padL, 22);
+
+        // Assi
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padL - 8, base); ctx.lineTo(w - padR + 8, base);
+        ctx.moveTo(tx(0), topY - 6); ctx.lineTo(tx(0), base + 26);
+        ctx.stroke();
+
+        // Frecce verdi del pettine di Dirac limite su t = kT
+        for (let k = -4; k <= 4; k++) {
+          const tk = k * T;
+          if (Math.abs(tk) > tMax) continue;
+          const x = tx(tk);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, topY + 6); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x - 5, topY + 11); ctx.lineTo(x + 5, topY + 11); ctx.closePath(); ctx.fill();
+          ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'center';
+          ctx.fillText(k === 0 ? '0' : `${k}T`, x, base + 16);
+        }
+
+        // Funzione di prova bump phi(t) (scalata visivamente in ambra)
+        ctx.fillStyle = 'rgba(251,191,36,0.12)';
+        ctx.beginPath(); ctx.moveTo(tx(-1.8), base);
+        for (let i = 0; i <= 180; i++) {
+          const t = -1.8 + (3.6 * i) / 180;
+          ctx.lineTo(tx(t), base - bumpPhi(t) * (spanH * 0.42));
+        }
+        ctx.lineTo(tx(1.8), base); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const t = -1.8 + (3.6 * i) / 180;
+          const py = base - bumpPhi(t) * (spanH * 0.42);
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        // Curva f_N(t) in azzurro
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        const P = 760;
+        for (let i = 0; i <= P; i++) {
+          const t = -tMax + (2 * tMax * i) / P;
+          const val = dirichletPoisson(t, N, T);
+          const py = Math.min(h - 14, Math.max(topY - 2, ty(val)));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        // Legenda in basso
+        ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText(`— f_${N}(t) (somma finita)`, padL, h - 10);
+        ctx.fillStyle = '#34d399'; ctx.fillText('▲ Pettine limite Σ δ(t − kT)', padL + 185, h - 10);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('— Funzione di prova φ(t) ∈ D', padL + 390, h - 10);
+      }
+
+      function renderSupporti() {
+        caseBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.case === suppCase));
+
+        const CASES = {
+          a: {
+            title: 'Caso (a): Π(t) * u(t) — Almeno una distribuzione ha supporto limitato!',
+            uDesc: 'Ω_U = [−1, +1] (compatto)',
+            vDesc: 'Ω_V = [0, +∞)',
+            ok: true,
+            status: 'LIMITATA → ESISTE ✓',
+            inU: (x) => x >= -1 && x <= 1,
+            inV: (y) => y >= 0,
+            rect: { x1: -1, x2: 1, y1: 0, y2: 4.5 },
+          },
+          b: {
+            title: 'Caso (b): u(t) * u(t) — Entrambe limitate inferiormente (1° quadrante)!',
+            uDesc: 'Ω_U = [0, +∞)',
+            vDesc: 'Ω_V = [0, +∞)',
+            ok: true,
+            status: 'LIMITATA → ESISTE ✓',
+            inU: (x) => x >= 0,
+            inV: (y) => y >= 0,
+            rect: { x1: 0, x2: 4.5, y1: 0, y2: 4.5 },
+          },
+          c: {
+            title: 'Caso (c): u(−t) * u(−t) — Entrambe limitate superiormente (3° quadrante)!',
+            uDesc: 'Ω_U = (−∞, 0]',
+            vDesc: 'Ω_V = (−∞, 0]',
+            ok: true,
+            status: 'LIMITATA → ESISTE ✓',
+            inU: (x) => x <= 0,
+            inV: (y) => y <= 0,
+            rect: { x1: -4.5, x2: 0, y1: -4.5, y2: 0 },
+          },
+          no: {
+            title: 'Caso (✗): u(t) * u(−t) — Supporti opposti: striscia scappa all’infinito!',
+            uDesc: 'Ω_U = [0, +∞)',
+            vDesc: 'Ω_V = (−∞, 0]',
+            ok: false,
+            status: 'ILLIMITATA → DIVERGE ✗',
+            inU: (x) => x >= 0,
+            inV: (y) => y <= 0,
+            rect: { x1: 0, x2: 4.5, y1: -4.5, y2: 0 },
+          },
+        };
+        const c = CASES[suppCase] || CASES.a;
+
+        l1.textContent = 'Supporto Ω_U'; v1.textContent = c.uDesc;
+        l2.textContent = 'Supporto Ω_V'; v2.textContent = c.vDesc;
+        l3.textContent = 'Striscia a ≤ τ + θ ≤ b'; v3.textContent = '[−0.6, +1.6]';
+        l4.textContent = 'Intersezione in ℝ²';
+        v4.textContent = c.status;
+        v4.style.color = c.ok ? '#34d399' : '#fb7185';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 300);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.font = '800 12px Inter, sans-serif';
+        ctx.fillStyle = c.ok ? '#34d399' : '#fb7185';
+        ctx.textAlign = 'left';
+        ctx.fillText(c.title, 36, 24);
+
+        const cx = 310, cy = 166, scale = 28;
+        const px = (x) => cx + x * scale;
+        const py = (y) => cy - y * scale;
+        const boxL = cx - 4.5 * scale, boxR = cx + 4.5 * scale;
+        const boxT = cy - 4.2 * scale, boxB = cy + 4.2 * scale;
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(boxL, boxT, boxR - boxL, boxB - boxT); ctx.clip();
+
+        // Regione Ω_U × Ω_V in azzurro trasparente
+        ctx.fillStyle = 'rgba(56,189,248,0.18)';
+        ctx.fillRect(px(c.rect.x1), py(c.rect.y2), px(c.rect.x2) - px(c.rect.x1), py(c.rect.y1) - py(c.rect.y2));
+
+        // Striscia obliqua -0.6 <= tau + theta <= 1.6 in ambra trasparente
+        const aS = -0.6, bS = 1.6;
+        ctx.fillStyle = 'rgba(251,191,36,0.16)';
+        ctx.beginPath();
+        ctx.moveTo(px(-6), py(aS - (-6)));
+        ctx.lineTo(px(6), py(aS - 6));
+        ctx.lineTo(px(6), py(bS - 6));
+        ctx.lineTo(px(-6), py(bS - (-6)));
+        ctx.closePath(); ctx.fill();
+
+        // Intersezione evidenziata (griglia pixel-sampling super pulita!)
+        const step = 0.08;
+        ctx.fillStyle = c.ok ? 'rgba(52,211,153,0.58)' : 'rgba(251,113,133,0.55)';
+        for (let x = -4.5; x <= 4.5; x += step) {
+          if (!c.inU(x)) continue;
+          for (let y = -4.2; y <= 4.2; y += step) {
+            if (!c.inV(y)) continue;
+            if (x + y >= aS && x + y <= bS) {
+              ctx.fillRect(px(x) - 1.3, py(y) - 1.3, 2.8, 2.8);
+            }
+          }
+        }
+
+        // Bordi striscia obliqua
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(px(-6), py(aS + 6)); ctx.lineTo(px(6), py(aS - 6));
+        ctx.moveTo(px(-6), py(bS + 6)); ctx.lineTo(px(6), py(bS - 6));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Assi tau e theta
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(boxL, cy); ctx.lineTo(boxR, cy);
+        ctx.moveTo(cx, boxT); ctx.lineTo(cx, boxB);
+        ctx.stroke();
+        ctx.restore();
+
+        // Cornice del piano
+        ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1;
+        ctx.strokeRect(boxL, boxT, boxR - boxL, boxB - boxT);
+
+        ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+        ctx.fillText('τ', boxR - 10, cy - 8);
+        ctx.fillText('ϑ', cx + 10, boxT + 14);
+
+        // Pannello esplicativo a destra
+        const rx = 472;
+        ctx.textAlign = 'left';
+        ctx.font = '700 12px Inter, sans-serif'; ctx.fillStyle = '#f8fafc';
+        ctx.fillText('Lettura Geometrica (Garbo Fig. 5.6):', rx, 78);
+
+        ctx.font = '500 11.5px Inter, sans-serif';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('■ Azzurro: prodotto supporti Ω_U × Ω_V', rx, 108);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('■ Ambra: striscia test a ≤ τ + ϑ ≤ b', rx, 132);
+        ctx.fillStyle = c.ok ? '#34d399' : '#fb7185';
+        ctx.fillText(c.ok ? '■ Verde: intersezione LIMITATA ✓' : '■ Rosso: intersezione scappa a ∞ ✗', rx, 156);
+
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '500 11.5px Inter, sans-serif';
+        const lines = c.ok
+          ? ['La regione verde è interamente racchiusa', 'in un rettangolo finito nel piano (τ, ϑ):', 'l’integrale di convoluzione è ben definito', 'e la distribuzione U * V ESISTE sempre!']
+          : ['Nel 4° quadrante (τ → +∞, ϑ → −∞)', 'la striscia obliqua resta dentro Ω_U × Ω_V', 'fino all’infinito senza mai uscire!', 'Infatti ∫ u(τ)u(τ−t) dτ = +∞ ovunque!'];
+        lines.forEach((ln, idx) => ctx.fillText(ln, rx, 194 + idx * 20));
+      }
+
+      function render() {
+        if (mode === 'poisson') renderPoisson();
+        else renderSupporti();
+      }
+
+      modeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          poisBox.style.display = mode === 'poisson' ? 'flex' : 'none';
+          suppBox.style.display = mode === 'supporti' ? 'flex' : 'none';
+          if (mode === 'poisson') {
+            titleEl.textContent = 'Formula di Poisson dal Vivo — Convergenza f_N(t) → Σ δ(t − kT)';
+            subEl.textContent = 'Curva azzurra: nucleo di Dirichlet periodico · Frecce verdi: pettine limite · Ambra: funzione di prova φ ∈ D';
+          } else {
+            titleEl.textContent = 'Criterio Geometrico sui Supporti della Convoluzione — Piano (τ, ϑ)';
+            subEl.textContent = 'Azzurro: Ω_U × Ω_V · Ambra: striscia a ≤ τ + ϑ ≤ b · Verde = limitata (ESISTE) · Rosso = illimitata (DIVERGE)';
+          }
+          render();
+        });
+      });
+
+      nSl.addEventListener('input', render);
+      tSel.addEventListener('change', render);
+      nBtns.forEach((b) => b.addEventListener('click', () => { nSl.value = b.dataset.n; render(); }));
+      caseBtns.forEach((b) => b.addEventListener('click', () => { suppCase = b.dataset.case; render(); }));
+
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabPoisson();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
