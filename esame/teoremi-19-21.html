@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 6 — Teorema 21 (Modulo Passabasso), Stabilità BIBO &amp; Spettro §4.6 | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 6 (percorso Fascia S/A, saltando Hilbert 0×) — Teorema 21 (Modulo di un segnale passabasso limitato e derivate, chiesto 3×!), Stabilità BIBO dei sistemi LTI (chiesta 3×, assente da Blocco Teoremi!), Limitazione dello spettro di ampiezza (Garbo §4.6 ex §4.7, Orale 25/06) e Box rapido Teorema 20, 6 refusi reali dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab live e 6 esercizi ufficiali.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 6 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-6/manifest.js"></script>
+  <script defer src="videolezione-t20-21.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 6 (Passabasso 3× &amp; BIBO 3×)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-15-16-18.html">← Mod. 5B (TF Distrib.)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-th21">Th. 21 Passabasso 🔥</a>
+      <a href="#sec-bibo">Stabilità BIBO 🔥</a>
+      <a href="#sec-ampiezza">Spettro §4.6 &amp; Th. 20</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 6">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-13-14.html"><span class="sidebar-num">5A</span><span>Th. 13–14 · Poisson 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-15-16-18.html"><span class="sidebar-num">5B</span><span>Th. 15–16 · TF Distrib. 🔥 8×</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 6 · Fascia A/S 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>LTI da Zero &amp; 6 Refusi PDF</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th21"><span class="sidebar-num">T21</span><span>Teorema 21 · Passabasso 🔥 3×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-bibo"><span class="sidebar-num">BIBO</span><span>Stabilità BIBO (CNS) 🔥 3×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-ampiezza"><span class="sidebar-num">§4.6</span><span>Spettro §4.6 &amp; Box Th. 20</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Passabasso &amp; Decadimento Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri d'Esame</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 20–21 pp. 32–34; BIBO p. 53)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (PB 3×, BIBO 3×, §4.7 1×)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo (§4.6 pp. 65–67, Cap. 6, §8.3–8.4)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (Es. 5.3–5.4 &amp; 6.1)</span></a></li>
+          <li><a class="sidebar-link" href="../comitini/esercizi/esercizi%2006_261118_151917.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Comitini · Esercizi 06 (BIBO &amp; Blocchi)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 6 · Percorso Fascia S/A</span>
+            <span class="badge badge-hot">🔥 Passabasso (Th. 21) 3× · Stabilità BIBO 3× · Spettro §4.6 (1×)</span>
+            <span class="badge badge-core">Capitolo 6 &amp; §4.6 / §8.4 · Sistemi LTI &amp; Banda Limitata</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab Passabasso &amp; Decadimento Live</span>
+          </div>
+          <h1>Teorema 21 (Modulo Passabasso), Stabilità BIBO &amp; Limitazione dello Spettro (§4.6)</h1>
+          <p class="hero-subtitle">
+            Un modulo ad altissimo rendimento per l'orale (seguendo la strategia <strong>Solo Fascia S/A</strong>: <em>saltiamo volutamente la Trasformata di Hilbert — Th. 19, mai chiesta 0×!</em>): qui impari perfettamente il <strong>Teorema 21 (chiesto 3× su 5 appelli!)</strong>, la <strong>Stabilità BIBO dei sistemi LTI (chiesta 3×, assente da <code>Blocco Teoremi</code> e nascosta a p. 53 di <code>Teoremi teoria</code>!)</strong>, la <strong>Limitazione dello spettro di ampiezza (Garbo §4.6, chiesta il 25/06/2021!)</strong> e il box essenziale su <strong>Teorema 20</strong>, con <strong>6 refusi gravi dei PDF corretti</strong>, videolezione Cinema 16:9 e <strong>6 esercizi ufficiali</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 6">
+            <span class="formula-chip">$\left|\dfrac{\dd^n s(t)}{\dd t^n}\right| \le (2\pi f_m)^n \int_{-f_m}^{f_m}|S(f)|\dd f$</span>
+            <span class="formula-chip">$\text{LTI BIBO} \;\Longleftrightarrow\; \int_{-\infty}^{+\infty}|h(t)|\dd t &lt; \infty$</span>
+            <span class="formula-chip">$|S(f)| \le \dfrac{k_i}{|2\pi f|^i}\;\;(i = 0, 1, \dots, n)$</span>
+            <span class="formula-chip">$h(t) = 0\;\forall t &lt; 0 \;\;(\text{causalità})$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th21">📖 Vai subito al Teorema 21 &amp; Stabilità BIBO ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 6">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero · LTI</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · SISTEMI LTI, BANDA LIMITATA &amp; STRATEGIA D'ORALE</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">I 3 argomenti ad alta frequenza del Modulo 6 (saltando Hilbert 0×!)</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata di Modulo Passabasso (Th. 21), Stabilità BIBO e Spettro §4.6.</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 6 (Th. 21 Passabasso · Stabilità BIBO · Spettro §4.6)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — RICHIAMI LTI DA ZERO & AUDIT DEI 6 REFUSI CRITICI
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Da Zero: Sistemi LTI, Strategia Esame &amp; 6 Refusi Critici dei PDF</h2>
+          <p>
+            Un <strong>sistema lineare</strong> associa a un ingresso $x(t)$ un'uscita $y(t) = \int_{-\infty}^{+\infty} x(\tau)\tilde{h}(t, \tau)\dd\tau$, dove $\tilde{h}(t, \tau) = S\{\delta(\cdot - \tau)\}$ è la risposta impulsiva tempo-variante. Se il sistema è anche <strong>tempo-invariante (LTI)</strong> — cioè ritardare l'ingresso di $t_0$ ritarda l'uscita esattamente di $t_0$ — allora $\tilde{h}(t, \tau) = h(t - \tau)$ dipende solo dalla differenza $t - \tau$:
+          </p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>⚙️ Dominio del Tempo &amp; Causalità (Garbo §6.2)</h4>
+              <p style="margin-bottom:0;">
+                $y(t) = (x * h)(t) = \int_{-\infty}^{+\infty} x(\tau)\,h(t - \tau)\dd\tau$, con $h(t) = S\{\delta(t)\}$ (<em>risposta impulsiva</em>). Un sistema LTI è <strong>causale</strong> (l'uscita non anticipa mai l'ingresso!) se e solo se <strong>$h(t) = 0\;\forall t &lt; 0$</strong> (cioè $h(t) = h(t)u(t)$).
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>📡 Dominio della Frequenza &amp; Nota Strategica</h4>
+              <p style="margin-bottom:0;">
+                $Y(f) = H(f)\,X(f)$, con $H(f) = \F[h(t)]$ (<em>risposta in frequenza</em>). <strong>Strategia Solo Fascia S/A:</strong> saltiamo la <em>Trasformata di Hilbert (Th. 19, 0×</em> in tutti e 5 gli appelli!) per concentrare il 100% delle energie su <strong>Th. 21 (3×)</strong>, <strong>Stabilità BIBO (3×)</strong> e <strong>Spettro §4.6 (1×)</strong>!
+              </p>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 6 Refusi / Trappole Critiche nei PDF Ufficiali sul Modulo 6 (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi Punti chiave</code> — TRAPPOLA MORTALE PER L'ORALE:</strong> sia la <strong>Stabilità BIBO (chiesta 3×!)</strong> sia la <strong>Limitazione dello spettro §4.6 (Orale 25/06!)</strong> sono <strong>COMPLETAMENTE ASSENTI</strong> dal riassunto! E in <code>Teoremi teoria</code> la Stabilità BIBO è nascosta a <strong>p. 53</strong> (dopo il Teorema 30)!</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 4 Esempio 4.10 (p. 67) &amp; Fig. E4.11 — ERRORE CLAMOROSO:</strong> per il trapezio $s(t) = \Pi(t/2) * \Pi(t)$ di area $k_0 = 2$, Garbo stampa $S(f) = \mathbf{3}\sinc(f)\sinc(2f)$ — violando persino la sua stessa disuguaglianza $|S(0)| \le k_0 = 2$ ($3 &gt; 2$)! Il valore esatto è <strong>$S(f) = 2\sinc(f)\sinc(2f)$</strong>!</li>
+              <li><strong>Garbo Eq. (6.3.5) (p. 92) &amp; <code>Teoremi teoria</code> p. 53 (BIBO — DOPPIO REFUSO!):</strong> (a) entrambi scrivono il differenziale <strong>$\dd t$</strong> al posto di <strong>$\dd\tau$</strong> nel primo integrale ($\int |h(t-\tau)|\mathbf{\dd t}$!); (b) nel caso tempo-variante (Eq. 6.3.4) omettono <strong>$\sup_t$</strong> (controesempio da 30L: $y(t) = t\,x(t)$ ha $\int|\tilde{h}|\dd\tau = |t| &lt; \infty$ ma NON è BIBO!); (c) <code>Teoremi teoria</code> p. 53 usa solo $x(t) = \sgn[h(-t)]$ (valido solo per $h$ reale), mentre Garbo 2024 Eq. (6.3.6) generalizza a $x(t) = [h(-t)]^*/|h(-t)|$ anche per $h \in \C$!</li>
+              <li><strong><code>Teoremi teoria</code> p. 34 (Th. 21 — SEGNO STRETTO SBAGLIATO):</strong> nella derivata prima scrive $\int_{-f_m}^{f_m} |2\pi f||S(f)|\dd f \;\mathbf{&lt;}\; 2\pi f_m \int_{-f_m}^{f_m}|S(f)|\dd f$ col <code>&lt;</code> stretto invece del <strong>$\le$</strong> di Garbo Eq. (8.4.4) (per $s \equiv 0$ o per $\cos(2\pi f_m t)$ in $\mathcal{S}'$ vale l'uguaglianza!).</li>
+              <li><strong><code>Teoremi teoria</code> p. 33 (Th. 20 — AFFERMAZIONE FALSA!):</strong> aggiunge in fondo <em>"La convoluzione tra un segnale a durata illimitata e un qualsiasi altro segnale ha durata illimitata"</em> — <strong>FALSO in generale!</strong> Controesempio: $u(t) * [\Pi(t-\frac{1}{2}) - \Pi(t-\frac{3}{2})] = \operatorname{tri}(t - 1)$ ha durata finita $2$ su $[0, 2]$! Nel Th. 20 la durata illimitata vale per analiticità (Paley-Wiener) e per $s \not\equiv 0$!</li>
+              <li><strong><code>Soluzioni</code> Mangione p. 17 (Es. 5.4, ultima riga — REFUSO DI STAMPA):</strong> stampa $-\frac{1}{4}(1 - \mathbf{\frac{1}{4}}e^{-2t})u(t)$ invece di $-\frac{1}{4}(1 - e^{-2t})u(t)$, creando un salto assurdo $-3/16$ in $t = 0^+$ (corretto nell'<strong>Esercizio 4</strong>)!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 21 — MODULO DI UN SEGNALE PASSABASSO LIMITATO (🔥 3×!)
+             ================================================================ -->
+        <section id="sec-th21">
+          <h2><span class="sec-num">T21</span> 🏆 Teorema 21 — Modulo di un Segnale Passabasso Limitato e delle sue Derivate <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesto 3× su 5 Appelli!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> 17/09/2021 (p. 4), 12/11/2021 (p. 5), 21/01/2022 (p. 6) — dimostrazione brevissima, pulitissima e super redditizia all'orale!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 21 (Garbo Cap. 8 §8.4 Eqs. 8.4.1–8.4.5, pp. 117–118 · Teoremi teoria p. 34)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t) \in \Ltwo$ un segnale a banda <strong>rigorosamente passabasso</strong> con frequenza di taglio $f_m &gt; 0$ (cioè $S(f) = 0$ per ogni $|f| &gt; f_m$, quindi $S \in \mathcal{E}'$ con supporto compatto $[-f_m, f_m]$ e $S \in \Lone$ per Schwarz su intervallo finito!).<br>
+              <strong>Tesi:</strong> Il segnale $s(t)$ è rappresentabile tramite una funzione <strong>$C^\infty(\R)$</strong> (per il Teorema 16 applicato all'antitrasformata!), e il modulo di $s(t)$ insieme a quello di <strong>tutte le sue derivate di ordine $n \ge 0$</strong> è limitato su tutto $\R$:
+              $$\left|\frac{\dd^n s(t)}{\dd t^n}\right| \le (2\pi f_m)^n \int_{-f_m}^{f_m} |S(f)|\dd f &lt; \infty \qquad \forall\,t \in \R,\;\forall\,n \in \N_0$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Garbo Eqs. 8.4.1–8.4.5 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Scriviamo l'antitrasformata ristretta alla banda $[-f_m, f_m]$ (Eq. 8.4.1):</strong>
+                Poiché $S(f) = 0$ per $|f| &gt; f_m$, l'integrale di antitrasformazione si riduce all'intervallo compatto $[-f_m, f_m]$:
+                $$s(t) = \int_{-f_m}^{f_m} S(f)\,e^{j2\pi f t}\dd f$$
+              </li>
+              <li>
+                <strong>Passo 2 — Maggiorazione del modulo di $s(t)$ (ordine $n = 0$ — Eq. 8.4.2):</strong>
+                Applichiamo la maggiorazione del modulo dell'integrale e il fatto che $|e^{j2\pi f t}| = 1\;\forall f, t \in \R$:
+                $$|s(t)| = \left|\int_{-f_m}^{f_m} S(f)\,e^{j2\pi f t}\dd f\right| \le \int_{-f_m}^{f_m} |S(f)|\,\underbrace{|e^{j2\pi f t}|}_{=\,1}\dd f = \int_{-f_m}^{f_m} |S(f)|\dd f &lt; \infty$$
+                <span class="step-why"><strong>Dettaglio da 30 e lode (perché $\int_{-f_m}^{f_m}|S(f)|\dd f &lt; \infty$ per ogni $s \in \Ltwo$?):</strong> applicando Cauchy-Schwarz (Th. 2) a $1$ e $|S(f)|$ su $[-f_m, f_m]$ e Parseval (Th. 10), otteniamo il bound energetico $\int_{-f_m}^{f_m}|S(f)|\dd f \le \sqrt{\int_{-f_m}^{f_m} 1^2\dd f}\,\sqrt{\int_{-f_m}^{f_m}|S(f)|^2\dd f} = \mathbf{\sqrt{2f_m E}} &lt; \infty$!</span>
+              </li>
+              <li>
+                <strong>Passo 3 — Derivata prima ($n = 1$ — Eqs. 8.4.3–8.4.4):</strong>
+                Poiché $S \in \mathcal{E}'$ ha supporto limitato, per il Teorema 16 possiamo derivare $s(t)$ sotto il segno di integrale quante volte vogliamo! Derivando una volta rispetto a $t$ scende $j2\pi f$:
+                $$\frac{\dd s(t)}{\dd t} = \int_{-f_m}^{f_m} (j2\pi f)\,S(f)\,e^{j2\pi f t}\dd f$$
+                Prendendo il modulo e osservando che sull'intervallo $[-f_m, f_m]$ vale $|j2\pi f| = |2\pi f| \mathbf{\le} 2\pi f_m$:
+                $$\left|\frac{\dd s(t)}{\dd t}\right| \le \int_{-f_m}^{f_m} |2\pi f|\,|S(f)|\dd f \le 2\pi f_m \int_{-f_m}^{f_m} |S(f)|\dd f$$
+              </li>
+              <li>
+                <strong>Passo 4 — Generalizzazione alla derivata $n$-esima (induzione su $n$ — Eq. 8.4.5):</strong>
+                Derivando $n$ volte rispetto a $t$ sotto integrale scende $(j2\pi f)^n$, il cui modulo su $[-f_m, f_m]$ soddisfa $|2\pi f|^n \le (2\pi f_m)^n$:
+                $$\left|\frac{\dd^n s(t)}{\dd t^n}\right| = \left|\int_{-f_m}^{f_m} (j2\pi f)^n\,S(f)\,e^{j2\pi f t}\dd f\right| \le \int_{-f_m}^{f_m} |2\pi f|^n\,|S(f)|\dd f \le (2\pi f_m)^n \int_{-f_m}^{f_m} |S(f)|\dd f \quad \blacksquare$$
+                <span class="step-why"><strong>Significato fisico (chiestissimo da Garbo!):</strong> un segnale passabasso non può avere salti né variazioni arbitrarie: più la banda $f_m$ è <em>piccola</em>, più la pendenza massima $|s'(t)|$ e la curvatura $|s''(t)|$ sono piccole, cioè il segnale è <strong>lento e liscio</strong>! (Inoltre con Schwarz prima di estrarre $|f|^n$ vale il bound stretto $|s^{(n)}(t)| \le (2\pi f_m)^n \sqrt{\frac{2f_m E}{2n+1}}$!)</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STABILITÀ BIBO DEI SISTEMI LINEARI E LTI (🔥 3× SU 5 APPELLI!)
+             ================================================================ -->
+        <section id="sec-bibo">
+          <h2><span class="sec-num">BIBO</span> 🏆 Stabilità BIBO dei Sistemi Lineari e LTI (CNS) <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesta 3× (Assente da Blocco Teoremi!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>09/07/2021 ×2</strong> (p. 3) e 21/01/2022 (p. 6). In <code>Teoremi teoria</code> è nascosta a <strong>p. 53</strong> (dopo il Teorema 30!), ed è uno dei teoremi preferiti del professore perché unisce una prova diretta e una elegante dimostrazione per assurdo!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Definizione &amp; Teorema — Stabilità BIBO di un Sistema LTI (Garbo Cap. 6 §6.3, Eqs. 6.3.1–6.3.7, pp. 91–92)</div>
+            <p style="margin-bottom:0;">
+              <strong>Definizione (BIBO — <em>Bounded Input, Bounded Output</em>):</strong> Un sistema è <strong>BIBO stabile</strong> se ad ogni ingresso limitato ($|x(t)| \le M_x &lt; \infty\;\forall t \in \R$) corrisponde un'uscita limitata ($|y(t)| \le M_y &lt; \infty\;\forall t \in \R$).<br>
+              <strong>Teorema (Condizione Necessaria e Sufficiente per sistemi LTI):</strong> Un sistema LTI con risposta impulsiva $h(t)$ è BIBO stabile <strong>se e solo se</strong> $h(t)$ è assolutamente sommabile ($h \in \Lone$):
+              $$\text{Sistema LTI BIBO stabile} \;\Longleftrightarrow\; \int_{-\infty}^{+\infty} |h(t)|\dd t &lt; \infty$$
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Completa: Condizione Sufficiente + Condizione Necessaria per Assurdo!</div>
+            <ol class="step-list">
+              <li>
+                <strong>Parte 1 — Condizione SUFFICIENTE ($\int |h(t)|\dd t &lt; \infty \implies$ BIBO stabile):</strong>
+                Consideriamo prima un generico sistema lineare $y(t) = \int_{-\infty}^{+\infty} x(\tau)\tilde{h}(t, \tau)\dd\tau$ con ingresso limitato $|x(\tau)| \le M_x\;\forall\tau$:
+                $$|y(t)| = \left|\int_{-\infty}^{+\infty} x(\tau)\,\tilde{h}(t, \tau)\dd\tau\right| \le \int_{-\infty}^{+\infty} |x(\tau)|\,|\tilde{h}(t, \tau)|\dd\tau \le M_x \int_{-\infty}^{+\infty} |\tilde{h}(t, \tau)|\dd\tau$$
+                Se vale la limitatezza <strong>uniforme in $t$</strong>, $\sup_{t \in \R}\int_{-\infty}^{+\infty} |\tilde{h}(t, \tau)|\dd\tau = K &lt; \infty$, allora $|y(t)| \le M_x K = M_y &lt; \infty\;\forall t$!
+                Nel caso <strong>LTI</strong> ($\tilde{h}(t, \tau) = h(t - \tau)$), col cambio di variabile $u = t - \tau$ ($\dd u = -\dd\tau$, attenzione al differenziale $\dd\tau$ nel primo integrale!):
+                $$\int_{-\infty}^{+\infty} |h(t - \tau)|\dd\tau = \int_{-\infty}^{+\infty} |h(u)|\dd u = K &lt; \infty \quad (\text{indipendente da } t!)$$
+                dunque $|y(t)| \le M_x K = M_y &lt; \infty\;\forall t \in \R$: il sistema è BIBO stabile! $\checkmark$
+                <span class="step-why"><strong>Dettaglio da 30L sul caso tempo-variante (LTV):</strong> senza $\sup_t$, la condizione $\int |\tilde{h}(t,\tau)|\dd\tau &lt; \infty$ per ogni $t$ fissato NON basta! Controesempio: $y(t) = t\,x(t)$ ha $\tilde{h}(t,\tau) = t\delta(t-\tau) \implies \int|\tilde{h}|\dd\tau = |t| &lt; \infty$, ma per $x(t) = 1$ dà $y(t) = t \to \infty$ (NON BIBO!).</span>
+              </li>
+              <li>
+                <strong>Parte 2 — Condizione NECESSARIA (LTI BIBO stabile $\implies \int |h(t)|\dd t &lt; \infty$ — per ASSURDO!):</strong>
+                Supponiamo per assurdo che il sistema LTI sia BIBO stabile MA che la sua risposta impulsiva NON sia sommabile: $\int_{-\infty}^{+\infty} |h(t)|\dd t = +\infty$.
+                Costruiamo l'ingresso di test (Garbo 2024 Eq. 6.3.6 — valido sia per $h(t) \in \C$ sia per $h(t) \in \R$!):
+                $$x(t) \triangleq \begin{cases} \dfrac{[h(-t)]^*}{|h(-t)|} & \text{se } h(-t) \neq 0 \\ 0 & \text{se } h(-t) = 0 \end{cases} \qquad \Big(\text{se } h(t) \in \R:\; x(t) = \sgn\big[h(-t)\big]\Big)$$
+              </li>
+              <li>
+                <strong>Verifica limitatezza dell'ingresso $x(t)$ e calcolo dell'uscita in $t = 0$ (Eq. 6.3.7):</strong>
+                Per costruzione, $|x(t)| = 1$ ovunque $h(-t) \neq 0$ e $0$ altrove, dunque $|x(t)| \le 1\;\forall t \in \R$: <strong>$x(t)$ è perfettamente limitato!</strong>
+                Calcoliamo ora l'uscita del sistema LTI nell'istante $t = 0$ (sfruttando $z^* z = |z|^2$ e poi $u = -\tau$):
+                $$y(0) = \left.\int_{-\infty}^{+\infty} x(\tau)\,h(t - \tau)\dd\tau\right|_{t=0} = \int_{-\infty}^{+\infty} \frac{[h(-\tau)]^*}{|h(-\tau)|}\,h(-\tau)\dd\tau = \int_{-\infty}^{+\infty} \frac{|h(-\tau)|^2}{|h(-\tau)|}\dd\tau = \int_{-\infty}^{+\infty} |h(-\tau)|\dd\tau = \int_{-\infty}^{+\infty} |h(u)|\dd u = +\infty$$
+                <strong>Contraddizione!</strong> A un ingresso limitato ($|x(t)| \le 1$) corrisponde un'uscita infinita in $t = 0$, contro l'ipotesi di stabilità BIBO! Dunque è necessariamente $\int_{-\infty}^{+\infty} |h(t)|\dd t &lt; \infty$! $\blacksquare$
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 3 — LIMITAZIONE SPETTRO §4.6 (ORALE 25/06) & BOX TH. 20
+             ================================================================ -->
+        <section id="sec-ampiezza">
+          <h2><span class="sec-num">§4.6</span> Limitazione dello Spettro di Ampiezza (Garbo §4.6) &amp; Box Teorema 20 <span class="badge badge-oral" style="vertical-align:middle;">Orale 25/06/2021</span></h2>
+          <p>
+            Nell'appello del <strong>25/06/2021</strong> (<code>Domande Orale</code> p. 2) è uscito testualmente: <em>"Limitazione dello spettro di ampiezza di un segnale (4.7)"</em> (rinumerato <strong>§4.6</strong> nell'edizione 2024 di Garbo, pp. 65–67!). Lega direttamente la <strong>regolarità nel tempo</strong> di $s(t)$ alla <strong>velocità di decadimento in frequenza</strong> di $|S(f)|$!
+          </p>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione — Limitazione dello Spettro di Ampiezza (Garbo §4.6 Eqs. 4.6.1–4.6.10, pp. 65–67)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Ordine $0$:</strong> se $s(t) \in \Lone$, dal Teorema 9 (limitatezza) vale subito $|S(f)| \le \int_{-\infty}^{+\infty} |s(t)|\dd t \triangleq k_0$.
+              </li>
+              <li>
+                <strong>Ordine $1$ — Integrazione per parti tratto per tratto + riordinamento telescopico (Eq. 4.6.1):</strong>
+                Supponiamo $s(t) \in \Lone$ derivabile a tratti sugli intervalli $(t_{i-1}, t_i)$ con limiti finiti $s(t_i^\pm)$ e $s(\pm\infty) = 0$. Integrando per parti su ogni intervallo $(t_{i-1}, t_i)$ e raggruppando attorno a ciascun nodo $t_i$ il bordo sinistro $t_i^-$ e quello destro $t_i^+$:
+                $$S(f) = \sum_{i \in I}\int_{t_{i-1}}^{t_i} s(t)\,e^{-j2\pi f t}\dd t = \frac{1}{j2\pi f}\sum_{i \in I}\left[\Big(s(t_i^+) - s(t_i^-)\Big)e^{-j2\pi f t_i} + \int_{t_{i-1}}^{t_i} s'(t)\,e^{-j2\pi f t}\dd t\right]$$
+                <span class="step-why">Riconosci l'eleganza: la sommatoria è esattamente la trasformata della <strong>derivata distribuzionale</strong> $s'_1(t) + \sum [s(t_i^+)-s(t_i^-)]\delta(t-t_i)$!</span>
+                Maggiorando il modulo con la disuguaglianza triangolare e $|e^{-j2\pi ft}| = 1$ (Eqs. 4.6.2–4.6.4):
+                $$|S(f)| \le \frac{k_1}{|2\pi f|}, \qquad k_1 \triangleq \sum_{i \in I}\left(|s(t_i^+) - s(t_i^-)| + \int_{t_{i-1}}^{t_i} |s'(t)|\dd t\right)$$
+                Se $s(t)$ è <strong>continua</strong> ($s(t_i^+) = s(t_i^-)$), i salti spariscono e resta $k_1 = \int_{-\infty}^{+\infty} |s'(t)|\dd t$!
+              </li>
+              <li>
+                <strong>Ordine $2$ e Ordine $n$ generale (Eqs. 4.6.6–4.6.10):</strong>
+                Se $s, s', \dots, s^{(n-2)}$ sono continue e $s^{(n-1)}$ è derivabile a tratti con <strong>salti finiti di prima specie</strong> (all'ordine $n - 1$ compaiono i primi salti non eliminabili!), iterando $n$ volte l'integrazione per parti si ottengono tutte le limitazioni simultanee:
+                $$|S(f)| \le \frac{k_i}{|2\pi f|^i} \qquad (i = 0, 1, \dots, n) \;\Longrightarrow\; |S(f)| = O\!\left(\frac{1}{|f|^n}\right) \text{ per } |f| \to \infty \quad \blacksquare$$
+                <span class="step-why"><strong>Regola d'oro in 1 frase:</strong> segnale <em>discontinuo</em> ($\Pi$, $n=1$) $\implies O(1/|f|)$; segnale <em>continuo con spigoli</em> ($\operatorname{tri}$, $n=2$) $\implies O(1/f^2)$; segnale <em>$C^1$ con salti in $s''$</em> (Hann / coseno rialzato, $n=3$) $\implies O(1/|f|^3)$! E vale anche per <strong>dualità ($t \leftrightarrow f$)</strong>: uno spettro con salti (passabasso ideale!) decade solo come $O(1/|t|) \notin \Lone$ (NON BIBO!), mentre uno spettro $C^1$ (coseno rialzato!) decade come $O(1/|t|^3) \in \Lone$ (BIBO!)!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="definition-box">
+            <div class="callout-title">📦 Box Rapido — Teorema 20: Banda Rigorosamente Limitata $\implies$ Durata Illimitata (0× Orale · 3 Righe!)</div>
+            <p style="margin-bottom:0;">
+              <strong>Tesi (Garbo §8.3 Eqs. 8.3.4–8.3.7, pp. 116–117):</strong> Se $s(t) \not\equiv 0$ ha spettro $S(f)$ a banda rigorosamente limitata su $[f_1, f_2]$ ($B = f_2 - f_1$, $f_0 = \frac{f_1+f_2}{2}$), allora $s(t)$ ha <strong>durata illimitata</strong> (e dualmente, durata limitata $\implies$ banda illimitata!).<br>
+              <strong>Idea in 2 righe:</strong> scriviamo $S(f) = S(f)\Pi\!\left(\frac{f - f_0}{B}\right) + S(f)\Pi\!\left(\frac{f + f_0}{B}\right)$; antitrasformando col teorema della convoluzione otteniamo $s(t) = s(t) * \big[2B\,\sinc(Bt)\cos(2\pi f_0 t)\big]$. <em>Nota rigorosa da 30L (Paley-Wiener):</em> poiché $S \in \mathcal{E}'$, $s(t)$ è analitica intera su $\C$ e (se $s \not\equiv 0$) ha solo zeri isolati, quindi non può mai annullarsi su un intero intervallo (non serve la frase falsa di <code>Teoremi teoria</code> p. 33!).
+            </p>
+          </div>
+        </section>
+
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: TEOREMA 21 (f_m) & DECADIMENTO §4.6
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo — Vedi dal Vivo Teorema 21 ($f_m$) &amp; Decadimento §4.6 (Es. 4.10!)</h2>
+          <p>
+            Usa le due modalità interattive: in <strong>Modulo Passabasso (Th. 21)</strong> varia la banda $f_m$ per vedere come la pendenza massima $|s'(t)|$ esplode quando allarghi $f_m$ ma resta sempre sotto il tetto $2\pi f_m \int|S|\dd f$; in <strong>Decadimento §4.6</strong> confronta $O(1/|f|)$, $O(1/f^2)$, $O(1/|f|^3)$ e guarda dal vivo il refuso $3\sinc(f)\sinc(2f)$ di Garbo p. 67 sfondare i suoi stessi inviluppi!
+          </p>
+
+          <div id="lab-mod6" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title" id="lab6Title">Teorema 21 dal Vivo — Segnale Passabasso $|s(t)|$ e Derivata $|s'(t)|$ vs Tetti $(2\pi f_m)^n \int|S|\dd f$</div>
+                <div class="lab-sub" id="lab6Sub">Più la banda $f_m$ è piccola, più il segnale è lento e liscio; allargando $f_m$ il tetto su $|s'(t)|$ cresce come $f_m^2$!</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets" style="width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-mode="lowpass">📈 Modalità 1: Teorema 21 (Passabasso &amp; Derivate)</button>
+                <button class="lab-preset-btn" type="button" data-mode="decay">📉 Modalità 2: Decadimento §4.6 &amp; Refuso Garbo Es. 4.10</button>
+              </div>
+
+              <div id="lpControls" style="display:flex;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:210px;">
+                  <label for="lpSig">Spettro passabasso $S(f)$ ($A = 1$)</label>
+                  <select id="lpSig" class="vl-select" style="width:100%;">
+                    <option value="rect" selected>Rettangolare: S(f) = Π(f/(2f_m)) → 2f_m sinc(2f_m t)</option>
+                    <option value="tri">Triangolare: S(f) = tri(f/f_m) → f_m sinc²(f_m t)</option>
+                  </select>
+                </div>
+                <div class="control-group" style="flex:1;min-width:190px;">
+                  <label for="lpFm">Banda $f_m$: <strong id="lpFmOut">1.00</strong> Hz</label>
+                  <input id="lpFm" type="range" min="0.4" max="2.4" step="0.05" value="1.0">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-fm="0.5">f_m = 0.5 (Lento)</button>
+                  <button class="lab-preset-btn is-active" type="button" data-fm="1.0">f_m = 1.0</button>
+                  <button class="lab-preset-btn" type="button" data-fm="2.0">f_m = 2.0 (Veloce!)</button>
+                </div>
+              </div>
+
+              <div id="decControls" style="display:none;flex-wrap:wrap;gap:0.6rem;width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-dsig="rect">Π(t/2) — Discontinuo (n=1: O(1/|f|))</button>
+                <button class="lab-preset-btn" type="button" data-dsig="tri">tri(t) — Spigoli (n=2: O(1/f²))</button>
+                <button class="lab-preset-btn" type="button" data-dsig="hann">Hann C¹ — Liscio (n=3: O(1/|f|³))</button>
+                <button class="lab-preset-btn" type="button" data-dsig="garbo">🚨 Trapezio Garbo Es. 4.10 (2 vs Refuso 3!)</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasMod6" aria-label="Laboratorio interattivo Teorema 21 e Decadimento Spettrale §4.6"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span id="m6L1">Picco |s(0)|</span><strong id="m6V1" style="color:#38bdf8;">2.000</strong></div>
+              <div class="readout-item"><span id="m6L2">Tetto Th. 21 (n=0)</span><strong id="m6V2" style="color:#34d399;">2.000 (= ✓)</strong></div>
+              <div class="readout-item"><span id="m6L3">Max |s′(t)| esatto</span><strong id="m6V3" style="color:#fbbf24;">5.481</strong></div>
+              <div class="readout-item"><span id="m6L4">Tetto Th. 21 (n=1)</span><strong id="m6V4" style="color:#a78bfa;">12.566 ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI VERI D'ESAME (6 ESERCIZI UFFICIALI MODULO 6)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Veri d'Esame (BIBO, Teorema 21, §4.6 &amp; Sistemi LTI)</h2>
+          <p>
+            Tutti e 6 gli esercizi vengono direttamente dalle fonti ufficiali del corso — <strong>Comitini (<code>esercizi 06</code> &amp; <code>Lezione 06</code>)</strong>, <strong>Garbo (§4.6 Es. 4.10, Cap. 6, §8.4)</strong> e <strong>Mangione (<code>Soluzioni</code> Es. 5.3–5.4, Es. 6.1 &amp; <code>Raccolta Completa</code> Es. 5.5)</strong> — con zero sovrapposizioni rispetto ai 9 moduli precedenti!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · Comitini Esercizi 06 Es. 4 &amp; Lez. 06 · Test BIBO &amp; Causalità!</span>
+              <h3>6 Sistemi LTI Classici alla Prova: Causalità, Stabilità BIBO e la Trappola $\sinc(t)\Pi\!\left(\dfrac{t - T/2}{T}\right)$</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Determinare <strong>causalità</strong> ($h(t) = 0\;\forall t &lt; 0$) e <strong>stabilità BIBO</strong> ($\int_{-\infty}^{+\infty}|h(t)|\dd t &lt; \infty$) per i seguenti 6 sistemi LTI ($\alpha, a, f_m, T &gt; 0$):
+              (1) $h_1(t) = \alpha e^{-\alpha t}u(t)$;&ensp;
+              (2) $h_2(t) = 2f_m\sinc(2f_m t)$;&ensp;
+              (3) $h_3(t) = u(t)$;&ensp;
+              (4) $h_4(t) = \delta(t) - \alpha e^{-\alpha t}u(t)$;&ensp;
+              (5) $h_5(t) = e^{-a|t|}$;&ensp;
+              (6) $h_6(t) = \sinc(t)\Pi\!\left(\frac{t - T/2}{T}\right)$ (<code>comitini/esercizi 06</code> Es. 4!).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (tutti e 6 i sistemi!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li><strong>$h_1(t) = \alpha e^{-\alpha t}u(t)$ (Filtro RC passa-basso):</strong> <strong>Causale SÌ</strong> ($u(t) = 0$ per $t &lt; 0$); <strong>BIBO SÌ</strong> perché $\int_0^{+\infty}\alpha e^{-\alpha t}\dd t = 1 &lt; \infty$!</li>
+                  <li><strong>$h_2(t) = 2f_m\sinc(2f_m t)$ (Filtro passabasso ideale):</strong> <strong>Causale NO</strong> ($\sinc \neq 0$ per $t &lt; 0$); <strong>BIBO NO</strong> perché (ponendo $u = 2f_m t$) $\int_{-\infty}^{+\infty}|2f_m\sinc(2f_m t)|\dd t = \int_{-\infty}^{+\infty}|\sinc(u)|\dd u = +\infty$ (la serie dei lobi diverge come la serie armonica $\sum \frac{1}{2n+1}$!).</li>
+                  <li><strong>$h_3(t) = u(t)$ (Integratore puro — Comitini Lez. 06 Es. 4):</strong> <strong>Causale SÌ</strong>; <strong>BIBO NO</strong> perché $\int_0^{+\infty} 1\dd t = +\infty$ (controesempio immediato: ingresso limitato $x(t) = u(t) \implies y(t) = t\,u(t) \to +\infty$!).</li>
+                  <li><strong>$h_4(t) = \delta(t) - \alpha e^{-\alpha t}u(t)$ (Filtro passa-alto 1° ordine — Comitini Lez. 06 Es. 1):</strong> <strong>Causale SÌ</strong> (supporto $[0, +\infty)$); <strong>BIBO SÌ</strong>! Attenzione alla $\delta(t)$: per ogni $|x(t)| \le M_x$,
+                    $$|y(t)| = \left|x(t) - \alpha\int_0^{+\infty} e^{-\alpha\theta}x(t - \theta)\dd\theta\right| \le M_x\left(1 + \int_0^{+\infty}\alpha e^{-\alpha\theta}\dd\theta\right) = 2M_x &lt; \infty$$
+                    (norma $\Lone$ generalizzata $= 1 + 1 = 2 &lt; \infty$ ✓!).</li>
+                  <li><strong>$h_5(t) = e^{-a|t|}$ (Esponenziale bilatero):</strong> <strong>Causale NO</strong> ($e^{-a|t|} &gt; 0$ per $t &lt; 0$); <strong>BIBO SÌ</strong> perché $\int_{-\infty}^{+\infty} e^{-a|t|}\dd t = \frac{2}{a} &lt; \infty$!</li>
+                  <li><strong>$h_6(t) = \sinc(t)\Pi\!\left(\frac{t - T/2}{T}\right)$ (TRAPPOLA Comitini Es. 06 #4!):</strong> la finestra $\Pi\!\left(\frac{t - T/2}{T}\right)$ ha centro $\frac{T}{2}$ e larghezza $T$, quindi supporto esatto <strong>$[0, T]$</strong>! Ne segue $h_6(t) = 0\;\forall t &lt; 0 \implies$ <strong>Causale SÌ!</strong> Inoltre è continua su $[0, T]$ compatto con $|\sinc(t)| \le 1$, quindi $\int_0^T |\sinc(t)|\dd t \le T &lt; \infty \implies$ <strong>BIBO SÌ!</strong>
+                    <span class="step-why">La trappola: molti vedono $\sinc(t)$ e rispondono di getto "non causale e non BIBO", ma il troncamento su $[0, T]$ taglia via SIA i tempi negativi SIA le code $1/|t|$! (Invece $\sinc(t)u(t)$ sarebbe causale ma NON BIBO!)</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · Teorema 21 (Garbo §8.4 · Orale 3×) · Bound $L^1$ vs Schwarz $L^2$ &amp; Uguaglianza!</span>
+              <h3>Confronto dei Tetti $|s^{(n)}(t)|$ su Spettro Rettangolare vs Triangolare ($n = 0, 1, 2$)</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Dati i due segnali passabasso reali di banda $f_m &gt; 0$ e altezza spettrale $A &gt; 0$:
+              $S_A(f) = A\,\Pi\!\left(\frac{f}{2f_m}\right) \leftrightarrow s_A(t) = 2Af_m\sinc(2f_m t)$ e
+              $S_B(f) = A\left(1 - \frac{|f|}{f_m}\right)\Pi\!\left(\frac{f}{2f_m}\right) \leftrightarrow s_B(t) = Af_m\sinc^2(f_m t)$:
+              (a) calcolare per entrambi il bound $\Lone$ del Teorema 21 $(2\pi f_m)^n \int_{-f_m}^{f_m}|S(f)|\dd f$ e il bound energetico di Schwarz $(2\pi f_m)^n \sqrt{2f_m E}$ per $n = 0, 1, 2$; (b) confrontarli con i picchi veri $\max_t |s^{(n)}(t)|$; (c) spiegare quando vale l'uguaglianza esatta!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Segnale A ($S_A$ rettangolare su $[-f_m, f_m]$):</strong> $I_{1,A} = \int_{-f_m}^{f_m} A\dd f = 2Af_m$ ed energia $E_A = \int_{-f_m}^{f_m} A^2\dd f = 2A^2 f_m \implies \sqrt{2f_m E_A} = 2Af_m = I_{1,A}$ (uguaglianza esatta in Schwarz perché $|S_A(f)| = A$ è costante!).
+                    <ul>
+                      <li><strong>$n = 0$:</strong> Bound Th. 21 $= \text{Schwarz} = \mathbf{2Af_m} = |s_A(0)|$ (<strong>uguaglianza esatta!</strong>).</li>
+                      <li><strong>$n = 1$:</strong> Bound Th. 21 $= 4\pi A f_m^2 \approx 12.57\,Af_m^2$; Schwarz stretto $\frac{4\pi}{\sqrt{3}}Af_m^2 \approx 7.26\,Af_m^2$; picco reale $\max_t |s_A'(t)| \approx \mathbf{5.48\,Af_m^2}$.</li>
+                      <li><strong>$n = 2$:</strong> Bound Th. 21 $= 8\pi^2 A f_m^3 \approx 78.96\,Af_m^3$; picco reale raggiunto in $t = 0$: $|s_A''(0)| = \int_{-f_m}^{f_m} 4\pi^2 f^2 A\dd f = \mathbf{\frac{8}{3}\pi^2 A f_m^3 \approx 26.32\,Af_m^3}$ (esattamente $\frac{1}{3}$ del bound Th. 21!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Segnale B ($S_B$ triangolare su $[-f_m, f_m]$):</strong> $I_{1,B} = \text{Area tri} = Af_m$, energia $E_B = 2\int_0^{f_m} A^2(1 - \frac{f}{f_m})^2\dd f = \frac{2}{3}A^2 f_m \implies \sqrt{2f_m E_B} = \frac{2}{\sqrt{3}}Af_m \approx 1.155\,Af_m &gt; I_{1,B}$ (Schwarz è strettamente più largo del bound $\Lone$ perché $|S_B|$ non è costante!).
+                    <ul>
+                      <li><strong>$n = 0$:</strong> $\max_t |s_B(t)| = s_B(0) = \mathbf{Af_m} = \text{Bound Th. 21} &lt; 1.155\,Af_m$ (Schwarz).</li>
+                      <li><strong>$n = 1$:</strong> Bound Th. 21 $= 2\pi A f_m^2 \approx 6.28\,Af_m^2$; picco reale $\max_t |s_B'(t)| \approx \mathbf{1.70\,Af_m^2}$.</li>
+                      <li><strong>$n = 2$:</strong> Bound Th. 21 $= 4\pi^2 A f_m^3 \approx 39.48\,Af_m^3$; picco reale $|s_B''(0)| = \mathbf{\frac{2}{3}\pi^2 A f_m^3 \approx 6.58\,Af_m^3}$ ($\frac{1}{6}$ del bound Th. 21!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Quando vale l'uguaglianza esatta (domanda da 30L!)?</strong>
+                    Per $n = 0$, vale $|s(t_0)| = \int_{-f_m}^{f_m}|S(f)|\dd f$ se e solo se $S(f)$ ha fase lineare $|S(f)|e^{-j2\pi f t_0 + j\phi_0}$ (tutte le frequenze si sommano in fase in $t_0$!). Per $n \ge 1$ e $s \in \Ltwo$ non nullo, poiché $|f| &lt; f_m$ quasi ovunque su $(-f_m, f_m)$, la disuguaglianza è stretta (il tetto $(2\pi f_m)^n \int|S|\dd f$ si raggiunge solo al limite distribuzionale per $s(t) = A\cos(2\pi f_m t)$, spettro tutto concentrato ai bordi $\pm f_m$!).
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · Garbo §4.6 Es. 4.10 (p. 67) &amp; Orale 25/06/2021 · Caccia al Refuso!</span>
+              <h3>Decadimento Spettrale $O(|f|^{-1})$, $O(|f|^{-2})$, $O(|f|^{-3})$ &amp; Smascheramento del Trapezio di Garbo</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> (a) Calcolare le costanti $k_i$ di Garbo §4.6 e l'ordine di decadimento $O(|f|^{-n})$ per i 3 segnali su $[-T, T]$:
+              $s_1(t) = \Pi(\frac{t}{2T})$, $s_2(t) = \operatorname{tri}(\frac{t}{T})$ e la finestra di Hann $s_3(t) = \frac{1}{2}\big(1 + \cos(\frac{\pi t}{T})\big)\Pi(\frac{t}{2T}) \in C^1(\R)$.
+              <br>(b) Per il trapezio isoscele di <strong>Garbo Es. 4.10 (p. 67)</strong> ($s(t) = \Pi(t/2)*\Pi(t)$, altezza $1$, base minore $[-0.5, 0.5]$, base maggiore $[-1.5, 1.5]$), ricavare $k_0, k_1, k_2$, i punti d'incrocio degli inviluppi e la vera $S(f)$ correggendo il refuso del libro!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a1) $s_1(t) = \Pi(t/(2T))$ (discontinuo $\implies n = 1$):</strong> $k_0 = 2T$; due salti in $\pm T$ di ampiezza $+1$ e $-1$ $\implies k_1 = |1| + |-1| = 2 \implies |S_1(f)| \le \min\!\left(2T,\;\frac{1}{\pi|f|}\right) = \mathbf{O(|f|^{-1})}$ (esatta: $2T\sinc(2fT) = \frac{\sin(2\pi fT)}{\pi f}$ ✓!).
+                  </li>
+                  <li>
+                    <strong>(a2) $s_2(t) = \operatorname{tri}(t/T)$ (continuo con spigoli $\implies n = 2$):</strong> $k_0 = T$; $s_2'(t) = \pm\frac{1}{T}$ con 3 salti $+\frac{1}{T}, -\frac{2}{T}, +\frac{1}{T} \implies k_1 = 2$, $k_2 = \frac{4}{T} \implies |S_2(f)| \le \min\!\left(T,\;\frac{1}{\pi|f|},\;\frac{1}{\pi^2 T f^2}\right) = \mathbf{O(|f|^{-2})}$ (esatta: $T\sinc^2(fT)$ ✓!).
+                  </li>
+                  <li>
+                    <strong>(a3) $s_3(t) = \frac{1}{2}(1 + \cos(\frac{\pi t}{T}))\Pi(\frac{t}{2T})$ ($C^1$ con salti in $s_3'' \implies n = 3$!):</strong> $s_3(\pm T) = 0$ e $s_3'(\pm T) = 0$ (nessun salto in $s_3$ né in $s_3'$!), mentre $s_3''(t) = -\frac{\pi^2}{2T^2}\cos(\frac{\pi t}{T})$ ha 2 salti $\pm\frac{\pi^2}{2T^2}$ in $\mp T$ e $\int_{-T}^T |s_3'''|\dd t = \frac{2\pi^2}{T^2}$:
+                    $$k_0 = T, \quad k_1 = 2, \quad k_2 = \frac{2\pi}{T}, \quad k_3 = \frac{\pi^2}{T^2} + \frac{2\pi^2}{T^2} = \frac{3\pi^2}{T^2} \;\implies\; |S_3(f)| \le \frac{3}{8\pi T^2 |f|^3} = \mathbf{O(|f|^{-3})}$$
+                    (Esatta: $S_3(f) = \frac{T\sinc(2fT)}{1 - 4f^2 T^2}$, che per $|f| \gg \frac{1}{2T}$ decade come $\frac{1}{8\pi T^2|f|^3}$ ✓!).
+                  </li>
+                  <li>
+                    <strong>(b) Trapezio di Garbo Es. 4.10 ($s(t) = \Pi(t/2)*\Pi(t)$):</strong>
+                    Area $k_0 = \frac{3 + 1}{2}\cdot 1 = \mathbf{2}$; pendenze $+1$ su $(-1.5, -0.5)$ e $-1$ su $(0.5, 1.5) \implies k_1 = 1 + 1 = \mathbf{2}$; quattro salti unitari di $s'$ in $\pm 1.5, \pm 0.5 \implies k_2 = 1 + 1 + 1 + 1 = \mathbf{4}$. Le 3 limitazioni sono $|S(f)| \le 2$, $\frac{1}{\pi|f|}$ e $\frac{1}{\pi^2 f^2}$ (incroci in $f = \frac{1}{2\pi} \approx 0.159\text{ Hz}$ e $f = \frac{1}{\pi} \approx 0.318\text{ Hz}$).
+                    <strong>Vera trasformata:</strong> $S(f) = \F[\Pi(t/2)]\F[\Pi(t)] = \mathbf{2\,\sinc(2f)\sinc(f)}$ ($S(0) = 2 = k_0$ ✓!). Il refuso $3\sinc(f)\sinc(2f)$ di Garbo p. 67 dà $S(0) = 3 &gt; 2$, violando tutte e 3 le limitazioni! (Verificalo dal vivo nel Lab sopra!).
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · Mangione Soluzioni Es. 5.3–5.4 (pp. 15–18) · Filtro RC &amp; Refuso Corretto!</span>
+              <h3>Sistema LTI $h(t) = e^{-2t}u(t)$: Risposta a Gradino, Sinusoide &amp; Triangolo Causale</h3>
+            </div>
+            <p>
+              <strong>Testo (<code>Soluzioni</code> Mangione Es. 5.3–5.4, pp. 15–18):</strong> Dato il filtro RC con risposta impulsiva $h(t) = e^{-2t}u(t)$:
+              (a) calcolare $H(f)$, $|H(f)|$, fase $\angle H(f)$, banda $-3\text{ dB}$, causalità e stabilità BIBO;
+              (b) determinare la risposta al gradino $h^{(-1)}(t)$ e a regime per $x_1(t) = A\cos(2\pi f_0 t)$;
+              (c) calcolare l'uscita $y(t) = (x * h)(t)$ per l'impulso triangolare causale $x(t) = t\Pi(t - \frac{1}{2}) - (t - 2)\Pi(t - \frac{3}{2})$ col metodo della derivata seconda, correggendo il refuso di <code>Soluzioni</code> p. 17!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Analisi in frequenza &amp; BIBO:</strong>
+                    $H(f) = \dfrac{1}{2 + j2\pi f}$, $|H(f)| = \dfrac{1}{\sqrt{4 + 4\pi^2 f^2}}$, $\angle H(f) = -\arctan(\pi f)$.
+                    Banda $-3\text{ dB}$: $|H(f)|^2 = \frac{1}{2}|H(0)|^2 \implies 4 + 4\pi^2 f^2 = 8 \implies \mathbf{f_{-3\text{dB}} = \frac{1}{\pi} \approx 0.318\text{ Hz}}$.
+                    <strong>Causale SÌ</strong> ($u(t)$) e <strong>BIBO SÌ</strong> ($\int_0^\infty e^{-2t}\dd t = \frac{1}{2} &lt; \infty$).
+                  </li>
+                  <li>
+                    <strong>(b) Risposta al gradino &amp; sinusoide:</strong>
+                    $$h^{(-1)}(t) = (h * u)(t) = \int_0^t e^{-2\tau}\dd\tau\,u(t) = \mathbf{\frac{1}{2}(1 - e^{-2t})u(t)}$$
+                    Per l'ingresso sinusoidale (autofunzione dei sistemi LTI!):
+                    $$y_1(t) = A\,|H(f_0)|\cos\big(2\pi f_0 t + \angle H(f_0)\big) = \mathbf{\frac{A}{\sqrt{4 + 4\pi^2 f_0^2}}\cos\big(2\pi f_0 t - \arctan(\pi f_0)\big)}$$
+                  </li>
+                  <li>
+                    <strong>(c) Triangolo causale $x(t)$ su $[0, 2]$ col metodo della derivata seconda:</strong>
+                    $x'(t) = \Pi(t - \frac{1}{2}) - \Pi(t - \frac{3}{2}) \implies x''(t) = \delta(t) - 2\delta(t - 1) + \delta(t - 2)$.
+                    Quindi $y''(t) = (x'' * h)(t) = h(t) - 2h(t - 1) + h(t - 2) \implies y(t) = h^{(-2)}(t) - 2h^{(-2)}(t - 1) + h^{(-2)}(t - 2)$!
+                    Calcoliamo la primitiva seconda $h^{(-2)}(t) = (h^{(-1)} * u)(t)$:
+                    $$h^{(-2)}(t) = \int_0^t \frac{1}{2}(1 - e^{-2\tau})\dd\tau\,u(t) = \mathbf{\frac{1}{2}t\,u(t) - \frac{1}{4}(1 - e^{-2t})u(t)}$$
+                    Sostituendo:
+                    $$y(t) = \frac{1}{2}t\,u(t) - (t - 1)u(t - 1) + \frac{1}{2}(t - 2)u(t - 2) - \frac{1}{4}(1 - e^{-2t})u(t) + \frac{1}{2}(1 - e^{-2(t-1)})u(t - 1) - \frac{1}{4}(1 - e^{-2(t-2)})u(t - 2)$$
+                    <span class="step-why"><strong>Refuso di <code>Soluzioni</code> p. 17 smascherato:</strong> lì compare $-\frac{1}{4}(1 - \mathbf{\frac{1}{4}}e^{-2t})u(t)$, che darebbe $y(0^+) = -\frac{3}{16} &lt; 0$ (impossibile: convoluzione di due segnali $\ge 0$!). Con la formula corretta $y(0^+) = 0$ e $y(1) = \frac{1}{4}(1 + e^{-2}) \approx 0.2838$ ✓!</span>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · Mangione Es. 5.5 (p. 76) &amp; Comitini Es. 06 #3 / Lez. 06 #1 · EDO &amp; Retroazione!</span>
+              <h3>Filtro Passa-Tutto da EDO ($y' + 2y = 2x - x'$) &amp; Due Schemi a Blocchi in Retroazione Negativa</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> (a) Dato il sistema LTI retto da $y'(t) + 2y(t) = 2x(t) - x'(t)$, trovare $H(f)$, $|H(f)|$, fase, ritardo di gruppo $\tau_g(f)$, $h(t)$, causalità, stabilità BIBO e dire se è distorcente!
+              <br>(b) Determinare $H(f)$, $h(t)$, causalità e stabilità BIBO dei due sistemi in retroazione negativa:
+              (B1, <code>comitini/esercizi 06</code> Es. 3) integratore $\int_{-\infty}^t$ in catena diretta e derivatore $\frac{\dd}{\dd t}$ in retroazione negativa;
+              (B2, <code>comitini/Lezione 06</code> Es. 1) derivatore in catena diretta e retroazione negativa unitaria ($y = \dot{x} - \dot{y}$).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) EDO $y' + 2y = 2x - x'$ (Filtro Passa-Tutto / All-Pass):</strong>
+                    Trasformando: $(2 + j2\pi f)Y(f) = (2 - j2\pi f)X(f) \implies \mathbf{H(f) = \dfrac{2 - j2\pi f}{2 + j2\pi f}}$.
+                    <ul>
+                      <li><strong>Modulo:</strong> $|H(f)| = \frac{\sqrt{4 + 4\pi^2 f^2}}{\sqrt{4 + 4\pi^2 f^2}} = \mathbf{1}\;\forall f$ (non attenua nessuna frequenza!).</li>
+                      <li><strong>Fase &amp; Ritardo di gruppo:</strong> $\angle H(f) = -2\arctan(\pi f) \implies \tau_g(f) = -\frac{1}{2\pi}\frac{\dd}{\dd f}\angle H(f) = \dfrac{1}{1 + \pi^2 f^2}$ (non costante $\implies$ <strong>DISTORCENTE in fase!</strong>).</li>
+                      <li><strong>Risposta impulsiva (divisione polinomiale):</strong> $H(f) = \frac{4}{2 + j2\pi f} - 1 \implies \mathbf{h(t) = -\delta(t) + 4e^{-2t}u(t)}$ (<strong>Causale SÌ</strong> e <strong>BIBO SÌ</strong>, con $|y(t)| \le (1 + 2)M_x = 3M_x$ ✓!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(b1) Retroazione Integratore + Derivatore (<code>comitini/esercizi 06</code> Es. 3):</strong>
+                    $y(t) = \int_{-\infty}^t [x(\tau) - \dot{y}(\tau)]\dd\tau = \int_{-\infty}^t x(\tau)\dd\tau - y(t) \implies 2y(t) = \int_{-\infty}^t x(\tau)\dd\tau \implies \mathbf{h(t) = \dfrac{1}{2}u(t)}$!
+                    (Check a blocchi: $G(f) = \frac{1}{j2\pi f}$, $K(f) = j2\pi f \implies H(f) = \frac{G}{1 + GK} = \frac{1}{2j2\pi f}$, più $\frac{1}{4}\delta(f)$ in $\mathcal{S}'$!). <strong>Causale SÌ</strong>, ma <strong>NON BIBO</strong> ($\int_0^\infty \frac{1}{2}\dd t = +\infty$!).
+                  </li>
+                  <li>
+                    <strong>(b2) Derivatore con retroazione negativa unitaria (<code>comitini/Lezione 06</code> Es. 1):</strong>
+                    $y(t) = \dot{x}(t) - \dot{y}(t) \implies (1 + j2\pi f)Y(f) = j2\pi f\,X(f) \implies H(f) = \dfrac{j2\pi f}{1 + j2\pi f} = 1 - \dfrac{1}{1 + j2\pi f} \implies \mathbf{h(t) = \delta(t) - e^{-t}u(t)}$! <strong>Causale SÌ</strong> e <strong>BIBO SÌ</strong> (passa-alto con norma $\Lone$ totale $= 1 + 1 = 2 &lt; \infty$ ✓!).
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · Sintesi d'Orale (Garbo §6.7, §8.3, §4.6 + Mangione Es. 6.1) · Ideale vs Reale!</span>
+              <h3>Perché il Filtro Passabasso Ideale Non È Realizzabile? Confronto Ideale vs Coseno Rialzato vs RC</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Confrontare per <strong>causalità (Th. 20)</strong>, <strong>decadimento temporale (§4.6 duale)</strong> e <strong>stabilità BIBO (§6.3)</strong> tre filtri passa-basso celebri:
+              (1) Ideale $H_{\text{id}}(f) = \Pi(\frac{f}{2f_m})e^{-j2\pi f T_0}$;
+              (2) Coseno rialzato $P(f)$ con roll-off $\alpha \in (0, 1]$ (<code>Soluzioni</code> Mangione Es. 6.1, pp. 19–20);
+              (3) RC reale $h_{\text{RC}}(t) = \frac{1}{\tau}e^{-t/\tau}u(t)$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo + sintesi da 30 e lode!</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>Filtro Passabasso Ideale — DOPPIAMENTE IRREALIZZABILE!</strong>
+                    <ul>
+                      <li><strong>Per il Teorema 20:</strong> $H_{\text{id}}(f)$ ha banda rigorosamente limitata $[-f_m, f_m] \implies h_{\text{id}}(t) = 2f_m\sinc[2f_m(t - T_0)]$ ha <strong>durata illimitata</strong> per qualsiasi ritardo finito $T_0 \implies$ <strong>NON causale!</strong></li>
+                      <li><strong>Per §4.6 duale ($t \leftrightarrow f$) + BIBO:</strong> $H_{\text{id}}(f)$ ha 2 <strong>salti</strong> in $\pm f_m$ ($n = 1$) $\implies |h_{\text{id}}(t)| = O(1/|t|) \notin \Lone \implies$ <strong>NON BIBO stabile!</strong> (Con l'ingresso limitato $x(t) = \sgn[\sinc(2f_m(-t - T_0))]$, l'uscita in $t = 0$ esplode a $+\infty$!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Filtro a Coseno Rialzato (Mangione Es. 6.1, roll-off $\alpha \in (0, 1]$) — BIBO STABILE ma non causale!</strong>
+                    Ha ancora banda rigorosamente limitata $[-\frac{1+\alpha}{2}, \frac{1+\alpha}{2}] \implies$ per il Teorema 20 resta <strong>NON causale</strong> esattamente. <strong>MA</strong> smussando i bordi con $\cos^2$ si ottiene $P(f) \in C^1(\R)$ (primi salti in $P''$, cioè $n = 3$ di §4.6 duale!):
+                    $$p(t) = \sinc(t)\,\frac{\cos(\alpha\pi t)}{1 - 4\alpha^2 t^2} \;\implies\; |p(t)| = O\!\left(\frac{1}{|t|^3}\right) \in \Lone \;\Longrightarrow\; \mathbf{\text{BIBO STABILE!}}$$
+                    (E grazie al decadimento rapidissimo $1/|t|^3$, un breve ritardo + troncamento lo rende praticamente realizzabile con errore minuscolo!).
+                  </li>
+                  <li>
+                    <strong>Filtro RC Reale — CAUSALE &amp; BIBO STABILE, ma banda illimitata!</strong>
+                    $h_{\text{RC}}(t) = \frac{1}{\tau}e^{-t/\tau}u(t)$ è <strong>causale</strong> e <strong>BIBO stabile</strong> ($\int_0^\infty h_{\text{RC}} = 1$). Coerentemente col Teorema 20 e §4.6 ($n = 1$ per il salto in $t = 0$), $H_{\text{RC}}(f) = \frac{1}{1 + j2\pi f\tau}$ ha <strong>banda illimitata</strong> con decadimento lento $O(1/|f|)$ ($-20\text{ dB/decade}$)!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 20, 21 + BIBO)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Teorema 21 — Modulo Passabasso Limitato (🔥 3× Orale):</strong> (1) $S(f) = 0$ per $|f| &gt; f_m \implies S \in \mathcal{E}' \implies s \in C^\infty(\R)$ (Th. 16!) e $s(t) = \int_{-f_m}^{f_m} S(f)e^{j2\pi ft}\dd f$ → (2) $n = 0$: $|s(t)| \le \int_{-f_m}^{f_m}|S(f)|\dd f \le \sqrt{2f_m E} &lt; \infty$ (Schwarz!) → (3) Derivo $n$ volte sotto integrale: scende $(j2\pi f)^n$ → (4) Maggioro $|2\pi f|^n \le (2\pi f_m)^n$ su $[-f_m, f_m]$ $\implies \mathbf{|s^{(n)}(t)| \le (2\pi f_m)^n \int_{-f_m}^{f_m}|S(f)|\dd f}\;\blacksquare$ (banda stretta $\implies$ segnale lento!).</li>
+            <li><strong>Stabilità BIBO dei Sistemi LTI (🔥 3× Orale — assente da Blocco Teoremi!):</strong> <em>Sufficienza:</em> $|x(t)| \le M_x \implies |y(t)| \le M_x \int |h(t-\tau)|\dd\tau \stackrel{u=t-\tau}{=} M_x\int|h(u)|\dd u &lt; \infty$ (e per LTV serve $\sup_t$!). <em>Necessità (per assurdo):</em> se $\int|h| = \infty$, scelgo l'ingresso limitato ($|x| \le 1$) <strong>$x(t) = [h(-t)]^*/|h(-t)|$</strong> ($0$ se $h(-t) = 0$; per $h$ reale è $\sgn[h(-t)]$) $\implies y(0) = \int \frac{|h(-\tau)|^2}{|h(-\tau)|}\dd\tau = \int|h(u)|\dd u = +\infty$, assurdo! $\blacksquare$</li>
+            <li><strong>Spettro di Ampiezza §4.6 (Orale 25/06) &amp; Teorema 20:</strong> Integrazione per parti tratto per tratto + riordinamento telescopico dei salti: se $s^{(n-1)}$ è la prima derivata con salti $\implies |S(f)| \le k_i/|2\pi f|^i$ ($i = 0 \dots n$), cioè $O(|f|^{-n})$! Th. 20: $S(f) = S(f)[\Pi(\frac{f-f_0}{B}) + \Pi(\frac{f+f_0}{B})] \implies s(t)$ ha durata illimitata (Paley-Wiener: analitica intera!).</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="20"><span><strong>Teorema 20 (Banda limitata $\implies$ durata illimitata) chiaro!</strong> So fare i 3 passi + spiegare perché un passabasso ideale non è realizzabile!</span></label></li>
+            <li><label><input type="checkbox" data-th="21"><span><strong>Teorema 21 (Modulo Passabasso 🔥 3×) + Stabilità BIBO (🔥 3×) + §4.6 pronti per l'orale!</strong> So dimostrare Th. 21, entrambe le frecce di BIBO (con $x(t) = [h(-t)]^*/|h(-t)|$) e §4.6!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-15-16-18.html">← Precedente: Modulo 5B (TF Distribuzioni #1 — Th. 15–16 🔥 8×)</a>
+          <a class="btn btn-primary" href="../index.html#mod-7">Prossimo Fascia S: Modulo 7 — Campionamento Istantaneo (Th. 24 🔥 6×) &amp; Naturale (2×) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 6 (Teorema 21 Passabasso, Stabilità BIBO &amp; Spettro §4.6 — Hilbert Th. 19 saltato)</div>
+          <div>Fonti: Garbo (§4.6 pp. 65–67, Cap. 6 pp. 89–97, §8.3–8.4 pp. 116–118), Teoremi teoria (Th. 20–21 pp. 32–34, BIBO p. 53), Domande Orale (PB 3×, BIBO 3×, §4.7 1×), Mangione &amp; Comitini Es. 06</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <!-- Script del Laboratorio Interattivo Teorema 21 & Decadimento §4.6 + Sync Checklist -->
+  <script>
+  (() => {
+    'use strict';
+
+    function setupCanvas(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: logicalW, h: logicalH };
+    }
+
+    function sinc(x) {
+      if (Math.abs(x) < 1e-5) return 1;
+      return Math.sin(Math.PI * x) / (Math.PI * x);
+    }
+
+    function initLabMod6() {
+      const canvas = document.getElementById('canvasMod6');
+      const titleEl = document.getElementById('lab6Title');
+      const subEl = document.getElementById('lab6Sub');
+      const lpBox = document.getElementById('lpControls');
+      const decBox = document.getElementById('decControls');
+      const lpSig = document.getElementById('lpSig');
+      const lpFm = document.getElementById('lpFm');
+      const lpFmOut = document.getElementById('lpFmOut');
+      const l1 = document.getElementById('m6L1'), v1 = document.getElementById('m6V1');
+      const l2 = document.getElementById('m6L2'), v2 = document.getElementById('m6V2');
+      const l3 = document.getElementById('m6L3'), v3 = document.getElementById('m6V3');
+      const l4 = document.getElementById('m6L4'), v4 = document.getElementById('m6V4');
+      const modeBtns = Array.from(document.querySelectorAll('#lab-mod6 [data-mode]'));
+      const fmBtns = Array.from(document.querySelectorAll('#lab-mod6 [data-fm]'));
+      const dBtns = Array.from(document.querySelectorAll('#lab-mod6 [data-dsig]'));
+      if (!canvas || !lpSig || !lpFm) return;
+
+      let mode = 'lowpass';
+      let dsig = 'rect';
+
+      function renderLowpass() {
+        const key = lpSig.value;
+        const fm = parseFloat(lpFm.value) || 1.0;
+        lpFmOut.textContent = fm.toFixed(2);
+        fmBtns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.fm) - fm) < 0.03));
+
+        const sFn = (t) => (key === 'rect' ? 2 * fm * sinc(2 * fm * t) : fm * Math.pow(sinc(fm * t), 2));
+        const dsFn = (t) => {
+          const dt = 1e-4;
+          return (sFn(t + dt) - sFn(t - dt)) / (2 * dt);
+        };
+        const I1 = key === 'rect' ? 2 * fm : fm;
+        const b0 = I1;
+        const b1 = 2 * Math.PI * fm * I1;
+        const maxS0 = Math.abs(sFn(0));
+        const maxS1 = key === 'rect' ? 5.4812 * fm * fm : 1.6970 * fm * fm;
+
+        l1.textContent = 'Picco |s(0)| esatto'; v1.textContent = maxS0.toFixed(3); v1.style.color = '#38bdf8';
+        l2.textContent = 'Tetto Th. 21 (n=0)'; v2.textContent = `${b0.toFixed(3)} (= ✓)`; v2.style.color = '#34d399';
+        l3.textContent = 'Max |s′(t)| esatto'; v3.textContent = maxS1.toFixed(3); v3.style.color = '#fbbf24';
+        l4.textContent = 'Tetto Th. 21 (n=1)'; v4.textContent = `${b1.toFixed(3)} ✓`; v4.style.color = '#a78bfa';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 315);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 44, padR = 32, tMax = 2.6;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+
+        // TOP: |s(t)| vs Tetto Th. 21 n=0
+        const topBase = 142, topCeil = 42, topH = topBase - topCeil;
+        const sScale = Math.max(5.0, b0 * 1.15);
+        const ty0 = (v) => topBase - (v / sScale) * topH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`ORDINE n = 0: |s(t)| azzurro  ≤  Tetto Th. 21 = ∫|S(f)|df = ${b0.toFixed(2)} (verde)`, padL, 22);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL - 6, topBase); ctx.lineTo(w - padR + 6, topBase); ctx.moveTo(tx(0), topCeil - 4); ctx.lineTo(tx(0), topBase + 8); ctx.stroke();
+
+        // Tetto b0
+        ctx.save(); ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, ty0(b0)); ctx.lineTo(w - padR, ty0(b0)); ctx.stroke(); ctx.restore();
+
+        // Curva |s(t)|
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const t = -tMax + (2 * tMax * i) / 320;
+          const py = ty0(Math.abs(sFn(t)));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        // BOTTOM: |s'(t)| vs Tetto Th. 21 n=1
+        const botBase = 286, botCeil = 186, botH = botBase - botCeil;
+        const dScale = Math.max(16, b1 * 1.12);
+        const ty1 = (v) => botBase - (v / dScale) * botH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'left';
+        ctx.fillText(`ORDINE n = 1: |s′(t)| ambra  ≤  Tetto Th. 21 = 2π f_m ∫|S(f)|df = ${b1.toFixed(2)} (viola)`, padL, 168);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL - 6, botBase); ctx.lineTo(w - padR + 6, botBase); ctx.moveTo(tx(0), botCeil - 4); ctx.lineTo(tx(0), botBase + 8); ctx.stroke();
+
+        // Tetto b1
+        ctx.save(); ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 1.8; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, ty1(b1)); ctx.lineTo(w - padR, ty1(b1)); ctx.stroke(); ctx.restore();
+
+        // Curva |s'(t)|
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const t = -tMax + (2 * tMax * i) / 320;
+          const py = ty1(Math.abs(dsFn(t)));
+          if (i === 0) ctx.moveTo(tx(t), py); else ctx.lineTo(tx(t), py);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), botBase + 16);
+        ctx.fillText('t', w - padR + 2, botBase + 16);
+      }
+
+      function renderDecay() {
+        dBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.dsig === dsig));
+
+        const DCFG = {
+          rect: {
+            title: 'Π(t/2) [T = 1]: Discontinuo (n = 1)  →  |S(f)| ≤ min(2, 1/(π|f|))  [O(1/|f|)]',
+            S: (f) => Math.abs(2 * sinc(2 * f)),
+            k0: 2, k1: 2, k2: null, k3: null, order: 'O(1/|f|)', reg: 'Discontinuo (2 salti)',
+            status: 'Tutti i tetti rispettati ✓',
+          },
+          tri: {
+            title: 'tri(t) [T = 1]: Continuo con spigoli (n = 2)  →  |S(f)| ≤ 1/(π² f²)  [O(1/f²)]',
+            S: (f) => Math.pow(sinc(f), 2),
+            k0: 1, k1: 2, k2: 4, k3: null, order: 'O(1/f²)', reg: 'C⁰ con 3 spigoli',
+            status: 'Decade 10× più veloce! ✓',
+          },
+          hann: {
+            title: 'Finestra di Hann [T = 1]: C¹ (n = 3)  →  |S(f)| ≤ 3/(8π |f|³)  [O(1/|f|³)]',
+            S: (f) => {
+              if (Math.abs(Math.abs(f) - 0.5) < 1e-4) return 0.5;
+              return Math.abs(sinc(2 * f) / (1 - 4 * f * f));
+            },
+            k0: 1, k1: 2, k2: 2 * Math.PI, k3: 3 * Math.PI * Math.PI, order: 'O(1/|f|³)', reg: 'C¹ (salti in s″)',
+            status: 'Code bassissime! ✓',
+          },
+          garbo: {
+            title: '🚨 Garbo Es. 4.10 (p. 67): Vero 2 sinc(f)sinc(2f) ✓  vs  Refuso 3 sinc(f)sinc(2f) ✗!',
+            S: (f) => Math.abs(2 * sinc(f) * sinc(2 * f)),
+            Sbad: (f) => Math.abs(3 * sinc(f) * sinc(2 * f)),
+            k0: 2, k1: 2, k2: 4, k3: null, order: 'O(1/f²)', reg: 'Trapezio (k₀=2, k₁=2, k₂=4)',
+            status: 'Refuso 3 SFONDA k₀=2! ✗',
+          },
+        };
+        const cfg = DCFG[dsig] || DCFG.rect;
+
+        l1.textContent = 'Regolarità s(t)'; v1.textContent = cfg.reg; v1.style.color = '#38bdf8';
+        l2.textContent = 'Decadimento §4.6'; v2.textContent = cfg.order; v2.style.color = '#34d399';
+        l3.textContent = 'Costante k₀ = |S(0)|'; v3.textContent = String(cfg.k0); v3.style.color = '#fbbf24';
+        l4.textContent = 'Verifica Inviluppi'; v4.textContent = cfg.status; v4.style.color = dsig === 'garbo' ? '#fb7185' : '#34d399';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 315);
+        ctx.fillStyle = '#060a14';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 32, base = 266, topY = 46, spanH = base - topY;
+        const fMax = 2.6;
+        const fx = (f) => padL + (f / fMax) * (w - padL - padR);
+        const yMax = dsig === 'garbo' ? 3.2 : (cfg.k0 * 1.15);
+        const fy = (v) => base - (Math.min(yMax, v) / yMax) * spanH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = dsig === 'garbo' ? '#fb7185' : '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(cfg.title, padL, 22);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL - 6, base); ctx.lineTo(w - padR + 6, base); ctx.moveTo(padL, topY - 6); ctx.lineTo(padL, base + 8); ctx.stroke();
+
+        // Inviluppo combinato min(k_i / (2πf)^i)
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.0; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 300; i++) {
+          const f = (fMax * i) / 300;
+          let env = cfg.k0;
+          if (f > 1e-4) {
+            if (cfg.k1 !== null) env = Math.min(env, cfg.k1 / (2 * Math.PI * f));
+            if (cfg.k2 !== null) env = Math.min(env, cfg.k2 / Math.pow(2 * Math.PI * f, 2));
+            if (cfg.k3 !== null) env = Math.min(env, cfg.k3 / Math.pow(2 * Math.PI * f, 3));
+          }
+          if (i === 0) ctx.moveTo(fx(f), fy(env)); else ctx.lineTo(fx(f), fy(env));
+        }
+        ctx.stroke(); ctx.restore();
+
+        // Se Garbo Es. 4.10, mostra anche il REFUSO 3 sinc(f) sinc(2f) in rosso!
+        if (cfg.Sbad) {
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 320; i++) {
+            const f = (fMax * i) / 320;
+            const py = fy(cfg.Sbad(f));
+            if (i === 0) ctx.moveTo(fx(f), py); else ctx.lineTo(fx(f), py);
+          }
+          ctx.stroke();
+        }
+
+        // Vera |S(f)| azzurra
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const f = (fMax * i) / 320;
+          const py = fy(cfg.S(f));
+          if (i === 0) ctx.moveTo(fx(f), py); else ctx.lineTo(fx(f), py);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        for (const ft of [0, 0.5, 1.0, 1.5, 2.0, 2.5]) ctx.fillText(ft.toFixed(1), fx(ft), base + 16);
+
+        ctx.font = '600 11px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— |S(f)| vera', padL, h - 10);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('-- Inviluppo min(kᵢ / (2πf)ⁱ) (§4.6)', padL + 135, h - 10);
+        if (cfg.Sbad) {
+          ctx.fillStyle = '#fb7185'; ctx.fillText('— Refuso Garbo p. 67 (3 sinc… sfonda il tetto!)', padL + 410, h - 10);
+        }
+      }
+
+      function render() {
+        if (mode === 'lowpass') renderLowpass();
+        else renderDecay();
+      }
+
+      modeBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+          lpBox.style.display = mode === 'lowpass' ? 'flex' : 'none';
+          decBox.style.display = mode === 'decay' ? 'flex' : 'none';
+          if (mode === 'lowpass') {
+            titleEl.textContent = 'Teorema 21 dal Vivo — Segnale Passabasso |s(t)| e Derivata |s′(t)| vs Tetti';
+            subEl.textContent = 'Più la banda f_m è piccola, più il segnale è lento; allargando f_m il tetto su |s′(t)| cresce come f_m²!';
+          } else {
+            titleEl.textContent = 'Limitazione dello Spettro §4.6 — Decadimento O(|f|⁻ⁿ) & Refuso Garbo Es. 4.10';
+            subEl.textContent = 'Confronta |S(f)| con l’inviluppo minimo min(kᵢ/(2π|f|)ⁱ) su segnali di regolarità crescente n = 1, 2, 3!';
+          }
+          render();
+        });
+      });
+
+      lpSig.addEventListener('change', render);
+      lpFm.addEventListener('input', render);
+      fmBtns.forEach((b) => b.addEventListener('click', () => { lpFm.value = b.dataset.fm; render(); }));
+      dBtns.forEach((b) => b.addEventListener('click', () => { dsig = b.dataset.dsig; render(); }));
+
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabMod6();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

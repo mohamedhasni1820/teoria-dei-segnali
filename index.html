@@ -603,35 +603,47 @@
             </div>
           </article>
 
-          <!-- MODULO 6 -->
-          <article class="chapter-card" id="mod-6" data-part="determinati" data-hot="true" data-ready-card="false">
+          <!-- MODULO 6 — DISPONIBILE ORA! -->
+          <article class="chapter-card" id="mod-6" data-part="determinati" data-hot="true" data-ready-card="true">
             <div class="chapter-head">
               <div class="chapter-head-main">
                 <div class="chapter-badge-num">06</div>
                 <div class="chapter-title-wrap">
                   <div class="chapter-title-row">
-                    <a class="chapter-link" href="esame/teoremi-19-21.html" data-ready="false" data-title="Cap. 6 · Teoremi 19, 20 e 21: Hilbert, Banda Limitata e BIBO">Cap. 6 · Teoremi 19, 20 e 21: Hilbert, Banda Limitata, Modulo Passabasso &amp; BIBO</a>
-                    <span class="badge badge-planned">In programma</span>
-                    <span class="badge badge-hot">🔥 Modulo PB 3× · BIBO 3×</span>
+                    <a class="chapter-link" href="esame/teoremi-19-21.html" data-ready="true" data-title="Cap. 6 · Teorema 21 (Modulo Passabasso), Stabilità BIBO &amp; Spettro §4.6">Cap. 6 · Modulo Passabasso (Th. 21), Stabilità BIBO &amp; Spettro §4.6</a>
+                    <span class="badge badge-ready">✅ Disponibile</span>
+                    <span class="badge badge-hot">🔥 Passabasso 3× · BIBO 3× · §4.6 (1×)</span>
                   </div>
-                  <p class="chapter-summary">Trasformata di Hilbert (Th. 19), banda rigorosamente limitata $\implies$ durata illimitata (Th. 20), limitazione del modulo di un segnale passabasso e sue derivate (Th. 21) + Stabilità BIBO ed esercizi LTI.</p>
+                  <p class="chapter-summary"><em>Percorso Solo Fascia S/A (Hilbert Th. 19 saltato: 0×!):</em> <strong>Modulo di un segnale passabasso limitato (Th. 21, chiesto 3×!)</strong>, <strong>Stabilità BIBO dei sistemi LTI — Sufficienza &amp; Necessità per assurdo (chiesta 3×, assente da Blocco Teoremi!)</strong>, Limitazione spettro di ampiezza (§4.6, Orale 25/06) + Box Th. 20, <strong>6 refusi critici PDF corretti</strong>, videolezione Cinema 16:9 da 18 formule, <strong>Lab Live</strong> e <strong>6 esercizi ufficiali</strong>!</p>
                 </div>
               </div>
               <div class="chapter-head-actions">
-                <a class="chapter-open-btn" href="esame/teoremi-19-21.html" data-ready="false" data-title="Cap. 6 · Teoremi 19, 20 e 21: Hilbert, Banda Limitata e BIBO">In programma →</a>
+                <a class="chapter-open-btn" href="esame/teoremi-19-21.html" data-ready="true" data-title="Cap. 6 · Teorema 21 (Modulo Passabasso), Stabilità BIBO &amp; Spettro §4.6">Studia ora →</a>
                 <button class="accordion-btn" type="button" aria-label="Espandi Modulo 6" aria-expanded="false">▾</button>
               </div>
             </div>
             <div class="chapter-body">
-              <ul class="topic-list">
-                <li><strong>Teorema 19:</strong> Trasformata di Hilbert e segnale analitico.</li>
-                <li><strong>Teorema 20:</strong> $S(f)$ a banda rigorosamente limitata $\implies s(t)$ a durata illimitata.</li>
-                <li><strong>Teorema 21 (🔥 3×):</strong> Modulo di un segnale passabasso limitato (e derivate fino ad $n$) + Stabilità BIBO (🔥 3×).</li>
-              </ul>
-              <div class="th-checks-row">
-                <label class="th-mini-check"><input type="checkbox" data-th="19"><span>Th. 19 (Hilbert)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="20"><span>Th. 20 (Banda lim.)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="21"><span>Th. 21 (Modulo PB)</span></label>
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Teoremi &amp; Domande Orale in questo modulo</h3>
+                  <ul class="topic-list">
+                    <li><strong>Teorema 21 (🔥 3× su 5 Appelli!):</strong> Modulo di un segnale passabasso limitato e derivate $|s^{(n)}(t)| \le (2\pi f_m)^n\int_{-f_m}^{f_m}|S(f)|\dd f$ (+ Schwarz $\sqrt{2f_m E}$).</li>
+                    <li><strong>Stabilità BIBO (🔥 3× · Garbo §6.3, p. 53):</strong> CNS $\int|h(t)|\dd t &lt; \infty$ (Sufficienza + Necessità per assurdo con $[h(-t)]^*/|h(-t)|$).</li>
+                    <li><strong>Spettro §4.6 (Orale 25/06) &amp; Box Th. 20:</strong> $|S(f)| \le k_i/|2\pi f|^i$ ($O(|f|^{-n})$) e banda limitata $\implies$ durata illimitata! <em>(Th. 19 Hilbert 0× saltato.)</em></li>
+                  </ul>
+                  <div class="th-checks-row">
+                    <label class="th-mini-check"><input type="checkbox" data-th="20"><span>Th. 20 (Banda lim.)</span></label>
+                    <label class="th-mini-check"><input type="checkbox" data-th="21"><span>Th. 21 (Passabasso) + BIBO</span></label>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">Esercizi d'esame inclusi (6) + Lab Live</h3>
+                  <ul class="topic-list">
+                    <li><strong>Comitini Es. 06 &amp; Lez. 06:</strong> test BIBO/causalità su 6 sistemi (+ trappola $\sinc\cdot\Pi$!) e 2 schemi in retroazione.</li>
+                    <li><strong>Garbo §8.4 &amp; §4.6 Es. 4.10:</strong> tetti Th. 21 su rettangolo vs triangolo + caccia al refuso $3\sinc$ vs $2\sinc$!</li>
+                    <li><strong>Mangione Es. 5.3–5.5 &amp; 6.1:</strong> filtro RC (refuso corretto!), passa-tutto da EDO, e Ideale vs Coseno Rialzato vs RC!</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </article>
