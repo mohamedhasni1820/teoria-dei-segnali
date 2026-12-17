@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indice Esercizi — Parte I (Orale alla Lavagna &amp; Scritto su Carta) | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Raccolta completa, selezionata e graduata (Base → Medio → Esame) di tutti gli esercizi della Parte I (Segnali Determinati) per Teoria dei Segnali 9 CFU (UniPA, Prof. Garbo), divisi tra Orale alla lavagna e Scritto su carta, con risultati verificati, segnalazione refusi PDF, checklist in localStorage e link diretti agli svolgimenti.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e logica base del sito -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <style>
+    .ex-progress-card {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(52, 211, 153, 0.09));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .ex-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .ex-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+    .ex-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      transition: width 0.3s ease;
+    }
+    .ex-toolbar {
+      position: sticky;
+      top: 62px;
+      z-index: 25;
+      background: rgba(9, 14, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin: 1.25rem 0 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .ex-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .ex-filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-right: 0.25rem;
+    }
+    .ex-pill {
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ex-pill:hover, .ex-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--text-bright);
+    }
+    .ex-pill.pill-orale.active { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.55); color: #fde68a; }
+    .ex-pill.pill-scritto.active { background: rgba(167, 139, 250, 0.2); border-color: rgba(167, 139, 250, 0.55); color: #ddd6fe; }
+    .ex-search-wrap {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ex-search-wrap input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+    }
+    .ex-part-banner {
+      margin: 2rem 0 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent-amber);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(15, 23, 42, 0.6));
+    }
+    .ex-part-banner.scritto {
+      border-left-color: var(--accent-violet);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(15, 23, 42, 0.6));
+    }
+    .ex-part-banner h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.32rem;
+      border: none;
+      padding: 0;
+    }
+    .ex-part-banner p { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+    .ex-cat {
+      margin: 1.35rem 0 1.65rem;
+    }
+    .ex-cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ex-cat-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--text-bright);
+    }
+    .ex-cat-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .ex-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.15s ease, opacity 0.2s ease;
+    }
+    .ex-item:hover { border-color: rgba(56, 189, 248, 0.42); }
+    .ex-item.is-done {
+      opacity: 0.66;
+      border-color: rgba(52, 211, 153, 0.38);
+      background: rgba(16, 185, 129, 0.05);
+    }
+    .ex-item.is-hidden { display: none; }
+    .ex-check {
+      margin-top: 0.2rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ex-body { flex: 1; min-width: 0; }
+    .ex-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      margin-bottom: 0.3rem;
+      font-size: 0.74rem;
+    }
+    .ex-code {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+    }
+    .diff-1 { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); padding: 0.08rem 0.42rem; border-radius: 999px; font-weight: 700; }
+    .diff-2 { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); padding: 0.08rem 0.42rem; border-radius: 999px; font-weight: 700; }
+    .diff-3 { background: rgba(248, 113, 113, 0.15); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); padding: 0.08rem 0.42rem; border-radius: 999px; font-weight: 700; }
+    .ex-src { color: var(--text-secondary); }
+    .ex-typo { color: #fca5a5; font-weight: 600; }
+    .ex-sol-link {
+      color: #6ee7b7;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-left: auto;
+    }
+    .ex-prompt {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .ex-ans {
+      margin-top: 0.42rem;
+      font-size: 0.84rem;
+    }
+    .ex-ans summary {
+      cursor: pointer;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      user-select: none;
+      list-style: none;
+    }
+    .ex-ans summary::-webkit-details-marker { display: none; }
+    .ex-ans summary::before { content: "▸ "; }
+    .ex-ans[open] summary::before { content: "▾ "; }
+    .ex-ans-box {
+      margin-top: 0.35rem;
+      padding: 0.5rem 0.72rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+    .ex-empty {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .ex-cat.is-hidden { display: none; }
+    .ex-part-wrap.is-hidden { display: none; }
+    @media (max-width: 680px) {
+      .ex-toolbar { position: static; }
+      .ex-sol-link { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice esercizi" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Palestra Esercizi <span class="brand-sub">· Parte I (Orale &amp; Scritto)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida">
+      <a href="../index.html">← Teoremi &amp; Home</a>
+      <a href="#parte-orale">🗣️ Orale (Lavagna)</a>
+      <a href="#parte-scritto">✍️ Scritto (Carta)</a>
+      <a href="#extra-grafici">📎 Extra PDF Comitini</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice esercizi Parte I">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Navigazione</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Home · 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-27-28.html"><span class="sidebar-num">09</span><span>Ultimo modulo teoria</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">🗣️ Orale · Lavagna (26)</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#cat-a1"><span class="sidebar-num">A1</span><span>Disegna e trasforma (7) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-a2"><span class="sidebar-num">A2</span><span>Convoluzione lavagna (5) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-a3"><span class="sidebar-num">A3</span><span>Distribuzioni &amp; supporti (5)</span></a></li>
+          <li><a class="sidebar-link" href="#cat-a4"><span class="sidebar-num">A4</span><span>Gram &amp; Gram-Schmidt (3)</span></a></li>
+          <li><a class="sidebar-link" href="#cat-a5"><span class="sidebar-num">A5</span><span>BIBO &amp; spettro §4.6 (3)</span></a></li>
+          <li><a class="sidebar-link" href="#cat-a6"><span class="sidebar-num">A6</span><span>Campionamento flash (3)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">✍️ Scritto · Carta (60)</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="#cat-b1"><span class="sidebar-num">B1</span><span>TF (derivata/distr.) (13) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b2"><span class="sidebar-num">B2</span><span>Convoluzione (7) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b3"><span class="sidebar-num">B3</span><span>Mutua corr. &amp; W(f) (6) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b4"><span class="sidebar-num">B4</span><span>Gram &amp; basi ON (7) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b5"><span class="sidebar-num">B5</span><span>Serie di Fourier (6) 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b6"><span class="sidebar-num">B6</span><span>Energia, Parseval, dB (7)</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b7"><span class="sidebar-num">B7</span><span>LTI, EDO &amp; blocchi (8)</span></a></li>
+          <li><a class="sidebar-link" href="#cat-b8"><span class="sidebar-num">B8</span><span>Campionamento (6)</span></a></li>
+          <li><a class="sidebar-link" href="#extra-grafici"><span class="sidebar-num">PDF</span><span>Grafici Comitini extra</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Esercizi Originali</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../FORMULARIO%20ESERCIZI%20GARBO%20FINALE_261118_151355.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Formulario Garbo (15 ricette)</span></a></li>
+          <li><a class="sidebar-link" href="../Esercizi20Teoria20dei20Segnali209CFU20Garbo_261118_151354.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Esercizi Garbo (112 pp.)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (5 appelli)</span></a></li>
+          <li><a class="sidebar-link" href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Mangione (Es. 1–6)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (pp. 1–20)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <article class="prose">
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ 86 Esercizi Selezionati · Zero Duplicati</span>
+            <span class="badge badge-oral">🗣️ 26 Orale (Lavagna)</span>
+            <span class="badge badge-core">✍️ 60 Scritto (Carta)</span>
+            <span class="badge badge-lab">🟢 Base → 🟡 Medio → 🔴 Esame</span>
+          </div>
+          <h1>Palestra Esercizi — Parte I (Segnali Determinati)</h1>
+          <p class="hero-subtitle">
+            Tutti gli esercizi <strong>davvero utili</strong> per superare scritto e orale (Prof. Garbo, 9 CFU), raccolti in un unico posto e ordinati per <strong>difficoltà graduale</strong> — senza perdere tempo a sfogliare centinaia di pagine o duplicati. Ogni esercizio ha una <strong>casella di spunta salvata in locale</strong>, la <strong>fonte esatta</strong>, un menu chiuso opzionale con il <strong>solo risultato finale verificato</strong> (zero spoiler!) e il <strong>link diretto allo svolgimento</strong> se è già risolto in uno dei nostri moduli.
+          </p>
+
+          <div class="ex-progress-card">
+            <div class="ex-progress-top">
+              <span><strong>📈 Avanzamento Parte I:</strong> spunta gli esercizi man mano che li svolgi su carta!</span>
+              <strong id="exDoneCount" style="color: var(--accent-emerald);">0 / 86 completati (0%)</strong>
+            </div>
+            <div class="ex-progress-track">
+              <div id="exProgressFill" class="ex-progress-fill"></div>
+            </div>
+            <div id="exVisibleNote" style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.38rem;">Visibili: 86 / 86</div>
+          </div>
+        </header>
+
+        <div class="warning-box">
+          <div class="callout-title">⚠️ 3 Avvisi Utili Prima di Iniziare (e Convenzione Triangolo)</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>Come usarla se hai poco tempo:</strong> fai prima tutti i <strong>🟢 Base</strong> e <strong>🟡 Medio</strong>, poi concentrati sui <strong>🔴 Esame</strong> delle <strong>5 tipologie CORE dello scritto</strong> (<strong>B1–B5</strong>, cioè le esatte ricette di <code>Formulario Garbo</code>) e sulle <strong>tracce vere d'orale</strong> (<strong>A1–A3</strong>). <em>(Gli esercizi di Parte II — probabilità, v.a., processi — li aggiungeremo nella prossima pagina!)</em></li>
+            <li><strong>⚠️ Refusi nei PDF originali:</strong> nel quaderno manoscritto <code>Esercizi Garbo</code> (e in 2 punti di <code>Soluzioni</code> Mangione) ci sono diversi errori di calcolo o di segno. Qui <strong>tutti i risultati finali nei menu a tendina sono verificati indipendentemente</strong> e gli esercizi con errori nel PDF sono segnati con <strong><code>⚠️ Refuso PDF</code></strong>! Inoltre, in <code>Formulario Garbo</code> p. 7 manca $\delta(f)$ in $\frac{1}{2}[s(+\infty) + s(-\infty)]\delta(f)$!</li>
+            <li><strong>Convenzione triangolo:</strong> qui usiamo $\operatorname{tri}(x) = (1 - |x|)\Pi(x/2)$ (supporto $[-1, 1]$, quindi $\operatorname{tri}(t/T) \leftrightarrow T\sinc^2(fT)$, come <code>Esercizi Garbo</code>). In <code>Lezioni</code> di Garbo invece $\wedge(t/T)$ ha supporto $[-T/2, T/2]$ ($\frac{T}{2}\sinc^2(fT/2)$). Sempre $\sinc(x) = \frac{\sin(\pi x)}{\pi x}$ e $\Pi(t/T) = 1$ su $[-T/2, T/2]$.</li>
+          </ul>
+        </div>
+
+        <!-- Toolbar Filtri Sticky -->
+        <div class="ex-toolbar" role="region" aria-label="Filtri esercizi">
+          <div class="ex-filter-row">
+            <span class="ex-filter-label">Prova:</span>
+            <button type="button" class="ex-pill active" data-exam="all">Tutti (86)</button>
+            <button type="button" class="ex-pill pill-orale" data-exam="orale">🗣️ Solo Orale / Lavagna (26)</button>
+            <button type="button" class="ex-pill pill-scritto" data-exam="scritto">✍️ Solo Scritto / Carta (60)</button>
+            <span class="ex-filter-label" style="margin-left:0.6rem;">Livello:</span>
+            <button type="button" class="ex-pill active" data-diff="all">Tutti</button>
+            <button type="button" class="ex-pill" data-diff="1">🟢 Base</button>
+            <button type="button" class="ex-pill" data-diff="2">🟡 Medio</button>
+            <button type="button" class="ex-pill" data-diff="3">🔴 Esame</button>
+          </div>
+          <div class="ex-filter-row">
+            <span class="ex-filter-label">Stato:</span>
+            <button type="button" class="ex-pill active" data-state="all">Tutti</button>
+            <button type="button" class="ex-pill" data-state="todo">☐ Da fare</button>
+            <button type="button" class="ex-pill" data-state="done">✅ Fatti</button>
+            <button type="button" class="ex-pill" id="btnOnlySolved" data-solved="false">🔗 Solo con svolgimento nel sito</button>
+            <button type="button" class="ex-pill" id="btnToggleAns">👁️ Apri tutti i risultati</button>
+            <button type="button" class="ex-pill" id="btnResetFilters">Reset filtri</button>
+          </div>
+          <div class="ex-search-wrap">
+            <input id="exSearch" type="search" placeholder="Cerca per codice, fonte o parola (es. 09/07, parabola, trapezio, Gram, retroazione, BIBO, Ex 41)…" aria-label="Cerca esercizi">
+          </div>
+        </div>
+
+        <div id="exEmpty" class="ex-empty">Nessun esercizio corrisponde ai filtri selezionati. Prova a cliccare <strong>Reset filtri</strong>.</div>
+
+        <!-- ================================================================
+             PARTE A — ORALE (ALLA LAVAGNA CON GARBO)
+             ================================================================ -->
+        <div class="ex-part-wrap" id="parte-orale" data-part="orale">
+          <div class="ex-part-banner">
+            <h2>🗣️ PARTE A — Esercizi all'ORALE (Alla lavagna con Garbo · 26 esercizi)</h2>
+            <p>Tutte le tipologie chieste <strong>dal vivo alla lavagna</strong> negli appelli reali di <code>Domande Orale</code> (25/06, 09/07, 17/09, 12/11/2021, 21/01/2022), precedute da brevi esercizi di riscaldamento 🟢 e 🟡.</p>
+          </div>
+
+          <!-- A1 -->
+          <section class="ex-cat" id="cat-a1">
+            <div class="ex-cat-head">
+              <h3>A1 · Disegna e trasforma $s(t)$ alla lavagna <span class="badge badge-hot" style="vertical-align:middle;">🔥 4× veri agli orali</span></h3>
+              <span class="ex-cat-sub">Prima disegna bene $s(t)$, poi usa la derivata distribuzionale $S(f) = \F[s'(t)]/(j2\pi f)$</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-tf-1" data-exam="orale" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M4.S1 (Raccolta p. 52)</span></div>
+                  <p class="ex-prompt">Disegnare e calcolare la trasformata di Fourier del rettangolo traslato $s(t) = A\,\Pi\!\left(\dfrac{t - 5T/4}{3T/2}\right)$ (su $[T/2, 2T]$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{3}{2}AT\,\sinc\!\left(\dfrac{3}{2}fT\right)e^{-j\frac{5}{2}\pi fT}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-2" data-exam="orale" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M4.S6 (Raccolta p. 57)</span></div>
+                  <p class="ex-prompt">Disegnare e trasformare $s(t) = -\dfrac{A}{T}t\,\Pi\!\left(\dfrac{t + T/2}{T}\right) + A\,\Pi\!\left(\dfrac{t - T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = A\,\dfrac{e^{j2\pi fT} - \sinc(fT)e^{j\pi fT} + 1 - e^{-j2\pi fT}}{j2\pi f}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-3" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Comitini Es. 04 #1</span><a class="ex-sol-link" href="teorema-17.html#es-1">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Disegnare e trasformare $s(t) = \left(\dfrac{t}{T} + 1\right)\Pi\!\left(\dfrac{t + T/2}{T}\right) + \Pi\!\left(\dfrac{t - T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{\sinc(fT)e^{j\pi fT} - e^{-j2\pi fT}}{j2\pi f}$ (con $S(0) = \dfrac{3}{2}T$)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-4" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-4</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 25/06/2021</strong> (p. 2)</span><a class="ex-sol-link" href="teoremi-08-09.html#es-4">→ Svolto in Mod. 4A</a></div>
+                  <p class="ex-prompt">Calcolare la trasformata del segnale (pari a «V»): $s(t) = \dfrac{t}{T}\,\Pi\!\left(\dfrac{t - T/2}{T}\right) - \dfrac{t}{T}\,\Pi\!\left(\dfrac{t + T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato / indizio</summary><div class="ex-ans-box">Suggerimento: $s(t) = \Pi\!\left(\frac{t}{2T}\right) - \operatorname{tri}\!\left(\frac{t}{T}\right)$! Quindi $S(f) = 2T\,\sinc(2fT) - T\,\sinc^2(fT)$ ($S(0) = T$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-5" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 09/07/2021</strong> (p. 3)</span><a class="ex-sol-link" href="teoremi-10-12.html#es-5">→ Svolto in Mod. 4B</a></div>
+                  <p class="ex-prompt">Trasformare il segnale $s(t) = \Pi\!\left(\dfrac{t}{T}\right)\left(\dfrac{t}{T} + 1\right) + \Pi\!\left(\dfrac{t}{2T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Attento ai 4 salti in $\pm T$ e $\pm T/2$ (su $[-T/2, T/2]$ sale da $1.5$ a $2.5$, area totale $S(0) = 3T$). Verifica completa in <a href="teoremi-10-12.html#es-5">Modulo 4B, Es. 5</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-6" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 25/06/2021</strong> (p. 2)</span><a class="ex-sol-link" href="teoremi-15-16-18.html#es-5">→ Svolto in Mod. 5B</a></div>
+                  <p class="ex-prompt">Disegnare e fare la trasformata di $s(t) = \left(\dfrac{t}{T} - 1\right)\Pi\!\left(\dfrac{t - T}{2T}\right) - \left(\dfrac{t}{T} + 1\right)\Pi\!\left(\dfrac{t + T}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Trappola: i due denominatori sono diversi ($2T \implies [0, 2T]$ e $T \implies [-3T/2, -T/2]$)! Verifica completa in <a href="teoremi-15-16-18.html#es-5">Modulo 5B, Es. 5</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-tf-7" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-TF-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-TF-7</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 09/07/2021</strong> (p. 3)</span><a class="ex-sol-link" href="teoremi-15-16-18.html#es-6">→ Svolto in Mod. 5B</a></div>
+                  <p class="ex-prompt">Trasformare il segnale $s(t) = \Pi\!\left(\dfrac{t - T}{2T}\right)\left(\dfrac{t}{2T} + 2\right) + \Pi\!\left(\dfrac{t - T}{4T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Supporto $[-T, 3T]$, entrambi centrati in $t = T$ (su $[0, 2T]$ sale da $3$ a $4$, area totale $S(0) = 9T$). Verifica completa in <a href="teoremi-15-16-18.html#es-6">Modulo 5B, Es. 6</a>.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A2 -->
+          <section class="ex-cat" id="cat-a2">
+            <div class="ex-cat-head">
+              <h3>A2 · Convoluzione rapida / disegno alla lavagna <span class="badge badge-hot" style="vertical-align:middle;">🔥 4× veri agli orali</span></h3>
+              <span class="ex-cat-sub">Deriva il rettangolo più semplice: $\phi'(t) = s_1 * s_2' = s_1(t - a) - s_1(t - b)$, somma i grafici e integra!</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-cv-1" data-exam="orale" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CV-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CV-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Esercizi Ex 29 (p. 41)</span></div>
+                  <p class="ex-prompt">Calcolare e disegnare $h(t) = s_1(t) * s_2(t)$ con $s_1(t) = \Pi\!\left(\dfrac{t}{2T}\right)$ e $s_2(t) = \Pi\!\left(\dfrac{t - 3T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Trapezio su $[0, 3T]$: $t$ su $[0, T]$, costante $T$ su $[T, 2T]$, $3T - t$ su $[2T, 3T]$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-cv-2" data-exam="orale" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CV-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CV-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 48 (p. 66)</span></div>
+                  <p class="ex-prompt">Disegnare la convoluzione di $s_1(t) = \left(\dfrac{t}{T} + 1\right)\Pi\!\left(\dfrac{t + T/2}{T}\right) + \Pi\!\left(\dfrac{t - T/2}{T}\right)$ con $s_2(t) = \Pi\!\left(\dfrac{t}{2T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-2T, 2T]$, picco massimo $\dfrac{3}{2}T$ in $t = 0$; $0$ in $-2T$, $\frac{T}{2}$ in $-T$, $\frac{3}{2}T$ in $0$, $T$ in $T$, $0$ in $2T$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-cv-3" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CV-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CV-3</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 09/07/2021</strong> (p. 3)</span><a class="ex-sol-link" href="teorema-17.html#es-6">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Calcolare e disegnare la convoluzione tra $s_1(t) = \Pi\!\left(\dfrac{t}{3T}\right) + \Pi\!\left(\dfrac{t}{2T}\right) + \Pi\!\left(\dfrac{t}{T}\right)$ e $s_2(t) = \Pi\!\left(\dfrac{t}{3T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Somma di un triangolo + due trapezi centrati in $0$, supporto $[-3T, 3T]$, picco $6T$ in $t = 0$. Verifica completa in <a href="teorema-17.html#es-6">Modulo 4C, Es. 6</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-cv-4" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CV-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CV-4</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 09/07/2021</strong> (p. 3)</span><a class="ex-sol-link" href="teoremi-13-14.html#es-5">→ Svolto in Mod. 5A</a></div>
+                  <p class="ex-prompt">Convoluzione tra $s_1(t) = \Pi\!\left(\dfrac{t - T/2}{T}\right)\left(\dfrac{-t}{T} + 1\right) + \Pi\!\left(\dfrac{t + T/2}{T}\right)\left(\dfrac{t}{T} - 1\right)$ e $s_2(t) = \Pi\!\left(\dfrac{t}{2T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Supporto $[-2T, 2T]$; verifica completa dei nodi e parabole in <a href="teoremi-13-14.html#es-5">Modulo 5A, Es. 5</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-cv-5" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CV-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CV-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 17/09/2021</strong> (p. 4)</span><a class="ex-sol-link" href="teoremi-13-14.html#es-4">→ Svolto in Mod. 5A</a></div>
+                  <p class="ex-prompt">Convoluzione (disegno) tra $s_1(t) = \dfrac{1}{T}\Pi\!\left(\dfrac{t - T/2}{T}\right) + u(t - T)$ e $s_2(t) = \Pi\!\left(\dfrac{t - T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Scomponi per linearità: $\frac{1}{T}\Pi * \Pi$ (triangolo su $[0, 2T]$) + rampa che satura a $T$ per $t \ge 2T$. Verifica completa in <a href="teoremi-13-14.html#es-4">Modulo 5A, Es. 4</a>.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A3 -->
+          <section class="ex-cat" id="cat-a3">
+            <div class="ex-cat-head">
+              <h3>A3 · Distribuzioni, TF di $\sgn(t)/u(t)$, primitiva &amp; supporti <span class="badge badge-hot" style="vertical-align:middle;">🔥 5× veri agli orali</span></h3>
+              <span class="ex-cat-sub">Domande pratiche/calcoli rapidi che Garbo abbina al Th. 15</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-di-1" data-exam="orale" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-DI-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-DI-1</span><span class="diff-1">🟢 Base</span><span class="ex-src"><strong>Orale 25/06 &amp; 09/07/2021</strong></span><a class="ex-sol-link" href="teoremi-13-14.html#es-1">→ Svolto in Mod. 5A/5B</a></div>
+                  <p class="ex-prompt">Come sono fatte le funzioni di prova $\mathcal{D}$ e temperate $\mathcal{S}$? Calcolare $\langle \delta'(t), \phi(t)\rangle$, $\delta(at - b)$ e classificare $e^{-t^2}, e^t, \sin t, t^3$.</p>
+                  <details class="ex-ans"><summary>Risultato / indizio</summary><div class="ex-ans-box">$\langle \delta', \phi\rangle = -\phi'(0)$; $\delta(at - b) = \frac{1}{|a|}\delta(t - b/a)$. Vedi <a href="teoremi-13-14.html#es-1">Mod. 5A Es. 1</a> e <a href="teoremi-15-16-18.html#es-1">Mod. 5B Es. 1</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-di-2" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-DI-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-DI-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Comitini Es. 02 #4</span><a class="ex-sol-link" href="teoremi-13-14.html#es-2">→ Svolto in Mod. 5A</a></div>
+                  <p class="ex-prompt">Derivare in senso distribuzionale $s(t) = A\Pi\!\left(\dfrac{t + 3T/2}{T}\right) - \dfrac{A}{T}t\,\Pi\!\left(\dfrac{t}{2T}\right) - A\Pi\!\left(\dfrac{t - 3T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$s'(t) = A\delta(t + 2T) - \dfrac{A}{T}\Pi\!\left(\dfrac{t}{2T}\right) + A\delta(t - 2T)$ (i salti in $\pm T$ non ci sono perché è continuo!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-di-3" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-DI-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-DI-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src"><strong>Orale 17/09/2021</strong> (p. 4)</span><a class="ex-sol-link" href="teoremi-15-16-18.html#es-2">→ Svolto in Mod. 5B</a></div>
+                  <p class="ex-prompt">Ricavare alla lavagna la trasformata di Fourier di $\sgn(t)$ e del gradino unitario $u(t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\F[\sgn(t)] = \Pf\!\left(\dfrac{1}{j\pi f}\right)$; $\F[u(t)] = \dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{1}{j2\pi f}\right)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-di-4" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-DI-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-DI-4</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 12/11/2021</strong> (p. 5)</span><a class="ex-sol-link" href="teoremi-15-16-18.html#es-3">→ Svolto in Mod. 5B</a></div>
+                  <p class="ex-prompt">Ricavare la trasformata della primitiva a partire dalla derivata (Garbo §5.9, Eq. 5.9.9–5.9.12) e applicarla a un segnale con $s(-\infty) = 0, s(+\infty) = -1$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{s(+\infty) + s(-\infty)}{2}\,\delta(f) + S_D(f)\,\Pf\!\left(\dfrac{1}{j2\pi f}\right)$ (con $S_D = \F[s']$; qui $-\frac{1}{2}\delta(f)$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-di-5" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-DI-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-DI-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 21/01/2022</strong> (p. 6)</span><a class="ex-sol-link" href="teoremi-13-14.html#es-6">→ Svolto in Mod. 5A</a></div>
+                  <p class="ex-prompt">Enunciare le condizioni sui supporti affinché esista $U * V$ tra distribuzioni e verificarle su: $\delta * u$, $u(t) * u(t)$, $u(t) * u(-t)$, $\Pi(t) * 1$, $e^{-|t|} * u(t)$.</p>
+                  <details class="ex-ans"><summary>Vedi svolgimento</summary><div class="ex-ans-box">Almeno una a supporto limitato, oppure entrambe limitate dallo stesso lato! $u(t) * u(-t)$ NON esiste. Vedi <a href="teoremi-13-14.html#es-6">Mod. 5A Es. 6</a>.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A4 -->
+          <section class="ex-cat" id="cat-a4">
+            <div class="ex-cat-head">
+              <h3>A4 · Gram &amp; Gram-Schmidt rapido alla lavagna <span class="badge badge-hot" style="vertical-align:middle;">🔥 4× veri agli orali</span></h3>
+              <span class="ex-cat-sub">Controlla prima a occhio la dipendenza lineare per non fare conti inutili!</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-gs-1" data-exam="orale" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-GS-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-GS-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Comitini Es. 07 #2</span></div>
+                  <p class="ex-prompt">Costruire una base ortonormale per $s_1 = 2\Pi\!\left(\frac{t + T/4}{T/2}\right)$, $s_2 = \Pi\!\left(\frac{t + T/4}{T/2}\right) - \Pi\!\left(\frac{t - T/4}{T/2}\right)$, $s_3 = \Pi\!\left(\frac{t - T/4}{T/2}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Dipendenti ($s_2 = \frac{1}{2}s_1 - s_3$, $\dim = 2$): $u_1 = \sqrt{\frac{2}{T}}\Pi\!\left(\frac{t+T/4}{T/2}\right)$, $u_2 = \sqrt{\frac{2}{T}}\Pi\!\left(\frac{t-T/4}{T/2}\right)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-gs-2" data-exam="orale" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-GS-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-GS-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 32 (pp. 44–45)</span></div>
+                  <p class="ex-prompt">Su $[0, 1]$: $s_1(t) = 1$, $s_2(t)$ triangolo di altezza $1$ in $t = \frac{1}{2}$, $s_3(t)$ a «V» da $(0, 2)$ a $(\frac{1}{2}, 0)$ a $(1, 2)$. Indipendenza e base ortonormale.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Dipendenti ($s_3 = 2s_1 - 2s_2$, $\dim = 2$): $u_1(t) = \Pi(t - \frac{1}{2})$, $u_2(t) = 2\sqrt{3}\left[s_2(t) - \frac{1}{2}u_1(t)\right]$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-gs-3" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-GS-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-GS-3</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Comitini Es. 03 #1a &amp; #3</span><a class="ex-sol-link" href="teoremi-04-05.html#es-3">→ Svolto in Mod. 2</a></div>
+                  <p class="ex-prompt">Matrice di Gram e base ortonormale per $s_1 = \Pi\!\left(\frac{t+T/4}{T/2}\right) - \Pi\!\left(\frac{t-T/4}{T/2}\right)$, $s_2 = \Pi\!\left(\frac{t+T}{T}\right)$, $s_3 = \Pi\!\left(\frac{t-T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\det G_1 = \frac{3}{4}T^3 \neq 0$ (indip.); $u_1 = s_2/\sqrt{T}$, $u_2 = s_3/\sqrt{T}$, $u_3 = \frac{2}{\sqrt{3T}}(s_1 + \frac{1}{2}s_3)$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A5 -->
+          <section class="ex-cat" id="cat-a5">
+            <div class="ex-cat-head">
+              <h3>A5 · Test flash BIBO, causalità &amp; spettro §4.6 <span class="badge badge-oral" style="vertical-align:middle;">4× agli orali</span></h3>
+              <span class="ex-cat-sub">Botta e risposta immediati dopo la dimostrazione BIBO o Th. 21</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-lt-1" data-exam="orale" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-LT-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-LT-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Comitini Lez. 06 / Classico</span><a class="ex-sol-link" href="teoremi-19-21.html#es-1">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Stabilire causalità e stabilità BIBO ($a, f_m &gt; 0$) per: $a e^{-at}u(t)$, $u(t)$, $e^{-a|t|}$, $\delta(t) - a e^{-at}u(t)$, $2f_m\sinc(2f_m t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">RC: SÌ/SÌ · $u(t)$: SÌ/NO · $e^{-a|t|}$: NO/SÌ · $\delta - ae^{-at}u$: SÌ/SÌ · $\sinc$: NO/NO.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-lt-2" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-LT-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-LT-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Comitini Es. 06 #4</span><a class="ex-sol-link" href="teoremi-19-21.html#es-1">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Trappola classica: $h(t) = \sinc(t)\,\Pi\!\left(\dfrac{t - T/2}{T}\right)$ ($T &gt; 0$) è causale e BIBO stabile?</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box"><strong>SÌ e SÌ!</strong> Supporto compatto $[0, T]$: tagliati sia i tempi negativi sia le code $1/|t|$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-lt-3" data-exam="orale" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-LT-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-LT-3</span><span class="diff-3">🔴 Esame</span><span class="ex-src"><strong>Orale 25/06/2021</strong> / Garbo Es. 4.10</span><span class="ex-typo">⚠️ Refuso Garbo p. 67</span><a class="ex-sol-link" href="teoremi-19-21.html#es-3">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Ordine di decadimento $O(|f|^{-n})$ (§4.6) per $\Pi(t/(2T))$, $\operatorname{tri}(t/T)$, finestra di Hann $C^1$, e costanti $k_0, k_1, k_2$ + vera $S(f)$ del trapezio $\Pi(t/2) * \Pi(t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$O(1/|f|), O(1/f^2), O(1/|f|^3)$; trapezio: $k_0 = 2, k_1 = 2, k_2 = 4$, $S(f) = 2\sinc(f)\sinc(2f)$ (Garbo stampa $3$ per refuso!).</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- A6 -->
+          <section class="ex-cat" id="cat-a6">
+            <div class="ex-cat-head">
+              <h3>A6 · Campionamento &amp; $S_c(f)$ flash alla lavagna <span class="badge badge-hot" style="vertical-align:middle;">🔥 5/5 appelli</span></h3>
+              <span class="ex-cat-sub">Domande di follow-up dopo Th. 23 e Th. 24</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="o-ca-1" data-exam="orale" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CA-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CA-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Caso critico Nyquist</span><a class="ex-sol-link" href="teoremi-22-24.html#es-5">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Cosa succede campionando $s(t) = \cos(2\pi f_0 t + \phi)$ esattamente a $f_c = 2f_0$ per $\phi = 0$, $\phi = \pi/3$ e $\phi = \pi/2$?</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$s(nT_c) = (-1)^n\cos\phi$: per $\phi = 0$ OK, per $\phi = \pi/3$ dimezzato, per $\phi = \pi/2$ ($\sin$) <strong>tutti zeri</strong>! Serve $f_c &gt; 2f_0$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-ca-2" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CA-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CA-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src"><strong>Orale 25/06/2021</strong> ($S_c(f)$)</span><a class="ex-sol-link" href="teoremi-22-24.html#es-4">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Dato $s(t)$ passabasso di banda $f_m = 4\text{ kHz}$, $f_c = 10\text{ kHz}$, impulso $\Pi(t/T)$ con $T = 50\,\mu\text{s}$: scrivere e disegnare $\tilde{S}_c(f)$ (naturale vs istantaneo) e il filtro equalizzatore $H_{\text{eq}}(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Banda di guardia $[4, 6]\text{ kHz}$; istantaneo: $H_{\text{eq}}(f) = \frac{2}{\sinc(fT)}\Pi(f/(2f_t))$ ($f_t \in [4, 6]\text{ kHz}$), 1° zero a $20\text{ kHz}$ (nessun polo!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="o-ca-3" data-exam="orale" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna O-CA-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">O-CA-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M6.C3 + Garbo Es. 4.8</span><a class="ex-sol-link" href="teoremi-22-24.html#es-1">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Trovare la minima $f_c$ senza aliasing per: (a) $\cos(5\pi t)\sinc(2t)$; (b) $s^2(t)$ e $s^n(t)$ con $s(t)$ di banda $[-B, B]$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">(a) $7\text{ Hz}$ (anche in passabanda, $k_{\max} = 0$!); (b) $4B$ e $2nB$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================================================================
+             PARTE B — SCRITTO (SU CARTA — COMPITO GARBO)
+             ================================================================ -->
+        <div class="ex-part-wrap" id="parte-scritto" data-part="scritto">
+          <div class="ex-part-banner scritto">
+            <h2>✍️ PARTE B — Esercizi allo SCRITTO (Su carta · 60 esercizi)</h2>
+            <p>Le categorie <strong>B1–B5</strong> sono i <strong>5 pilastri CORE</strong> del compito scritto di Garbo (confermati dal <code>Formulario Garbo</code> e dalle 34 tracce di <code>Esercizi Garbo</code>). <strong>B6–B8</strong> completano l'allenamento su Parseval, sistemi LTI e campionamento.</p>
+          </div>
+
+          <!-- B1 -->
+          <section class="ex-cat" id="cat-b1">
+            <div class="ex-cat-head">
+              <h3>B1 · Trasformata di Fourier (derivata &amp; distribuzioni) <span class="badge badge-hot" style="vertical-align:middle;">🔥 CORE #1 (10/34 in Esercizi Garbo!)</span></h3>
+              <span class="ex-cat-sub">Da energia finita (1 derivata) → parabole (2 derivate + $\delta$) → potenza finita (Eq. 5.9.12)</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-tf-1" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Esercizi Ex 52 (p. 74)</span></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = 4\cos(2\pi f_0 t)\,\Pi(6f_0 t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{1}{3f_0}\left[\sinc\!\left(\dfrac{f - f_0}{6f_0}\right) + \sinc\!\left(\dfrac{f + f_0}{6f_0}\right)\right]$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-2" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Esercizi Ex 27 (p. 39)</span></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = \Pi(t - 1/2) - 2\Pi(t - 3/2) + \Pi(t - 5/2)$ (sia direttamente sia con la derivata).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{(1 - e^{-j2\pi f})^3}{j2\pi f} = -4\sinc(f)\sin^2(\pi f)\,e^{-j3\pi f}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-3" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-3</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Esercizi Ex 5 (p. 7)</span><span class="ex-typo">⚠️ Refuso PDF</span></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = 1$ su $[-1, 0]$, $1 - t$ su $[0, 1]$ ($0$ altrove).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{e^{j2\pi f} - e^{-j\pi f}\sinc(f)}{j2\pi f}$ (nel PDF p. 7 c'è un $+$ errato al posto di $-$ in $s'(t)$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M4.C2 (Sol. p. 12)</span><a class="ex-sol-link" href="teoremi-08-09.html#es-1">→ Svolto in Mod. 4A</a></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = e^{-\sigma t}\cos(\omega_0 t + \varphi_0)\,u(t)$ ($\sigma &gt; 0$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{e^{j\varphi_0}/2}{\sigma - j\omega_0 + j2\pi f} + \dfrac{e^{-j\varphi_0}/2}{\sigma + j\omega_0 + j2\pi f}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-5" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-5</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 40 (p. 55, appello)</span></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = \operatorname{tri}(t/T)\cos(2\pi f_0 t)$ (triangolo su $[-T, T]$ di altezza $1$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{T}{2}\big[\sinc^2((f - f_0)T) + \sinc^2((f + f_0)T)\big]$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-6" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-6</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M4.C1 (Sol. p. 11)</span><span class="ex-typo">⚠️ Refuso grafico Sol.</span><a class="ex-sol-link" href="teoremi-08-09.html#es-5">→ Svolto in Mod. 4A</a></div>
+                  <p class="ex-prompt">Disegnare e trasformare $s(t) = \left(\dfrac{t^2}{T^2} - 1\right)\Pi\!\left(\dfrac{t}{2T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{4}{T}\,\dfrac{\sinc(2fT) - \cos(2\pi fT)}{(j2\pi f)^2}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-7" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-7</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 51 (pp. 70–73)</span></div>
+                  <p class="ex-prompt">Segnale di potenza: $s(t) = -1$ per $|t| &gt; 2T$, $\frac{t}{T} + 1$ su $[-2T, 0]$, $-\frac{t}{T} + 1$ su $[0, 2T]$. Calcolare $S(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Scrivi $s(t) = 2\operatorname{tri}\!\left(\frac{t}{2T}\right) - 1 \implies S(f) = 4T\sinc^2(2fT) - \delta(f)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-8" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-8 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-8</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 41 (p. 56, appello)</span><span class="ex-typo">⚠️ Refuso PDF</span></div>
+                  <p class="ex-prompt">Parabole dispari con salto: $s(t) = \left(\dfrac{t + T}{T}\right)^2$ su $[-T, 0]$, $-\left(\dfrac{t - T}{T}\right)^2$ su $[0, T]$ ($0$ altrove). Calcolare $S(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{\sinc^2(fT) - 1}{j\pi f}$ ($S(0) = 0$). Il PDF p. 56 dimentica $-2\delta(t)$ in $s'(t)$!</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-9" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-9 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-9</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 43 (pp. 59 &amp; 61, appello)</span><span class="ex-typo">⚠️ Refuso PDF</span></div>
+                  <p class="ex-prompt">Parabole dispari con 3 salti: $s(t) = \left(\dfrac{t + T}{T}\right)^2 + 1$ su $[-T, 0]$, $-\left(\dfrac{t - T}{T}\right)^2 - 1$ su $[0, T]$ ($0$ altrove). Calcolare $S(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \dfrac{\cos(2\pi fT) - 2 + \sinc^2(fT)}{j\pi f}$ ($S(0) = 0$). I salti sono $+\delta(t+T) - 4\delta(t) + \delta(t-T)$ (il PDF sbaglia segno in $t = T$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-10" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-10 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-10</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 55 (pp. 78–79)</span><a class="ex-sol-link" href="teoremi-15-16-18.html#es-3">→ Svolto in Mod. 5B</a></div>
+                  <p class="ex-prompt">Segnale di potenza: $s(t) = 0$ ($t &lt; -T$), $\frac{t}{T} + 1$ ($[-T, 0]$), $+1$ ($[0, T]$), $-1$ ($t &gt; T$). Calcolare $S(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = -\dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{e^{j\pi fT}\sinc(fT) - 2e^{-j2\pi fT}}{j2\pi f}\right)$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-11" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-11 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-11</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 47 (p. 65, appello)</span><span class="ex-typo">⚠️ Refuso PDF</span></div>
+                  <p class="ex-prompt">Calcolare $S(f)$ di $s(t) = +\frac{1}{2}$ ($t &lt; -1$), $(t+1)^2$ ($[-1, 0]$), $(t-1)^2$ ($[0, 1]$), $-\frac{1}{2}$ ($t &gt; 1$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = -\Pf\!\left(\dfrac{\cos(2\pi f)}{j2\pi f}\right) + \dfrac{1 - \sinc(2f)}{\pi^2 f^2}$ (nessuna $\delta(f)$ perché asintoti $\pm\frac{1}{2}$! Il PDF p. 65 dimentica $-4\delta(t)$ in $y'(t)$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-12" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-12 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-12</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 50 (pp. 68–69, appello)</span><span class="ex-typo">⚠️ 3 Refusi PDF</span></div>
+                  <p class="ex-prompt">Segnale continuo ovunque: $0$ ($t &lt; -T$), $\frac{t}{T}+1$ ($[-T, 0]$), $1 - \frac{t^2}{T^2}$ ($[0, T]$), $-\frac{2}{T}(t - T)$ ($[T, \frac{3}{2}T]$), $-1$ ($t &gt; \frac{3}{2}T$). Calcolare $S(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = -\dfrac{1}{2}\delta(f) + \Pf\!\left(\dfrac{1}{j2\pi f}\right)\!\left[e^{j\pi fT}\sinc(fT) - e^{-j5\pi fT/2}\sinc\!\left(\dfrac{fT}{2}\right) + \dfrac{e^{-j2\pi fT} - e^{-j\pi fT}\sinc(fT)}{j\pi fT}\right]$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-tf-13" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-TF-13 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-TF-13</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M4.C5 (Sol. pp. 13–14)</span></div>
+                  <p class="ex-prompt">Disegnare e trasformare $s(t) = -1$ ($t &lt; -T$), $\sin\!\left(\dfrac{\pi t}{2T}\right)$ ($|t| &lt; T$), $+1$ ($t &gt; T$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \Pf\!\left(\dfrac{1}{j\pi f}\right)\dfrac{\cos(2\pi fT)}{1 - 16f^2 T^2}$ (nessuna $\delta(f)$!).</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B2 -->
+          <section class="ex-cat" id="cat-b2">
+            <div class="ex-cat-head">
+              <h3>B2 · Convoluzione (grafica e analitica) <span class="badge badge-hot" style="vertical-align:middle;">🔥 CORE #2 (9/34 in Esercizi Garbo!)</span></h3>
+              <span class="ex-cat-sub">Usa sempre $\phi'(t) = s_1 * s_2'$, somma le due copie traslate, integra con aree e concavità $\cup / \cap$</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-cv-1" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Lezioni Es. 5.1 (p. libro 79)</span></div>
+                  <p class="ex-prompt">Calcolare e disegnare la convoluzione $\Pi(t/T) * \operatorname{tri}(2t/T)$ (rettangolo di base $T$ con triangolo su $[-T/2, T/2]$ di altezza $1$).</p>
+                  <details class="ex-ans"><summary>Risultato / indizio</summary><div class="ex-ans-box">Supporto $[-T, T]$, simmetrica, picco in $t = 0$ uguale a $\frac{T}{2}$ (l'area del triangolo!). Vedi Garbo Es. 5.1.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-2" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 15 (p. 19)</span></div>
+                  <p class="ex-prompt">Calcolare $\phi(t) = s_1(t) * s_2(t)$ con $s_1(t) = 1$ su $[0, T]$, $2 - t/T$ su $[T, 2T]$ ($0$ altrove), e $s_2(t) = \Pi\!\left(\dfrac{t + T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-T, 2T]$: $(t+T)$ su $[-T, 0]$, $T - \frac{t^2}{2T}$ su $[0, T]$, $\frac{t^2}{2T} - 2t + 2T$ su $[T, 2T]$. Nodi: $0, T, T/2, 0$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-3" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 2 (p. 3)</span><span class="ex-typo">⚠️ Etichetta errata PDF</span></div>
+                  <p class="ex-prompt">Calcolare e disegnare $\phi(t) = s_1(t) * s_2(t)$ con $s_1(t) = 1$ su $[-T, 0]$, $1 - t/T$ su $[0, 2T]$ ($0$ altrove), e $s_2(t) = \Pi(t/T)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-\frac{3}{2}T, \frac{5}{2}T]$: lineare $0 \to T$ su $[-\frac{3}{2}T, -\frac{T}{2}]$; parabola $\cap$ $T \to \frac{T}{2}$ su $[-\frac{T}{2}, \frac{T}{2}]$; lineare $\frac{T}{2} \to -\frac{T}{2}$ su $[\frac{T}{2}, \frac{3}{2}T]$; parabola $\cup$ $-\frac{T}{2} \to 0$ su $[\frac{3}{2}T, \frac{5}{2}T]$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-4" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 49 (p. 67, appello)</span></div>
+                  <p class="ex-prompt">Convolvere il trapezio $s_1(t)$ su $[-T, 2T]$ ($\frac{t}{T}+1$ su $[-T, 0]$, $1$ su $[0, T]$, $2 - \frac{t}{T}$ su $[T, 2T]$) con $s_2(t) = \Pi\!\left(\dfrac{t - T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-T, 3T]$, simmetrica in $t = T$: $\frac{(t+T)^2}{2T}$ su $[-T, 0]$, $T - \frac{(t-T)^2}{2T}$ su $[0, 2T]$, $\frac{(3T-t)^2}{2T}$ su $[2T, 3T]$. Nodi: $0, T/2, T, T/2, 0$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-5" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 39 (p. 54, appello)</span><span class="ex-typo">⚠️ Disegno errato PDF</span></div>
+                  <p class="ex-prompt">Convoluzione con potenza finita: $s_1(t) = 0$ ($t &lt; -T$), $\frac{t}{T}+1$ ($[-T, 0]$), $+1$ ($[0, T]$), <strong>$-1$ ($t &gt; T$)</strong>, con $s_2(t) = \Pi(t/T)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$0$ ($t \le -\frac{3}{2}T$); $\frac{(t+3T/2)^2}{2T}$ ($[-\frac{3}{2}T, -\frac{T}{2}]$); $T - \frac{(t-T/2)^2}{2T}$ ($[-\frac{T}{2}, \frac{T}{2}]$); $2T - 2t$ ($[\frac{T}{2}, \frac{3}{2}T]$); $-T$ ($t \ge \frac{3}{2}T$). (Su $[0, T/2]$ sale da $\frac{7}{8}T$ a $T$, non è piatto!)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-6" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi (pp. 106–107)</span></div>
+                  <p class="ex-prompt">Con tratto parabolico: $s_1(t) = t + 2$ su $[-2, -1]$, $t^2$ su $[-1, 1]$ ($0$ altrove), con $s_2(t) = \Pi(t/4)$ (su $[-2, 2]$).</p>
+                  <details class="ex-ans"><summary>Risultato finale (nodi)</summary><div class="ex-ans-box">Supporto $[-4, 3]$: $h(-4)=0$, $h(-3)=\frac{1}{2}$, $h(-2)=\frac{5}{6}$, $h(-1)=\frac{7}{6}$, $h(0)=\frac{7}{6}$ (costante su $[-1,0]$), $h(1)=\frac{2}{3}$, $h(2)=\frac{1}{3}$, $h(3)=0$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-cv-7" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CV-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CV-7</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M5.C4 (Sol. pp. 17–18)</span><span class="ex-typo">⚠️ Refuso Sol. p. 17</span><a class="ex-sol-link" href="teoremi-19-21.html#es-4">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Convolvere il triangolo causale $x(t) = t\Pi(t - \frac{1}{2}) - (t - 2)\Pi(t - \frac{3}{2})$ con $h(t) = e^{-2t}u(t)$ (metodo derivata seconda!).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\frac{1}{2}tu(t) - (t-1)u(t-1) + \frac{1}{2}(t-2)u(t-2) - \frac{1}{4}(1 - e^{-2t})u(t) + \frac{1}{2}(1 - e^{-2(t-1)})u(t-1) - \frac{1}{4}(1 - e^{-2(t-2)})u(t-2)$. (Sol. p. 17 ha un $\frac{1}{4}$ di troppo!)</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B3 -->
+          <section class="ex-cat" id="cat-b3">
+            <div class="ex-cat-head">
+              <h3>B3 · Mutua correlazione $\gamma_{12}(\tau)$ &amp; Densità spettrale di energia $W(f)$ <span class="badge badge-hot" style="vertical-align:middle;">🔥 CORE #3</span></h3>
+              <span class="ex-cat-sub">$\gamma_{12}(\tau) = s_1(\tau) * s_2^*(-\tau)$ (occhio a ribaltare $s_2$ se non è pari!); $W(f) = |S(f)|^2$</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-mc-1" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Lezioni Es. 7.4 (p. libro 106)</span><a class="ex-sol-link" href="teorema-17.html#es-2">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Calcolare l'autocorrelazione $\gamma(\tau)$ e la ESD $W(f)$ di $s(t) = \Pi(t/T)$, e verificare $\gamma_{s's'}(\tau) = -\gamma''_{ss}(\tau)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\gamma(\tau) = T\operatorname{tri}(\tau/T)$; $W(f) = T^2\sinc^2(fT)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-mc-2" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 1 (pp. 1–2)</span><a class="ex-sol-link" href="teorema-17.html#es-3">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Calcolare $\gamma_{12}(\tau)$ tra $s_1(t) = t + 1$ su $[-1, 0]$, $1 - t$ su $[0, 2]$ ($0$ altrove), e $s_2(t) = \Pi(t/2)$ (reale e pari!).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-2, 3]$; nodi: $\gamma_{12}(-2)=0, \gamma_{12}(-1)=\frac{1}{2}, \gamma_{12}(0)=1, \gamma_{12}(1)=0, \gamma_{12}(2)=-\frac{1}{2}, \gamma_{12}(3)=0$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-mc-3" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 18 (pp. 24–25)</span><span class="ex-typo">⚠️ Refuso minore PDF</span><a class="ex-sol-link" href="teorema-17.html#es-4">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Calcolare $\gamma_{12}(\tau)$ tra $s_1(t) = \Pi\!\left(\frac{t+T/2}{T}\right) - \Pi\!\left(\frac{t-T/2}{T}\right)$ e $s_2(t) = \Pi\!\left(\frac{t - 5T/2}{T}\right)$ ($s_2$ <strong>non</strong> è pari!).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-4T, -T]$; nodi: $0$ in $-4T$, $+T$ in $-3T$, $0$ in $-\frac{5}{2}T$, $-T$ in $-2T$, $0$ in $-T$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-mc-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 28 (p. 40) / Ex 3 (p. 4)</span><span class="ex-typo">⚠️ Refuso in Ex 3</span><a class="ex-sol-link" href="teorema-17.html#es-1">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Calcolare la densità spettrale di energia $W(f) = |S(f)|^2$ (in forma esplicitamente reale!) di $s(t) = \frac{t}{T}$ su $[0, T]$, $+1$ su $[T, 2T]$ ($0$ altrove).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$W(f) = \dfrac{\sinc^2(fT) - 2\sinc(fT)\cos(3\pi fT) + 1}{(2\pi f)^2}$ ($W(0) = \frac{9}{4}T^2$). (In Ex 3 il PDF sbaglia coniugazione e scrive $\cos(\pi fT)$!)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-mc-5" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi Ex 17 (pp. 22–23)</span></div>
+                  <p class="ex-prompt">Calcolare $W(f) = |S(f)|^2$ di $s(t) = 1$ su $[-T, 0]$, $1 - \frac{t}{T}$ su $[0, T]$, $\frac{t}{T} - 1$ su $[T, 2T]$ ($0$ altrove).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$W(f) = \dfrac{\sin^2(3\pi fT) + \sinc^2(fT)\sin^2(\pi fT) - \sinc(fT)\sin(3\pi fT)\sin(2\pi fT)}{(\pi f)^2}$ ($W(0) = 4T^2$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-mc-6" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-MC-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-MC-6</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Comitini Es. 05 #5 (rif. Es. 04)</span></div>
+                  <p class="ex-prompt">Apri <a href="../comitini/esercizi/esercizi%2004_261118_151916.pdf" target="_blank">Comitini Es. 04</a>: per quali dei 6 segnali esiste la densità spettrale di <em>energia</em> $W(f)$? Calcolala per il n. 3 (triangolo $[-2T, 0]$ + semionda $\sin(\frac{\pi t}{2T})$ su $[0, 2T]$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Esiste <strong>solo per C4.1 e C4.3</strong> (gli altri 4 sono di potenza!). Per C4.3: $S(f) = T\sinc^2(fT)e^{j2\pi fT} + \frac{4T\cos(2\pi fT)}{\pi(1 - 16f^2 T^2)}e^{-j2\pi fT}$, poi $W(f) = |S(f)|^2$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B4 -->
+          <section class="ex-cat" id="cat-b4">
+            <div class="ex-cat-head">
+              <h3>B4 · Ortogonalità, Gram, Gram-Schmidt &amp; Proiezione <span class="badge badge-hot" style="vertical-align:middle;">🔥 CORE #4</span></h3>
+              <span class="ex-cat-sub">$\langle s_1, s_2\rangle = \int s_1(t)s_2^*(t)\dd t$; controlla sempre se $\dim = 2$ (dipendenza lineare!)</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-gs-1" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Esercizi Ex 6 (p. 8)</span></div>
+                  <p class="ex-prompt">Per quali valori di $T &gt; 0$ sono ortogonali $s_1(t) = \Pi(t/T)\cos(2\pi f_0 t)$ e $s_2(t) = \Pi(t/T)\sin(2\pi f_0 t)$?</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box"><strong>Per ogni $T &gt; 0$</strong> (prodotto dispari integrato su $[-T/2, T/2]$ simmetrico!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-2" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M2.S3 (Raccolta p. 20)</span></div>
+                  <p class="ex-prompt">Calcolare $\langle s_1, s_2\rangle$ tra $s_1(t) = \dfrac{A}{T}t\,\Pi\!\left(\dfrac{t - T/2}{T}\right)$ e $s_2(t) = B\!\left(1 - \dfrac{2t}{T}\right)\Pi\!\left(\dfrac{t - T/4}{T/2}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\langle s_1, s_2\rangle = \dfrac{ABT}{24}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-3" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M2.C1–C2 (Sol. pp. 4–5)</span><a class="ex-sol-link" href="teoremi-04-05.html#es-1">→ Svolto in Mod. 2</a></div>
+                  <p class="ex-prompt">Matrice di Gram e base ortonormale per $s_1 = \Pi\!\left(\frac{t-T}{T}\right)$, $s_2 = \Pi\!\left(\frac{t-T/2}{T}\right)$, $s_3 = \Pi\!\left(\frac{t-3T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$u_1 = s_2/\sqrt{T}$, $u_2 = s_3/\sqrt{T}$, $u_3 = \sqrt{\frac{2}{T}}\left(s_1 - \frac{1}{2}s_2 - \frac{1}{2}s_3\right)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-4" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 58 (pp. 83–85)</span><span class="ex-typo">⚠️ 2 Refusi PDF</span></div>
+                  <p class="ex-prompt">Indipendenza e base ortonormale per $s_1 = -\frac{2t}{T}\Pi\!\left(\frac{t+T/2}{T}\right)$, $s_2 = \left(-\frac{t}{T}-1\right)\Pi\!\left(\frac{t+T/2}{T}\right)$, $s_3 = \Pi\!\left(\frac{t+T/2}{T}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Dipendenti ($s_1 = 2s_2 + 2s_3$, $\dim = 2$): $u_1 = \frac{1}{\sqrt{T}}\Pi\!\left(\frac{t+T/2}{T}\right)$, $u_2 = -\frac{2\sqrt{3}}{\sqrt{T}}\left(\frac{t}{T}+\frac{1}{2}\right)\Pi\!\left(\frac{t+T/2}{T}\right)$. (Il PDF inverte gli estremi e sbaglia la norma!)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-5" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M2.C3 (Sol. pp. 5–7)</span><a class="ex-sol-link" href="teoremi-04-05.html#es-2">→ Svolto in Mod. 2</a></div>
+                  <p class="ex-prompt">Costruire la base reciproca $\{r_1, r_2, r_3\}$ ($\langle s_i, r_j\rangle = \delta_{ij}$) per la tripla di <code>S-GS-3</code> tramite $G^{-1}$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$r_1 = \frac{2s_1 - s_2 - s_3}{T}$, $r_2 = \frac{-2s_1 + 3s_2 + s_3}{2T}$, $r_3 = \frac{-2s_1 + s_2 + 3s_3}{2T}$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-6" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Comitini Es. 03 #1b &amp; #2</span><a class="ex-sol-link" href="teoremi-04-05.html#es-4">→ Svolto in Mod. 2</a></div>
+                  <p class="ex-prompt">Migliore approssimazione in $\Ltwo$ della rampa $s(t) = \frac{A}{3}\left(1 - \frac{2t}{T}\right)\Pi\!\left(\frac{t+T/4}{3T/2}\right)$ negli spazi $S_1$ (di <code>O-GS-3</code>) e $S_2 = \operatorname{span}\!\left\{\Pi\!\left(\frac{t-T/2}{T}\right), \Pi\!\left(\frac{t-T/4}{3T/2}\right), -\Pi\!\left(\frac{t+T/4}{T/2}\right)\right\}$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\tilde{s}_1 = \frac{5A}{18}s_1 + \frac{5A}{12}s_2 + \frac{2A}{9}s_3$; in $S_2$ $\det G_2 = 0$ ($s_2 = s_1 - s_3$), $\tilde{s}_2 = \frac{A}{12}s_1 - \frac{A}{2}s_3$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-gs-7" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-GS-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-GS-7</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Lezioni Es. 2.9 (p. libro 34)</span></div>
+                  <p class="ex-prompt">Applicare Gram-Schmidt ai tre esponenziali $\{e^{-t}u(t),\; e^{-2t}u(t),\; e^{-3t}u(t)\}$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$u_1 = \sqrt{2}s_1$, $u_2 = 6\!\left(s_2 - \frac{\sqrt{2}}{3}u_1\right)$, $u_3 = 10\sqrt{6}\!\left(s_3 - \frac{1}{2\sqrt{2}}u_1 - \frac{1}{5}u_2\right)$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B5 -->
+          <section class="ex-cat" id="cat-b5">
+            <div class="ex-cat-head">
+              <h3>B5 · Sviluppo in Serie di Fourier <span class="badge badge-hot" style="vertical-align:middle;">🔥 CORE #5</span></h3>
+              <span class="ex-cat-sub">Trucco lampo: $S_n = \frac{1}{T_0}\F[g(t)]\big|_{f = n/T_0}$ dove $g(t)$ è il segnale generatore su un periodo!</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-sf-1" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M3.C1 (Sol. p. 8)</span><a class="ex-sol-link" href="teoremi-06-07.html#es-1">→ Svolto in Mod. 3</a></div>
+                  <p class="ex-prompt">Periodo fondamentale e coefficienti di Fourier di $s(t) = V_1\cos\!\left(\dfrac{3\pi t}{2}\right) + V_2\sin\!\left(\dfrac{4\pi t}{5}\right)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$T_0 = 20$; $S_{\pm 15} = \frac{V_1}{2}$, $S_8 = \frac{V_2}{2j}$, $S_{-8} = -\frac{V_2}{2j}$ ($0$ altrove).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-sf-2" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M3.S2 (Raccolta p. 37)</span><a class="ex-sol-link" href="teoremi-06-07.html#es-3">→ Svolto in Mod. 3</a></div>
+                  <p class="ex-prompt">Sviluppare in serie di Fourier l'onda quadra bipolare periodica $T_0$: $+A$ su $[0, T]$, $-B$ su $(T, T_0)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S_n = -B\delta_n + (A + B)\dfrac{T}{T_0}\sinc\!\left(\dfrac{nT}{T_0}\right)e^{-j\pi nT/T_0}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-sf-3" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 61 (p. 103)</span><span class="ex-typo">⚠️ Refuso PDF</span><a class="ex-sol-link" href="teoremi-06-07.html#es-6">→ Svolto in Mod. 3</a></div>
+                  <p class="ex-prompt">Sviluppare in serie di Fourier la ripetizione periodica (periodo $T_0 = 2$) di $g(t) = (2 - |t|)\Pi(t/2)$ (profilo «a casetta» su $[-1, 1]$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\tilde{S}_0 = \frac{3}{2}$, $\tilde{S}_{2k} = 0$ ($k \neq 0$), $\tilde{S}_{2k+1} = \frac{2}{\pi^2(2k+1)^2}$. (Il PDF p. 103 dimentica il fattore $\frac{1}{2}$!)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-sf-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M3.S4 (Raccolta p. 40)</span><a class="ex-sol-link" href="teoremi-06-07.html#es-4">→ Svolto in Mod. 3</a></div>
+                  <p class="ex-prompt">Sviluppare in serie di Fourier il coseno raddrizzato a doppia semionda $s(t) = \left|\cos\!\left(\dfrac{\pi t}{2T}\right)\right|$ (periodo $T_0 = 2T$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S_n = \dfrac{2(-1)^n}{\pi(1 - 4n^2)}$ (per ampiezza $A$, moltiplica per $A$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-sf-5" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M3.C3 (Sol. pp. 9–10)</span><a class="ex-sol-link" href="teoremi-06-07.html#es-5">→ Svolto in Mod. 3</a></div>
+                  <p class="ex-prompt">Quante armoniche $N$ servono per rappresentare un'onda quadra bipolare $\pm 1$ (duty cycle 50%, media nulla) con errore relativo $&lt; -30\text{ dB}$?</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$N = 405$ (armoniche $|n| \le 405$, cioè 203 coppie dispari; errore $-30.008\text{ dB}$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-sf-6" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-SF-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-SF-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M3.C4 (Sol. p. 10)</span></div>
+                  <p class="ex-prompt">Trovare il segnale periodico $s(t) = \sum_{k=-\infty}^{+\infty} g(t - kT_0)$ da $g(t) = e^{-t/T}u(t)$ e i suoi coefficienti di Fourier $S_n$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$s(t) = \dfrac{e^{-(t - \lfloor t/T_0\rfloor T_0)/T}}{1 - e^{-T_0/T}}$; $S_n = \dfrac{1}{T_0/T + j2\pi n}$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B6 -->
+          <section class="ex-cat" id="cat-b6">
+            <div class="ex-cat-head">
+              <h3>B6 · Segnali elementari, Energia/Potenza, Parseval &amp; Banda dB</h3>
+              <span class="ex-cat-sub">Prerequisiti fondamentali e tagli a $-20 / -30\text{ dB}$</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-ep-1" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Garbo Intro Es. 2 + Mangione M1.C2/C4</span><a class="ex-sol-link" href="teoremi-01-02.html#es-1">→ Svolto in Mod. 1A</a></div>
+                  <p class="ex-prompt">Classificare $e^{-\alpha|t|}$ al variare di $\alpha \in \R$ (energia/potenza/nessuno); scrivere $-B$ ($t &lt; T$), $+A$ ($t &gt; T$) tramite $u(t)$; scrivere la rampa dispari $(-2,0)\to(0^-,A)$, $(0^+,-A)\to(2,0)$ tramite $u(t)$ e $tu(t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\alpha &gt; 0 \Rightarrow E = 1/\alpha$; $\alpha = 0 \Rightarrow P = 1$; $\alpha &lt; 0 \Rightarrow$ nessuno. $-B + (A+B)u(t-T)$. $-2Au(t) + \frac{A}{2}(t+2)u(t+2) - \frac{A}{2}(t-2)u(t-2)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-2" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Comitini Es. 01 (6 grafici PDF)</span><a class="ex-sol-link" href="teoremi-01-02.html#es-2">→ Svolto in Mod. 1A</a></div>
+                  <p class="ex-prompt">Apri <a href="../comitini/esercizi/esercizi%2001_261118_151913.pdf" target="_blank">Comitini Es. 01</a>: per ciascuno dei 6 grafici, dire se è di energia o di potenza e scriverne l'espressione analitica.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Energia: #1, #3, #5, #6; Potenza ($P = A^2/2$): #2 e #4. Vedi espressioni in <a href="teoremi-01-02.html#es-2">Mod. 1A Es. 2</a> e <a href="teoremi-01-02.html#es-5">Es. 5</a>.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-3" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-3</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M1.S7 (Raccolta pp. 13–14)</span><a class="ex-sol-link" href="teoremi-01-02.html#es-4">→ Svolto in Mod. 1A</a></div>
+                  <p class="ex-prompt">Dimostrare che $\sinc(t) \in \Ltwo$ ma $\sinc(t) \notin \Lone$ (usando triangoli inscritti e rettangoli circoscritti).</p>
+                  <details class="ex-ans"><summary>Indizio</summary><div class="ex-ans-box">$\int|\sinc| \ge \sum \frac{1}{\pi(n+1/2)} = \infty$; $\int\sinc^2 \le 1 + 2\sum \frac{1}{\pi^2 n^2} &lt; \infty$ (valore esatto $1$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M4.C3 (Sol. p. 12)</span><a class="ex-sol-link" href="teoremi-10-12.html#es-1">→ Svolto in Mod. 4B</a></div>
+                  <p class="ex-prompt">Calcolare l'energia di $s(t) = \sinc(t)\cos(2\pi t)$ tramite il teorema di Parseval.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$E = \dfrac{1}{2}$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-5" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-5</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Lezioni Es. 7.2 (p. libro 102)</span><a class="ex-sol-link" href="teoremi-10-12.html#es-2">→ Svolto in Mod. 4B</a></div>
+                  <p class="ex-prompt">Calcolare energia totale e frazione di energia in $[-a/(2\pi), a/(2\pi)]$ per $s(t) = e^{-at}u(t)$ ($a &gt; 0$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$E = \frac{1}{2a}$, in banda $E_a = \frac{1}{4a}$ (esattamente il 50%!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-6" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Comitini Es. 06 #6</span><a class="ex-sol-link" href="teoremi-10-12.html#es-3">→ Svolto in Mod. 4B</a></div>
+                  <p class="ex-prompt">Determinare $f_c$ affinché campionando $s(t) = \dfrac{1}{1 + jt}$ (con prefiltro ideale) l'errore relativo di energia sia $\le -20\text{ dB}$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = 2\pi e^{2\pi f}u(-f)$, $E = \pi$, $f_m \ge \frac{\ln 100}{4\pi} \approx 0.3665\text{ Hz} \implies f_c \ge 0.733\text{ Hz}$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ep-7" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-EP-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-EP-7</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M6.C2 (Sol. p. 20)</span><span class="ex-typo">⚠️ Bug in Comitini Lez. 06</span><a class="ex-sol-link" href="teoremi-10-12.html#es-6">→ Svolto in Mod. 4B</a></div>
+                  <p class="ex-prompt">Determinare $f_c$ per errore relativo $\le -30\text{ dB}$ su $s(t) = \dfrac{1}{1 + 100t^2}$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$S(f) = \frac{\pi}{10}e^{-\pi|f|/5}$, $f_m \ge \frac{5}{2\pi}\ln 10^3 \approx 5.497\text{ Hz} \implies f_c \ge 10.994 \approx 11\text{ Hz}$.</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B7 -->
+          <section class="ex-cat" id="cat-b7">
+            <div class="ex-cat-head">
+              <h3>B7 · Sistemi LTI, EDO, schemi a blocchi &amp; retroazione</h3>
+              <span class="ex-cat-sub">Complementare scritto (3/34 in Esercizi Garbo + Comitini/Mangione Es. 5–6)</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-lt-1" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Comitini Es. 06 #2</span></div>
+                  <p class="ex-prompt">Data $y(t) = x(t - T) + \dot{x}(t)$, determinare la risposta in frequenza $H(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$H(f) = e^{-j2\pi fT} + j2\pi f$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-2" data-exam="scritto" data-diff="1" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-2</span><span class="diff-1">🟢 Base</span><span class="ex-src">Mangione M5.S1 (Raccolta p. 70)</span></div>
+                  <p class="ex-prompt">Stabilire se il sistema $y(t) = [x(t) + \cos(2\pi f_0 t)]^2 - [x(t) - \cos(2\pi f_0 t)]^2$ è lineare e tempo-invariante.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$y(t) = 4x(t)\cos(2\pi f_0 t)$: <strong>lineare SÌ</strong>, <strong>tempo-invariante NO</strong>!</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-3" data-exam="scritto" data-diff="2" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Garbo Esercizi Ex 33 (p. 46)</span><span class="ex-typo">⚠️ Refuso fattore 8 PDF!</span></div>
+                  <p class="ex-prompt">Un segnale reale passabasso di banda $f_m$ con densità spettrale costante $\alpha$ entra nella cascata <code>[ritardo T] → [d/dt]</code>. Calcolare il valore quadratico medio $\overline{y^2(t)}$ dell'uscita.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$W_y(f) = 4\pi^2 f^2 \alpha\,\Pi(f/(2f_m)) \implies \overline{y^2(t)} = \dfrac{8}{3}\alpha\pi^2 f_m^3$. (Il PDF integra su $[-f_m/2, f_m/2]$ e ottiene $\frac{1}{3}$!)</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M5.S4 (Raccolta pp. 73–75)</span><a class="ex-sol-link" href="teorema-17.html#es-5">→ Svolto in Mod. 4C</a></div>
+                  <p class="ex-prompt">Uscita $y(t)$ del filtro LPF ideale $H(f) = \Pi\!\left(\dfrac{f}{2B}\right)$ con ingresso $x(t) = \sinc^2(2Bt)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$y(t) = \dfrac{1}{4}\sinc^2(Bt) + \dfrac{1}{2}\sinc(2Bt)$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-5" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-5</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Comitini Es. 06 #3</span><a class="ex-sol-link" href="teoremi-19-21.html#es-5">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Retroazione negativa con integratore $\int_{-\infty}^t$ in catena diretta e derivatore $\frac{\dd}{\dd t}$ in retroazione ($y(-\infty) = 0$). Trovare $h(t)$ e $H(f)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$2y(t) = \int_{-\infty}^t x(\tau)\dd\tau \implies h(t) = \frac{1}{2}u(t)$, $H(f) = \Pf\!\left(\frac{1}{j4\pi f}\right) + \frac{1}{4}\delta(f)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-6" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Esercizi (p. 92) / Mangione M5.S6</span></div>
+                  <p class="ex-prompt">Retroazione negativa con integratore $\int_{-\infty}^t$ in catena diretta e ritardatore $T$ in retroazione: trovare $H(f) = Y(f)/X(f)$ (assumendo stabilità).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$y'(t) + y(t - T) = x(t) \implies H(f) = \dfrac{1}{j2\pi f + e^{-j2\pi fT}}$ (stabile per $0 &lt; T &lt; \pi/2$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-7" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-7 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-7</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Mangione M5.S5 (Raccolta p. 76)</span><a class="ex-sol-link" href="teoremi-19-21.html#es-5">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Data la EDO $y'(t) + 2y(t) = 2x(t) - x'(t)$, trovare $H(f)$, $|H(f)|$, ritardo di gruppo $\tau_g(f)$, $h(t)$ e dire se distorce.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$H(f) = \frac{2 - j2\pi f}{2 + j2\pi f}$ ($|H| = 1$, passa-tutto!); $\tau_g(f) = \frac{1}{1 + \pi^2 f^2}$ (distorce in fase!); $h(t) = -\delta(t) + 4e^{-2t}u(t)$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-lt-8" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-LT-8 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-LT-8</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Lezioni Es. 6.7 (p. libro 95)</span></div>
+                  <p class="ex-prompt">Trovare la risposta impulsiva causale $h(t)$ del sistema del 2° ordine $y''(t) + y'(t) + y(t) = x(t)$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$h(t) = \dfrac{2}{\sqrt{3}}\,e^{-t/2}\sin\!\left(\dfrac{\sqrt{3}}{2}t\right)u(t)$</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- B8 -->
+          <section class="ex-cat" id="cat-b8">
+            <div class="ex-cat-head">
+              <h3>B8 · Campionamento, aliasing &amp; filtro a coseno rialzato</h3>
+              <span class="ex-cat-sub">Complementare scritto (Mangione Es. 6, Comitini Es. 06, Garbo Cap. 9)</span>
+            </div>
+            <div class="ex-list">
+              <div class="ex-item" data-id="s-ca-1" data-exam="scritto" data-diff="1" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-1 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-1</span><span class="diff-1">🟢 Base</span><span class="ex-src">Comitini Es. 06 #5</span><a class="ex-sol-link" href="teoremi-22-24.html#es-1">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Trovare la minima frequenza di campionamento senza aliasing per $s(t) = \cos\!\left(\dfrac{\pi}{2}t\right)\sinc^2(t)$ (e calcolare $S(0)$).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">Supporto $[-5/4, 5/4]$, $S(0) = \frac{3}{4}$, $f_{c,\min} = 2.5\text{ Hz}$.</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ca-2" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-2 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-2</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M6.C1 (Sol. pp. 19–20)</span><span class="ex-typo">⚠️ Refuso segno Sol. p. 19</span><a class="ex-sol-link" href="teoremi-19-21.html#es-6">→ Svolto in Mod. 6</a></div>
+                  <p class="ex-prompt">Ricavare la risposta impulsiva $p(t)$ del filtro a coseno rialzato con roll-off $\alpha \in (0, 1]$ ($T_c = 1$) e dire perché è BIBO stabile.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$p(t) = \sinc(t)\dfrac{\cos(\alpha\pi t)}{1 - 4\alpha^2 t^2} = O(1/|t|^3) \in \Lone$ (BIBO SÌ, causale NO!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ca-3" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-3 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-3</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M6.S2 (Raccolta pp. 88–89)</span><a class="ex-sol-link" href="teoremi-22-24.html#es-5">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">$s(t) = 2B\sinc^2(2Bt)$ è campionato a $f_c = 2B$ e ricostruito con LPF $[-B, B]$: calcolare l'errore relativo (e in dB) senza e con prefiltro anti-aliasing.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$E = \frac{4}{3}B$. Senza prefiltro: $\frac{1}{4}$ ($-6.02\text{ dB}$); con prefiltro: $\frac{1}{8}$ ($-9.03\text{ dB}$).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ca-4" data-exam="scritto" data-diff="2" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-4 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-4</span><span class="diff-2">🟡 Medio</span><span class="ex-src">Mangione M6.S1 (Raccolta p. 87)</span><a class="ex-sol-link" href="teoremi-22-24.html#es-6">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Trovare la relazione tra i campioni $x_n = s(nT_c)$ di $s(t)$ passabasso e $y_m = s(mT_c - t_0)$ della sua versione ritardata a $f_c = 2f_m$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$y_m = \sum_{n=-\infty}^{+\infty} x_n\,\sinc\!\left(m - n - \dfrac{t_0}{T_c}\right)$</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ca-5" data-exam="scritto" data-diff="3" data-solved="0">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-5 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-5</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Lezioni Es. 9.2 (pp. libro 133–134)</span></div>
+                  <p class="ex-prompt">Segnale reale passabanda con $f_0 = 10\text{ kHz}$ e $B = 1\text{ kHz}$: determinare gli intervalli ammessi di $f_c$ senza aliasing (e il minimo possibile).</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$\frac{21}{k+1} \le f_c \le \frac{19}{k}$ per $k = 1 \dots 9$ (più $[21, \infty)$); minimo in $I_9 = [2.100;\, 2.111]\text{ kHz}$ (invece di $21\text{ kHz}$!).</div></details>
+                </div>
+              </div>
+
+              <div class="ex-item" data-id="s-ca-6" data-exam="scritto" data-diff="3" data-solved="1">
+                <input class="ex-check" type="checkbox" aria-label="Segna S-CA-6 come fatto">
+                <div class="ex-body">
+                  <div class="ex-meta"><span class="ex-code">S-CA-6</span><span class="diff-3">🔴 Esame</span><span class="ex-src">Garbo Lezioni Es. 9.3 (pp. libro 134–135)</span><span class="ex-typo">⚠️ Refuso $f'_0/\nu_0$</span><a class="ex-sol-link" href="teoremi-22-24.html#es-2">→ Svolto in Mod. 7</a></div>
+                  <p class="ex-prompt">Oscilloscopio a campionamento: segnale periodico campionato a $f_c = 0.9 f_0$ e filtrato su $(-f_c/2, f_c/2)$. Trovare il massimo numero di armoniche $N$ fedeli e cosa accade a $n = 5$.</p>
+                  <details class="ex-ans"><summary>Risultato finale</summary><div class="ex-ans-box">$N \le 4$ ($\tilde{s}(t) = s(0.1\,t)$, rallentato $10\times$); per $n = 5$ si ha $f'_5 = -0.40 f_0$ (aliasing su $f'_{-4}$!).</div></details>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Extra PDF grafici Comitini -->
+        <section id="extra-grafici" class="definition-box" style="margin-top:1.8rem;">
+          <div class="callout-title">📎 Extra facoltativo — Grafici manoscritti di Comitini (per ulteriore allenamento visivo)</div>
+          <p style="margin-bottom:0.45rem;">Se dopo gli 86 esercizi qui sopra vuoi fare ancora più occhio sui disegni a mano libera (senza soluzioni allegate), apri direttamente questi fogli da 1 pagina:</p>
+          <ul style="margin-bottom:0;">
+            <li><a href="../comitini/esercizi/esercizi%2002_261118_151914.pdf" target="_blank">Comitini Es. 02</a> — 4 derivazioni grafiche + 4 integrazioni grafiche (C2.1–C2.8).</li>
+            <li><a href="../comitini/esercizi/esercizi%2004_261118_151916.pdf" target="_blank">Comitini Es. 04</a> — 6 grafici da trasformare (C4.2, C4.4, C4.5 con archi a mano libera).</li>
+            <li><a href="../comitini/esercizi/esercizi%2005_261118_151917.pdf" target="_blank">Comitini Es. 05</a> — 3 convoluzioni grafiche + cross-correlazione (C5.1–C5.4).</li>
+            <li><a href="../comitini/esercizi/esercizi%2007_261118_151918.pdf" target="_blank">Comitini Es. 07</a> — 3 serie di Fourier + 1 convoluzione con asintoto (C7.1, C7.3).</li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione">
+          <a class="btn" href="../index.html">← Torna alla Home (30 Teoremi)</a>
+          <a class="btn btn-primary" href="teoremi-27-28.html">Rivedi l'ultimo modulo teoria (Th. 27–28) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Palestra Esercizi — Parte I (Segnali Determinati: 26 Orale + 60 Scritto = 86 esercizi graduati)</div>
+          <div>Fonti: Domande Orale (5 appelli), Formulario Garbo, Esercizi Garbo (112 pp., errori del quaderno verificati), Garbo Lezioni 2024, Mangione (Es. 1–6) &amp; Comitini (Es. 01–07)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <script>
+  (() => {
+    'use strict';
+    const PREFIX = 'tds_ex_p1_';
+    const items = [...document.querySelectorAll('.ex-item')];
+    const cats = [...document.querySelectorAll('.ex-cat')];
+    const parts = [...document.querySelectorAll('.ex-part-wrap')];
+    const doneEl = document.getElementById('exDoneCount');
+    const fillEl = document.getElementById('exProgressFill');
+    const visEl = document.getElementById('exVisibleNote');
+    const emptyEl = document.getElementById('exEmpty');
+    const searchEl = document.getElementById('exSearch');
+    const btnSolved = document.getElementById('btnOnlySolved');
+    const btnToggleAns = document.getElementById('btnToggleAns');
+    const btnReset = document.getElementById('btnResetFilters');
+
+    const state = { exam: 'all', diff: 'all', status: 'all', onlySolved: false, q: '' };
+
+    function loadDone() {
+      items.forEach((el) => {
+        const cb = el.querySelector('.ex-check');
+        const id = el.dataset.id;
+        try {
+          if (localStorage.getItem(PREFIX + id) === '1') {
+            cb.checked = true;
+            el.classList.add('is-done');
+          }
+        } catch (_) {}
+        cb.addEventListener('change', () => {
+          el.classList.toggle('is-done', cb.checked);
+          try { localStorage.setItem(PREFIX + id, cb.checked ? '1' : '0'); } catch (_) {}
+          updateProgress();
+          applyFilters();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const total = items.length;
+      const done = items.filter((el) => el.classList.contains('is-done')).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      if (doneEl) doneEl.textContent = `${done} / ${total} completati (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function applyFilters() {
+      let shown = 0;
+      const q = state.q.trim().toLowerCase();
+      items.forEach((el) => {
+        const okExam = state.exam === 'all' || el.dataset.exam === state.exam;
+        const okDiff = state.diff === 'all' || el.dataset.diff === state.diff;
+        const isDone = el.classList.contains('is-done');
+        const okSt = state.status === 'all' || (state.status === 'done' ? isDone : !isDone);
+        const okSol = !state.onlySolved || el.dataset.solved === '1';
+        const okQ = !q || el.textContent.toLowerCase().includes(q);
+        const ok = okExam && okDiff && okSt && okSol && okQ;
+        el.classList.toggle('is-hidden', !ok);
+        if (ok) shown++;
+      });
+
+      cats.forEach((c) => {
+        const any = c.querySelector('.ex-item:not(.is-hidden)') !== null;
+        c.classList.toggle('is-hidden', !any);
+      });
+      parts.forEach((p) => {
+        const any = p.querySelector('.ex-item:not(.is-hidden)') !== null;
+        p.classList.toggle('is-hidden', !any);
+      });
+      if (visEl) visEl.textContent = `Visibili: ${shown} / ${items.length}`;
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('[data-exam]').forEach((b) => {
+      if (b.tagName !== 'BUTTON') return;
+      b.addEventListener('click', () => {
+        state.exam = b.dataset.exam;
+        document.querySelectorAll('button[data-exam]').forEach((x) => x.classList.toggle('active', x === b));
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('button[data-diff]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.diff = b.dataset.diff;
+        document.querySelectorAll('button[data-diff]').forEach((x) => x.classList.toggle('active', x === b));
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('button[data-state]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.status = b.dataset.state;
+        document.querySelectorAll('button[data-state]').forEach((x) => x.classList.toggle('active', x === b));
+        applyFilters();
+      });
+    });
+
+    btnSolved.addEventListener('click', () => {
+      state.onlySolved = !state.onlySolved;
+      btnSolved.classList.toggle('active', state.onlySolved);
+      applyFilters();
+    });
+
+    let ansOpen = false;
+    btnToggleAns.addEventListener('click', () => {
+      ansOpen = !ansOpen;
+      document.querySelectorAll('.ex-ans').forEach((d) => { d.open = ansOpen; });
+      btnToggleAns.classList.toggle('active', ansOpen);
+      btnToggleAns.textContent = ansOpen ? '🙈 Nascondi risultati' : '👁️ Apri tutti i risultati';
+    });
+
+    btnReset.addEventListener('click', () => {
+      state.exam = 'all'; state.diff = 'all'; state.status = 'all'; state.onlySolved = false; state.q = '';
+      searchEl.value = '';
+      document.querySelectorAll('button[data-exam]').forEach((x) => x.classList.toggle('active', x.dataset.exam === 'all'));
+      document.querySelectorAll('button[data-diff]').forEach((x) => x.classList.toggle('active', x.dataset.diff === 'all'));
+      document.querySelectorAll('button[data-state]').forEach((x) => x.classList.toggle('active', x.dataset.state === 'all'));
+      btnSolved.classList.remove('active');
+      applyFilters();
+    });
+
+    searchEl.addEventListener('input', () => {
+      state.q = searchEl.value;
+      applyFilters();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDone();
+      updateProgress();
+      applyFilters();
+    });
+  })();
+  </script>
+</body>
+</html>
