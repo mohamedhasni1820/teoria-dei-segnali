@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 8A — Teorema 25: Disuguaglianza di Chebyshev | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 8A (Versione Snella Salva-Tempo) — Teorema 25 Disuguaglianza di Chebyshev (chiesto 4× sul 9 CFU, 4/5 appelli!), basi minime da zero (PDF, media, varianza), dimostrazione rigorosa passo-passo, refusi gravissimi di Blocco Teoremi e Dispensa TDS corretti, videolezione Cinema 16:9 (12 formule) e Lab interattivo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 8A -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-8a/manifest.js"></script>
+  <script defer src="videolezione-t25.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 8A (Th. 25 · Chebyshev 🔥 4×)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-22-24.html">← Mod. 7 (Campionamento)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-basi">Basi &amp; Refusi</a>
+      <a href="#sec-th25">Th. 25 Chebyshev 🔥 4×</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-check">Schema 30s</a>
+      <a href="teoremi-27-28.html">Mod. 9 (Th. 27–28) →</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 8A">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-13-14.html"><span class="sidebar-num">5A</span><span>Th. 13–14 · Poisson 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-15-16-18.html"><span class="sidebar-num">5B</span><span>Th. 15–16 · TF Distrib. 🔥 8×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-19-21.html"><span class="sidebar-num">06</span><span>Th. 21 &amp; BIBO 🔥 3×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-22-24.html"><span class="sidebar-num">07</span><span>Th. 22–24 · Campionam. 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-27-28.html"><span class="sidebar-num">09</span><span>Th. 27–28 · PSD 🔥 4×</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 8A · Solo Essenziale 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (12 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-basi"><span class="sidebar-num">0</span><span>Basi Minime &amp; 6 Refusi PDF</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th25"><span class="sidebar-num">T25</span><span>Teorema 25 · Chebyshev 🔥 4×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Chebyshev vs Code Reali Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale 30s &amp; Spunta</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo 2024 (§16.2 Es. 16.1, p. libro 195)</span></a></li>
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 25, p. 42)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi (p. 4 — gravi refusi!)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Chebyshev 4× su 9 CFU!)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 8A · Parte II · Versione Snella Salva-Tempo</span>
+            <span class="badge badge-hot">🔥 Chebyshev (Th. 25) 4× sul 9 CFU (4/5 Appelli!)</span>
+            <span class="badge badge-core">Garbo Cap. 16 §16.2 (Es. 16.1, p. 195) · Teorema 25</span>
+            <span class="badge badge-lab">12 Formule Cinema 16:9 + Lab Live</span>
+          </div>
+          <h1>Teorema 25: Disuguaglianza di Chebyshev</h1>
+          <p class="hero-subtitle">
+            Versione <strong>rapida e dritta al punto</strong>: solo il <strong>Teorema 25 (chiesto 4× sul 9 CFU + 1× sul 6 CFU, in 4 appelli su 5!)</strong>, spiegato da zero in 4 passi semplicissimi — con i <strong>gravi errori di <code>Blocco Teoremi</code> e <code>Dispensa TDS</code> corretti</strong>! <em>(Il Teorema 26 $Z = X + Y$ è 0×: trovi solo un box di 1 riga. I moduli di esercizi li facciamo subito dopo!)</em>
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 8A">
+            <span class="formula-chip">$\Pr\{|X - m| \ge \varepsilon\} \le \dfrac{\sigma^2}{\varepsilon^2}$</span>
+            <span class="formula-chip">$m = m_1 = \bar{X} = \int_{-\infty}^{+\infty} x\,p_X(x)\dd x$</span>
+            <span class="formula-chip">$\sigma^2 = \int_{-\infty}^{+\infty} (x - m)^2 p_X(x)\dd x$</span>
+            <span class="formula-chip">$\Pr\{|X - m| \ge k\sigma\} \le \dfrac{1}{k^2}$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (12 Formule · ~7 min)</a>
+            <a class="vl-cta-secondary" href="#sec-th25">📖 Vai subito alla dimostrazione del Teorema 25 ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 8A">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/4 · Da Zero · Basi</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · VARIABILI ALEATORIE, MEDIA &amp; VARIANZA</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Le 3 sole formule che servono per dimostrare Chebyshev</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata della Disuguaglianza di Chebyshev (Teorema 25).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (12 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 12 formule del Modulo 8A (Teorema 25 — Chebyshev)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — LE 3 BASI MINIME & 6 REFUSI CRITICI DEI PDF
+             ================================================================ -->
+        <section id="sec-basi">
+          <h2><span class="sec-num">0</span> Da Zero: Le 3 Basi Minime &amp; 6 Refusi Gravissimi dei PDF</h2>
+          <p>
+            Anche se non hai ancora aperto il capitolo di probabilità, per dimostrare il Teorema 25 ti bastano letteralmente <strong>tre definizioni</strong> (Garbo Cap. 14 &amp; Cap. 16, pp. 179–195):
+          </p>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>📊 1. Densità di probabilità $p_X(x)$ (PDF)</h4>
+              <p style="margin-bottom:0;">
+                Una variabile aleatoria reale $X$ ha funzione di distribuzione (CDF) $P_X(x) = \Pr\{X \le x\}$ e densità (PDF) $p_X(x) = \frac{\dd P_X(x)}{\dd x}$. Per una v.a. continua, la probabilità di cadere in $(a, b]$ è l'area sotto $p_X(x)$:
+                $$\Pr\{a &lt; X \le b\} = \int_a^b p_X(x)\dd x$$
+                Proprietà: <strong>$p_X(x) \ge 0$</strong> sempre, e $\int_{-\infty}^{+\infty} p_X(x)\dd x = 1$. <em>(Attenzione: $p_X(x)$ può superare $1$! È solo l'area totale a valere $1$!)</em>
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>🎯 2. Valor medio $m$ &amp; 3. Varianza $\sigma^2$</h4>
+              <p style="margin-bottom:0;">
+                In Garbo (§16.2 Eqs. 16.2.4 &amp; 16.2.7) il valor medio è scritto $m \triangleq m_1$ (negli appunti $\bar{X} = \E\{X\}$) e la varianza $\sigma^2 \triangleq \mu_2$ (negli appunti $\sigma_X^2$):
+                $$m = \int_{-\infty}^{+\infty} x\,p_X(x)\dd x, \qquad \sigma^2 = \int_{-\infty}^{+\infty} (x - m)^2 p_X(x)\dd x$$
+                La radice $\sigma = \sqrt{\sigma^2} = \sqrt{m_2 - m^2}$ è la <strong>deviazione standard</strong> (misura quanto $X$ è "dispersa" attorno a $m$).
+              </p>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 6 Refusi Gravissimi nei PDF Ufficiali sul Teorema 25 (NON copiarli all'orale!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Blocco Teoremi</code> p. 4 — ERRORE GRAVISSIMO ($\frac{(X-\bar{X})^2}{\varepsilon^2}$ FUORI dall'integrale!):</strong> porta $\frac{(X-\bar{X})^2}{\varepsilon^2}$ <strong>fuori</strong> dagli integrali in $\dd x$, trasformando una probabilità (un numero in $[0, 1]$!) in una <em>variabile aleatoria</em>; poi nell'ultimo pallino lo "riporta dentro" e <strong>perde del tutto $1/\varepsilon^2$</strong>! Solo la costante $1/\varepsilon^2$ esce; $(x - m)^2$ (minuscola!) <strong>deve restare dentro</strong>!</li>
+              <li><strong><code>Blocco Teoremi</code> p. 4 — <code>x</code> spuria &amp; «estremo superiore»:</strong> scrive $\Pr\{X \ge \varepsilon + \bar{X}\} \Rightarrow \int_{\varepsilon+\bar{X}}^\infty \mathbf{x}\,p_X(x)\dd x$ (la $x$ in più è sbagliata!) e chiama $\varepsilon + \bar{X}$ «estremo superiore» invece di <strong>estremo inferiore</strong>!</li>
+              <li><strong><code>Blocco Teoremi</code> p. 4 — <code>+</code> mancante e «scompatto»:</strong> omette il segno <code>+</code> tra secondo e terzo integrale, toglie $(x - m)^2/\varepsilon^2$ e dice «scompatto» invece di dire che <strong>aggiungiamo</strong> un integrale centrale $\ge 0$ (disuguaglianza $\le$!).</li>
+              <li><strong><code>Dispensa TDS</code> (Sollazzo) §12.3 p. 222 — ERRORE CONCETTUALE ($p_X \le 1$):</strong> giustifica la maggiorazione dicendo <em>«in quanto ogni densità si mantiene limitata sotto il valore unitario»</em> — <strong>FALSO!</strong> (Una uniforme su $[0, 0.1]$ ha $p_X = 10$!) Ciò che serve è <strong>$p_X(x) \ge 0$</strong>! Inoltre scrive $-(X - m) \le \varepsilon$ (verso sbagliato!) e salta l'aggiunta dell'integrale centrale.</li>
+              <li><strong><code>Dispensa TDS</code> §12.3 p. 223 Eq. (12.3.11) — PROBABILITÀ INVERTITA!</strong> Stampa $\sigma^2 = 0 \implies P(|X - m| \ge \varepsilon) = \mathbf{1}$ (l'esatto opposto della verità!). Deve essere <strong>$= 0$</strong> per ogni $\varepsilon &gt; 0$, da cui $\Pr\{X = m\} = 1$!</li>
+              <li><strong><code>Teoremi teoria</code> p. 42:</strong> i conti finali sono giusti, ma cambia bruscamente da $X$ maiuscola a $x$ minuscola, non cita la disgiunzione delle due code né $p_X(x) \ge 0$, e scrive impropriamente «moltiplicando la (1) per $(x - \bar{X})^2/\varepsilon^2$». <em>(Nota: in Garbo 2024 Chebyshev è l'<strong>Esempio 16.1</strong> a p. libro 195, non un teorema numerato!)</em></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 25 — DISUGUAGLIANZA DI CHEBYSHEV (🔥 4×!)
+             ================================================================ -->
+        <section id="sec-th25">
+          <h2><span class="sec-num">T25</span> 🏆 Teorema 25 — Disuguaglianza di Chebyshev <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesto 4× sul 9 CFU (4/5 Appelli!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>25/06/2021</strong> (p. 2, + 1× su 6 CFU), <strong>09/07/2021</strong> (p. 3), <strong>17/09/2021</strong> (p. 4), <strong>12/11/2021</strong> (p. 5). È una delle dimostrazioni più facili e redditizie di tutto l'esame: vale per <strong>qualunque</strong> distribuzione di probabilità (non serve conoscere $p_X(x)$, basta che la varianza $\sigma^2$ sia finita!) e dice che se $\sigma^2$ è piccola, $X$ difficilmente si allontana dal suo valor medio $m$!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 25 (Garbo Cap. 16 §16.2 Es. 16.1, p. libro 195 · Teoremi teoria p. 42)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $X$ una variabile aleatoria reale con <strong>varianza finita $\sigma^2 = \sigma_X^2 &lt; \infty$</strong> <em>(ciò implica automaticamente l'esistenza finita anche del valor medio $m = m_1 = \bar{X} = \E\{X\}$!)</em>. Sia <strong>$\varepsilon \in \R$ con $\varepsilon &gt; 0$</strong> un numero reale positivo qualsiasi.<br>
+              <strong>Tesi:</strong>
+              $$\Pr\{|X - m| \ge \varepsilon\} \le \frac{\sigma^2}{\varepsilon^2}$$
+              <em>(Ponendo $\varepsilon = k\sigma$ con $k &gt; 0$: $\Pr\{|X - m| \ge k\sigma\} \le \dfrac{1}{k^2}$; e passando al complementare: $\Pr\{|X - m| &lt; k\sigma\} \ge 1 - \dfrac{1}{k^2}$!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Caso Continuo — 4 Passi Cristallini, Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Sciogliamo il valore assoluto in due eventi disgiunti:</strong>
+                Dire che la distanza $|X - m|$ è almeno $\varepsilon$ significa che $X$ cade in una delle due «code» esterne a $(m - \varepsilon, m + \varepsilon)$:
+                $$\{|X - m| \ge \varepsilon\} = \{X - m \le -\varepsilon\} \cup \{X - m \ge \varepsilon\} = \{X \le m - \varepsilon\} \cup \{X \ge m + \varepsilon\}$$
+                Poiché $\varepsilon &gt; 0$, si ha $m - \varepsilon &lt; m + \varepsilon$, quindi i due eventi sono <strong>mutuamente esclusivi (disgiunti)</strong>. Per additività della probabilità:
+                $$\Pr\{|X - m| \ge \varepsilon\} = \Pr\{X \le m - \varepsilon\} + \Pr\{X \ge m + \varepsilon\}$$
+              </li>
+              <li>
+                <strong>Passo 2 — Scriviamo le due probabilità come integrali di $p_X(x)$ (Eq. 14.4.2):</strong>
+                Per $X$ continua (i singoli punti $m \pm \varepsilon$ hanno probabilità nulla):
+                $$\Pr\{|X - m| \ge \varepsilon\} = \int_{-\infty}^{m - \varepsilon} p_X(x)\dd x + \int_{m + \varepsilon}^{+\infty} p_X(x)\dd x$$
+                <em>(Nota bene: $x$ è la <strong>variabile reale muta</strong> di integrazione, minuscola — <strong>non</strong> la variabile aleatoria $X$!)</em>
+              </li>
+              <li>
+                <strong>Passo 3 — Maggioriamo l'integranda <em>dentro</em> ciascun integrale:</strong>
+                Sui due domini di integrazione — cioè per ogni $x \in (-\infty, m - \varepsilon] \cup [m + \varepsilon, +\infty)$ — vale $|x - m| \ge \varepsilon$. Poiché $\varepsilon &gt; 0$, dividiamo per $\varepsilon$ ed eleviamo al quadrato (entrambi i membri sono $\ge 1 &gt; 0$, quindi il verso si conserva!):
+                $$|x - m| \ge \varepsilon \;\Longrightarrow\; \frac{|x - m|}{\varepsilon} \ge 1 \;\Longrightarrow\; \frac{(x - m)^2}{\varepsilon^2} \ge 1$$
+                Poiché inoltre <strong>$p_X(x) \ge 0$</strong> per ogni $x \in \R$ (Eq. 14.4.4), moltiplicando entrambi i membri per $p_X(x)$ otteniamo:
+                $$p_X(x) \le \frac{(x - m)^2}{\varepsilon^2}\,p_X(x) \qquad \forall\,x \text{ tale che } |x - m| \ge \varepsilon$$
+                Applicando la monotonia dell'integrale (e tenendo $(x - m)^2$ <strong>dentro</strong> gli integrali perché dipende da $x$!):
+                $$\Pr\{|X - m| \ge \varepsilon\} \le \int_{-\infty}^{m - \varepsilon} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x + \int_{m + \varepsilon}^{+\infty} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x$$
+              </li>
+              <li>
+                <strong>Passo 4 — Aggiungiamo l'integrale centrale ($\ge 0$) e riconosciamo $\sigma^2$:</strong>
+                Sull'intervallo centrale $(m - \varepsilon, m + \varepsilon)$ la funzione integranda $\frac{(x - m)^2}{\varepsilon^2}p_X(x)$ è <strong>ovunque non negativa</strong> (perché $(x - m)^2 \ge 0$, $\varepsilon^2 &gt; 0$ e $p_X(x) \ge 0$), quindi il suo integrale è $\ge 0$! Aggiungendolo, il secondo membro può solo <strong>crescere</strong> (o restare uguale) e i tre integrali si saldano in un unico integrale su tutto $\R$:
+                $$\Pr\{|X - m| \ge \varepsilon\} \le \int_{-\infty}^{m - \varepsilon} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x + \underbrace{\int_{m - \varepsilon}^{m + \varepsilon} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x}_{\ge\,0} + \int_{m + \varepsilon}^{+\infty} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x$$
+                $$= \int_{-\infty}^{+\infty} \frac{(x - m)^2}{\varepsilon^2}\,p_X(x)\dd x = \frac{1}{\varepsilon^2}\underbrace{\int_{-\infty}^{+\infty} (x - m)^2 p_X(x)\dd x}_{=\,\sigma^2} = \frac{\sigma^2}{\varepsilon^2} \quad \blacksquare$$
+                <span class="step-why"><strong>Portiamo fuori solo $\frac{1}{\varepsilon^2}$</strong> (perché è una costante positiva, indipendente da $x$!). Nota: per $0 &lt; \varepsilon \le \sigma$ il tetto $\sigma^2/\varepsilon^2 \ge 1$ è banalmente vero; la disuguaglianza diventa utile per $\varepsilon &gt; \sigma$ (es. $k = 2 \implies \le 25\%$; $k = 3 \implies \le 11.1\%$; $k = 4 \implies \le 6.25\%$)!</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="compare-grid">
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">⭐ Corollario (Garbo p. 195): $\sigma^2 = 0 \implies \Pr\{X = m\} = 1$</div>
+              <p style="margin-bottom:0;">
+                Se $\sigma^2 = 0$, per ogni $n \ge 1$ poniamo $\varepsilon = 1/n &gt; 0$: $0 \le \Pr\{|X - m| \ge 1/n\} \le 0 \cdot n^2 = 0$. Poiché $\{X \neq m\} = \bigcup_{n=1}^{+\infty} \{|X - m| \ge 1/n\}$, segue $\Pr\{X \neq m\} = 0$, ossia <strong>$\Pr\{X = m\} = 1$</strong>! <em>(Una v.a. con varianza nulla è uguale alla sua media con probabilità 1!)</em>
+              </p>
+            </div>
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">🎯 Bonus da 30L: Caso Discreto/Misto &amp; Markov</div>
+              <p style="margin-bottom:0;">
+                <strong>Discrete/miste (Garbo §14.5 Eq. 14.5.2):</strong> per includere eventuali impulsi $\delta$ esattamente in $m \pm \varepsilon$, si integrano gli estremi $(m - \varepsilon)^+$ e $(m + \varepsilon)^-$ (per v.a. discrete: $\sum_{|x_i - m| \ge \varepsilon} P_i \le \frac{1}{\varepsilon^2}\sum_i (x_i - m)^2 P_i = \frac{\sigma^2}{\varepsilon^2}$). <em>Esempio stretto:</em> $X \in \{-1, +1\}$ equiprobabile ($m = 0, \sigma^2 = 1$), per $\varepsilon = 1$: $\Pr\{|X| \ge 1\} = 1 = 1/1^2$!<br>
+                <strong>Via Markov (1 riga, generale):</strong> applicando $\Pr\{Y \ge a\} \le \E\{Y\}/a$ a $Y = (X - m)^2 \ge 0$ e $a = \varepsilon^2 &gt; 0$ si ritrova subito $\sigma^2/\varepsilon^2$!
+              </p>
+            </div>
+          </div>
+
+          <div class="intuition-box" style="margin-top:0.9rem;">
+            <div class="callout-title">📦 Box Rapido — Teorema 26 ($Z = X + Y$): SALTATO (0× in 5 Appelli!)</div>
+            <p style="margin-bottom:0;">
+              Per due variabili aleatorie <strong>statisticamente indipendenti</strong> $X$ e $Y$ (Garbo Cap. 16 §16.4 Es. 16.4, p. 201), la densità della somma $Z = X + Y$ è la <strong>convoluzione</strong> delle densità: $p_Z(z) = \int_{-\infty}^{+\infty} p_X(x)\,p_Y(z - x)\dd x = (p_X * p_Y)(z)$. <em>(Non scrivere $p_X(x) * p_Y(x)$ come nel refuso degli appunti: l'argomento finale è $z$!)</em>
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO: CHEBYSHEV VS CODE REALI
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Rapido — Chebyshev ($1/k^2$) vs Probabilità Reale delle Code</h2>
+          <p>
+            Varia $k = \varepsilon / \sigma$ e cambia la distribuzione (tutte con media $m = 0$ e varianza $\sigma^2 = 1$): vedi le due code rosse $|x - m| \ge k\sigma$ e come la curva tratteggiata $\frac{(x-m)^2}{\varepsilon^2}p_X(x)$ sta sempre <strong>sopra</strong> $p_X(x)$ sulle code (Passo 3)!
+          </p>
+
+          <div id="lab-mod8a" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title">Disuguaglianza di Chebyshev dal Vivo — Code Reali vs Tetto $1/k^2$ ($m = 0, \sigma = 1$)</div>
+                <div class="lab-sub">Sulle code ($|x| \ge k$) vale $(x^2/k^2)p_X(x) \ge p_X(x)$; aggiungendo la fascia centrale ambra otteniamo $\sigma^2/\varepsilon^2 = 1/k^2$!</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets">
+                <button class="lab-preset-btn is-active" type="button" data-dist="gauss">Gaussiana $\mathcal{N}(0, 1)$</button>
+                <button class="lab-preset-btn" type="button" data-dist="laplace">Laplace ($m=0, \sigma=1$)</button>
+                <button class="lab-preset-btn" type="button" data-dist="unif">Uniforme $[-\sqrt{3}, \sqrt{3}]$</button>
+              </div>
+              <div class="control-group" style="flex:1;min-width:200px;">
+                <label for="m8K">Soglia $k = \varepsilon / \sigma$: <strong id="m8KOut">2.00</strong></label>
+                <input id="m8K" type="range" min="0.8" max="4.0" step="0.05" value="2.0">
+              </div>
+              <div class="lab-presets">
+                <button class="lab-preset-btn" type="button" data-k="1.0">k = 1 (100%)</button>
+                <button class="lab-preset-btn is-active" type="button" data-k="2.0">k = 2 (≤ 25%)</button>
+                <button class="lab-preset-btn" type="button" data-k="3.0">k = 3 (≤ 11.1%)</button>
+                <button class="lab-preset-btn" type="button" data-k="4.0">k = 4 (≤ 6.25%)</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasMod8a" aria-label="Laboratorio interattivo Disuguaglianza di Chebyshev"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span>Pr{|X − m| ≥ kσ} reale</span><strong id="m8V1" style="color:#fb7185;">4.55%</strong></div>
+              <div class="readout-item"><span>Tetto Chebyshev 1/k²</span><strong id="m8V2" style="color:#38bdf8;">25.00%</strong></div>
+              <div class="readout-item"><span>Pr{|X − m| &lt; kσ} minima</span><strong id="m8V3" style="color:#34d399;">≥ 75.00%</strong></div>
+              <div class="readout-item"><span>Verifica disuguaglianza</span><strong id="m8V4" style="color:#34d399;">Reale ≤ 1/k² ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 25)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Ipotesi:</strong> $X$ v.a. con varianza finita $\sigma^2 &lt; \infty$ (dunque media finita $m = m_1 = \bar{X}$), $\varepsilon &gt; 0$.</li>
+            <li><strong>Passo 1 (code disgiunte):</strong> $\Pr\{|X - m| \ge \varepsilon\} = \Pr\{X \le m - \varepsilon\} + \Pr\{X \ge m + \varepsilon\}$ (disgiunti perché $\varepsilon &gt; 0$).</li>
+            <li><strong>Passo 2 (integrali):</strong> $= \int_{-\infty}^{m - \varepsilon} p_X(x)\dd x + \int_{m + \varepsilon}^{+\infty} p_X(x)\dd x$ (con $x$ minuscola!).</li>
+            <li><strong>Passo 3 (maggiorazione DENTRO):</strong> sulle due code $|x - m| \ge \varepsilon \implies \frac{(x - m)^2}{\varepsilon^2} \ge 1$; poiché $p_X(x) \ge 0$, $p_X(x) \le \frac{(x - m)^2}{\varepsilon^2}p_X(x)$ <strong>dentro</strong> gli integrali!</li>
+            <li><strong>Passo 4 (completo su $\R$):</strong> aggiungo $\int_{m - \varepsilon}^{m + \varepsilon} \frac{(x - m)^2}{\varepsilon^2}p_X(x)\dd x \ge 0$, porto fuori solo $\frac{1}{\varepsilon^2} \implies \frac{1}{\varepsilon^2}\int_{-\infty}^{+\infty}(x - m)^2 p_X(x)\dd x = \frac{\sigma^2}{\varepsilon^2}$ $\blacksquare$.</li>
+            <li><strong>Corollario:</strong> $\sigma^2 = 0 \implies \Pr\{|X - m| \ge 1/n\} = 0\;\forall n \implies \Pr\{X = m\} = 1$!</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="25"><span><strong>Teorema 25 (Disuguaglianza di Chebyshev 🔥 4×) pronto da 30L!</strong> So i 4 passi puliti con $(x - m)^2$ dentro l'integrale, $p_X(x) \ge 0$ e il corollario $\sigma^2 = 0$!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-22-24.html">← Precedente: Modulo 7 (Campionamento Th. 22–24 🔥 6×)</a>
+          <a class="btn btn-primary" href="teoremi-27-28.html">Ultimo Modulo: Modulo 9 — Teoremi 27 &amp; 28 (PSD 🔥 4× &amp; Stazionari) →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 8A (Teorema 25: Chebyshev — Versione Snella)</div>
+          <div>Fonti: Garbo 2024 (§14.4–14.5, §16.2 Es. 16.1 p. libro 195), Teoremi teoria (p. 42), Blocco Teoremi (p. 4), Domande Orale (4× su 9 CFU)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <script>
+  (() => {
+    'use strict';
+
+    function erf(x) {
+      const s = x >= 0 ? 1 : -1;
+      const a = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * a);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+      return s * y;
+    }
+
+    function setupCanvas(canvas, cssW, cssH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rectW = Math.max(300, Math.min(cssW, (canvas.parentElement && canvas.parentElement.clientWidth) || cssW));
+      const h = Math.round((rectW / cssW) * cssH);
+      canvas.width = Math.round(rectW * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform((rectW / cssW) * dpr, 0, 0, (h / cssH) * dpr, 0, 0);
+      return { ctx, w: cssW, h: cssH };
+    }
+
+    function initLabMod8a() {
+      const root = document.getElementById('lab-mod8a');
+      if (!root) return;
+      const canvas = document.getElementById('canvasMod8a');
+      const distBtns = root.querySelectorAll('[data-dist]');
+      const kIn = document.getElementById('m8K');
+      const kOut = document.getElementById('m8KOut');
+      const kBtns = root.querySelectorAll('[data-k]');
+      const v1 = document.getElementById('m8V1'), v2 = document.getElementById('m8V2'), v3 = document.getElementById('m8V3'), v4 = document.getElementById('m8V4');
+
+      let dist = 'gauss';
+      const sq2 = Math.SQRT2, sq3 = Math.sqrt(3);
+
+      function pdf(x) {
+        if (dist === 'gauss') return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+        if (dist === 'laplace') return (1 / sq2) * Math.exp(-sq2 * Math.abs(x));
+        return Math.abs(x) <= sq3 ? 1 / (2 * sq3) : 0;
+      }
+
+      function tailProb(k) {
+        if (dist === 'gauss') return 1 - erf(k / sq2);
+        if (dist === 'laplace') return Math.exp(-sq2 * k);
+        return k >= sq3 ? 0 : 1 - k / sq3;
+      }
+
+      function render() {
+        const k = parseFloat(kIn.value);
+        kOut.textContent = k.toFixed(2);
+        distBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.dist === dist));
+        kBtns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.k) - k) < 0.01));
+
+        const pr = tailProb(k);
+        const bound = Math.min(1, 1 / (k * k));
+        const rawBound = 1 / (k * k);
+        v1.textContent = `${(pr * 100).toFixed(2)}%`;
+        v2.textContent = rawBound > 1 ? `${(rawBound * 100).toFixed(1)}% (banale)` : `${(rawBound * 100).toFixed(2)}%`;
+        v3.textContent = `≥ ${((1 - bound) * 100).toFixed(2)}%`;
+        v4.textContent = `${pr.toFixed(4)} ≤ ${rawBound.toFixed(4)} ✓`;
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 30, base = 240, topY = 44, spanH = base - topY, xMax = 4.6, yMax = 0.78;
+        const tx = (x) => padL + ((x + xMax) / (2 * xMax)) * (w - padL - padR);
+        const ty = (y) => base - (Math.min(yMax, y) / yMax) * spanH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`p_X(x) vs maggiorante (x²/k²)p_X(x) · k = ${k.toFixed(2)}  →  code rosse = ${(pr * 100).toFixed(2)}%  ≤  1/k² = ${(rawBound * 100).toFixed(2)}%`, padL, 24);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL, base); ctx.lineTo(w - padR, base); ctx.moveTo(tx(0), topY - 8); ctx.lineTo(tx(0), base + 6); ctx.stroke();
+
+        // Area centrale aggiunta (x^2/k^2) p_X(x)
+        ctx.fillStyle = 'rgba(251,191,36,0.18)';
+        ctx.beginPath(); ctx.moveTo(tx(-k), base);
+        for (let i = 0; i <= 140; i++) {
+          const x = -k + (2 * k * i) / 140;
+          ctx.lineTo(tx(x), ty((x * x / (k * k)) * pdf(x)));
+        }
+        ctx.lineTo(tx(k), base); ctx.closePath(); ctx.fill();
+
+        // Code rosse p_X(x)
+        for (const [a, b] of [[-xMax, -k], [k, xMax]]) {
+          ctx.fillStyle = 'rgba(248,113,113,0.48)';
+          ctx.beginPath(); ctx.moveTo(tx(a), base);
+          for (let i = 0; i <= 100; i++) {
+            const x = a + ((b - a) * i) / 100;
+            ctx.lineTo(tx(x), ty(pdf(x)));
+          }
+          ctx.lineTo(tx(b), base); ctx.closePath(); ctx.fill();
+        }
+
+        // Linee verticali ±k
+        ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        for (const sx of [-k, k]) { ctx.beginPath(); ctx.moveTo(tx(sx), topY); ctx.lineTo(tx(sx), base); ctx.stroke(); }
+        ctx.setLineDash([]);
+
+        // Curva p_X(x)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const x = -xMax + (2 * xMax * i) / 360;
+          if (i === 0) ctx.moveTo(tx(x), ty(pdf(x))); else ctx.lineTo(tx(x), ty(pdf(x)));
+        }
+        ctx.stroke();
+
+        // Curva maggiorante (x^2/k^2) p_X(x)
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.0; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const x = -xMax + (2 * xMax * i) / 360;
+          if (i === 0) ctx.moveTo(tx(x), ty((x * x / (k * k)) * pdf(x))); else ctx.lineTo(tx(x), ty((x * x / (k * k)) * pdf(x)));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('m = 0', tx(0), base + 16);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText('m−ε', tx(-k), base + 16);
+        ctx.fillText('m+ε', tx(k), base + 16);
+
+        ctx.font = '600 10.8px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— p_X(x)', padL, h - 10);
+        ctx.fillStyle = '#fb7185'; ctx.fillText('■ Code Pr{|X−m| ≥ ε}', padL + 100, h - 10);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('-- (x−m)²/ε² · p_X(x) (area totale = 1/k²!)', padL + 290, h - 10);
+      }
+
+      distBtns.forEach((b) => b.addEventListener('click', () => { dist = b.dataset.dist; render(); }));
+      kIn.addEventListener('input', render);
+      kBtns.forEach((b) => b.addEventListener('click', () => { kIn.value = b.dataset.k; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabMod8a();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

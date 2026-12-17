@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 9 — Teoremi 27 e 28: Autocorrelazione s.d.p., PSD &amp; Stazionarietà | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 9 (Fascia S!) — Definizioni lampo di segnale aleatorio, autocorrelazione R_s, processi stazionari SSS/WSS ed ergodicità (7×!), Teorema 27 Autocorrelazione semidefinita positiva (3×), Teorema 28 Densità Spettrale di Potenza W_s(f) = F[R_s(τ)] (4×), refusi critici dei PDF corretti, videolezione Cinema 16:9 Diego Neural e Lab interattivo.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 9 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-9/manifest.js"></script>
+  <script defer src="videolezione-t27-28.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 9 (Th. 27–28 · PSD &amp; Stazionari 🔥)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-25-26.html">← Mod. 8A (Chebyshev)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-basi">SSS/WSS &amp; $R_s$</a>
+      <a href="#sec-th27">Th. 27 s.d.p. 🔥 3×</a>
+      <a href="#sec-th28">Th. 28 PSD 🔥 4×</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-check">Schema 30s</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 9">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-13-14.html"><span class="sidebar-num">5A</span><span>Th. 13–14 · Poisson 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-15-16-18.html"><span class="sidebar-num">5B</span><span>Th. 15–16 · TF Distrib. 🔥 8×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-19-21.html"><span class="sidebar-num">06</span><span>Th. 21 &amp; BIBO 🔥 3×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-22-24.html"><span class="sidebar-num">07</span><span>Th. 22–24 · Campionam. 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-25-26.html"><span class="sidebar-num">8A</span><span>Th. 25 · Chebyshev 🔥 4×</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 9 · Solo Essenziale 🔥</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-basi"><span class="sidebar-num">0</span><span>Da Zero: $R_s$, SSS/WSS &amp; Refusi</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th27"><span class="sidebar-num">T27</span><span>Teorema 27 · Autocorr. s.d.p. 🔥 3×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th28"><span class="sidebar-num">T28</span><span>Teorema 28 · PSD $W_s(f)$ 🔥 4×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>PSD &amp; Stazionarietà Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale 30s &amp; Spunta</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 27 p. 44, Th. 28 pp. 45–46, SSS/WSS p. 54)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi (pp. 4–5 — occhio ai refusi!)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (SSS/WSS/Erg. 7×, PSD 4×, Th. 27 3×)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo 2024 (§19.2–19.3, §21.1–21.2)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 9 · Parte II · Versione Snella Salva-Tempo</span>
+            <span class="badge badge-hot">🔥 PSD (Th. 28) 4× · Autocorr. s.d.p. (Th. 27) 3× · SSS/WSS/Erg. 7×</span>
+            <span class="badge badge-core">Garbo Cap. 19 &amp; Cap. 21 · Teoremi 27 e 28</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab Live</span>
+          </div>
+          <h1>Teoremi 27 e 28: Autocorrelazione s.d.p., Densità Spettrale di Potenza &amp; Stazionarietà</h1>
+          <p class="hero-subtitle">
+            Versione <strong>super mirata e senza fronzoli</strong> per chiudere subito gli ultimi due teoremi fondamentali dell'orale: <strong>Teorema 27 (3×)</strong> e <strong>Teorema 28 (4×)</strong>, preceduti soltanto dalle <strong>definizioni indispensabili</strong> (segnale aleatorio, $R_s$, SSS, WSS — che serve dentro il Th. 28! — ed ergodicità). Tutte le dimostrazioni sono spiegate da zero, senza abbreviazioni pigre, con i <strong>refusi critici dei PDF corretti</strong>! <em>(Gli esercizi li affrontiamo subito dopo nella sessione dedicata.)</em>
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 9">
+            <span class="formula-chip">$R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)\,s(t_2, \zeta)}$</span>
+            <span class="formula-chip">$\iint_{\R^2} \phi(t_1)\,R_s(t_1, t_2)\,\phi^*(t_2)\dd t_1\dd t_2 \ge 0$</span>
+            <span class="formula-chip">$W_s(f) = \overline{\lim_{T \to \infty}\dfrac{|S_T(f, \zeta)|^2}{T}} = \F[R_s(\tau)]$</span>
+            <span class="formula-chip">$|R_s(\tau)| \le R_s(0) = \int_{-\infty}^{+\infty} W_s(f)\dd f$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th27">📖 Vai subito ai Teoremi 27 e 28 ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 9">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero · R_s</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · SEGNALI ALEATORI &amp; AUTOCORRELAZIONE</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Cos'è un segnale aleatorio $s(t, \zeta)$ e come si legge</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata di stazionarietà (SSS/WSS), Teorema 27 e Teorema 28 (PSD).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 9 (SSS/WSS/Ergodico · Th. 27 · Th. 28 PSD)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — BASI DA ZERO: s(t,ζ), R_s, SSS/WSS/ERGODICO & REFUSI
+             ================================================================ -->
+        <section id="sec-basi">
+          <h2><span class="sec-num">0</span> Da Zero: $s(t, \zeta)$, Autocorrelazione $R_s$, SSS/WSS/Ergodicità &amp; Refusi PDF</h2>
+          <p>
+            Un <strong>segnale aleatorio</strong> (o <em>processo stocastico</em>, Garbo §18.1) è una funzione di due argomenti <strong>$s(t, \zeta)$</strong> che associa a ogni esito casuale $\zeta \in \Omega$ (zeta, <em>non</em> $\xi$!) una funzione del tempo $t \in \R$. Ha una <strong>doppia lettura</strong>:
+          </p>
+          <ul>
+            <li><strong>Fissato l'istante $t$:</strong> $s(t, \zeta)$ è una singola <strong>variabile aleatoria</strong> su $\Omega$ (ha un valor medio statistico $m_s(t) = \overline{s(t, \zeta)} = \E\{s(t, \zeta)\}$ e una varianza $\sigma_s^2(t) = \overline{|s(t, \zeta) - m_s(t)|^2}$).</li>
+            <li><strong>Fissato l'esito $\zeta$:</strong> $s(t, \zeta)$ è una normale funzione determinata del solo tempo $t$, detta <strong>manifestazione</strong> (o realizzazione).</li>
+          </ul>
+          <p>
+            <em>Notazione di Garbo:</em> la <strong>soprallineatura</strong> $\overline{\,\cdot\,}$ indica sempre la <strong>media statistica</strong> (d'insieme, cioè rispetto a $\zeta$); le parentesi $\langle \cdot \rangle$ indicano la <strong>media temporale</strong> lungo una singola manifestazione.
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">📌 Funzione di Autocorrelazione $R_s$ — Convenzione Esatta di Garbo &amp; Proprietà (Orale 25/06/2021 · §21.1)</div>
+            <p style="margin-bottom:0.45rem;">
+              <strong>Definizione (Garbo Eq. 21.1.1 — è coniugato il PRIMO fattore!):</strong>
+              $$R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)\,s(t_2, \zeta)} \qquad \xrightarrow{\;\text{caso WSS, } \tau = t_2 - t_1\;} \qquad R_s(\tau) = R_s(t, t + \tau) = \overline{s^*(t, \zeta)\,s(t + \tau, \zeta)}$$
+              <em>(Stessa convenzione del caso determinato $\gamma(\tau) = \int s(t+\tau)s^*(t)\dd t$ vista in Wiener-Khinchine Th. 17!)</em>
+            </p>
+            <ul style="margin-bottom:0;">
+              <li><strong>Diagonale / origine:</strong> $R_s(t, t) = \overline{|s(t, \zeta)|^2} \ge 0$; nel caso WSS, $R_s(0) = \overline{|s(t, \zeta)|^2} \ge 0$ (costante, ed è anche la potenza media totale $\int_{-\infty}^{+\infty} W_s(f)\dd f$).</li>
+              <li><strong>Simmetria hermitiana:</strong> $R_s(t_2, t_1) = R_s^*(t_1, t_2)$; nel caso WSS, $R_s(-\tau) = R_s^*(\tau)$ (se $s$ è <strong>reale</strong>, $R_s(-\tau) = R_s(\tau)$ è <strong>pari</strong>!).</li>
+              <li><strong>Semidefinita positiva (Th. 27):</strong> $\iint_{\R^2} \phi(t_1) R_s(t_1, t_2) \phi^*(t_2)\dd t_1\dd t_2 \ge 0$ per ogni $\phi \in \Ltwo$.</li>
+              <li><strong>Massimo in modulo nell'origine:</strong> $|R_s(t_1, t_2)| \le \sqrt{R_s(t_1, t_1)}\sqrt{R_s(t_2, t_2)}$; nel caso WSS, <strong>$|R_s(\tau)| \le R_s(0)$</strong>.</li>
+            </ul>
+          </div>
+
+          <h3>⏱️ Le 3 Definizioni Lampo da 5 Minuti (Chiestissime: 7× su 5 Appelli! · Garbo §19.2–19.3)</h3>
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🔒 Stazionario in Senso Stretto (SSS · 3×)</h4>
+              <p style="margin-bottom:0;">
+                Le densità di probabilità di <strong>qualsiasi ordine $n \in \N$</strong> sono invarianti per traslazione temporale $\forall\,T \in \R$ (Eq. 19.2.1):
+                $$p_{s(t_1)\dots s(t_n)}(x_1,\dots,x_n) = p_{s(t_1+T)\dots s(t_n+T)}(x_1,\dots,x_n)$$
+                <em>(Se vale solo per $n \le k$: stazionario di ordine $k$.)</em>
+              </p>
+            </div>
+            <div class="compare-card">
+              <h4>🔓 Stazionario in Senso Lato (WSS · 2× — serve in Th. 28!)</h4>
+              <p style="margin-bottom:0;">
+                Bastano due condizioni (Eq. 19.2.4, con momenti finiti):<br>
+                (a) valor medio costante: <strong>$\overline{s(t, \zeta)} = \text{cost.}$</strong>;<br>
+                (b) autocorrelazione funzione della sola differenza $\tau = t_2 - t_1$: <strong>$R_s(t_1, t_2) = R_s(t_2 - t_1)$</strong>.<br>
+                <strong>SSS $\implies$ WSS</strong> (se i momenti esistono); <strong>WSS $\not\implies$ SSS</strong>, <em>tranne</em> per i <strong>segnali gaussiani</strong> dove <strong>WSS $\iff$ SSS</strong> (§20.5)!
+              </p>
+            </div>
+          </div>
+          <div class="intuition-box">
+            <div class="callout-title">🔄 Processo Ergodico (2× — Orale 21/01: «cos'è e se è stazionario»)</div>
+            <p style="margin-bottom:0;">
+              Un segnale aleatorio è <strong>ergodico</strong> se <strong>qualsiasi media temporale</strong> calcolata su una singola manifestazione coincide con la corrispondente <strong>media statistica</strong> (d'insieme) e non dipende dalla manifestazione scelta (quasi certamente). In pratica si distingue spesso: <em>ergodico in media</em> ($\langle s(t)\rangle = \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^T s(t, \zeta)\dd t = \overline{s(t, \zeta)}$) ed <em>ergodico in autocorrelazione</em> ($\gamma_s(\tau) = R_s(\tau)$).<br>
+              <strong>Domanda secca di Garbo: «Se è ergodico, è stazionario?»</strong> — <strong>SÌ!</strong> La stazionarietà in senso stretto è condizione <em>necessaria</em> per l'ergodicità piena (e la WSS per l'ergodicità in media e autocorrelazione). <strong>NON vale il viceversa:</strong> $s(t, \zeta) = A(\zeta)$ (costante aleatoria con $\sigma_A^2 &gt; 0$) è SSS, ma $\langle s(t)\rangle = A(\zeta) \neq \overline{A}$, quindi <strong>non</strong> è ergodico!<br>
+              <em>Controesempio sicuro WSS ma NON SSS (da usare al posto di Garbo Es. 19.4, che è sbagliato!):</em> $s(t) = \cos(2\pi f_0 t + \varphi)$ con $\varphi$ uniforme su $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$ ha $\overline{s(t)} = 0$ e $R_s(t_1, t_2) = \frac{1}{2}\cos(2\pi f_0(t_2 - t_1))$ (WSS), ma $s(0) \in \{-1, 0, +1\}$ mentre $s(\frac{1}{8f_0}) \in \{-\frac{\sqrt{2}}{2}, +\frac{\sqrt{2}}{2}\}$ (non SSS!).
+            </p>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 7 Refusi Critici dei PDF Ufficiali su Th. 27 &amp; 28 (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong><code>Teoremi teoria</code> p. 44 (Th. 27):</strong> nella tesi stampa $\iint \phi(t_1) R_s(\mathbf{x, y}) \phi^*(t_2)\dd t_1\dd t_2 \ge 0$ mischiando le variabili $x, y$ con $t_1, t_2$! Deve essere <strong>$R_s(t_1, t_2)$</strong>.</li>
+              <li><strong><code>Blocco Teoremi</code> p. 4 (Th. 27) — 4 errori in una riga:</strong> stampa $\iint \phi(\mathbf{t}) R_s(t_1, t_2) \phi^*(\mathbf{t})\,\mathbf{\dd t}$ senza pedici $t_1, t_2$, senza $\dd t_1\dd t_2$ e senza $\ge 0$ dopo l'integrale! Inoltre chiama «Ipotesi» la variabile ausiliaria $X = \int \phi(t)s^*(t,\zeta)\dd t$ (l'ipotesi vera è $\phi \in \Ltwo$!).</li>
+              <li><strong><code>Teoremi teoria</code> p. 45 (Th. 28) — Segni meno persi!</strong> Nella 1ª riga stampa $e^{\mathbf{+}j2\pi f(t_2 - t_1)}$ invece di <strong>$e^{-j2\pi f(t_2 - t_1)}$</strong>, e poi stampa $e^{\mathbf{+}j2\pi f(t_2 - t_1 - \tau)}$ invece di <strong>$e^{-j2\pi f(t_2 - t_1 - \tau)}$</strong> (anche in Garbo Eq. 21.2.8 manca il meno: la formula finale si salva solo perché $\delta$ è pari!).</li>
+              <li><strong><code>Blocco Teoremi</code> p. 5 (Th. 28) — Errore concettuale finale:</strong> stampa <code>w_s(f, ζ) = R_s(τ) ⇒ W_s(f) = F[R_s(τ)]</code> confondendo la PSD di una singola manifestazione con l'antitrasformata di $W_s(f)$! La riga giusta è <strong>$\F^{-1}[W_s(f)] = R_s(\tau) \implies W_s(f) = \F[R_s(\tau)]$</strong>.</li>
+              <li><strong>Garbo 2024 p. 253 e p. 255:</strong> a p. 253 dice «primo momento assoluto del secondo ordine» (è il <strong>secondo</strong> momento assoluto del <strong>primo</strong> ordine!); in Eq. (21.2.6) compare un carattere spurio <code>&lt;</code> prima di $\dd t_1\dd t_2$; a p. 233 <strong>Esempio 19.4</strong> (controesempio WSS non SSS) sbaglia i calcoli ($(-\sin)^2 = -\sin^2$!) e il segnale non è nemmeno WSS — usa quello con $\varphi \in \{0, \pi/2, \pi, 3\pi/2\}$ qui sopra!</li>
+              <li><strong><code>Teoremi teoria</code> p. 58 e p. 60:</strong> a p. 58 stampa $R_s(t_2, t_1) = R_s(t_2 - t_1)$ invece di <strong>$R_s(t_1 - t_2)$</strong> (oppure $R_s(t_1, t_2) = R_s(t_2 - t_1)$); a p. 60 dà solo l'ergodicità in media e non la definizione generale.</li>
+              <li><strong><code>Dispensa TDS</code> (Sollazzo) §16.2 &amp; §16.5:</strong> toglie le barre di modulo a $|R_s(\tau)| \le R_s(0)$ e in Eq. (16.5.4) scrive $W_s(f) = \F[R_s(t, t + \tau)]$ senza la media temporale $\lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}$!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 27 — AUTOCORRELAZIONE SEMIDEFINITA POSITIVA (🔥 3×!)
+             ================================================================ -->
+        <section id="sec-th27">
+          <h2><span class="sec-num">T27</span> 🏆 Teorema 27 — L'Autocorrelazione $R_s(t_1, t_2)$ è Semidefinita Positiva <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesto 3× su 5 Appelli!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>09/07/2021 ×2</strong> (p. 3) e <strong>17/09/2021</strong> (p. 4, dove uno studente ha scritto «definita positiva» — tu di' sempre <strong>semidefinita positiva</strong>, perché vale $\ge 0$ e non necessariamente $&gt; 0$!). Dimostrazione cortissima da 6 righe!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 27 (Garbo Cap. 21 §21.1 Eqs. 21.1.10–21.1.12, p. 253 · Teoremi teoria p. 44)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t, \zeta)$ un segnale aleatorio (reale o complesso) a tempo continuo, con funzione di autocorrelazione $R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)\,s(t_2, \zeta)}$, e sia $\phi(t) \in \Ltwo$ una qualunque funzione determinata (in generale complessa) a quadrato sommabile <em>(tale da garantire l'esistenza dell'integrale e lo scambio tra media statistica e integrale)</em>.<br>
+              <strong>Tesi:</strong> La funzione di autocorrelazione $R_s(t_1, t_2)$ è <strong>semidefinita positiva</strong>, ovvero per ogni $\phi \in \Ltwo$:
+              $$\iint_{\R^2} \phi(t_1)\,R_s(t_1, t_2)\,\phi^*(t_2)\dd t_1\dd t_2 \ge 0$$
+              <em>(Nel caso WSS diventa $\iint_{\R^2} \phi(t_1)\,R_s(t_2 - t_1)\,\phi^*(t_2)\dd t_1\dd t_2 \ge 0$. Non è richiesta la stazionarietà per il Th. 27!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Garbo Eqs. 21.1.10–21.1.12 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Costruiamo la variabile aleatoria ausiliaria $S_\phi(\zeta)$ (Eq. 21.1.11):</strong>
+                Fissata $\phi(t) \in \Ltwo$, definiamo la variabile aleatoria (in generale complessa):
+                $$S_\phi(\zeta) = \int_{-\infty}^{+\infty} \phi(t)\,s^*(t, \zeta)\dd t$$
+                <span class="step-why"><strong>Perché scegliamo $s^*(t, \zeta)$ coniugato?</strong> Semplicemente per allinearci subito alla convenzione di Garbo $R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)s(t_2, \zeta)}$ (in cui è coniugato il primo fattore!).</span>
+              </li>
+              <li>
+                <strong>Passo 2 — Partiamo da $\overline{|S_\phi(\zeta)|^2} \ge 0$ (Eq. 21.1.12):</strong>
+                Poiché il modulo quadro $|S_\phi(\zeta)|^2$ è reale e $\ge 0$ per ogni esito $\zeta \in \Omega$, anche il suo valore medio statistico (<em>secondo momento assoluto del primo ordine</em>) è reale e non negativo:
+                $$0 \le \overline{|S_\phi(\zeta)|^2} = \overline{\left|\int_{-\infty}^{+\infty} \phi(t)\,s^*(t, \zeta)\dd t\right|^2}$$
+              </li>
+              <li>
+                <strong>Passo 3 — Usiamo $|z|^2 = z \cdot z^*$ con due variabili mute distinte $t_1$ e $t_2$:</strong>
+                Per poter moltiplicare e accorpare i due integrali senza confondere le variabili di integrazione, chiamiamo $t_1$ la variabile del primo integrale e $t_2$ quella del secondo:
+                $$\overline{|S_\phi(\zeta)|^2} = \overline{\left(\int_{-\infty}^{+\infty} \phi(t_1)\,s^*(t_1, \zeta)\dd t_1\right)\left(\int_{-\infty}^{+\infty} \phi(t_2)\,s^*(t_2, \zeta)\dd t_2\right)^*}$$
+              </li>
+              <li>
+                <strong>Passo 4 — Coniughiamo il secondo integrale e accorpiamo in un integrale doppio:</strong>
+                Applicando $(a \cdot b)^* = a^* \cdot b^*$ e $(s^*)^* = s$ nel secondo fattore:
+                $$\overline{|S_\phi(\zeta)|^2} = \overline{\left(\int_{-\infty}^{+\infty} \phi(t_1)\,s^*(t_1, \zeta)\dd t_1\right)\left(\int_{-\infty}^{+\infty} \phi^*(t_2)\,s(t_2, \zeta)\dd t_2\right)} = \overline{\iint_{\R^2} \phi(t_1)\,s^*(t_1, \zeta)\,s(t_2, \zeta)\,\phi^*(t_2)\dd t_1\dd t_2}$$
+              </li>
+              <li>
+                <strong>Passo 5 — Scambiamo media statistica e integrale doppio (linearità / Fubini):</strong>
+                Portiamo la soprallineatura dentro l'integrale. Poiché $\phi(t_1)$ e $\phi^*(t_2)$ sono funzioni <strong>determinate</strong> (non dipendono da $\zeta$!), restano fuori dalla media statistica:
+                $$\overline{|S_\phi(\zeta)|^2} = \iint_{\R^2} \phi(t_1)\,\overline{s^*(t_1, \zeta)\,s(t_2, \zeta)}\,\phi^*(t_2)\dd t_1\dd t_2$$
+              </li>
+              <li>
+                <strong>Passo 6 — Riconosciamo $R_s(t_1, t_2)$ e concludiamo:</strong>
+                Sostituendo $\overline{s^*(t_1, \zeta)\,s(t_2, \zeta)} = R_s(t_1, t_2)$ otteniamo esattamente la tesi:
+                $$\iint_{\R^2} \phi(t_1)\,R_s(t_1, t_2)\,\phi^*(t_2)\dd t_1\dd t_2 = \overline{|S_\phi(\zeta)|^2} \ge 0 \quad \blacksquare$$
+                <span class="step-why"><strong>Dettaglio da 30L (corollario Eqs. 21.1.13–21.1.17):</strong> scegliendo in senso distribuzionale $\phi(t) = \lambda\delta(t - t_1) + \mu\delta(t - t_2)$ ($\lambda, \mu \in \C$), l'integrale doppio diventa una forma hermitiana $\ge 0$, il cui determinante $\ge 0$ dimostra $|R_s(t_1, t_2)| \le \sqrt{R_s(t_1, t_1)R_s(t_2, t_2)}$ (e per WSS: $|R_s(\tau)| \le R_s(0)$)! Inoltre è <em>semi</em>definita ($\ge 0$) perché per un processo costante o sinusoidale può succedere $S_\phi(\zeta) = 0$ anche con $\phi \not\equiv 0$!</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 28 — DENSITÀ SPETTRALE DI POTENZA PSD (🔥 4×!)
+             ================================================================ -->
+        <section id="sec-th28">
+          <h2><span class="sec-num">T28</span> 🏆🏆 Teorema 28 — Densità Spettrale di Potenza di un Segnale Aleatorio <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesto 4× (4 Appelli su 5!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>25/06/2021</strong> (p. 2), <strong>09/07/2021</strong> (p. 3), <strong>17/09/2021</strong> (p. 4), <strong>21/01/2022</strong> (p. 6) — il teorema di <em>Wiener–Khinchine per segnali aleatori</em>! Nota bene il trucco di Garbo: <strong>non</strong> fa la sostituzione $t_2 - t_1 = \tau$ direttamente, ma calcola <strong>l'antitrasformata $\F^{-1}[W_s(f)]$</strong> per far comparire $\delta(t_2 - t_1 - \tau)$!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 28 (Garbo Cap. 21 §21.2 Eqs. 21.2.1–21.2.15, pp. 254–256 · Teoremi teoria pp. 45–46)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t, \zeta)$ un segnale aleatorio (reale o complesso) le cui manifestazioni abbiano <strong>quasi tutte potenza specifica finita</strong> (l'insieme delle manifestazioni di potenza non limitata ha probabilità nulla). Supponiamo inoltre che $s(t, \zeta)$ sia <strong>stazionario almeno in senso lato (WSS)</strong>, così che $R_s(t_1, t_2) = R_s(t_2 - t_1)$ <em>(e che siano leciti gli scambi tra limite, media statistica e integrali)</em>.<br>
+              <strong>Tesi:</strong> La densità spettrale di potenza (PSD) $W_s(f)$ del segnale aleatorio coincide con la trasformata di Fourier della sua funzione di autocorrelazione $R_s(\tau)$:
+              $$W_s(f) = \F[R_s(\tau)] = \int_{-\infty}^{+\infty} R_s(\tau)\,e^{-j2\pi f\tau}\dd\tau$$
+              Inoltre $W_s(f)$ è <strong>reale e non negativa</strong> ($W_s(f) \ge 0$), e se $s(t, \zeta)$ è reale è anche <strong>pari</strong> ($W_s(-f) = W_s(f)$).
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Garbo Eqs. 21.2.1–21.2.11 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Tronchiamo una generica manifestazione su $[-T/2, T/2]$ (Eqs. 21.2.2–21.2.3):</strong>
+                Poiché una manifestazione $s(t, \zeta)$ ha potenza finita (non energia finita!), la tronchiamo con la finestra $\Pi(t/T)$ ($T &gt; 0$):
+                $$s_T(t, \zeta) = s(t, \zeta)\,\Pi\!\left(\frac{t}{T}\right) \;\Longrightarrow\; S_T(f, \zeta) = \int_{-\infty}^{+\infty} s_T(t, \zeta)\,e^{-j2\pi f t}\dd t = \int_{-T/2}^{T/2} s(t, \zeta)\,e^{-j2\pi f t}\dd t$$
+              </li>
+              <li>
+                <strong>Passo 2 — PSD della singola manifestazione e PSD del segnale aleatorio (Eqs. 21.2.1 &amp; 21.2.4):</strong>
+                Per la singola manifestazione fissata $\zeta$ (come per un segnale determinato di potenza, §7.6):
+                $$w_s(f, \zeta) = \lim_{T \to \infty} \frac{|S_T(f, \zeta)|^2}{T} = \lim_{T \to \infty} \frac{S_T^*(f, \zeta)\,S_T(f, \zeta)}{T} \ge 0$$
+                La densità spettrale di potenza del segnale aleatorio si definisce come la sua <strong>media statistica</strong>:
+                $$W_s(f) = \overline{w_s(f, \zeta)} = \overline{\lim_{T \to \infty} \frac{|S_T(f, \zeta)|^2}{T}}$$
+                <span class="step-why"><strong>Nota di rigore da 30L:</strong> per molti processi il limite puntuale $w_s(f, \zeta)$ oscilla da realizzazione a realizzazione (<em>periodogramma</em>); per questo si scambia subito media e limite, scrivendo $W_s(f) = \lim_{T \to \infty} \frac{\overline{|S_T(f, \zeta)|^2}}{T}$ (esattamente il passo successivo di Garbo!).</span>
+              </li>
+              <li>
+                <strong>Passo 3 — Sviluppiamo $S_T^*(f, \zeta)\,S_T(f, \zeta)$ con due variabili $t_1, t_2$ (Eq. 21.2.5):</strong>
+                Scriviamo $S_T^*(f, \zeta) = \int_{-T/2}^{T/2} s^*(t_1, \zeta)\,e^{+j2\pi f t_1}\dd t_1$ e $S_T(f, \zeta) = \int_{-T/2}^{T/2} s(t_2, \zeta)\,e^{-j2\pi f t_2}\dd t_2$. Unendo gli esponenziali: $e^{+j2\pi f t_1} e^{-j2\pi f t_2} = \mathbf{e^{-j2\pi f(t_2 - t_1)}}$ (<em>attento al segno meno!</em>). Scambiando $\lim_{T \to \infty}$ e media statistica:
+                $$W_s(f) = \lim_{T \to \infty} \frac{1}{T}\,\overline{\int_{-T/2}^{T/2}\int_{-T/2}^{T/2} s^*(t_1, \zeta)\,s(t_2, \zeta)\,e^{-j2\pi f(t_2 - t_1)}\dd t_1\dd t_2}$$
+              </li>
+              <li>
+                <strong>Passo 4 — Portiamo la media statistica dentro l'integrale doppio (Eq. 21.2.6):</strong>
+                L'esponenziale è determinato (esce dalla media!), mentre $\overline{s^*(t_1, \zeta)\,s(t_2, \zeta)} = R_s(t_1, t_2)$:
+                $$W_s(f) = \lim_{T \to \infty} \frac{1}{T} \int_{-T/2}^{T/2}\int_{-T/2}^{T/2} R_s(t_1, t_2)\,e^{-j2\pi f(t_2 - t_1)}\dd t_1\dd t_2$$
+                <em>(Questa formula vale già in generale, anche per segnali <strong>non</strong> stazionari!)</em>
+              </li>
+              <li>
+                <strong>Passo 5 — Trucco di Garbo: calcoliamo l'antitrasformata $\F^{-1}[W_s(f)]$ (Eq. 21.2.7):</strong>
+                Moltiplichiamo per $e^{+j2\pi f\tau}$, integriamo in $f \in (-\infty, +\infty)$ e scambiamo limite e integrali (in senso distribuzionale):
+                $$\F^{-1}[W_s(f)] = \int_{-\infty}^{+\infty} W_s(f)\,e^{j2\pi f\tau}\dd f = \lim_{T \to \infty} \frac{1}{T} \int_{-T/2}^{T/2}\int_{-T/2}^{T/2} R_s(t_1, t_2) \left(\int_{-\infty}^{+\infty} e^{-j2\pi f(t_2 - t_1 - \tau)}\dd f\right) \dd t_1\dd t_2$$
+                <em>(Verifica dell'esponente: $-j2\pi f(t_2 - t_1) + j2\pi f\tau = -j2\pi f(t_2 - t_1 - \tau)$ ✓!)</em>
+              </li>
+              <li>
+                <strong>Passo 6 — Riconosciamo la $\delta$ di Dirac nell'integrale in frequenza (Eq. 21.2.8):</strong>
+                Nel senso delle distribuzioni, l'integrale della costante $1$ moltiplicata per $e^{-j2\pi f u}$ è la trasformata di Fourier di $1$, cioè $\delta(u)$ (con $u = t_2 - t_1 - \tau$):
+                $$\int_{-\infty}^{+\infty} e^{-j2\pi f(t_2 - t_1 - \tau)}\dd f = \delta(t_2 - t_1 - \tau)$$
+                <em>(Poiché $\delta$ è pari, vale lo stesso anche con $+j$, ma teniamo $-j$ per coerenza col passo precedente!)</em>
+              </li>
+              <li>
+                <strong>Passo 7 — Integriamo in $t_2$ e gestiamo gli estremi $[-T/2, T/2]$ (Eq. 21.2.9):</strong>
+                La $\delta\big(t_2 - (t_1 + \tau)\big)$ campiona $R_s(t_1, t_2)$ in $t_2 = t_1 + \tau$ (purché $t_1 + \tau \in [-T/2, T/2]$; la fascia di bordo esclusa ha larghezza finita $|\tau|$, e divisa per $T$ scompare per $T \to \infty$!). Rinominiamo $t_1 = t$:
+                $$\int_{-\infty}^{+\infty} W_s(f)\,e^{j2\pi f\tau}\dd f = \lim_{T \to \infty} \frac{1}{T} \int_{-T/2}^{T/2} R_s(t, t + \tau)\dd t$$
+                <span class="step-why"><strong>Dettaglio esatto sugli estremi (da 30L):</strong> per $T &gt; |\tau|$, intersecando $t_1 \in [-T/2, T/2]$ con $t_1 + \tau \in [-T/2, T/2]$ resta un intervallo di lunghezza $T - |\tau|$ (cioè $[-T/2, T/2 - \tau]$ se $\tau \ge 0$, oppure $[-T/2 - \tau, T/2]$ se $\tau &lt; 0$). Per $T \to \infty$, la differenza rispetto a $\int_{-T/2}^{T/2}$ è $O(|\tau|/T) \to 0$!</span>
+              </li>
+              <li>
+                <strong>Passo 8 — Applichiamo la stazionarietà WSS e concludiamo (Eqs. 21.2.10–21.2.11):</strong>
+                Poiché il segnale è WSS, $R_s(t, t + \tau) = R_s(\tau)$ <strong>non dipende da $t$</strong> ed esce dall'integrale! Con gli estremi esatti $\lim_{T\to\infty}\frac{T - |\tau|}{T} R_s(\tau) = \lim_{T\to\infty}\left(1 - \frac{|\tau|}{T}\right) R_s(\tau) = R_s(\tau)$ (e con Garbo $\lim_{T\to\infty}\frac{1}{T}\cdot T\,R_s(\tau) = R_s(\tau)$):
+                $$\F^{-1}[W_s(f)] = R_s(\tau) \;\Longrightarrow\; W_s(f) = \F[R_s(\tau)] \quad \blacksquare$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="compare-grid">
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">⚡ I 2 Corollari Rapidi (Garbo Eqs. 21.2.12–21.2.15)</div>
+              <ul style="margin-bottom:0;">
+                <li><strong>Segnale NON stazionario:</strong> ponendo $\phi_s(\tau) = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} R_s(t, t + \tau)\dd t$ (autocorrelazione mediata nel tempo), dal Passo 7 segue $W_s(f) = \F[\phi_s(\tau)]$.</li>
+                <li><strong>Segnale ergodico in autocorrelazione:</strong> $R_s(\tau) = \gamma_s(\tau) \implies W_s(f) = \F[R_s(\tau)] = \F[\gamma_s(\tau)]$ (basta una sola manifestazione!).</li>
+              </ul>
+            </div>
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">💡 Perché un segnale ad energia finita NON è stazionario?</div>
+              <p style="margin-bottom:0;">
+                Se $s(t, \zeta)$ ha energia finita, allora $W_s(f) \equiv 0$. Se fosse anche WSS, per il Th. 28 seguirebbe $R_s(\tau) \equiv 0 \implies R_s(0) = \overline{|s(t, \zeta)|^2} = 0$! Quindi l'unico segnale ad energia finita stazionario è quello identicamente nullo (con probabilità 1)!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO 2-IN-1: R_s <-> W_s & STAZIONARIETÀ
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Rapido — $R_s(\tau) \leftrightarrow W_s(f)$ &amp; Stazionarietà vs Ergodicità</h2>
+          <p>
+            Due viste rapide per fissare subito i concetti visivamente: (1) coppie notevoli $R_s(\tau) \leftrightarrow W_s(f)$ del Th. 28 (verifica $|R_s(\tau)| \le R_s(0)$ e $W_s(f) \ge 0$!); (2) 5 manifestazioni a confronto per capire al volo <em>stazionario</em> ed <em>ergodico</em>!
+          </p>
+
+          <div id="lab-mod9" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title" id="lab9Title">Modalità 1 — Teorema 28 dal Vivo: Autocorrelazione $R_s(\tau)$ e PSD $W_s(f) = \F[R_s(\tau)]$</div>
+                <div class="lab-sub" id="lab9Sub">Osserva che $R_s(\tau)$ è massima in $\tau = 0$ ($|R_s(\tau)| \le R_s(0)$) e $W_s(f)$ è sempre reale e $\ge 0$ (area totale $= R_s(0)$)!</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets" style="width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-mode="psd">📈 1. Coppie $R_s(\tau) \leftrightarrow W_s(f)$ (Th. 28)</button>
+                <button class="lab-preset-btn" type="button" data-mode="stat">🎲 2. Manifestazioni: SSS vs Ergodico vs Non Staz.</button>
+              </div>
+
+              <div id="m9PsdCtrl" style="display:flex;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="lab-presets">
+                  <button class="lab-preset-btn is-active" type="button" data-proc="exp">Gauss–Markov ($e^{-\alpha|\tau|}$)</button>
+                  <button class="lab-preset-btn" type="button" data-proc="bl">Rumore bianco banda $B$ ($\sinc$)</button>
+                  <button class="lab-preset-btn" type="button" data-proc="tri">Triangolare ($\operatorname{tri}(\tau\alpha)$)</button>
+                </div>
+                <div class="control-group" style="flex:1;min-width:190px;">
+                  <label for="m9Param">Parametro $\alpha$ (o $B$): <strong id="m9ParamOut">1.50</strong></label>
+                  <input id="m9Param" type="range" min="0.5" max="3.5" step="0.1" value="1.5">
+                </div>
+              </div>
+
+              <div id="m9StatCtrl" style="display:none;flex-wrap:wrap;gap:0.6rem;width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-stype="const">Costante aleatoria $A(\zeta)$ — SSS, NON ergodico!</button>
+                <button class="lab-preset-btn" type="button" data-stype="cos">$\cos(2\pi f_0 t + \varphi)$ — SSS &amp; ergodico!</button>
+                <button class="lab-preset-btn" type="button" data-stype="drift">Deriva $0.5 t + N(\zeta)$ — NON stazionario!</button>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasMod9" aria-label="Laboratorio interattivo PSD e stazionarietà"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span id="m9L1">Potenza media R_s(0)</span><strong id="m9V1" style="color:#38bdf8;">1.000</strong></div>
+              <div class="readout-item"><span id="m9L2">Picco PSD W_s(0)</span><strong id="m9V2" style="color:#34d399;">1.333</strong></div>
+              <div class="readout-item"><span id="m9L3">Proprietà |R_s| ≤ R_s(0)</span><strong id="m9V3" style="color:#fbbf24;">Sempre vera ✓</strong></div>
+              <div class="readout-item"><span id="m9L4">Area ∫ W_s(f) df</span><strong id="m9V4" style="color:#a78bfa;">= R_s(0) = 1.000 ✓</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 27, 28)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Autocorrelazione &amp; SSS/WSS/Ergodico (7×):</strong> $R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)s(t_2, \zeta)}$ (coniugato il <strong>primo</strong>!). <strong>SSS:</strong> tutte le pdf di ordine $n$ invarianti per traslazione $T$. <strong>WSS:</strong> $\overline{s(t)} = \text{cost.}$ e $R_s(t_1, t_2) = R_s(t_2 - t_1)$ (SSS $\implies$ WSS; inverso falso, tranne Gaussiani!). <strong>Ergodico:</strong> ogni media temporale su una manifestazione $=$ media statistica $\implies$ <strong>è sempre stazionario</strong> (inverso falso: $s(t, \zeta) = A(\zeta)$!).</li>
+            <li><strong>Teorema 27 — $R_s$ semidefinita positiva (🔥 3×):</strong> (1) Definisco $S_\phi(\zeta) = \int \phi(t)s^*(t, \zeta)\dd t$ ($\phi \in \Ltwo$) → (2) $\overline{|S_\phi|^2} \ge 0$ → (3) Scrivo $z \cdot z^*$ con <strong>due variabili $t_1, t_2$</strong> → (4) Coniugo il secondo integrale ($(s^*)^* = s$) e accorpo → (5) Porto $\overline{\,\cdot\,}$ dentro (su $s^*(t_1)s(t_2)$) → (6) $\iint \phi(t_1)R_s(t_1, t_2)\phi^*(t_2)\dd t_1\dd t_2 \ge 0$ $\blacksquare$.</li>
+            <li><strong>Teorema 28 — PSD $W_s(f)$ (🔥 4×):</strong> (1) Tronco $s_T = s\Pi(t/T)$, trasformo in $S_T(f, \zeta)$ → (2) $w_s(f, \zeta) = \lim_{T\to\infty}\frac{|S_T|^2}{T}$, $W_s(f) = \overline{w_s(f, \zeta)}$ → (3) Scambio limite/media, scrivo $S_T^*(t_1)S_T(t_2)$ con <strong>$e^{-j2\pi f(t_2 - t_1)}$</strong>, porto dentro $\overline{\,\cdot\,} \to R_s(t_1, t_2)$ → (4) Antitrasformo $\F^{-1}[W_s(f)]$: l'integrale $\int e^{-j2\pi f(t_2 - t_1 - \tau)}\dd f$ dà <strong>$\delta(t_2 - t_1 - \tau)$</strong> → (5) Integro in $t_2$: $\lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} R_s(t, t + \tau)\dd t$ (fascia di bordo $O(|\tau|/T) \to 0$) → (6) WSS: $R_s(t, t + \tau) = R_s(\tau)$ esce $\implies \F^{-1}[W_s(f)] = R_s(\tau) \implies W_s(f) = \F[R_s(\tau)]$ $\blacksquare$.</li>
+          </ul>
+          <div class="intuition-box" style="margin-top:0.85rem;">
+            <p style="margin-bottom:0;"><strong>📝 Esercizi rimandati al prossimo step:</strong> come concordato, qui abbiamo tenuto solo teoria e dimostrazioni pulite dei Teoremi 25, 27 e 28. Quando sei pronto, chiedimi gli esercizi e li affrontiamo subito!</p>
+          </div>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="27"><span><strong>Teorema 27 (Autocorrelazione s.d.p. 🔥 3×) pronto!</strong> So partire da $S_\phi(\zeta) = \int \phi(t)s^*(t, \zeta)\dd t$ e usare correttamente $t_1, t_2$ e la coniugazione!</span></label></li>
+            <li><label><input type="checkbox" data-th="28"><span><strong>Teorema 28 (PSD $W_s(f) = \F[R_s(\tau)]$ 🔥 4×) + SSS/WSS/Ergodico pronti!</strong> So tutti i passi con $e^{-j2\pi f(t_2 - t_1)}$, antitrasformata, $\delta(t_2 - t_1 - \tau)$ e WSS!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-25-26.html">← Precedente: Modulo 8A (Teorema 25 — Chebyshev 🔥 4×)</a>
+          <a class="btn btn-primary" href="../index.html">🎉 Fine Teoremi Esame — Torna all'Indice Principale →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 9 (Teoremi 27 e 28 + SSS/WSS/Ergodicità — Versione Snella)</div>
+          <div>Fonti: Garbo 2024 (§18.1, §19.1–19.3, §20.5, §21.1–21.2), Teoremi teoria (pp. 44–46, 54, 58, 60), Blocco Teoremi (pp. 4–5), Domande Orale (SSS/WSS/Erg. 7×, PSD 4×, Th. 27 3×)</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <script>
+  (() => {
+    'use strict';
+
+    function sinc(x) { return Math.abs(x) < 1e-6 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x); }
+    function tri(x) { const a = Math.abs(x); return a < 1 ? 1 - a : 0; }
+
+    function setupCanvas(canvas, cssW, cssH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rectW = Math.max(300, Math.min(cssW, (canvas.parentElement && canvas.parentElement.clientWidth) || cssW));
+      const h = Math.round((rectW / cssW) * cssH);
+      canvas.width = Math.round(rectW * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform((rectW / cssW) * dpr, 0, 0, (h / cssH) * dpr, 0, 0);
+      return { ctx, w: cssW, h: cssH };
+    }
+
+    function initLabMod9() {
+      const root = document.getElementById('lab-mod9');
+      if (!root) return;
+      const canvas = document.getElementById('canvasMod9');
+      const titleEl = document.getElementById('lab9Title');
+      const subEl = document.getElementById('lab9Sub');
+      const modeBtns = root.querySelectorAll('[data-mode]');
+      const psdCtrl = document.getElementById('m9PsdCtrl');
+      const statCtrl = document.getElementById('m9StatCtrl');
+      const procBtns = root.querySelectorAll('[data-proc]');
+      const paramIn = document.getElementById('m9Param');
+      const paramOut = document.getElementById('m9ParamOut');
+      const stypeBtns = root.querySelectorAll('[data-stype]');
+
+      const l1 = document.getElementById('m9L1'), v1 = document.getElementById('m9V1');
+      const l2 = document.getElementById('m9L2'), v2 = document.getElementById('m9V2');
+      const l3 = document.getElementById('m9L3'), v3 = document.getElementById('m9V3');
+      const l4 = document.getElementById('m9L4'), v4 = document.getElementById('m9V4');
+
+      let mode = 'psd';
+      let proc = 'exp';
+      let stype = 'const';
+
+      function renderPsd() {
+        const a = parseFloat(paramIn.value);
+        paramOut.textContent = a.toFixed(2);
+        procBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.proc === proc));
+
+        let rFn, wFn, rLbl, wLbl, w0;
+        if (proc === 'exp') {
+          rFn = (t) => Math.exp(-a * Math.abs(t));
+          wFn = (f) => (2 * a) / (a * a + Math.pow(2 * Math.PI * f, 2));
+          rLbl = `R_s(τ) = exp(−${a.toFixed(1)}|τ|)`;
+          wLbl = `W_s(f) = 2α / [α² + (2πf)²]  (Lorentziana ≥ 0)`;
+          w0 = 2 / a;
+        } else if (proc === 'bl') {
+          rFn = (t) => sinc(2 * a * t);
+          wFn = (f) => (Math.abs(f) <= a ? 1 / (2 * a) : 0);
+          rLbl = `R_s(τ) = sinc(${(2 * a).toFixed(1)}τ)  (R_s(0) = 1)`;
+          wLbl = `W_s(f) = (1/(2B)) Π(f/(2B))  (B = ${a.toFixed(1)} Hz)`;
+          w0 = 1 / (2 * a);
+        } else {
+          rFn = (t) => tri(a * t);
+          wFn = (f) => (1 / a) * Math.pow(sinc(f / a), 2);
+          rLbl = `R_s(τ) = tri(${a.toFixed(1)}τ)`;
+          wLbl = `W_s(f) = (1/α) sinc²(f/α)  (≥ 0)`;
+          w0 = 1 / a;
+        }
+
+        l1.textContent = 'Potenza media R_s(0)'; v1.textContent = '1.000'; v1.style.color = '#38bdf8';
+        l2.textContent = 'Picco PSD W_s(0)'; v2.textContent = w0.toFixed(3); v2.style.color = '#34d399';
+        l3.textContent = 'Proprietà |R_s| ≤ R_s(0)'; v3.textContent = 'Sempre vera ✓'; v3.style.color = '#fbbf24';
+        l4.textContent = 'Area ∫ W_s(f) df'; v4.textContent = '1.000 (= R_s(0)) ✓'; v4.style.color = '#a78bfa';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 300);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        // Sinistra: R_s(tau)
+        const lx0 = 40, lx1 = 390, lMid = 210, lAmp = 140, tMax = 3.0;
+        const tx = (t) => lx0 + ((t + tMax) / (2 * tMax)) * (lx1 - lx0);
+        const ty = (y) => lMid - y * lAmp;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(rLbl, lx0, 24);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(lx0, lMid); ctx.lineTo(lx1, lMid); ctx.moveTo(tx(0), 46); ctx.lineTo(tx(0), 258); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(lx0, ty(1)); ctx.lineTo(lx1, ty(1)); ctx.stroke(); ctx.setLineDash([]);
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const t = -tMax + (2 * tMax * i) / 260;
+          if (i === 0) ctx.moveTo(tx(t), ty(rFn(t))); else ctx.lineTo(tx(t), ty(rFn(t)));
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(tx(0), ty(1), 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', tx(0), lMid + 16); ctx.fillText('τ', lx1 - 4, lMid + 16);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('R_s(0)=1', tx(0) + 38, ty(1) - 8);
+
+        // Destra: W_s(f)
+        const rx0 = 450, rx1 = 800, rBase = 240, rH = 175, fMax = 4.2, wMax = Math.max(1.2, w0 * 1.15);
+        const fx = (f) => rx0 + ((f + fMax) / (2 * fMax)) * (rx1 - rx0);
+        const fy = (v) => rBase - (Math.min(wMax, v) / wMax) * rH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(wLbl, rx0, 24);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(rx0, rBase); ctx.lineTo(rx1, rBase); ctx.moveTo(fx(0), 46); ctx.lineTo(fx(0), 258); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(52,211,153,0.18)';
+        ctx.beginPath(); ctx.moveTo(fx(-fMax), rBase);
+        for (let i = 0; i <= 260; i++) {
+          const f = -fMax + (2 * fMax * i) / 260;
+          ctx.lineTo(fx(f), fy(wFn(f)));
+        }
+        ctx.lineTo(fx(fMax), rBase); ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const f = -fMax + (2 * fMax * i) / 260;
+          if (i === 0) ctx.moveTo(fx(f), fy(wFn(f))); else ctx.lineTo(fx(f), fy(wFn(f)));
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', fx(0), rBase + 16); ctx.fillText('f', rx1 - 4, rBase + 16);
+      }
+
+      function renderStat() {
+        stypeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.stype === stype));
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 30, mid = 148, sc = 74, tMax = 2.5;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+        const ty = (y) => mid - y * sc;
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL, mid); ctx.lineTo(w - padR, mid); ctx.moveTo(tx(0), 42); ctx.lineTo(tx(0), 252); ctx.stroke();
+
+        const cols = ['#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#f472b6'];
+        const vals = [-1.0, -0.45, 0.1, 0.55, 0.8];
+
+        if (stype === 'const') {
+          l1.textContent = 'Stazionario (SSS)?'; v1.textContent = 'SÌ ✓'; v1.style.color = '#34d399';
+          l2.textContent = 'Ergodico?'; v2.textContent = 'NO ✗'; v2.style.color = '#fb7185';
+          l3.textContent = 'Media statistica m(t)'; v3.textContent = '0 (costante)'; v3.style.color = '#38bdf8';
+          l4.textContent = 'Media temporale ⟨s⟩'; v4.textContent = 'A(ζ) (cambia con ζ!)'; v4.style.color = '#fbbf24';
+          ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'left';
+          ctx.fillText('s(t, ζ) = A(ζ): ogni manifestazione è piatta e diversa → SSS sì, ma ⟨s⟩ = A(ζ) ≠ 0 (NON ergodico!)', padL, 24);
+          vals.forEach((v, i) => {
+            ctx.strokeStyle = cols[i]; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(padL, ty(v)); ctx.lineTo(w - padR, ty(v)); ctx.stroke();
+          });
+        } else if (stype === 'cos') {
+          l1.textContent = 'Stazionario (SSS)?'; v1.textContent = 'SÌ ✓'; v1.style.color = '#34d399';
+          l2.textContent = 'Ergodico?'; v2.textContent = 'SÌ ✓ (in media & R_s)'; v2.style.color = '#34d399';
+          l3.textContent = 'Media statistica m(t)'; v3.textContent = '0 (costante)'; v3.style.color = '#38bdf8';
+          l4.textContent = 'Media temporale ⟨s⟩'; v4.textContent = '0 (= m per ogni ζ!)'; v4.style.color = '#34d399';
+          ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+          ctx.fillText('s(t, ζ) = cos(2πf₀t + φ), φ ~ U[0, 2π): ogni curva ha media temporale 0 = media statistica!', padL, 24);
+          vals.forEach((_, i) => {
+            const ph = (i * 2 * Math.PI) / 5;
+            ctx.strokeStyle = cols[i]; ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            for (let k = 0; k <= 240; k++) {
+              const t = -tMax + (2 * tMax * k) / 240;
+              const y = 0.85 * Math.cos(2 * Math.PI * 0.9 * t + ph);
+              if (k === 0) ctx.moveTo(tx(t), ty(y)); else ctx.lineTo(tx(t), ty(y));
+            }
+            ctx.stroke();
+          });
+        } else {
+          l1.textContent = 'Stazionario (WSS/SSS)?'; v1.textContent = 'NO ✗'; v1.style.color = '#fb7185';
+          l2.textContent = 'Ergodico?'; v2.textContent = 'NO ✗ (serve SSS!)'; v2.style.color = '#fb7185';
+          l3.textContent = 'Media statistica m(t)'; v3.textContent = '0.35 t (dipende da t!)'; v3.style.color = '#fb7185';
+          l4.textContent = 'Conclusione'; v4.textContent = 'Non traslabile'; v4.style.color = '#fbbf24';
+          ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#fb7185'; ctx.textAlign = 'left';
+          ctx.fillText('s(t, ζ) = 0.35 t + N(ζ): la media statistica (bianca) cresce nel tempo → NON stazionario!', padL, 24);
+          vals.forEach((v, i) => {
+            ctx.strokeStyle = cols[i]; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(tx(-tMax), ty(-0.35 * tMax + v * 0.45)); ctx.lineTo(tx(tMax), ty(0.35 * tMax + v * 0.45)); ctx.stroke();
+          });
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2.6; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.moveTo(tx(-tMax), ty(-0.35 * tMax)); ctx.lineTo(tx(tMax), ty(0.35 * tMax)); ctx.stroke(); ctx.setLineDash([]);
+        }
+      }
+
+      function render() {
+        if (mode === 'psd') renderPsd(); else renderStat();
+      }
+
+      modeBtns.forEach((b) => b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+        psdCtrl.style.display = mode === 'psd' ? 'flex' : 'none';
+        statCtrl.style.display = mode === 'stat' ? 'flex' : 'none';
+        if (mode === 'psd') {
+          titleEl.textContent = 'Modalità 1 — Teorema 28 dal Vivo: Autocorrelazione R_s(τ) e PSD W_s(f) = F[R_s(τ)]';
+          subEl.textContent = 'Osserva che R_s(τ) è massima in τ = 0 (|R_s(τ)| ≤ R_s(0)) e W_s(f) è sempre reale e ≥ 0!';
+        } else {
+          titleEl.textContent = 'Modalità 2 — 5 Manifestazioni a Confronto: SSS vs Ergodico vs Non Stazionario';
+          subEl.textContent = 'Confronta la media verticale tra curve (statistica) con la media orizzontale su una singola curva (temporale)!';
+        }
+        render();
+      }));
+      procBtns.forEach((b) => b.addEventListener('click', () => { proc = b.dataset.proc; render(); }));
+      paramIn.addEventListener('input', render);
+      stypeBtns.forEach((b) => b.addEventListener('click', () => { stype = b.dataset.stype; render(); }));
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabMod9();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>

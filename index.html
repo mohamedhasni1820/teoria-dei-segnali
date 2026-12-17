@@ -183,8 +183,8 @@
       <div class="sidebar-group">
         <div class="sidebar-label">Parte II · Probabilità e Aleatori</div>
         <ul class="sidebar-list">
-          <li><a class="sidebar-link" href="#mod-8a"><span class="sidebar-num">8A</span><span>Th. 25–26 · Chebyshev &amp; $X+Y$ 🔥</span></a></li>
-          <li><a class="sidebar-link" href="#mod-8b"><span class="sidebar-num">8B</span><span>Th. 29–30 · Media &amp; Gaussiana</span></a></li>
+          <li><a class="sidebar-link" href="#mod-8a"><span class="sidebar-num">8A</span><span>Th. 25 · Chebyshev 🔥</span></a></li>
+          <li><a class="sidebar-link" href="#mod-8b"><span class="sidebar-num">8B</span><span>Th. 29–30 · (Saltato · 0× dim.)</span></a></li>
           <li><a class="sidebar-link" href="#mod-9"><span class="sidebar-num">09</span><span>Th. 27–28 · PSD &amp; Stazionari 🔥</span></a></li>
         </ul>
       </div>
@@ -712,90 +712,91 @@
         <div class="chapters-list">
 
           <!-- MODULO 8A -->
-          <article class="chapter-card" id="mod-8a" data-part="aleatori" data-hot="true" data-ready-card="false">
+          <article class="chapter-card" id="mod-8a" data-part="aleatori" data-hot="true" data-ready-card="true">
             <div class="chapter-head">
               <div class="chapter-head-main">
                 <div class="chapter-badge-num">8A</div>
                 <div class="chapter-title-wrap">
                   <div class="chapter-title-row">
-                    <a class="chapter-link" href="esame/teoremi-25-26.html" data-ready="false" data-title="Cap. 8 · Teoremi 25 e 26: Chebyshev e Z = X + Y">Cap. 8 · Teoremi 25 e 26: Disuguaglianza di Chebyshev &amp; Densità di $Z = X + Y$</a>
-                    <span class="badge badge-planned">In programma</span>
-                    <span class="badge badge-hot">🔥 Chebyshev 4× · Esercizi Bayes/Urne!</span>
+                    <a class="chapter-link" href="esame/teoremi-25-26.html" data-ready="true" data-title="Cap. 8 · Teorema 25: Disuguaglianza di Chebyshev">Cap. 8 · Teorema 25: Disuguaglianza di Chebyshev (Versione Snella)</a>
+                    <span class="badge badge-ready">✅ Disponibile</span>
+                    <span class="badge badge-hot">🔥 Chebyshev 4× (4/5 Appelli!)</span>
                   </div>
-                  <p class="chapter-summary">Dimostrazione completa della Disuguaglianza di Chebyshev (Th. 25), densità della somma $p_Z(z) = (p_X * p_Y)(z)$ (Th. 26) + esercizi veri d'orale (3 scatole/Bayes, 5 lanci moneta, compleanno, terno al lotto!).</p>
+                  <p class="chapter-summary">Focus diretto sul <strong>Teorema 25 (Disuguaglianza di Chebyshev, chiesto 4× sul 9 CFU!)</strong>: basi minime da zero (v.a., media, varianza), dimostrazione rigorosa passo-passo, <strong>refusi critici dei PDF corretti</strong>, videolezione Cinema 16:9 (12 formule) e Lab interattivo! <em>(Th. 26 $Z=X+Y$ è 0×: box rapido di 1 riga.)</em></p>
                 </div>
               </div>
               <div class="chapter-head-actions">
-                <a class="chapter-open-btn" href="esame/teoremi-25-26.html" data-ready="false" data-title="Cap. 8 · Teoremi 25 e 26: Chebyshev e Z = X + Y">In programma →</a>
+                <a class="chapter-open-btn" href="esame/teoremi-25-26.html" data-ready="true" data-title="Cap. 8 · Teorema 25: Disuguaglianza di Chebyshev">Studia ora →</a>
                 <button class="accordion-btn" type="button" aria-label="Espandi Modulo 8A" aria-expanded="false">▾</button>
               </div>
             </div>
             <div class="chapter-body">
               <ul class="topic-list">
-                <li><strong>Teorema 25 (🔥 4×):</strong> Disuguaglianza di Chebyshev ($\Pr\{|X - \bar{X}| \ge \varepsilon\} \le \sigma^2/\varepsilon^2$).</li>
-                <li><strong>Teorema 26:</strong> Densità di probabilità di $Z = X + Y$ con $X, Y$ indipendenti ($p_Z = p_X * p_Y$).</li>
+                <li><strong>Teorema 25 (🔥 4× · 4/5 appelli):</strong> Disuguaglianza di Chebyshev ($\Pr\{|X - \bar{X}| \ge \varepsilon\} \le \sigma^2/\varepsilon^2$), con caso $k\sigma$, forma complementare e versione per v.a. discrete.</li>
+                <li><strong>Box rapido Th. 26 (0× saltato):</strong> $p_Z(z) = (p_X * p_Y)(z)$ per $X, Y$ indipendenti (solo formula di riferimento).</li>
               </ul>
               <div class="th-checks-row">
                 <label class="th-mini-check"><input type="checkbox" data-th="25"><span>Th. 25 (Chebyshev)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="26"><span>Th. 26 ($Z=X+Y$)</span></label>
+                <label class="th-mini-check"><input type="checkbox" data-th="26"><span>Th. 26 ($Z=X+Y$, 0×)</span></label>
               </div>
             </div>
           </article>
 
           <!-- MODULO 8B -->
-          <article class="chapter-card" id="mod-8b" data-part="aleatori" data-hot="true" data-ready-card="false">
+          <article class="chapter-card" id="mod-8b" data-part="aleatori" data-hot="false" data-ready-card="false">
             <div class="chapter-head">
               <div class="chapter-head-main">
                 <div class="chapter-badge-num">8B</div>
                 <div class="chapter-title-wrap">
                   <div class="chapter-title-row">
                     <a class="chapter-link" href="esame/teoremi-29-30.html" data-ready="false" data-title="Cap. 8 · Teoremi 29 e 30: Teorema della Media e Gaussiana">Cap. 8 · Teoremi 29 e 30: Teorema della Media, Gaussiana &amp; Funzione Caratteristica</a>
-                    <span class="badge badge-planned">In programma</span>
-                    <span class="badge badge-hot">🔥 Funz. Caratteristica 3× · Gaussiana 2×</span>
+                    <span class="badge badge-planned">Saltato (0× dim.)</span>
+                    <span class="badge badge-oral">Facoltativo · 3 pillole rapide</span>
                   </div>
-                  <p class="chapter-summary">Teorema della media per $Y = f(X)$ (Th. 29), calcolo di media e varianza della Gaussiana (Th. 30), Funzione Caratteristica e proprietà di CDF/PDF + esercizi di trasformazione di v.a.</p>
+                  <p class="chapter-summary">Saltato su richiesta per risparmiare tempo: le dimostrazioni di Th. 29 e Th. 30 sono state chieste <strong>0×</strong>. <em>Se ti avanzano 15 minuti prima dell'orale, dai un'occhiata alle sole formule di: funzione caratteristica (3× il 25/06), densità gaussiana (2×) e proprietà CDF (2×).</em></p>
                 </div>
               </div>
               <div class="chapter-head-actions">
-                <a class="chapter-open-btn" href="esame/teoremi-29-30.html" data-ready="false" data-title="Cap. 8 · Teoremi 29 e 30: Teorema della Media e Gaussiana">In programma →</a>
+                <a class="chapter-open-btn" href="esame/teoremi-29-30.html" data-ready="false" data-title="Cap. 8 · Teoremi 29 e 30: Teorema della Media e Gaussiana">Saltato →</a>
                 <button class="accordion-btn" type="button" aria-label="Espandi Modulo 8B" aria-expanded="false">▾</button>
               </div>
             </div>
             <div class="chapter-body">
               <ul class="topic-list">
-                <li><strong>Teorema 29:</strong> Teorema della media ($m_Y = \int f(x)p_X(x)\dd x$).</li>
-                <li><strong>Teorema 30 (🔥 2×):</strong> Valor medio e varianza di una variabile aleatoria gaussiana + Funzione caratteristica (🔥 3×).</li>
+                <li><strong>Teorema 29 (0×):</strong> Teorema della media ($m_Y = \int_{-\infty}^{+\infty} f(x)p_X(x)\dd x$).</li>
+                <li><strong>Teorema 30 (0× dim. · 2× formula):</strong> Densità gaussiana $p_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-(x-m)^2/(2\sigma^2)}$, funzione caratteristica (3× il 25/06) e proprietà CDF (2×).</li>
               </ul>
               <div class="th-checks-row">
-                <label class="th-mini-check"><input type="checkbox" data-th="29"><span>Th. 29 (Media)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="30"><span>Th. 30 (Gaussiana)</span></label>
+                <label class="th-mini-check"><input type="checkbox" data-th="29"><span>Th. 29 (Media, 0×)</span></label>
+                <label class="th-mini-check"><input type="checkbox" data-th="30"><span>Th. 30 (Gaussiana, 0× dim.)</span></label>
               </div>
             </div>
           </article>
 
           <!-- MODULO 9 -->
-          <article class="chapter-card" id="mod-9" data-part="aleatori" data-hot="true" data-ready-card="false">
+          <article class="chapter-card" id="mod-9" data-part="aleatori" data-hot="true" data-ready-card="true">
             <div class="chapter-head">
               <div class="chapter-head-main">
                 <div class="chapter-badge-num">09</div>
                 <div class="chapter-title-wrap">
                   <div class="chapter-title-row">
-                    <a class="chapter-link" href="esame/teoremi-27-28.html" data-ready="false" data-title="Cap. 9 · Teoremi 27 e 28: Processi Aleatori e PSD">Cap. 9 · Teoremi 27 e 28: Autocorrelazione s.d.p., PSD &amp; Processi Stazionari</a>
-                    <span class="badge badge-planned">In programma</span>
-                    <span class="badge badge-hot">🔥 Stazionari 7× · PSD 4× · Autocorr. 3×</span>
+                    <a class="chapter-link" href="esame/teoremi-27-28.html" data-ready="true" data-title="Cap. 9 · Teoremi 27 e 28: Processi Aleatori e PSD">Cap. 9 · Teoremi 27 e 28: Autocorrelazione s.d.p., PSD &amp; Processi Stazionari</a>
+                    <span class="badge badge-ready">✅ Disponibile</span>
+                    <span class="badge badge-hot">🔥 PSD 4× · Autocorr. 3× · Stazionari 7×</span>
                   </div>
-                  <p class="chapter-summary">Autocorrelazione semidefinita positiva (Th. 27), Densità Spettrale di Potenza $W_s(f) = \F[R_s(\tau)]$ (Th. 28), Stazionarietà in senso stretto/lato ed Ergodicità + esercizi su processi attraverso filtri LTI.</p>
+                  <p class="chapter-summary">Versione snella salva-tempo: definizioni lampo di <strong>SSS, WSS ed ergodicità (7×!)</strong> e autocorrelazione $R_s$, dimostrazione completa di <strong>Th. 27 (s.d.p., 3×)</strong> e <strong>Th. 28 (PSD $W_s(f) = \F[R_s(\tau)]$, 4×)</strong>, 7 refusi critici dei PDF corretti, videolezione Cinema 16:9 (18 formule) e Lab Live!</p>
                 </div>
               </div>
               <div class="chapter-head-actions">
-                <a class="chapter-open-btn" href="esame/teoremi-27-28.html" data-ready="false" data-title="Cap. 9 · Teoremi 27 e 28: Processi Aleatori e PSD">In programma →</a>
+                <a class="chapter-open-btn" href="esame/teoremi-27-28.html" data-ready="true" data-title="Cap. 9 · Teoremi 27 e 28: Processi Aleatori e PSD">Studia ora →</a>
                 <button class="accordion-btn" type="button" aria-label="Espandi Modulo 9" aria-expanded="false">▾</button>
               </div>
             </div>
             <div class="chapter-body">
               <ul class="topic-list">
-                <li><strong>Teorema 27 (🔥 3×):</strong> Funzione di autocorrelazione di un segnale aleatorio semidefinita positiva.</li>
-                <li><strong>Teorema 28 (🔥 4×):</strong> Densità spettrale di potenza di un segnale aleatorio ($W_s(f) = \F[R_s(\tau)]$) + SSS, WSS, Ergodicità (🔥 7×!).</li>
+                <li><strong>Definizioni lampo (🔥 7×):</strong> SSS, WSS (usata nel Th. 28!), ergodicità (e perché ergodico $\implies$ SSS, non viceversa) + proprietà di $R_s(t_1, t_2) = \overline{s^*(t_1, \zeta)s(t_2, \zeta)}$.</li>
+                <li><strong>Teorema 27 (🔥 3×):</strong> Autocorrelazione di un segnale aleatorio semidefinita positiva ($\iint_{\R^2}\phi(t_1)R_s(t_1,t_2)\phi^*(t_2)\dd t_1\dd t_2 \ge 0$).</li>
+                <li><strong>Teorema 28 (🔥 4×):</strong> Densità spettrale di potenza $W_s(f) = \F[R_s(\tau)]$ per segnali WSS (via antitrasformata $\F^{-1}[W_s(f)]$ e $\delta(t_2 - t_1 - \tau)$).</li>
               </ul>
               <div class="th-checks-row">
                 <label class="th-mini-check"><input type="checkbox" data-th="27"><span>Th. 27 (Autocorr. s.d.p.)</span></label>
