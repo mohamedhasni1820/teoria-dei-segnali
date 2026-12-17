@@ -649,34 +649,47 @@
           </article>
 
           <!-- MODULO 7 -->
-          <article class="chapter-card" id="mod-7" data-part="determinati" data-hot="true" data-ready-card="false">
+          <article class="chapter-card" id="mod-7" data-part="determinati" data-hot="true" data-ready-card="true">
             <div class="chapter-head">
               <div class="chapter-head-main">
                 <div class="chapter-badge-num">07</div>
                 <div class="chapter-title-wrap">
                   <div class="chapter-title-row">
-                    <a class="chapter-link" href="esame/teoremi-22-24.html" data-ready="false" data-title="Cap. 7 · Teoremi 22, 23 e 24: Campionamento">Cap. 7 · Teoremi 22, 23 e 24: Nyquist-Shannon, Campionamento Naturale e Istantaneo</a>
-                    <span class="badge badge-planned">In programma</span>
-                    <span class="badge badge-hot">🔥 Istantaneo 6× · Naturale 2×</span>
+                    <a class="chapter-link" href="esame/teoremi-22-24.html" data-ready="true" data-title="Cap. 7 · Teoremi 22, 23 e 24: Nyquist-Shannon, Campionamento Naturale e Istantaneo">Cap. 7 · Teoremi 22, 23 e 24: Nyquist-Shannon, Campionamento Naturale e Istantaneo</a>
+                    <span class="badge badge-ready">✅ Disponibile</span>
+                    <span class="badge badge-hot">🔥 5/5 Appelli · Istantaneo 6× · Naturale 2×</span>
                   </div>
-                  <p class="chapter-summary">Teorema del campionamento di Nyquist-Shannon (Th. 22), Campionamento Naturale (Th. 23) e **Campionamento Istantaneo** (Th. 24, chiesto in ogni appello!) + esercizi di scelta di $f_c$ e aliasing.</p>
+                  <p class="chapter-summary">Presente in <strong>5 appelli su 5 (9× totali!)</strong>: Nyquist-Shannon (Th. 22), <strong>Campionamento Naturale</strong> (Th. 23, 2× — assente da Garbo 2024 e troncato in <code>Blocco Teoremi</code>!) e <strong>Campionamento Istantaneo</strong> (Th. 24, 6× in 4/5 appelli!) con equalizzatore $H_{\text{eq}}(f)$, aliasing §9.4, 8 refusi critici dei PDF corretti, videolezione Cinema 16:9, Lab 3-in-1 e 6 esercizi verificati!</p>
                 </div>
               </div>
               <div class="chapter-head-actions">
-                <a class="chapter-open-btn" href="esame/teoremi-22-24.html" data-ready="false" data-title="Cap. 7 · Teoremi 22, 23 e 24: Campionamento">In programma →</a>
+                <a class="chapter-open-btn" href="esame/teoremi-22-24.html" data-ready="true" data-title="Cap. 7 · Teoremi 22, 23 e 24: Nyquist-Shannon, Campionamento Naturale e Istantaneo">Studia ora →</a>
                 <button class="accordion-btn" type="button" aria-label="Espandi Modulo 7" aria-expanded="false">▾</button>
               </div>
             </div>
             <div class="chapter-body">
-              <ul class="topic-list">
-                <li><strong>Teorema 22:</strong> Teorema del campionamento di Nyquist-Shannon ($f_c \ge 2 f_m$).</li>
-                <li><strong>Teorema 23 (🔥 2×):</strong> Campionamento naturale.</li>
-                <li><strong>Teorema 24 (🔥 6×):</strong> Campionamento istantaneo ($S_c(f) = \frac{T}{T_c}\sinc(fT)S(f)$).</li>
-              </ul>
-              <div class="th-checks-row">
-                <label class="th-mini-check"><input type="checkbox" data-th="22"><span>Th. 22 (Nyquist)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="23"><span>Th. 23 (Naturale)</span></label>
-                <label class="th-mini-check"><input type="checkbox" data-th="24"><span>Th. 24 (Istantaneo)</span></label>
+              <div class="chapter-columns">
+                <div>
+                  <h3 class="sub-heading">Teoremi &amp; Domande Orale in questo modulo</h3>
+                  <ul class="topic-list">
+                    <li><strong>Teorema 22 (Base · 1× $S_c(f)$ 25/06):</strong> Nyquist-Shannon ($f_c \ge 2f_m$), $C_n = \frac{1}{f_c}s(-n/f_c)$ con estensione corretta $S_c \to S \to \pm\infty$ e formula di interpolazione.</li>
+                    <li><strong>Teorema 23 (🔥 2×):</strong> Campionamento naturale — $\tilde{S}_c(f) = \frac{T}{T_c}\sum_n \sinc(nf_c T)S(f - nf_c)$ (nessuna distorsione, LPF $\frac{T_c}{T}\Pi(f/f_c)$, solo TDM).</li>
+                    <li><strong>Teorema 24 (🔥 #1 · 6× su 5 Appelli!):</strong> Campionamento istantaneo (flat-top) — $\tilde{S}_c(f) = \frac{T}{T_c}\sinc(fT)\sum_n S(f - nf_c)$, effetto apertura, equalizzatore $H_{\text{eq}}(f) = \frac{T_c}{T\sinc(fT)}\Pi(f/f_c)$ e compromesso $T \ll T_c$.</li>
+                  </ul>
+                  <div class="th-checks-row">
+                    <label class="th-mini-check"><input type="checkbox" data-th="22"><span>Th. 22 (Nyquist)</span></label>
+                    <label class="th-mini-check"><input type="checkbox" data-th="23"><span>Th. 23 (Naturale)</span></label>
+                    <label class="th-mini-check"><input type="checkbox" data-th="24"><span>Th. 24 (Istantaneo)</span></label>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="sub-heading">Esercizi inclusi (6) + Lab Live 3-in-1</h3>
+                  <ul class="topic-list">
+                    <li><strong>Mangione Es. 6.3, Garbo Es. 4.8 &amp; Comitini Es. 06 #5:</strong> Nyquist su segnali composti, $s^2(t) \to 4B$ e verifica passabanda §9.5.</li>
+                    <li><strong>Garbo Es. 9.3 &amp; ripiegamento coseni:</strong> oscilloscopio a campionamento ($\alpha = 0.9$, 3 refusi corretti!) e aliasing con fasi.</li>
+                    <li><strong>Mangione Slide 6.1–6.2 + Naturale/Istantaneo:</strong> errore con/senza anti-aliasing, caso critico $f_c = 2f_0$ ($\cos$ vs $\sin$) e ritardo frazionario!</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </article>

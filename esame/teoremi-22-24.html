@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 7 — Teoremi 22, 23 e 24: Nyquist-Shannon, Campionamento Naturale &amp; Istantaneo | Teoria dei Segnali (9 CFU)</title>
+  <meta name="description" content="Preparazione esame Teoria dei Segnali (UniPA, Prof. Garbo): Modulo 7 (Fascia S — 5 appelli su 5!) — Teorema 24 Campionamento Istantaneo (chiesto 6×!), Teorema 23 Campionamento Naturale (2×, assente da Garbo 2024 e troncato in Blocco Teoremi!), Teorema 22 Nyquist-Shannon, Aliasing & Prefiltro (§9.4), 8 refusi critici dei PDF corretti, videolezione Cinema 16:9 Diego Neural, Lab interattivo 3-in-1 e 6 esercizi verificati.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 per animazioni vettoriali SVG sincronizzate all'audio MP3 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- Stili e motori globali + Audio DiegoNeural MP3 + Videolezione Modulo 7 -->
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+  <script defer src="../capitoli/videolezione-engine.js"></script>
+  <script defer src="../audio/mod-7/manifest.js"></script>
+  <script defer src="videolezione-t22-24.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Apri indice modulo" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">TdS</span>
+        <span>Modalità Esame <span class="brand-sub">· Modulo 7 (Campionamento 🔥 5/5!)</span></span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigazione rapida modulo">
+      <a href="../index.html">← Tutti i 30 Teoremi</a>
+      <a href="teoremi-19-21.html">← Mod. 6 (Passabasso &amp; BIBO)</a>
+      <a href="#sec-videolezione">▶ Videolezione</a>
+      <a href="#sec-th22">Th. 22 Nyquist</a>
+      <a href="#sec-th23">Th. 23 Naturale 🔥</a>
+      <a href="#sec-th24">Th. 24 Istantaneo 🔥 6×</a>
+      <a href="#sec-aliasing">Aliasing §9.4</a>
+      <a href="#sec-lab">Lab Live</a>
+      <a href="#sec-esercizi">Esercizi (6)</a>
+    </nav>
+
+    <div id="mathStatus" class="math-status-pill loading" title="Stato motore formule KaTeX">
+      <span class="status-dot"></span>
+      <span class="status-text">Inizializzazione…</span>
+    </div>
+  </header>
+
+  <div class="layout-shell">
+    <!-- Sidebar Indice del Modulo -->
+    <aside id="sidebar" class="sidebar" aria-label="Indice Modulo 7">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Percorso Esame</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../index.html"><span class="sidebar-num">←</span><span>Indice dei 30 Teoremi</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-01-02.html"><span class="sidebar-num">1A</span><span>Th. 1–2 · $\mathcal{L}^2$ e Schwarz</span></a></li>
+          <li><a class="sidebar-link" href="teorema-03.html"><span class="sidebar-num">1B</span><span>Th. 3 · Schwarz Vettori</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-04-05.html"><span class="sidebar-num">02</span><span>Th. 4–5 · Gram &amp; Proiezione 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-06-07.html"><span class="sidebar-num">03</span><span>Th. 6–7 · Serie di Fourier</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-08-09.html"><span class="sidebar-num">4A</span><span>Th. 8–9 · Deduzione &amp; $\Lone$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-10-12.html"><span class="sidebar-num">4B</span><span>Th. 10–12 · Parseval &amp; $\Ltwo$ 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teorema-17.html"><span class="sidebar-num">4C</span><span>Th. 17 · Wiener-Khinchine 🔥</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-13-14.html"><span class="sidebar-num">5A</span><span>Th. 13–14 · Poisson 🔥 6×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-15-16-18.html"><span class="sidebar-num">5B</span><span>Th. 15–16 · TF Distrib. 🔥 8×</span></a></li>
+          <li><a class="sidebar-link" href="teoremi-19-21.html"><span class="sidebar-num">06</span><span>Th. 20–21 &amp; BIBO 🔥 3×</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Modulo 7 · Fascia S 🔥 (5/5!)</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" href="#sec-videolezione"><span class="sidebar-num">▶</span><span>Videolezione Cinema (18 Formule)</span></a></li>
+          <li><a class="sidebar-link" href="#sec-intro-zero"><span class="sidebar-num">0</span><span>Da Zero, Simboli &amp; 8 Refusi PDF</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th22"><span class="sidebar-num">T22</span><span>Teorema 22 · Nyquist–Shannon</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th23"><span class="sidebar-num">T23</span><span>Teorema 23 · Naturale 🔥 2×</span></a></li>
+          <li><a class="sidebar-link" href="#sec-th24"><span class="sidebar-num">T24</span><span>Teorema 24 · Istantaneo 🔥 6×!</span></a></li>
+          <li><a class="sidebar-link" href="#sec-aliasing"><span class="sidebar-num">§9.4</span><span>Aliasing, Prefiltro &amp; Passabanda</span></a></li>
+          <li><a class="sidebar-link" href="#sec-lab"><span class="sidebar-num">Lab</span><span>Campionamento &amp; Apertura Live</span></a></li>
+          <li><a class="sidebar-link" href="#sec-esercizi"><span class="sidebar-num">Es</span><span>6 Esercizi Veri &amp; Mirati</span></a></li>
+          <li><a class="sidebar-link" href="#sec-check"><span class="sidebar-num">✓</span><span>Schema Orale &amp; Spunta Progresso</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">PDF Ufficiali di questo Modulo</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="../Teoremi%20teoria_261118_151447.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Teoremi teoria (Th. 22–24 pp. 35–41; §9.4 pp. 51–52)</span></a></li>
+          <li><a class="sidebar-link" href="../Blocco%20Teoremi%20%20Punti%20chiave_261118_151327.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Blocco Teoremi (pp. 3–4 — occhio ai refusi!)</span></a></li>
+          <li><a class="sidebar-link" href="../Domande%20Orale_261118_151347.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Domande Orale (Ist. 6×, Nat. 2×, S_c 1×)</span></a></li>
+          <li><a class="sidebar-link" href="../Lezioni%20di%20TEORIA%20DEI%20SEGNALI_261118_151406.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Garbo 2024 (Cap. 9, pp. libro 123–138)</span></a></li>
+          <li><a class="sidebar-link" href="../Raccolta%20Completa%20Esercitazioni%20TdS_261118_151437.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Mangione (Sez. 6 pp. 80–91, Slide 6.1–6.2)</span></a></li>
+          <li><a class="sidebar-link" href="../Soluzioni_261118_151445.pdf" target="_blank"><span class="sidebar-num">PDF</span><span>Soluzioni Mangione (Es. 6.3, p. 20)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="main-content">
+      <article class="prose">
+        <!-- Hero -->
+        <header class="chapter-hero">
+          <div class="chapter-meta-row">
+            <span class="badge badge-ready">✅ Modulo 7 · Fascia S Assoluta</span>
+            <span class="badge badge-hot">🔥 5 Appelli su 5 (9× totali!) · Istantaneo 6× · Naturale 2×</span>
+            <span class="badge badge-core">Garbo Cap. 9 (§9.1–§9.5) · Teoremi 22, 23 e 24</span>
+            <span class="badge badge-lab">18 Formule Cinema 16:9 + Lab Interattivo 3-in-1</span>
+          </div>
+          <h1>Teoremi 22, 23 e 24: Nyquist–Shannon, Campionamento Naturale &amp; Istantaneo</h1>
+          <p class="hero-subtitle">
+            Questo è uno dei moduli <strong>più chiesti in assoluto all'orale di Garbo</strong>: compare in <strong>5 appelli su 5 (100%!)</strong> con ben <strong>9 occorrenze totali</strong> — in testa il <strong>Campionamento Istantaneo (Th. 24, 6× in 4/5 appelli!)</strong> seguito dal <strong>Campionamento Naturale (Th. 23, 2×)</strong> e da <strong>Nyquist–Shannon (Th. 22, base indispensabile + 1 domanda su $S_c(f)$)</strong>.
+            Occhio alla trappola dei PDF: il <strong>Th. 23 manca del tutto</strong> dal libro Garbo 2024 ed è <strong>troncato a metà frase</strong> in <code>Blocco Teoremi</code> p. 4! Qui trovi tutte e tre le dimostrazioni complete da zero, <strong>8 refusi critici corretti</strong>, il <strong>Lab 3-in-1 dal vivo</strong> e <strong>6 esercizi verificati</strong>!
+          </p>
+
+          <div class="hero-formulas" aria-label="Formule cardine del Modulo 7">
+            <span class="formula-chip">$s(t) = \sum_{n=-\infty}^{+\infty} s\!\left(\dfrac{n}{f_c}\right)\sinc\!\left[f_c\!\left(t - \dfrac{n}{f_c}\right)\right]$</span>
+            <span class="formula-chip">$\tilde{S}_{c,\text{nat}}(f) = \dfrac{T}{T_c}\sum_{n=-\infty}^{+\infty} \sinc(nf_c T)\,S(f - nf_c)$</span>
+            <span class="formula-chip">$\tilde{S}_{c,\text{ist}}(f) = \dfrac{T}{T_c}\sinc(fT)\sum_{n=-\infty}^{+\infty} S(f - nf_c)$</span>
+            <span class="formula-chip">$H_{\text{eq}}(f) = \dfrac{T_c}{T\sinc(fT)}\Pi\!\left(\dfrac{f}{f_c}\right)$</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="vlHeroStart" class="vl-cta-btn" href="#sec-videolezione">▶ Avvia Videolezione Cinema 16:9 (18 Formule · Voce Professore)</a>
+            <a class="vl-cta-secondary" href="#sec-th24">🔥 Vai subito al #1: Campionamento Istantaneo (Th. 24 · 6×) ↓</a>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             VIDEOLEZIONE CINEMA 16:9 (1 FORMULA PER VOLTA + DIEGO NEURAL MP3)
+             ================================================================ -->
+        <section class="vl-section" id="sec-videolezione" aria-label="Videolezione Cinema 16:9 Modulo 7">
+          <div id="vlcPlayer" class="vlc-player">
+
+            <div id="vlcScreen" class="vlc-screen" title="Clicca per avviare o mettere in pausa">
+              <div class="vlc-hud">
+                <div class="vlc-hud-left">
+                  <span id="vlcStepPill" class="vlc-hud-pill">STEP 1/6 · Da Zero · Simboli</span>
+                  <span id="vlcSlidePill" class="vlc-hud-counter">Formula 1 / 3</span>
+                </div>
+                <div class="vlc-hud-right">
+                  <div id="vlcVoicePill" class="vlc-hud-voice">
+                    <span class="vl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="vlcVoiceLabel">Diego Neural · MP3 HD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="vlcStageCenter" class="vlc-stage-center">
+                <span id="vlcEyebrow" class="vlc-slide-eyebrow">DA ZERO · CAMPIONAMENTO &amp; NOTAZIONE UFFICIALE GARBO</span>
+                <h2 id="vlcHeadline" class="vlc-slide-headline">Perché il Modulo 7 esce in 5 appelli su 5 (Istantaneo 6×, Naturale 2×!)</h2>
+
+                <div id="vlcSvgSlot" class="vlc-svg-slot">
+                  <svg id="vlcSvg" viewBox="0 0 760 185" preserveAspectRatio="xMidYMid meet" aria-label="Grafico vettoriale sincronizzato"></svg>
+                </div>
+
+                <div id="vlcPrevFormula" class="vlc-prev-formula">
+                  <span class="vlc-prev-tag">Da prima:</span>
+                  <span id="vlcPrevMath"></span>
+                </div>
+
+                <div id="vlcFormulaBox" class="vlc-formula-spotlight">
+                  <div id="vlcFormulaMath" class="vlc-formula-math"></div>
+                </div>
+
+                <p id="vlcTakeaway" class="vlc-takeaway"></p>
+              </div>
+
+              <div class="vlc-bottom-area">
+                <div id="vlcSubtitle" class="vlc-subtitle-bar" aria-live="polite">Premi Play per avviare la spiegazione guidata di Nyquist–Shannon (Th. 22), Campionamento Naturale (Th. 23) e Istantaneo (Th. 24).</div>
+                <div id="vlcSlideDots" class="vlc-slide-dots" aria-label="Formule di questo capitolo"></div>
+              </div>
+
+              <div id="vlcPlayOverlay" class="vlc-play-overlay">
+                <button id="vlcBigPlayBtn" class="vlc-big-play-btn" type="button">▶ Guarda la Videolezione (18 formule guidate)</button>
+              </div>
+            </div>
+
+            <div class="vl-scrubber-bar" aria-label="Barra temporale della videolezione">
+              <span id="vlTimeCur" class="vl-timecode vl-timecode-cur">00:00</span>
+              <div id="vlScrubberWrap" class="vl-scrubber-wrap">
+                <div class="vl-scrubber-track">
+                  <div id="vlScrubberFill" class="vl-scrubber-fill"></div>
+                  <div id="vlScrubberChapters" class="vl-scrubber-chapters"></div>
+                </div>
+                <input id="vlScrubber" class="vl-scrubber-input" type="range" min="0" max="1000" step="1" value="0" aria-label="Scorri avanti o indietro nella videolezione">
+                <div id="vlScrubberTooltip" class="vl-scrubber-tooltip" aria-hidden="true"></div>
+              </div>
+              <span id="vlTimeTotal" class="vl-timecode">00:00</span>
+            </div>
+
+            <div class="vl-controls">
+              <div class="vl-transport">
+                <button id="vlPlayBtn" class="vl-btn vl-btn-play" type="button">▶ Play</button>
+                <button id="vlBackBeatBtn" class="vl-btn" type="button" title="Formula precedente">⏪ Prec.</button>
+                <button id="vlFwdBeatBtn" class="vl-btn" type="button" title="Formula successiva">Succ. ⏩</button>
+                <button id="vlReplayBtn" class="vl-btn" type="button" title="Riascolta questa formula">↺ Ripeti</button>
+                <button id="vlVoiceToggle" class="vl-btn" type="button" title="Audio ON/OFF">🔊</button>
+              </div>
+
+              <div class="vl-voice-controls">
+                <button id="vlcCcBtn" class="vl-btn is-active" type="button" title="Sottotitoli ON/OFF">CC</button>
+                <select id="vlRateSelect" class="vl-select" aria-label="Velocità della voce">
+                  <option value="0.85">0.85× Lenta</option>
+                  <option value="1" selected>1.0× Normale</option>
+                  <option value="1.15">1.15× Vivace</option>
+                  <option value="1.3">1.3× Veloce</option>
+                </select>
+                <label class="vl-toggle-check">
+                  <input id="vlAutoNext" type="checkbox" checked>
+                  <span>Auto-avanza</span>
+                </label>
+                <button id="vlCinemaBtn" class="vl-btn" type="button" title="Schermo intero (Esc per uscire)">⛶ Cinema</button>
+              </div>
+            </div>
+
+            <div id="vlcChaptersBar" class="vlc-chapters-bar" role="tablist" aria-label="Capitoli della videolezione"></div>
+
+            <details class="vlc-index-drawer">
+              <summary>
+                <span>📋 Indice rapido di tutte le 18 formule del Modulo 7 (Th. 22 Nyquist · Th. 23 Naturale · Th. 24 Istantaneo · Aliasing)</span>
+                <span>▾</span>
+              </summary>
+              <div id="vlcIndexGrid" class="vlc-index-grid"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE 0 — DA ZERO: SIMBOLI GARBO, CONFRONTO & 8 REFUSI CRITICI
+             ================================================================ -->
+        <section id="sec-intro-zero">
+          <h2><span class="sec-num">0</span> Da Zero: Simboli di Garbo, Convenzione Garbo vs Mangione &amp; 8 Refusi PDF</h2>
+          <p>
+            <strong>Campionare</strong> un segnale continuo $s(t)$ (per esempio la voce da salvare in un file digitale o trasmettere in telefonia) significa "scattargli una fotografia" a intervalli regolari $T_c$ (cioè con frequenza $f_c = 1/T_c$), conservando la sequenza di numeri $\{s(nT_c)\}_{n \in \Z}$. Nel <a href="teoremi-19-21.html#sec-th21">Teorema 21</a> abbiamo visto che un segnale passabasso di banda $f_m$ è <strong>lento</strong>: tra un campione e il successivo non può fare salti improvvisi! Proprio per questo, se scattiamo le fotografie abbastanza in fretta (<strong>$f_c \ge 2f_m$</strong>), possiamo <strong>ricostruire esattamente $s(t)$ in ogni singolo istante $t \in \R$</strong>!
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>🔤 Notazione Esatta di Garbo (NON confondere $T$ e $T_c$!)</h4>
+              <ul style="margin-bottom:0;">
+                <li><strong>$T_c$</strong> = <strong>periodo (passo) di campionamento</strong>, con $f_c = 1/T_c$ (in Hz).</li>
+                <li><strong>$f_m$</strong> = frequenza di taglio del segnale passabasso ($S(f) = 0$ per $|f| &gt; f_m$, supporto $[-f_m, f_m]$).</li>
+                <li><strong>$T$</strong> = <strong>durata del singolo impulso</strong> campionatore, con $T &lt; T_c$ (tipicamente $T \ll T_c$). Garbo usa $T$, <em>non</em> $\tau$!</li>
+                <li><strong>$\Pi(t/T)$</strong> = impulso rettangolare <strong>centrato</strong> in $0$ (vale $1$ per $|t| \le T/2$, $0$ fuori), con $\F[\Pi(t/T)] = T\sinc(fT)$.</li>
+              </ul>
+            </div>
+            <div class="compare-card">
+              <h4>⚖️ Convenzione Garbo vs Mangione (Attenzione al fattore $1/T_c$!)</h4>
+              <ul style="margin-bottom:0;">
+                <li><strong>Campionamento IDEALE — Garbo (Eq. 9.3.1–9.3.4):</strong> definisce $v_0(t) = T_c\sum_n \delta(t - nT_c)$, quindi $s_c(t) = T_c\sum_n s(nT_c)\delta(t - nT_c)$ e <strong>$S_c(f) = \sum_n S(f - nf_c)$</strong> (<em>senza</em> $1/T_c$, filtro di ricostruzione di guadagno <strong>$1$</strong>).</li>
+                <li><strong>Campionamento IDEALE — Mangione:</strong> definisce $s_c(t) = \sum_n s(nT_c)\delta(t - nT_c)$, quindi <strong>$S_c(f) = \frac{1}{T_c}\sum_n S(f - nf_c)$</strong> (<em>con</em> $1/T_c$, filtro di ricostruzione di guadagno <strong>$T_c$</strong>).</li>
+                <li><strong>Campionamento REALE (Th. 23 e Th. 24):</strong> <strong>entrambi</strong> hanno il fattore $\mathbf{\frac{1}{T_c}}$ (e $\frac{T}{T_c}$ per la $\Pi$)!</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>📊 Mappa Istantanea: i 3 Tipi di Campionamento a Confronto</h3>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Segnale nel tempo</th>
+                  <th>Spettro (caso $\Pi(t/T)$)</th>
+                  <th>In banda $(-f_c/2, f_c/2)$</th>
+                  <th>Distorsione?</th>
+                  <th>Filtro di ricostruzione</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ideale (Th. 22)</strong><br><small>Non realizzabile ($\delta$)</small></td>
+                  <td>$s_c(t) = T_c\sum_n s(nT_c)\delta(t - nT_c)$</td>
+                  <td>$S_c(f) = \sum_n S(f - nf_c)$</td>
+                  <td>$S(f)$</td>
+                  <td><strong>NO</strong></td>
+                  <td>$H(f) = \Pi\!\left(\frac{f}{f_c}\right)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Naturale (Th. 23 🔥 2×)</strong><br><small>Prodotto · tetto curvo</small></td>
+                  <td>$\tilde{s}_c(t) = s(t)\sum_n \Pi\!\left(\frac{t - nT_c}{T}\right)$</td>
+                  <td>$\frac{T}{T_c}\sum_n \sinc(nf_c T)\,S(f - nf_c)$</td>
+                  <td>$\dfrac{T}{T_c}\,S(f)$</td>
+                  <td><strong>NO</strong><br><small>(solo scala $T/T_c$)</small></td>
+                  <td>$H(f) = \dfrac{T_c}{T}\Pi\!\left(\frac{f}{f_c}\right)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Istantaneo (Th. 24 🔥 6×)</strong><br><small>Convoluzione · tetto piatto</small></td>
+                  <td>$\tilde{s}_c(t) = \sum_n s(nT_c)\Pi\!\left(\frac{t - nT_c}{T}\right)$</td>
+                  <td>$\frac{T}{T_c}\sinc(fT)\sum_n S(f - nf_c)$</td>
+                  <td>$\dfrac{T}{T_c}\sinc(fT)\,S(f)$</td>
+                  <td><strong>SÌ</strong><br><small>(effetto apertura!)</small></td>
+                  <td>$H_{\text{eq}}(f) = \dfrac{T_c}{T\sinc(fT)}\Pi\!\left(\frac{f}{f_c}\right)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="intuition-box">
+            <div class="callout-title">💡 Il segreto in una sola frase (da ricordare all'orale!)</div>
+            <p style="margin-bottom:0;">Nel campionamento <strong>naturale</strong> il fattore $\sinc(nf_c T)$ sta <strong>DENTRO</strong> la sommatoria e dipende solo dall'intero $n$ (quindi su ogni replica è una <em>costante</em> $\implies$ nessuna distorsione!); nel campionamento <strong>istantaneo</strong> il fattore $\sinc(fT)$ sta <strong>FUORI</strong> dalla sommatoria e dipende dalla variabile continua $f$ (quindi "schiaccia" le alte frequenze $\implies$ distorsione di apertura, da compensare con $1/\sinc(fT)$!).</p>
+          </div>
+
+          <div class="warning-box">
+            <div class="callout-title">🚨 8 Refusi / Trappole Critiche nei PDF Ufficiali sul Modulo 7 (Corretti Qui!)</div>
+            <ol style="margin-bottom:0;">
+              <li><strong>Th. 23 (Naturale) assente da Garbo 2024 e troncato in <code>Blocco Teoremi</code>:</strong> in <code>Lezioni</code> (20/05/2024) §9.3 manca del tutto il campionamento naturale; in <code>Blocco Teoremi</code> p. 4 la voce #23 si interrompe brutalmente dopo <em>"Se in Nyquist-Shannon ho"</em>! Eppure Garbo l'ha chiesto <strong>2 volte</strong> (09/07 e 12/11/2021).</li>
+              <li><strong><code>Teoremi teoria</code> pp. 37–38 (Th. 23) — DOPPIO ERRORE GRAVE:</strong> stampa $p\!\left(\frac{t - nT_c}{T}\right)$ al posto di <strong>$p(t - nT_c)$</strong> (ma $p(t)$ aveva <em>già</em> durata $T$, dividendo per $T$ diventerebbe $T^2$!) e poi scrive $V_{0n} = \frac{P(nf_c \mathbf{T})}{T_c}$ al posto di <strong>$\frac{P(nf_c)}{T_c}$</strong> ($nf_c T$ è adimensionale, non in Hz!). A p. 39 scrive anche $S_c(t)$ per $S_c(f)$ e chiama $T$ "periodo" anziché "durata".</li>
+              <li><strong><code>Teoremi teoria</code> p. 41 (Th. 24) — $\Pi$ AL POSTO DI $\delta$ + equalizzatore omesso:</strong> alla riga 2 stampa $\Pi(t/T) * \big(s(t)\sum \mathbf{\Pi((t-nT_c)/T)}\big)$ invece di $\Pi(t/T) * \big(s(t)\sum \mathbf{\delta(t-nT_c)}\big)$! Inoltre salta completamente l'<strong>equalizzatore</strong> $H_{\text{eq}}(f) = \frac{T_c}{T\sinc(fT)}\Pi(f/f_c)$ (presente invece in Garbo p. 128!).</li>
+              <li><strong><code>Teoremi teoria</code> p. 35 (Th. 22) — Segno errato all'esponente:</strong> stampa $\int \Pi(f/f_c)e^{\mathbf{-}j2\pi f(t - n/f_c)}\dd f$ invece di <strong>$e^{+j2\pi f(t - n/f_c)}$</strong> (perché $e^{-j2\pi nf/f_c}\cdot e^{+j2\pi ft} = e^{+j2\pi f(t - n/f_c)}$; torna solo per caso perché $\Pi$ è pari!).</li>
+              <li><strong><code>Blocco Teoremi</code> p. 3 (Th. 22) — Banda dimezzata &amp; giustificazione FALSA:</strong> scrive supporto $[-f_m/2, f_m/2]$ invece di <strong>$[-f_m, f_m]$</strong>, e dice <em>"essendo $S_c(f)$ periodica, estendo l'integrale a $(-\infty, +\infty)$"</em> — <strong>FALSO!</strong> Non si estende mai l'integrale di una funzione periodica! Si sostituisce prima $S_c(f) = S(f)$ su $(-f_c/2, f_c/2)$, e poi si estende l'integrale di <strong>$S(f)$</strong> (che è nulla fuori da $[-f_m, f_m]$!), senza dimenticare il fattore $1/f_c$!</li>
+              <li><strong><code>Blocco Teoremi</code> p. 4 (Th. 24) — "Irrilevante" per $T/T_c \ll 1$:</strong> afferma che $\frac{T}{T_c}\sinc(fT)$ diventa <em>"irrilevante"</em> per $T \ll T_c$. <strong>FALSO!</strong> Per $T \ll T_c$ svanisce solo la <strong>distorsione</strong> ($\sinc(fT) \to 1$), ma il fattore $\frac{T}{T_c} \ll 1$ introduce una <strong>forte attenuazione</strong> che va amplificata!</li>
+              <li><strong><code>Dispensa TDS</code> (Sollazzo) §8.2–8.3 — Scambio Naturale/Istantaneo &amp; $\delta(f - nT_c)$:</strong> chiama il periodo di Nyquist "minimo" (è il <strong>massimo</strong>!), descrive il campionamento naturale come <em>sample-and-hold</em> (che è invece l'istantaneo!), in eq. (8.2.11) scrive $\delta(f - nT_c)$ senza $1/T_c$ invece di $\frac{1}{T_c}\delta(f - nf_c)$, e tronca a metà la dimostrazione del Th. 24!</li>
+              <li><strong>Garbo <code>Lezioni</code> Cap. 9 &amp; <code>Teoremi teoria</code> pp. 51–52:</strong> in §9.3 Eq. (9.3.9)–(9.3.10) Garbo fa cadere la tilde da $\tilde{S}_c(f)$; in §9.4 chiama $e = \int|s - \tilde{s}|^2\dd t$ "distanza euclidea" (è il <strong>quadrato</strong> della distanza euclidea!), e <code>Teoremi teoria</code> p. 52 duplica per errore la figura senza prefiltro; in Garbo Es. 9.3 (pp. 134–135) stampa $f'_0$ e $\nu_0$ invece di <strong>$f'_1$ e $\nu_1$</strong> e $k \in \N$ invece di <strong>$k \in \Z$</strong>!</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 22 — NYQUIST-SHANNON (CAMPIONAMENTO IDEALE)
+             ================================================================ -->
+        <section id="sec-th22">
+          <h2><span class="sec-num">T22</span> 📐 Teorema 22 — Teorema del Campionamento Ideale (Nyquist–Shannon) <span class="badge badge-oral" style="vertical-align:middle;">Base Fondamentale · 1× S_c(f) (25/06/2021)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> nessuna menzione esplicita col nome "Nyquist–Shannon", ma il <strong>25/06/2021 (p. 2)</strong> è stato chiesto <em>"Calcolare espressione $S_c(f)$"</em> subito dopo il campionamento istantaneo. Inoltre è il pilastro su cui poggiano sia il Th. 23 sia il Th. 24 e <strong>tutti gli esercizi</strong> di campionamento!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">📐 Enunciato Completo — Teorema 22 (Garbo Cap. 9 §9.1 Eqs. 9.1.1–9.1.9, pp. 123–124 · Teoremi teoria pp. 35–36)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t): \R \to \R$ un segnale ad energia finita ($s \in \Ltwo$) <strong>rigorosamente passabasso</strong> di frequenza di taglio $f_m &gt; 0$, cioè tale che il suo spettro $S(f) = \F[s(t)]$ soddisfi:
+              $$S(f) = S(f)\,\Pi\!\left(\frac{f}{2f_m}\right) \qquad \forall\,f \in \R \qquad \big(\text{ossia } S(f) = 0 \text{ per ogni } |f| &gt; f_m\big)$$
+              Si scelga una frequenza di campionamento $f_c = 1/T_c$ tale che <strong>$f_c \ge 2f_m$</strong> (equivalente a $T_c \le \frac{1}{2f_m}$). <em>(Per $f_c = 2f_m$ si assume l'assenza di impulsi di Dirac in $\pm f_m$.)</em><br>
+              <strong>Tesi:</strong> Il segnale $s(t)$ è univocamente determinato dai suoi campioni $s(n/f_c) = s(nT_c)$ e si ricostruisce tramite la <strong>formula di interpolazione di Shannon</strong>:
+              $$s(t) = \sum_{n=-\infty}^{+\infty} s\!\left(\frac{n}{f_c}\right)\sinc\!\left[f_c\!\left(t - \frac{n}{f_c}\right)\right] = \sum_{n=-\infty}^{+\infty} s(nT_c)\,\sinc\!\left(\frac{t - nT_c}{T_c}\right)$$
+              Il valore minimo <strong>$f_c = 2f_m$</strong> si chiama <strong>frequenza di Nyquist</strong>; il valore <em>massimo</em> <strong>$T_c = \frac{1}{2f_m}$</strong> si chiama <strong>periodo di Nyquist</strong>.
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Garbo Eqs. 9.1.1–9.1.9 — Zero Salti!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Costruiamo la replica periodica $S_c(f)$ dello spettro (Eq. 9.1.2):</strong>
+                Scegliamo $f_c \ge 2f_m$ e definiamo la funzione <strong>periodica di periodo $f_c$</strong> ottenuta ripetendo $S(f)$ attorno a tutti i multipli interi $n f_c$:
+                $$S_c(f) = \sum_{n=-\infty}^{+\infty} S(f - nf_c)$$
+              </li>
+              <li>
+                <strong>Passo 2 — Isoliamo $S(f)$ grazie alla condizione $f_c \ge 2f_m$ (Eqs. 9.1.3–9.1.4):</strong>
+                La replica $n = 0$ occupa $[-f_m, f_m]$; la replica $n = 1$ inizia in $f_c - f_m$. Perché le due repliche <strong>non si sovrappongano</strong> deve valere:
+                $$f_m \le f_c - f_m \;\Longleftrightarrow\; f_c \ge 2f_m \;\Longleftrightarrow\; f_m \le \frac{f_c}{2}$$
+                Sotto questa condizione, all'interno dell'intervallo $(-f_c/2, f_c/2)$ è presente <strong>solo</strong> la replica $n = 0$, quindi $S_c(f) = S(f)$. Moltiplicando per la finestra rettangolare $\Pi(f/f_c)$ (che vale $1$ su $[-f_c/2, f_c/2]$ e $0$ fuori) recuperiamo esattamente $S(f)$:
+                $$S(f) = S_c(f)\,\Pi\!\left(\frac{f}{f_c}\right)$$
+              </li>
+              <li>
+                <strong>Passo 3 — Sviluppiamo $S_c(f)$ in serie di Fourier esponenziale (Eq. 9.1.5):</strong>
+                Poiché $S_c(f)$ è periodica nella variabile $f$ con periodo $f_c$ (e a quadrato sommabile su un periodo perché $S \in \Ltwo$), la sviluppiamo in serie di Fourier:
+                $$S_c(f) = \sum_{n=-\infty}^{+\infty} C_n\,e^{+j2\pi n \frac{f}{f_c}}$$
+              </li>
+              <li>
+                <strong>Passo 4 — Calcoliamo i coefficienti $C_n$ (Eq. 9.1.6 — PASSAGGIO CHIAVE!):</strong>
+                Applichiamo la formula dei coefficienti di Fourier sul periodo $[-f_c/2, f_c/2]$:
+                $$C_n = \frac{1}{f_c}\int_{-f_c/2}^{f_c/2} S_c(f)\,e^{-j2\pi n \frac{f}{f_c}}\dd f \;\stackrel{(1)}{=}\; \frac{1}{f_c}\int_{-f_c/2}^{f_c/2} S(f)\,e^{-j2\pi n \frac{f}{f_c}}\dd f \;\stackrel{(2)}{=}\; \frac{1}{f_c}\int_{-\infty}^{+\infty} S(f)\,e^{+j2\pi f\left(-\frac{n}{f_c}\right)}\dd f = \frac{1}{f_c}\,s\!\left(-\frac{n}{f_c}\right)$$
+                <span class="step-why"><strong>Perché sono leciti $(1)$ e $(2)$? (Spiegazione perfetta da orale, che corregge <code>Blocco Teoremi</code> p. 3!):</strong> in $(1)$ sostituiamo $S_c(f) = S(f)$ perché su $(-f_c/2, f_c/2)$ non c'è sovrapposizione ($f_c \ge 2f_m$); in $(2)$ estendiamo gli estremi a $(-\infty, +\infty)$ perché <strong>$S(f) = 0$</strong> fuori da $[-f_m, f_m] \subseteq [-f_c/2, f_c/2]$ (<strong>non</strong> perché $S_c$ è periodica!). Nell'ultimo passaggio riconosciamo la definizione di antitrasformata $s(t) = \int_{-\infty}^{+\infty} S(f)e^{j2\pi ft}\dd f$ valutata in $t = -n/f_c$!</span>
+              </li>
+              <li>
+                <strong>Passo 5 — Sostituiamo in $S(f)$ e cambiamo indice $n \to -n$ (Eq. 9.1.7):</strong>
+                Inseriamo $C_n = \frac{1}{f_c}s(-n/f_c)$ nella serie e poi in $S(f) = S_c(f)\Pi(f/f_c)$. Poiché la somma corre su tutti gli interi da $-\infty$ a $+\infty$, il cambio d'indice $n \to -n$ lascia invariata la somma e toglie il meno da dentro $s(\cdot)$:
+                $$S(f) = \frac{1}{f_c}\,\Pi\!\left(\frac{f}{f_c}\right)\sum_{n=-\infty}^{+\infty} s\!\left(-\frac{n}{f_c}\right) e^{+j2\pi n \frac{f}{f_c}} \;\stackrel{n \to -n}{=}\; \frac{1}{f_c}\,\Pi\!\left(\frac{f}{f_c}\right)\sum_{n=-\infty}^{+\infty} s\!\left(\frac{n}{f_c}\right) e^{-j2\pi n \frac{f}{f_c}}$$
+              </li>
+              <li>
+                <strong>Passo 6 — Antitrasformiamo rispetto a $f$ (Eq. 9.1.8):</strong>
+                Scambiando somma e integrale (lecito per convergenza in $\Ltwo$), raccogliamo l'esponenziale con il <strong>segno $+$</strong> (correggendo il refuso di <code>Teoremi teoria</code> p. 35!): $e^{-j2\pi n f/f_c}\cdot e^{+j2\pi f t} = e^{+j2\pi f(t - n/f_c)}$. Ricordando che $\F^{-1}\!\left[\Pi\!\left(\frac{f}{f_c}\right)\right] = f_c\,\sinc(f_c t)$:
+                $$s(t) = \frac{1}{f_c}\sum_{n=-\infty}^{+\infty} s\!\left(\frac{n}{f_c}\right)\int_{-\infty}^{+\infty} \Pi\!\left(\frac{f}{f_c}\right) e^{+j2\pi f\left(t - \frac{n}{f_c}\right)}\dd f = \sum_{n=-\infty}^{+\infty} s\!\left(\frac{n}{f_c}\right)\,\cancel{\frac{1}{f_c}}\cdot \cancel{f_c}\,\sinc\!\left[f_c\!\left(t - \frac{n}{f_c}\right)\right] = \sum_{n=-\infty}^{+\infty} s\!\left(\frac{n}{f_c}\right)\sinc\!\left[f_c\!\left(t - \frac{n}{f_c}\right)\right] \quad \blacksquare$$
+                <span class="step-why"><strong>Verifica istantanea negli istanti di campionamento $t = m/f_c$:</strong> $\sinc(m - n)$ vale $1$ se $n = m$ e $0$ per ogni $n \neq m$ (funzione di interpolazione cardinale!), quindi $s(m/f_c)$ coincide esattamente con l'm-esimo campione! (E in frequenza il prodotto $S_c(f)\cdot\Pi(f/f_c)$ è semplicemente un <strong>filtro passabasso ideale</strong> di banda $f_c/2$, cioè risposta impulsiva $h(t) = f_c\sinc(f_c t)$!)</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PREMESSA COMUNE + TEOREMA 23 — CAMPIONAMENTO NATURALE (🔥 2×!)
+             ================================================================ -->
+        <section id="sec-th23">
+          <h2><span class="sec-num">T23</span> 🏆 Teorema 23 — Campionamento Naturale <span class="badge badge-hot" style="vertical-align:middle;">🔥 Chiesto 2× · Assente da Garbo 2024!</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>09/07/2021</strong> (p. 3) e <strong>12/11/2021</strong> (p. 5). Prima di passare al campionamento naturale e istantaneo, ricaviamo in 3 righe la <strong>funzione campionatrice ideale $v_0(t)$</strong> di Garbo (§9.3 Eqs. 9.3.1–9.3.4):
+          </p>
+
+          <div class="definition-box">
+            <div class="callout-title">🔗 Premessa Comune a Th. 23 e Th. 24 — Perché il campionamento ideale non è realizzabile (Garbo Eqs. 9.3.1–9.3.4)</div>
+            <p style="margin-bottom:0;">
+              Antitrasformiamo $S_c(f) = \sum_{n=-\infty}^{+\infty} S(f - nf_c)$ usando la traslazione in frequenza $\F^{-1}[S(f - nf_c)] = s(t)e^{j2\pi n f_c t}$:
+              $$s_c(t) = \sum_{n=-\infty}^{+\infty} s(t)\,e^{j2\pi n f_c t} = s(t)\,v_0(t), \qquad \text{dove } v_0(t) = \sum_{n=-\infty}^{+\infty} e^{j2\pi n f_c t}$$
+              Applicando la <strong>formula di Poisson</strong> (<a href="teoremi-13-14.html#sec-th14">Teorema 14</a>, Garbo Eq. 5.5.8: $\frac{1}{T_c}\sum_n e^{j2\pi n t/T_c} = \sum_n \delta(t - nT_c)$) con $T_c = 1/f_c$:
+              $$v_0(t) = T_c \sum_{n=-\infty}^{+\infty} \delta(t - nT_c) \;\Longrightarrow\; s_c(t) = T_c\,s(t)\sum_{n=-\infty}^{+\infty} \delta(t - nT_c) = T_c \sum_{n=-\infty}^{+\infty} s(nT_c)\,\delta(t - nT_c)$$
+              Poiché in fisica <strong>non possiamo generare impulsi $\delta$ di Dirac</strong> (durata nulla e ampiezza infinita!), dobbiamo sostituirli con impulsi reali $p(t)$ di <strong>durata finita $T &lt; T_c$</strong>. Ci sono due modi: <strong>moltiplicare</strong> $s(t)$ per il treno di impulsi (<strong>Th. 23 Naturale</strong>) oppure <strong>pesare</strong> ogni impulso con il singolo campione $s(nT_c)$ (<strong>Th. 24 Istantaneo</strong>)!
+            </p>
+          </div>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 23: Campionamento Naturale (Teoremi teoria pp. 37–40 · Assente da Garbo 2024!)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t)$ rigorosamente passabasso di banda $f_m$, campionato con passo $T_c = 1/f_c$ tale che <strong>$f_c \ge 2f_m$</strong>. Sostituiamo il treno di $\delta$ con il treno periodico $\tilde{v}_0(t) = \sum_{n=-\infty}^{+\infty} p(t - nT_c)$ di un impulso reale $p(t)$ di durata finita $T &lt; T_c$ (supporto in $[-T/2, T/2] \subset (-T_c/2, T_c/2)$), trasformata $P(f) = \F[p(t)]$ e $P(0) = \int_{-T/2}^{T/2} p(t)\dd t \neq 0$. Definiamo il segnale campionato naturalmente:
+              $$\tilde{s}_c(t) = s(t)\,\tilde{v}_0(t) = s(t)\sum_{n=-\infty}^{+\infty} p(t - nT_c)$$
+              <strong>Tesi:</strong> Lo spettro di $\tilde{s}_c(t)$ è dato da (caso generale e caso particolare rettangolare $p(t) = \Pi(t/T)$):
+              $$\tilde{S}_c(f) = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} P(nf_c)\,S(f - nf_c) \qquad \xrightarrow{\;p(t)\,=\,\Pi(t/T)\;} \qquad \tilde{S}_c(f) = \frac{T}{T_c}\sum_{n=-\infty}^{+\infty} \sinc(nf_c T)\,S(f - nf_c)$$
+              <em>(Usiamo la tilde $\tilde{v}_0, \tilde{s}_c, \tilde{S}_c$ per distinguerlo dal caso ideale!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Passo-Passo — Metodo A (Serie di Fourier, Teoremi teoria pp. 37–40) + Metodo B (Poisson!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Trasformiamo il prodotto in convoluzione:</strong>
+                Poiché $\tilde{s}_c(t) = s(t)\cdot \tilde{v}_0(t)$, per il teorema della convoluzione in frequenza otteniamo:
+                $$\tilde{S}_c(f) = \big(S * \tilde{V}_0\big)(f), \qquad \text{dove } \tilde{V}_0(f) = \F[\tilde{v}_0(t)]$$
+              </li>
+              <li>
+                <strong>Passo 2 — Sviluppiamo $\tilde{v}_0(t)$ in serie di Fourier (periodo $T_c = 1/f_c$):</strong>
+                Essendo $\tilde{v}_0(t) = \sum_{n=-\infty}^{+\infty} p(t - nT_c)$ periodica di periodo $T_c$ (con $T &lt; T_c$, quindi gli impulsi <strong>non</strong> si sovrappongono!), scriviamo $\tilde{v}_0(t) = \sum_{n=-\infty}^{+\infty} V_{0n}\,e^{j2\pi n f_c t}$ con coefficienti:
+                $$V_{0n} = \frac{1}{T_c}\int_{-T_c/2}^{T_c/2} \tilde{v}_0(t)\,e^{-j2\pi n f_c t}\dd t = \frac{1}{T_c}\int_{-T/2}^{T/2} p(t)\,e^{-j2\pi n f_c t}\dd t = \frac{1}{T_c}\int_{-\infty}^{+\infty} p(t)\,e^{-j2\pi (nf_c) t}\dd t = \frac{P(nf_c)}{T_c}$$
+                <span class="step-why"><strong>Attenzione al refuso di <code>Teoremi teoria</code> p. 38!</strong> L'integrale è la trasformata $P(f)$ valutata in $f = nf_c$, quindi vale <strong>$P(nf_c)/T_c$</strong> — <strong>NON</strong> $P(nf_c T)/T_c$! (Se $p(t)$ fosse causale su $[0, T]$ con $T &lt; T_c$, basta integrare sul periodo $[0, T_c]$ e il risultato $P(nf_c)/T_c$ è identico!)</span>
+              </li>
+              <li>
+                <strong>Passo 3 — Trasformiamo $\tilde{v}_0(t)$ nel senso delle distribuzioni:</strong>
+                Ricordando $\F[e^{j2\pi n f_c t}] = \delta(f - nf_c)$:
+                $$\tilde{V}_0(f) = \sum_{n=-\infty}^{+\infty} V_{0n}\,\delta(f - nf_c) = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} P(nf_c)\,\delta(f - nf_c)$$
+              </li>
+              <li>
+                <strong>Passo 4 — Convolviamo con $S(f)$ (proprietà di traslazione della $\delta$):</strong>
+                Poiché $(S * \delta(\cdot - nf_c))(f) = \int_{-\infty}^{+\infty} S(\varphi)\,\delta(f - \varphi - nf_c)\dd\varphi = S(f - nf_c)$:
+                $$\tilde{S}_c(f) = S(f) * \left[\frac{1}{T_c}\sum_{n=-\infty}^{+\infty} P(nf_c)\,\delta(f - nf_c)\right] = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} P(nf_c)\,S(f - nf_c)$$
+                <span class="step-why"><strong>Metodo B alternativo (3 righe, via convoluzione + Poisson!):</strong> $\tilde{v}_0(t) = p(t) * \sum_{n=-\infty}^{+\infty}\delta(t - nT_c) \implies \tilde{V}_0(f) = P(f)\cdot\frac{1}{T_c}\sum_{n=-\infty}^{+\infty}\delta(f - nf_c) = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} P(nf_c)\,\delta(f - nf_c)$, poi convolvi con $S(f)$ e ottieni esattamente la stessa formula!</span>
+              </li>
+              <li>
+                <strong>Passo 5 — Caso particolare rettangolare centrato $p(t) = \Pi(t/T)$:</strong>
+                Sostituendo $P(f) = \F[\Pi(t/T)] = T\sinc(fT)$ (oppure integrando direttamente $\frac{1}{T_c}\int_{-T/2}^{T/2} e^{-j2\pi nf_c t}\dd t = \frac{T}{T_c}\sinc(nf_c T)$):
+                $$\tilde{S}_c(f) = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} T\sinc(nf_c T)\,S(f - nf_c) = \frac{T}{T_c}\sum_{n=-\infty}^{+\infty} \sinc(nf_c T)\,S(f - nf_c) \quad \blacksquare$$
+              </li>
+              <li>
+                <strong>Passo 6 — Ricostruzione, assenza di distorsione e limite pratico (chiesto da Garbo!):</strong>
+                Se $f_c \ge 2f_m$, dentro $(-f_c/2, f_c/2)$ resta <strong>solo</strong> la replica $n = 0$:
+                $$\tilde{S}_c(f) = \frac{P(0)}{T_c}\,S(f) \qquad \left(\text{caso rettangolare: } \frac{T}{T_c}\,S(f)\right) \qquad \forall\,f \in \left(-\frac{f_c}{2},\,\frac{f_c}{2}\right)$$
+                Poiché $\frac{P(0)}{T_c}$ (cioè $\frac{T}{T_c}$) è una <strong>costante indipendente da $f$</strong>, <strong>NON c'è alcuna distorsione di forma</strong> (solo una scalatura/attenuazione nota!). Basta un semplice filtro passabasso ideale:
+                $$H(f) = \frac{T_c}{P(0)}\,\Pi\!\left(\frac{f}{f_c}\right) \qquad \left(\text{caso rettangolare: } H(f) = \frac{T_c}{T}\,\Pi\!\left(\frac{f}{f_c}\right)\right)$$
+                <em>(Se $f_c &gt; 2f_m$, qualunque frequenza di taglio $f_t \in [f_m, f_c - f_m]$ va bene.)</em><br>
+                <span class="step-why"><strong>Perché NON si usa per la conversione A/D digitale?</strong> Perché nel tempo la sommità di ogni impulso $s(t)\Pi\!\left(\frac{t - nT_c}{T}\right)$ segue ancora l'andamento <strong>continuo</strong> di $s(t)$ su tutto l'intervallo $[nT_c - T/2, nT_c + T/2]$ ("tetto curvo")! Quindi non è un campionamento in senso stretto (non è determinato dai soli numeri $s(nT_c)$ e non può essere quantizzato in bit). Viene invece usato nella <strong>multiplazione analogica a divisione di tempo (TDM)</strong>!</span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TEOREMA 24 — CAMPIONAMENTO ISTANTANEO / FLAT-TOP (🔥 #1: 6×!)
+             ================================================================ -->
+        <section id="sec-th24">
+          <h2><span class="sec-num">T24</span> 🏆🏆 Teorema 24 — Campionamento Istantaneo (Flat-Top / Reale) <span class="badge badge-hot" style="vertical-align:middle;">🔥 #1 DEL MODULO · CHIESTO 6× (4/5 APPELLI!)</span></h2>
+          <p>
+            <strong>Apparizioni ufficiali (<code>Domande Orale</code>):</strong> <strong>25/06/2021 ×2</strong> (p. 2), <strong>17/09/2021</strong> (p. 4), <strong>12/11/2021</strong> (p. 5), <strong>21/01/2022 ×2</strong> (p. 6) — <strong>6 volte su 5 appelli</strong> (secondo solo alla TF delle Distribuzioni Th. 15 a pari merito con Poisson Th. 14!). È il vero campionamento dei circuiti <em>Sample-and-Hold</em> usati prima di ogni convertitore A/D: impariamo ogni singolo passaggio alla perfezione!
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🏆 Enunciato Completo — Teorema 24: Campionamento Istantaneo (Garbo Cap. 9 §9.3 Eqs. 9.3.5–9.3.10, pp. 127–129 · Teoremi teoria p. 41)</div>
+            <p style="margin-bottom:0;">
+              <strong>Ipotesi:</strong> Sia $s(t)$ rigorosamente passabasso di banda $f_m$, campionato con passo $T_c = 1/f_c$ tale che <strong>$f_c \ge 2f_m$</strong>. Sia $p(t)$ un impulso reale di durata $T &lt; T_c$ (tipicamente $T \ll T_c$) e trasformata $P(f) = \F[p(t)]$. Costruiamo un treno di impulsi modulati in ampiezza dai <strong>soli valori istantanei</strong> $s(nT_c)$ (Eq. 9.3.5 — "tetto piatto" / <em>flat-top</em>):
+              $$\tilde{s}_c(t) = \sum_{n=-\infty}^{+\infty} s(nT_c)\,p(t - nT_c)$$
+              <strong>Tesi:</strong> Lo spettro del segnale campionato istantaneamente è dato da (caso generale Eq. 9.3.9 e caso particolare rettangolare $p(t) = \Pi(t/T)$ Eq. 9.3.10):
+              $$\tilde{S}_c(f) = \frac{P(f)}{T_c}\sum_{n=-\infty}^{+\infty} S(f - nf_c) \qquad \xrightarrow{\;p(t)\,=\,\Pi(t/T)\;} \qquad \tilde{S}_c(f) = \frac{T}{T_c}\,\sinc(fT)\sum_{n=-\infty}^{+\infty} S(f - nf_c)$$
+              <em>(Nota: in Garbo Eq. 9.3.9–9.3.10 la tilde su $S_c(f)$ viene omessa per semplicità; qui la manteniamo per chiarezza rispetto al caso ideale!)</em>
+            </p>
+          </div>
+
+          <div class="proof-box">
+            <div class="callout-title">✍️ Dimostrazione Ufficiale Passo-Passo (Garbo Eqs. 9.3.5–9.3.10 — Caso Generale + Rettangolare!)</div>
+            <ol class="step-list">
+              <li>
+                <strong>Passo 1 — Riscriviamo $p(t - nT_c)$ come convoluzione con $\delta$ (Eq. 9.3.6):</strong>
+                Per la proprietà dell'elemento neutro/traslazione della delta di Dirac, ogni impulso traslato equivale a:
+                $$p(t - nT_c) = p(t) * \delta(t - nT_c)$$
+              </li>
+              <li>
+                <strong>Passo 2 — Portiamo fuori $p(t)$ e poi $s(t)$ (Eqs. 9.3.7–9.3.8 — OCCHIO AL PASSAGGIO!):</strong>
+                Sostituendo in $\tilde{s}_c(t)$, portiamo fuori $p(t)$ per linearità della convoluzione (dato che $p(t)$ non dipende da $n$):
+                $$\tilde{s}_c(t) = \sum_{n=-\infty}^{+\infty} s(nT_c)\,\big[p(t) * \delta(t - nT_c)\big] = p(t) * \left(\sum_{n=-\infty}^{+\infty} s(nT_c)\,\delta(t - nT_c)\right)$$
+                <strong>Adesso</strong> (e <em>non</em> prima!) applichiamo la <strong>proprietà di campionamento</strong> della $\delta$: poiché $s(nT_c)\,\delta(t - nT_c) = s(t)\,\delta(t - nT_c)$ (Eq. 9.3.8), e ora $s(t)$ non dipende più da $n$, possiamo portarlo fuori dalla sommatoria:
+                $$\tilde{s}_c(t) = p(t) * \left(s(t)\sum_{n=-\infty}^{+\infty} \delta(t - nT_c)\right)$$
+                <span class="step-why"><strong>Attenzione:</strong> <code>Teoremi teoria</code> p. 41 stampa per errore $\Pi((t - nT_c)/T)$ al posto di <strong>$\delta(t - nT_c)$</strong>! E il significato fisico di questa formula è splendido: il campionamento istantaneo è un <strong>campionatore ideale</strong> (che produce $s(t)\sum\delta(t - nT_c)$) seguito in cascata da un <strong>filtro formatore</strong> con risposta impulsiva $p(t)$!</span>
+              </li>
+              <li>
+                <strong>Passo 3 — Calcoliamo la trasformata del pettine di Dirac con Poisson (Eq. 5.8.5):</strong>
+                Richiamiamo il risultato fondamentale del <a href="teoremi-13-14.html#sec-th14">Modulo 5A</a> (da Poisson Eq. 5.5.8):
+                $$\F\!\left[\sum_{n=-\infty}^{+\infty} \delta(t - nT_c)\right] = \sum_{n=-\infty}^{+\infty} e^{-j2\pi n f T_c} \;\stackrel{n \to -n}{=}\; \sum_{n=-\infty}^{+\infty} e^{+j2\pi n \frac{f}{f_c}} = \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} \delta(f - nf_c)$$
+              </li>
+              <li>
+                <strong>Passo 4 — Trasformiamo $\tilde{s}_c(t)$ secondo Fourier (Eq. 9.3.9):</strong>
+                La convoluzione esterna con $p(t)$ diventa un <strong>prodotto</strong> per $P(f)$; il prodotto interno tra $s(t)$ e il pettine di Dirac diventa una <strong>convoluzione</strong> in frequenza:
+                $$\tilde{S}_c(f) = P(f)\cdot \left[S(f) * \frac{1}{T_c}\sum_{n=-\infty}^{+\infty} \delta(f - nf_c)\right] = \frac{P(f)}{T_c}\sum_{n=-\infty}^{+\infty} S(f - nf_c)$$
+                <em>(Anche qui abbiamo usato $S(f) * \delta(f - nf_c) = S(f - nf_c)$!)</em>
+              </li>
+              <li>
+                <strong>Passo 5 — Caso particolare: impulso rettangolare centrato $p(t) = \Pi(t/T)$ (Eq. 9.3.10):</strong>
+                Poiché $p(t) = \Pi(t/T)$ ha trasformata $P(f) = T\,\sinc(fT)$:
+                $$\tilde{s}_c(t) = \sum_{n=-\infty}^{+\infty} s(nT_c)\,\Pi\!\left(\frac{t - nT_c}{T}\right) \;\Longrightarrow\; \tilde{S}_c(f) = \frac{T}{T_c}\,\sinc(fT)\sum_{n=-\infty}^{+\infty} S(f - nf_c) \quad \blacksquare$$
+              </li>
+              <li>
+                <strong>Passo 6 — Effetto apertura, equalizzatore $H_{\text{eq}}(f)$ e compromesso $T \ll T_c$ (Garbo p. 128 — DA DIRE SEMPRE!):</strong>
+                Sotto la condizione $f_c \ge 2f_m$, nell'intervallo $(-f_c/2, f_c/2)$ resta solo la replica $n = 0$:
+                $$\tilde{S}_c(f) = \frac{P(f)}{T_c}\,S(f) = \frac{T}{T_c}\,\sinc(fT)\,S(f) \qquad \forall\,f \in \left(-\frac{f_c}{2},\,\frac{f_c}{2}\right)$$
+                <ul>
+                  <li><strong>Distorsione lineare (effetto apertura):</strong> a differenza del Th. 23, qui il fattore $\sinc(fT)$ <strong>dipende da $f$</strong>! Vale $1$ in $f = 0$ e cala man mano che $|f|$ cresce verso $f_m$: lo spettro viene quindi <strong>distorto in ampiezza</strong> (le alte frequenze sono attenuate più delle basse!).</li>
+                  <li><strong>Filtro equalizzatore-ricostruttore (assente da <code>Teoremi teoria</code>!):</strong> per ricostruire esattamente $s(t)$ serve un filtro passabasso che su $(-f_c/2, f_c/2)$ sia proporzionale a $1/P(f)$ (purché $P(f) \neq 0$):
+                    $$H_{\text{eq}}(f) = \frac{T_c}{P(f)}\,\Pi\!\left(\frac{f}{f_c}\right) \qquad \left(\text{caso rettangolare: } H_{\text{eq}}(f) = \frac{T_c}{T\,\sinc(fT)}\,\Pi\!\left(\frac{f}{f_c}\right)\right)$$
+                    <strong>Perché $H_{\text{eq}}(f)$ non ha poli in $[-f_c/2, f_c/2]$?</strong> Il primo zero di $\sinc(fT)$ cade a $|f| = \frac{1}{T}$. Poiché $T \le T_c$, si ha $\frac{1}{T} \ge f_c &gt; \frac{f_c}{2} \ge f_m$: persino nel caso estremo <em>Zero-Order Hold</em> ($T = T_c$), al bordo $|f| = f_c/2$ vale $\sinc(1/2) = 2/\pi \approx 0.637 \neq 0$! Quindi $H_{\text{eq}}(f)$ è sempre finito e ben definito!</li>
+                  <li><strong>Compromesso $T \ll T_c$ (domanda preferita di Garbo!):</strong> scegliendo $T \ll T_c$, in tutta la banda utile vale $|fT| \le f_m T \le \frac{T}{2T_c} \ll 1$, quindi $\sinc(fT) \approx 1$ e la <strong>distorsione</strong> diventa trascurabile (basta un semplice LPF piatto!). <strong>Ma attenzione:</strong> contemporaneamente $\frac{T}{T_c} \ll 1$, quindi il segnale viene <strong>fortemente attenuato</strong> (e peggiora il rapporto segnale/rumore; serve un amplificatore di guadagno $T_c/T$)!</li>
+                  <li><strong>Nota su impulso causale &amp; integrazione:</strong> se l'impulso è causale $p(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$, in $P(f)$ compare il fattore di fase lineare $e^{-j\pi fT}$ (un puro ritardo temporale di $T/2$, che non distorce la forma d'onda!). Inoltre Garbo Eq. (9.3.11) nota che in pratica un circuito integra su $[nT_c - T/2, nT_c + T/2]$: per il teorema della media $\int_{nT_c - T/2}^{nT_c + T/2} s(t)\dd t = T\,s(\tilde{t}) \cong T\,s(nT_c)$ se $T \ll T_c$ (es. CD audio: $20\text{ Hz}$–$20\text{ kHz}$, $f_c = 44.1\text{ kHz}$, $16\text{ bit}$, stereo $\approx 10\text{ MB/min}$).</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE §9.4 — ALIASING, PREFILTRO & BOX RAPIDI (§9.2, §9.5)
+             ================================================================ -->
+        <section id="sec-aliasing">
+          <h2><span class="sec-num">§9.4</span> 🛡️ Aliasing &amp; Prefiltro Anti-Aliasing (+ Box §9.2 Base &amp; §9.5 Passabanda)</h2>
+          <p>
+            Nella realtà, per il <a href="teoremi-19-21.html#sec-ampiezza">Teorema 20</a>, nessun segnale di durata finita ha banda rigorosamente limitata! Cosa succede se campioniamo idealmente a $f_c = 2f_m$ un segnale $s(t)$ che ha ancora delle "code" spettrali per $|f| &gt; f_m$, e poi lo ricostruiamo con un LPF ideale di banda $f_m$?
+          </p>
+
+          <div class="theorem-box">
+            <div class="callout-title">🛡️ Teorema del Prefiltro Anti-Aliasing (Garbo §9.4 Eqs. 9.4.1–9.4.4, pp. 130–131 · Teoremi teoria pp. 51–52)</div>
+            <p style="margin-bottom:0;">
+              Siano $\tilde{s}(t)$ il segnale ricostruito <strong>senza</strong> prefiltro (con spettro $\tilde{S}(f) = S_c(f)\Pi\!\left(\frac{f}{2f_m}\right)$, affetto da ricoprimento spettrale) ed $e = \int_{-\infty}^{+\infty} |s(t) - \tilde{s}(t)|^2\dd t$ l'energia dell'errore (<strong>quadrato</strong> della distanza euclidea!). Applicando Parseval (<a href="teoremi-10-12.html">Th. 10</a>) e spezzando l'integrale dentro e fuori da $[-f_m, f_m]$ (ricordando $\tilde{S}(f) = 0$ per $|f| &gt; f_m$):
+              $$e = \int_{-\infty}^{+\infty} |S(f) - \tilde{S}(f)|^2\dd f = \underbrace{\int_{|f| &gt; f_m} |S(f)|^2\dd f}_{\text{errore inevitabile (code)}} + \underbrace{\int_{-f_m}^{f_m} |S(f) - \tilde{S}(f)|^2\dd f}_{\text{errore di aliasing } \ge\,0}$$
+              Se prima del campionatore inseriamo un <strong>prefiltro passabasso ideale (anti-aliasing)</strong> di banda $f_m$, eliminiamo le code $|f| &gt; f_m$ prima di campionare: le repliche non si sovrappongono più, in $(-f_m, f_m)$ si ha $\tilde{S}(f) = S(f)$, e il secondo integrale si <strong>annulla</strong>! L'energia dell'errore scende a $\tilde{e} = \int_{|f| &gt; f_m} |S(f)|^2\dd f$, quindi <strong>$e \ge \tilde{e}$</strong> (strettamente maggiore appena l'aliasing è non nullo): <strong>prefiltrare conviene sempre!</strong>
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">📦 Box Rapido — §9.2 Base Ortonormale &amp; Energia Discreta</div>
+              <p style="margin-bottom:0;">
+                Le funzioni $u_n(t) = \sqrt{f_c}\,\sinc\!\big[f_c(t - n/f_c)\big]$ formano una <strong>base ortonormale</strong> del sottospazio dei segnali passabasso di banda $f_c/2$, con coordinate $\alpha_n = \frac{1}{\sqrt{f_c}}s(n/f_c)$ (Garbo Eqs. 9.2.1–9.2.6). Per Parseval discreto, se $f_c \ge 2f_m$:
+                $$E_s = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = \frac{1}{f_c}\sum_{n=-\infty}^{+\infty} \left|s\!\left(\frac{n}{f_c}\right)\right|^2 = T_c \sum_{n=-\infty}^{+\infty} |s(nT_c)|^2$$
+                In sovracampionamento ($f_c &gt; 2f_m$), filtrando con $\Pi(f/(2f_m))$ vale anche $s(t) = \frac{2f_m}{f_c}\sum_n s(n/f_c)\sinc[2f_m(t - n/f_c)]$ (Eq. 9.2.7), ma le $v_n(t) = \sqrt{2f_m}\sinc[2f_m(t - n/f_c)]$ sono <em>ridondanti</em> (non ortogonali!).
+              </p>
+            </div>
+            <div class="definition-box" style="margin:0;">
+              <div class="callout-title">📦 Box Rapido — §9.5 Campionamento Passabanda (0× Orale)</div>
+              <p style="margin-bottom:0;">
+                Se $s(t)$ è reale e <strong>passabanda</strong> con spettro su $\pm[f_0 - B/2,\, f_0 + B/2]$ (larghezza di banda $B$, frequenza centrale $f_0 &gt; B/2$), invece di $f_c \ge 2f_0 + B$ si può sfruttare lo "spazio vuoto" al centro (Garbo Eqs. 9.5.6–9.5.7):
+                $$\frac{2f_0 + B}{k + 1} \le f_c \le \frac{2f_0 - B}{k}, \qquad k \in \left\{0, 1, \dots, \left\lfloor \frac{f_0}{B} - \frac{1}{2} \right\rfloor\right\}$$
+                <em>Esempio Garbo 9.2 ($f_0 = 10\text{ kHz}, B = 1\text{ kHz}$):</em> $k_{\max} = \lfloor 9.5 \rfloor = 9 \implies$ si scende fino a $I_9 = [2.1;\, 19/9] = [2.100;\, 2.111]\text{ kHz}$ (tolleranza strettissima $\pm 0.264\%$!) invece di $21\text{ kHz}$!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LABORATORIO INTERATTIVO 3-IN-1: CAMPIONAMENTO, APERTURA & CRITICO
+             ================================================================ -->
+        <section id="sec-lab">
+          <h2><span class="sec-num">Lab</span> 🎛️ Laboratorio Interattivo 3-in-1 — Ideale vs Naturale vs Istantaneo, Apertura &amp; Caso Critico</h2>
+          <p>
+            Tocca con mano tutto il Modulo 7: (1) confronta in tempo reale <strong>Ideale, Naturale (Th. 23) e Istantaneo (Th. 24)</strong> nel tempo e in frequenza al variare di $f_c/f_m$ (scatenando l'aliasing in rosso!) e di $T/T_c$; (2) ispeziona l'<strong>effetto apertura</strong> $\frac{T}{T_c}\sinc(fT)$ e il filtro <strong>equalizzatore</strong> $|H_{\text{eq}}(f)|$; (3) testa il <strong>caso critico $f_c = 2f_0$</strong> su $\cos(2\pi f_0 t + \phi)$!
+          </p>
+
+          <div id="lab-mod7" class="lab-card">
+            <div class="lab-head">
+              <div>
+                <div class="lab-title" id="lab7Title">Modalità 1 — Tempo &amp; Spettro: Ideale vs Naturale (Th. 23) vs Istantaneo (Th. 24)</div>
+                <div class="lab-sub" id="lab7Sub">Guarda il tetto degli impulsi sopra e le repliche spettrali sotto: nel Naturale il triangolo centrale resta dritto; nell'Istantaneo viene deformato da sinc(fT)!</div>
+              </div>
+              <span class="badge badge-lab">Interattivo Live</span>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-presets" style="width:100%;">
+                <button class="lab-preset-btn is-active" type="button" data-mode="samp">📡 1. Ideale / Naturale / Istantaneo</button>
+                <button class="lab-preset-btn" type="button" data-mode="ap">🎚️ 2. Effetto Apertura &amp; Equalizzatore</button>
+                <button class="lab-preset-btn" type="button" data-mode="crit">⚡ 3. Caso Critico f_c = 2f_0 (cos vs sin)</button>
+              </div>
+
+              <!-- Controlli Mode 1 -->
+              <div id="m7SampCtrl" style="display:flex;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-stype="ideal">Ideale (Th. 22)</button>
+                  <button class="lab-preset-btn" type="button" data-stype="nat">Naturale (Th. 23)</button>
+                  <button class="lab-preset-btn is-active" type="button" data-stype="inst">Istantaneo (Th. 24 🔥)</button>
+                </div>
+                <div class="control-group" style="flex:1;min-width:170px;">
+                  <label for="m7Ratio">Rapporto $f_c / f_m$: <strong id="m7RatioOut">2.60</strong> <small>(Nyquist = 2.0)</small></label>
+                  <input id="m7Ratio" type="range" min="1.2" max="4.0" step="0.05" value="2.6">
+                </div>
+                <div class="control-group" style="flex:1;min-width:170px;">
+                  <label for="m7Duty">Duty cycle $T / T_c$: <strong id="m7DutyOut">0.55</strong></label>
+                  <input id="m7Duty" type="range" min="0.08" max="1.0" step="0.02" value="0.55">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-fr="1.4">Aliasing (1.4)</button>
+                  <button class="lab-preset-btn" type="button" data-fr="2.0">Nyquist (2.0)</button>
+                  <button class="lab-preset-btn" type="button" data-fr="3.0">Sicuro (3.0)</button>
+                </div>
+              </div>
+
+              <!-- Controlli Mode 2 -->
+              <div id="m7ApCtrl" style="display:none;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:220px;">
+                  <label for="m7ApDuty">Durata relativa $T / T_c$: <strong id="m7ApDutyOut">0.50</strong></label>
+                  <input id="m7ApDuty" type="range" min="0.05" max="1.0" step="0.01" value="0.50">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn" type="button" data-ad="0.10">T/T_c = 0.10 (poca dist., forte att.)</button>
+                  <button class="lab-preset-btn is-active" type="button" data-ad="0.50">T/T_c = 0.50</button>
+                  <button class="lab-preset-btn" type="button" data-ad="1.00">ZOH T/T_c = 1.00</button>
+                </div>
+              </div>
+
+              <!-- Controlli Mode 3 -->
+              <div id="m7CritCtrl" style="display:none;flex-wrap:wrap;gap:0.9rem;width:100%;align-items:end;">
+                <div class="control-group" style="flex:1;min-width:220px;">
+                  <label for="m7Phi">Fase $\phi$ di $\cos(2\pi f_0 t + \phi)$: <strong id="m7PhiOut">0°</strong></label>
+                  <input id="m7Phi" type="range" min="0" max="90" step="1" value="0">
+                </div>
+                <div class="lab-presets">
+                  <button class="lab-preset-btn is-active" type="button" data-phi="0">0° · cos (OK!)</button>
+                  <button class="lab-preset-btn" type="button" data-phi="60">60° · ampiezza 0.5</button>
+                  <button class="lab-preset-btn" type="button" data-phi="90">90° · sin (TUTTI ZERI!)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="canvasMod7" aria-label="Laboratorio interattivo campionamento, apertura e caso critico"></canvas>
+            </div>
+
+            <div class="lab-readout">
+              <div class="readout-item"><span id="m7L1">Stato Aliasing</span><strong id="m7V1" style="color:#34d399;">Nessun aliasing ✓</strong></div>
+              <div class="readout-item"><span id="m7L2">Guadagno DC (f = 0)</span><strong id="m7V2" style="color:#38bdf8;">0.550</strong></div>
+              <div class="readout-item"><span id="m7L3">Distorsione a f = f_m</span><strong id="m7V3" style="color:#fbbf24;">0.928 (−0.65 dB)</strong></div>
+              <div class="readout-item"><span id="m7L4">1° zero sinc(fT)</span><strong id="m7V4" style="color:#a78bfa;">4.73 f_m (fuori ✓)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SEZIONE ESERCIZI (6 ESERCIZI VERIFICATI & ZERO SOVRAPPOSIZIONI)
+             ================================================================ -->
+        <section id="sec-esercizi">
+          <h2><span class="sec-num">Es</span> 🎯 Allenamento: 6 Esercizi Completi (Nyquist, Aliasing, Naturale, Istantaneo &amp; Interpolazione)</h2>
+          <p>
+            Nota di trasparenza: nei PDF del corso <strong>4 esercizi (1, 2, 5, 6)</strong> sono presi direttamente dalle fonti ufficiali (<strong>Mangione Es. 6.3, Slide 6.1–6.2; Garbo Es. 4.8 e 9.3; Comitini Es. 06 #5</strong> — zero sovrapposizioni coi moduli 1–6!). Poiché allo scritto non compaiono esercizi numerici su <em>naturale</em> e <em>istantaneo</em> (chiesti invece 8× all'orale!), gli <strong>esercizi 3 e 4</strong> sono <strong>adattati numericamente dalla teoria ufficiale</strong> (Garbo §9.3, <code>Teoremi teoria</code> pp. 37–41) per farti allenare concretamente anche su quelli!
+          </p>
+
+          <!-- ESERCIZIO 1 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 1 · UFFICIALE: Mangione Es. 6.3 (p. 20) + Garbo Es. 4.8 (p. 64) + Comitini Es. 06 #5</span>
+              <h3>Frequenza di Nyquist su Segnali Composti (Moduli, Prodotti, Quadrati &amp; Check Passabanda!)</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Determinare la frequenza minima di campionamento senza aliasing per:
+              <br>(a) <strong>Mangione Es. 6.3:</strong> $s_1(t) = \cos(5\pi t)\,\sinc(2t)$ (verificare anche se il campionamento passabanda §9.5 permette di scendere sotto $2f_m$!);
+              <br>(b) <strong>Garbo Es. 4.8:</strong> dato $s(t)$ passabasso di banda $[-B, B]$, trovare la frequenza di Nyquist di $s^2(t)$, di $s^n(t)$ e della somma $s_a(t) + s_b(t)$ (bande $B_1$ e $B_2$);
+              <br>(c) <strong>Comitini <code>esercizi 06</code> Es. 5:</strong> $s_3(t) = \cos\!\left(\frac{\pi}{2}t\right)\sinc^2(t)$ (calcolando anche $S_3(0)$!).
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) $s_1(t) = \cos(5\pi t)\,\sinc(2t)$:</strong>
+                    Sappiamo che $\F[\sinc(2t)] = \frac{1}{2}\Pi\!\left(\frac{f}{2}\right)$ (supporto $[-1, 1]\text{ Hz}$). Il coseno è $\cos\!\left(2\pi \cdot \frac{5}{2} t\right)$, cioè portante $f_0 = 2.5\text{ Hz}$. Per il teorema della modulazione:
+                    $$S_1(f) = \frac{1}{4}\,\Pi\!\left(\frac{f - 5/2}{2}\right) + \frac{1}{4}\,\Pi\!\left(\frac{f + 5/2}{2}\right)$$
+                    Il supporto è $[-3.5,\, -1.5] \cup [1.5,\, 3.5]\text{ Hz}$ ($f_L = 1.5\text{ Hz}$, $f_H = 3.5\text{ Hz}$, larghezza $B = 2\text{ Hz}$). Quindi $f_{\max} = 3.5\text{ Hz} \implies \mathbf{f_{c,\min} = 2f_{\max} = 7\text{ Hz}}$.
+                    <span class="step-why"><strong>Verifica passabanda (§9.5):</strong> $k_{\max} = \lfloor f_0/B - 1/2 \rfloor = \lfloor 2.5/2 - 0.5 \rfloor = \lfloor 0.75 \rfloor = 0$! (Infatti per $k = 1$ si avrebbe $\frac{2(3.5)}{2} = 3.5 \le f_c \le 2(1.5) = 3$, intervallo vuoto!) Dunque <strong>$7\text{ Hz}$ è il minimo assoluto</strong> anche in passabanda!</span>
+                  </li>
+                  <li>
+                    <strong>(b) Operazioni su segnali a banda limitata (Garbo Es. 4.8):</strong>
+                    <ul>
+                      <li><strong>Prodotto / Quadrato:</strong> $s^2(t) = s(t)\cdot s(t) \leftrightarrow (S * S)(f)$. Per il teorema sui supporti della convoluzione (<a href="teoremi-13-14.html">Modulo 5A</a>), $[-B, B] + [-B, B] = [-2B, 2B] \implies$ banda $2B \implies \mathbf{f_{c,\min} = 4B}$!</li>
+                      <li><strong>Potenza $n$-esima:</strong> iterando $n$ convoluzioni, $s^n(t)$ ha supporto in $[-nB, nB] \implies \mathbf{f_{c,\min} = 2nB}$!</li>
+                      <li><strong>Somma:</strong> $\F[s_a + s_b] = S_a + S_b$, supporto contenuto in $[-\max(B_1, B_2),\, \max(B_1, B_2)] \implies \mathbf{f_{c,\min} = 2\max(B_1, B_2)}$!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(c) $s_3(t) = \cos\!\left(\frac{\pi}{2}t\right)\sinc^2(t)$ (Comitini Es. 06 #5):</strong>
+                    Con la nostra convenzione $\F[\sinc^2(t)] = \operatorname{tri}(f) = (1 - |f|)\Pi(f/2)$ (supporto $[-1, 1]$), e $f_0 = \frac{1}{4}\text{ Hz}$:
+                    $$S_3(f) = \frac{1}{2}\operatorname{tri}\!\left(f - \frac{1}{4}\right) + \frac{1}{2}\operatorname{tri}\!\left(f + \frac{1}{4}\right)$$
+                    I due triangoli occupano $[-0.75, 1.25]$ e $[-1.25, 0.75]$: si sovrappongono attorno a $0$, con $S_3(0) = \frac{1}{2}\left(1 - \frac{1}{4}\right) + \frac{1}{2}\left(1 - \frac{1}{4}\right) = \mathbf{\frac{3}{4}}$. Supporto totale $[-5/4, 5/4]\text{ Hz}$ (passabasso!) $\implies \mathbf{f_{c,\min} = 2 \cdot \frac{5}{4} = 2.5\text{ Hz}}$!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 2 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 2 · UFFICIALE: Garbo Es. 9.3 (pp. 134–135) + Ripiegamento Coseni (ad. Es. 10.4)</span>
+              <h3>Aliasing in Azione: Oscilloscopio a Campionamento ($\alpha = 0.9$) &amp; Ripiegamento di Sinusoidi con Fase</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong>
+              (a) <strong>Garbo Es. 9.3 (Oscilloscopio a campionamento):</strong> un segnale periodico $s(t) = \sum_{n=-N}^{N} S_n e^{j2\pi n f_0 t}$ è campionato a $f_c = \alpha f_0$ con $\alpha = 0.9$ e filtrato con LPF ideale su $(-f_c/2, f_c/2)$. Trovare le frequenze apparenti $f'_n$, il massimo numero di armoniche $N$ per ottenere una replica dilatata fedele $\tilde{s}(t)$, e mostrare cosa succede all'armonica $n = 5$!
+              <br>(b) <strong>(Adattato da Garbo Es. 10.4):</strong> il segnale $x(t) = \cos(2\pi \cdot 300t) + 0.5\cos\!\left(2\pi \cdot 700t + \frac{\pi}{3}\right) + \cos(2\pi \cdot 1100t) + 2\sin(2\pi \cdot 800t)$ è campionato idealmente a $f_c = 1000\text{ Hz}$ e ricostruito con LPF ideale $[-500, 500]\text{ Hz}$ (guadagno $1$ in Garbo, $T_c$ in Mangione). Trovare l'uscita ricostruita $\tilde{x}(t)$!
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (con refusi di Garbo Es. 9.3 corretti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Formula delle frequenze apparenti $f'_n$ (correggendo Garbo pp. 134–135!):</strong>
+                    L'armonica $n f_0$ si replica in $n f_0 - k\alpha f_0$ con $k \in \Z$ (<em>non</em> $k \in \N$!). Cade in $[-f_c/2, f_c/2] = [-\frac{\alpha}{2}f_0, \frac{\alpha}{2}f_0]$ per l'unico intero $\nu_n = \left\lfloor \frac{n}{\alpha} + \frac{1}{2} \right\rfloor$, dando $f'_n = (n - \alpha\nu_n)f_0$.<br>
+                    Perché $\tilde{s}(t)$ sia una replica fedele scalata nel tempo serve $f'_n = n f'_1$ (<em>non</em> $n f'_0$!), ossia $\nu_n = n\nu_1$ (<em>non</em> $n\nu_0$!), cioè:
+                    $$|n(1 - \alpha\nu_1)| &lt; \frac{\alpha}{2} \;\Longrightarrow\; n &lt; \frac{\alpha}{2|1 - \alpha\nu_1|}$$
+                    Per $\alpha = 0.9$: $\nu_1 = \lfloor 10/9 + 0.5 \rfloor = \mathbf{1}$, quindi $n &lt; \frac{0.9}{2 \cdot 0.1} = \mathbf{4.5} \implies \mathbf{N \le 4}$!
+                    <ul>
+                      <li>$n = 1 \to +0.10 f_0$, $n = 2 \to +0.20 f_0$, $n = 3 \to +0.30 f_0$, $n = 4 \to +0.40 f_0$: si ottiene <strong>$\tilde{s}(t) = s(0.1\,t)$</strong> (rallentato esattamente <strong>10×</strong>, visibile su un oscilloscopio lento!).</li>
+                      <li><strong>Rottura a $n = 5$:</strong> $5/0.9 = 5.556 \implies \nu_5 = 6 \implies f'_5 = (5 - 5.4)f_0 = \mathbf{-0.40 f_0}$, che si sovrappone esattamente all'armonica negativa $f'_{-4} = -0.40 f_0$ (aliasing!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(b) Ripiegamento a $f_c = 1000\text{ Hz}$ (banda base $(-500, 500)\text{ Hz}$):</strong>
+                    Sottraiamo multipli interi di $1000\text{ Hz}$ per riportare ogni frequenza in $(-500, 500)\text{ Hz}$:
+                    <ul>
+                      <li>$300\text{ Hz} \in (-500, 500) \implies$ resta <strong>$\cos(2\pi \cdot 300t)$</strong>.</li>
+                      <li>$700\text{ Hz} \to 700 - 1000 = -300\text{ Hz}$: la riga $+700$ con fase $+\pi/3$ cade in $-300$, e la riga $-700$ con fase $-\pi/3$ cade in $+300$ (<strong>inversione di fase!</strong>): $0.5\cos\!\left(-2\pi \cdot 300t + \frac{\pi}{3}\right) = \mathbf{0.5\cos\!\left(2\pi \cdot 300t - \frac{\pi}{3}\right)}$.</li>
+                      <li><strong>Somma fasoriale a $300\text{ Hz}$:</strong> $1 + 0.5 e^{-j\pi/3} = 1 + 0.25 - j\frac{\sqrt{3}}{4} = 1.25 - j\frac{\sqrt{3}}{4}$. Modulo $= \sqrt{\frac{25}{16} + \frac{3}{16}} = \mathbf{\frac{\sqrt{7}}{2} \approx 1.323}$; fase $= \arctan\!\left(-\frac{\sqrt{3}}{5}\right) \approx \mathbf{-0.3335\text{ rad}}$ ($-19.11^\circ$)!</li>
+                      <li>$1100\text{ Hz} \to 1100 - 1000 = +100\text{ Hz}$ (stesso segno!) $\implies \mathbf{\cos(2\pi \cdot 100t)}$.</li>
+                      <li>$800\text{ Hz} \to 800 - 1000 = -200\text{ Hz}$: poiché $\sin$ è dispari, $2\sin(-2\pi \cdot 200t) = \mathbf{-2\sin(2\pi \cdot 200t)}$ (<strong>cambio di segno!</strong>).</li>
+                    </ul>
+                    $$\tilde{x}(t) = \cos(2\pi \cdot 100t) - 2\sin(2\pi \cdot 200t) + \frac{\sqrt{7}}{2}\cos\!\left(2\pi \cdot 300t - 0.3335\right)$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 3 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 3 · ADATTATO DALLA TEORIA UFFICIALE (Teoremi teoria pp. 37–40 · Orale Th. 23 · 2×!)</span>
+              <h3>Campionamento Naturale: Pesi delle Repliche, Replica Nulla, Filtro LPF &amp; Impulso Causale</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Un segnale passabasso $s(t)$ con banda $[-f_m, f_m]$, $f_m = 4\text{ kHz}$, viene campionato <strong>naturalmente</strong> con treno di impulsi rettangolari $p(t) = \Pi(t/T)$ di durata $T = 20\,\mu\text{s}$ a frequenza $f_c = 10\text{ kHz}$ ($T_c = 100\,\mu\text{s}$, duty cycle $d = T/T_c = 0.2$).
+              (a) Verificare l'assenza di aliasing e trovare la banda di guardia;
+              (b) scrivere $\tilde{S}_c(f)$, calcolare i pesi per $n = 0, \dots, 6$ e dire quale replica sparisce esattamente;
+              (c) progettare il filtro LPF di ricostruzione;
+              (d) ripetere con impulso <strong>causale</strong> $p(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Aliasing e banda di guardia:</strong> $2f_m = 8\text{ kHz} &lt; f_c = 10\text{ kHz} \implies$ <strong>nessun aliasing!</strong> La replica $n = 0$ finisce a $f_m = 4\text{ kHz}$, la replica $n = 1$ inizia a $f_c - f_m = 6\text{ kHz}$: banda di guardia <strong>$[4, 6]\text{ kHz}$</strong>.
+                  </li>
+                  <li>
+                    <strong>(b) Spettro $\tilde{S}_c(f)$ e pesi delle repliche (Th. 23):</strong>
+                    $$\tilde{S}_c(f) = \frac{T}{T_c}\sum_{n=-\infty}^{+\infty} \sinc\!\left(n f_c T\right) S(f - nf_c) = 0.2\sum_{n=-\infty}^{+\infty} \sinc(0.2\,n)\,S(f - 10n\text{ kHz})$$
+                    Pesi $V_{0n} = 0.2\sinc(0.2n)$ (simmetrici $V_{0,-n} = V_{0n}$):
+                    <ul>
+                      <li>$n = 0$: $\mathbf{+0.2000}$ &ensp;|&ensp; $n = 1$: $+0.1871$ &ensp;|&ensp; $n = 2$: $+0.1514$ &ensp;|&ensp; $n = 3$: $+0.1009$ &ensp;|&ensp; $n = 4$: $+0.0468$</li>
+                      <li><strong>$n = 5$: $0.2\sinc(1) = \mathbf{0}$!</strong> Le repliche centrate in $\pm 50\text{ kHz}$ (e in tutti i multipli di $5$, cioè $\pm 50k\text{ kHz}$) <strong>si annullano esattamente</strong>!</li>
+                      <li>$n = 6$: $0.2\sinc(1.2) = \mathbf{-0.0312}$ (cambio di segno: lobo negativo della $\sinc$!).</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(c) Ricostruzione:</strong> in $[-4, 4]\text{ kHz}$ si ha $\tilde{S}_c(f) = 0.2\,S(f)$ — <strong>nessuna distorsione!</strong> Serve un semplice LPF ideale $H(f) = G\,\Pi\!\left(\frac{f}{2f_t}\right)$ con $f_t \in [4, 6]\text{ kHz}$ (es. $f_t = 5\text{ kHz} = f_c/2$) e guadagno costante <strong>$G = T_c/T = 5$</strong> ($20\log_{10} 5 = +13.98\text{ dB}$).
+                  </li>
+                  <li>
+                    <strong>(d) Impulso causale $p(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$:</strong>
+                    $P(f) = T\sinc(fT)e^{-j\pi fT} \implies V_{0n} = \frac{P(nf_c)}{T_c} = 0.2\sinc(0.2n)\,e^{-j0.2\pi n}$ (rotazione di fase $-36^\circ n$ sulle repliche alte). Per <strong>$n = 0$</strong> la fase vale $0$ ($e^0 = 1$): anche col campionatore naturale causale, in banda base resta esattamente $0.2\,S(f)$, con <strong>zero distorsione di ampiezza e zero ritardo di fase</strong>!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 4 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 4 · ADATTATO DALLA TEORIA UFFICIALE (Garbo §9.3 · Orale Th. 24 · #1: 6×!)</span>
+              <h3>Campionamento Istantaneo (Flat-Top): Effetto Apertura, Equalizzatore $H_{\text{eq}}(f)$ &amp; Caso Causale</h3>
+            </div>
+            <p>
+              <strong>Testo:</strong> Con gli stessi $f_m = 4\text{ kHz}$ e $f_c = 10\text{ kHz}$ ($T_c = 100\,\mu\text{s}$), il segnale è campionato <strong>istantaneamente</strong> con $p(t) = \Pi(t/T)$ di durata $T = 50\,\mu\text{s}$ ($d = 0.5$).
+              (a) Scrivere $\tilde{S}_c(f)$ e calcolare l'attenuazione da effetto apertura $\sinc(fT)$ a $f = 0, 2, 4, 5\text{ kHz}$, confrontandola con $T = 20\,\mu\text{s}$ e con lo <em>Zero-Order Hold</em> ($T = T_c = 100\,\mu\text{s}$);
+              (b) progettare l'equalizzatore $H_{\text{eq}}(f)$ e verificare l'assenza di poli;
+              (c) cosa cambia con impulso causale $p(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$?
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Spettro &amp; tabella effetto apertura $\sinc(fT)$:</strong>
+                    Per il Th. 24: $\tilde{S}_c(f) = \frac{T}{T_c}\sinc(fT)\sum_{n=-\infty}^{+\infty} S(f - nf_c)$. In $[-4, 4]\text{ kHz}$ resta $\frac{T}{T_c}\sinc(fT)\,S(f)$ (qui $\frac{T}{T_c} = 0.5$):
+                    <ul>
+                      <li>$f = 0$: $\sinc(0) = 1.000$ ($0\text{ dB}$) per tutti e tre i valori di $T$.</li>
+                      <li>$f = 2\text{ kHz}$: $0.997$ ($-0.02\text{ dB}$) per $20\,\mu\text{s}$ &ensp;|&ensp; $0.984$ ($-0.14\text{ dB}$) per $50\,\mu\text{s}$ &ensp;|&ensp; $0.935$ ($-0.58\text{ dB}$) per ZOH.</li>
+                      <li><strong>$f = 4\text{ kHz}$ ($f_m$):</strong> $0.990$ ($-0.09\text{ dB}$) per $20\,\mu\text{s}$ &ensp;|&ensp; <strong>$0.9355$ ($-0.579\text{ dB}$)</strong> per $50\,\mu\text{s}$ &ensp;|&ensp; <strong>$0.7568$ ($-2.420\text{ dB}$)</strong> per ZOH!</li>
+                      <li>$f = 5\text{ kHz}$ ($f_c/2$): $0.984$ ($-0.14\text{ dB}$) per $20\,\mu\text{s}$ &ensp;|&ensp; $\frac{2\sqrt{2}}{\pi} = 0.9003$ ($-0.912\text{ dB}$) per $50\,\mu\text{s}$ &ensp;|&ensp; $\frac{2}{\pi} = 0.6366$ ($-3.922\text{ dB}$) per ZOH!</li>
+                    </ul>
+                    <em>(Nota il compromesso: a $20\,\mu\text{s}$ perdi solo $0.09\text{ dB}$ a $f_m$, ma il fattore globale $T/T_c = 0.2$ ti attenua di $-13.98\text{ dB}$ rispetto a $0\text{ dB}$ dello ZOH!)</em>
+                  </li>
+                  <li>
+                    <strong>(b) Equalizzatore ideale &amp; verifica assenza di poli:</strong>
+                    $$H_{\text{eq}}(f) = \frac{T_c / T}{\sinc(fT)}\,\Pi\!\left(\frac{f}{2f_t}\right), \qquad f_t \in [4, 6]\text{ kHz}$$
+                    Il primo zero di $\sinc(fT)$ è a $f = \frac{1}{T} = \mathbf{20\text{ kHz}}$ (e $10\text{ kHz}$ per ZOH), ben oltre $f_t = 5\text{ kHz}$ ($f_t T = 0.25 &lt; 1$): <strong>nessun polo!</strong>
+                    Per $T = 50\,\mu\text{s}$ ($T_c/T = 2$): $|H_{\text{eq}}(0)| = \mathbf{2.000}$ ($+6.02\text{ dB}$), $|H_{\text{eq}}(4\text{ kHz})| = \frac{2}{0.9355} = \mathbf{2.138}$ ($+6.60\text{ dB}$), $|H_{\text{eq}}(5\text{ kHz})| = \mathbf{2.221}$ ($+6.93\text{ dB}$). <em>(Per ZOH: $1.000 \to 1.321 \to \pi/2 = 1.571$.)</em>
+                  </li>
+                  <li>
+                    <strong>(c) Impulso causale $p(t) = \Pi\!\left(\frac{t - T/2}{T}\right)$:</strong>
+                    $P(f) = T\sinc(fT)e^{-j\pi fT}$ moltiplica <em>anche</em> la replica $n = 0$ per la fase lineare $\varphi(f) = -\pi fT$ (a differenza del Th. 23!), corrispondente a un <strong>ritardo di gruppo costante $T/2$</strong> ($25\,\mu\text{s}$ per $T = 50\,\mu\text{s}$, $50\,\mu\text{s}$ per ZOH; a $4\text{ kHz}$ la fase è $-36^\circ$ e $-72^\circ$). Omettendo $e^{+j\pi fT}$ dall'equalizzatore (che sarebbe un anticipo non causale!), in uscita si ottiene <strong>$s(t - T/2)$</strong>: perfettamente <strong>non distorto</strong>, solo ritardato di $T/2$!
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 5 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 5 · UFFICIALE: Mangione Slide Es. 6.2 (pp. 88–89) + Caso Critico f_c = 2f_0</span>
+              <h3>Sottocampionamento di $s(t) = 2B\sinc^2(2Bt)$ a $f_c = 2B$: Errore Con vs Senza Prefiltro + $\cos$ vs $\sin$!</h3>
+            </div>
+            <p>
+              <strong>Testo (Mangione <code>Raccolta Completa</code>, Slide Es. 6.2, pp. 88–89):</strong>
+              (a) Il segnale $s(t) = 2B\,\sinc^2(2Bt)$ viene campionato idealmente alla frequenza $f_c = 2B$ e ricostruito con LPF ideale $[-B, B]$. Calcolare l'energia dell'errore (assoluta, relativa e in dB) <strong>senza</strong> e <strong>con</strong> filtro anti-aliasing $[-B, B]$!
+              <br>(b) <strong>Caso critico $f_c = 2f_0$ (domanda flash d'orale!):</strong> cosa succede campionando $s(t) = \cos(2\pi f_0 t + \phi)$ esattamente a $f_c = 2f_0$ per $\phi = 0$, $\phi = \pi/3$ e $\phi = \pi/2$?
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a1) Spettro ed energia totale $E$:</strong>
+                    $S(f) = \operatorname{tri}\!\left(\frac{f}{2B}\right) = \left(1 - \frac{|f|}{2B}\right)\Pi\!\left(\frac{f}{4B}\right)$ ha supporto <strong>$[-2B, 2B]$</strong> ($f_m = 2B$, Nyquist $= 4B$!). Campionare a $f_c = 2B$ provoca quindi <strong>aliasing</strong>! Per Parseval:
+                    $$E = 2\int_0^{2B} \left(1 - \frac{f}{2B}\right)^2\dd f = 2 \cdot 2B \cdot \frac{1}{3} = \mathbf{\frac{4}{3}B}$$
+                  </li>
+                  <li>
+                    <strong>(a2) SENZA prefiltro anti-aliasing:</strong>
+                    Per $f \in [0, B]$, si sommano solo $S(f) = 1 - \frac{f}{2B}$ e la replica $S(f - 2B) = 1 - \frac{2B - f}{2B} = \frac{f}{2B}$: la loro somma vale identicamente <strong>$1$</strong>! (E per simmetria lo stesso vale su $[-B, 0]$.) Dunque dopo l'LPF $[-B, B]$ si ha $\tilde{S}(f) = \Pi\!\left(\frac{f}{2B}\right)$ (cioè $\tilde{s}(t) = 2B\sinc(2Bt)$: coerente con i campioni $s(n/(2B)) = 2B\sinc^2(n) = 2B\delta_{n,0}$!). Energia dell'errore (§9.4):
+                    $$e = 2\int_0^B \left(1 - \left(1 - \frac{f}{2B}\right)\right)^2\dd f + 2\int_B^{2B} \left(1 - \frac{f}{2B}\right)^2\dd f = 2\int_0^B \frac{f^2}{4B^2}\dd f + \frac{B}{6} = \frac{B}{6} + \frac{B}{6} = \mathbf{\frac{B}{3}}$$
+                    Errore relativo: $\dfrac{e}{E} = \dfrac{B/3}{4B/3} = \mathbf{\dfrac{1}{4} = 25\%} \implies 10\log_{10}(0.25) = \mathbf{-6.02\text{ dB}}$.
+                  </li>
+                  <li>
+                    <strong>(a3) CON prefiltro anti-aliasing $[-B, B]$:</strong>
+                    Le code $|f| &gt; B$ vengono tagliate prima del campionamento: $\tilde{S}(f) = S(f)$ su $[-B, B]$ (zero aliasing!), resta solo la coda fuori banda:
+                    $$\tilde{e} = 2\int_B^{2B} \left(1 - \frac{f}{2B}\right)^2\dd f = \mathbf{\frac{B}{6}}, \qquad \frac{\tilde{e}}{E} = \mathbf{\frac{1}{8} = 12.5\%} \implies 10\log_{10}(0.125) = \mathbf{-9.03\text{ dB}}$$
+                    Il prefiltro <strong>dimezza</strong> esattamente l'energia dell'errore (guadagno di <strong>$+3.01\text{ dB}$</strong>)! <em>(Vedi anche Garbo Es. 9.1 per $S(f) = e^{-|f|/f_a}$: per $f_c \gg f_a$ il guadagno tende esattamente a $3.01\text{ dB}$!)</em>
+                  </li>
+                  <li>
+                    <strong>(b) Caso critico $f_c = 2f_0$ ($T_c = \frac{1}{2f_0}$):</strong>
+                    $$s(nT_c) = \cos\!\left(2\pi f_0 \cdot \frac{n}{2f_0} + \phi\right) = \cos(\pi n + \phi) = \mathbf{(-1)^n \cos\phi}$$
+                    <ul>
+                      <li>$\phi = 0$ ($\cos(2\pi f_0 t)$): campioni $\{1, -1, 1, -1, \dots\} \implies$ ricostruito $\cos(2\pi f_0 t)$ ✓.</li>
+                      <li>$\phi = \pi/3$: campioni $\{0.5, -0.5, \dots\} \implies$ ricostruito $0.5\cos(2\pi f_0 t)$ (fase persa e ampiezza dimezzata!).</li>
+                      <li><strong>$\phi = \pi/2$ ($\sin(2\pi f_0 t)$):</strong> campioni <strong>$\{0, 0, 0, \dots\}$</strong> $\implies$ <strong>segnale completamente distrutto!</strong> Ecco perché in presenza di impulsi di Dirac in $\pm f_m$ occorre strettamente <strong>$f_c &gt; 2f_m$</strong>!</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+
+          <!-- ESERCIZIO 6 -->
+          <article class="exercise-card">
+            <div class="exercise-head">
+              <span class="exercise-num">Esercizio 6 · UFFICIALE: Mangione Slide Es. 6.1 (p. 87) + Energia Discreta §9.2</span>
+              <h3>Interpolazione di Shannon &amp; Ritardo Frazionario: Legame tra i Campioni di $s(t)$ e $s(t - t_0)$</h3>
+            </div>
+            <p>
+              <strong>Testo (Mangione <code>Raccolta Completa</code>, Slide Es. 6.1, p. 87):</strong>
+              Il segnale passabasso $s(t) \in \Ltwo$ (banda $f_m$, senza $\delta$ in $\pm f_m$) e la sua versione ritardata $s(t - t_0)$ vengono campionati idealmente alla frequenza di Nyquist $f_c = 1/T_c = 2f_m$.
+              <em>(Nel testo di Mangione il ritardo è chiamato $T$; qui scriviamo $t_0$ per non confonderlo con la durata dell'impulso di Garbo!)</em>
+              (a) Determinare la relazione tra i campioni $y_m = s(mT_c - t_0)$ e $x_n = s(nT_c)$;
+              (b) discutere i casi $t_0/T_c \in \Z$ e $t_0/T_c \notin \Z$ (con verifica su $s(t) = \sinc(t)$, $T_c = 1$, $t_0 = 0.3$);
+              (c) verificare che l'energia discreta si conserva.
+            </p>
+            <details class="solution-details">
+              <summary>Mostra svolgimento completo passo-passo (0 salti!)</summary>
+              <div class="solution-body">
+                <ol class="step-list">
+                  <li>
+                    <strong>(a) Formula di interpolazione di Shannon (Th. 22) in $t = mT_c - t_0$:</strong>
+                    Per ogni $t \in \R$, $s(t) = \sum_{n=-\infty}^{+\infty} x_n\,\sinc\!\left(\frac{t - nT_c}{T_c}\right)$. Sostituendo $t = mT_c - t_0$:
+                    $$y_m = s(mT_c - t_0) = \sum_{n=-\infty}^{+\infty} x_n\,\sinc\!\left(\frac{mT_c - t_0 - nT_c}{T_c}\right) = \mathbf{\sum_{n=-\infty}^{+\infty} x_n\,\sinc\!\left(m - n - \frac{t_0}{T_c}\right)}$$
+                    Questa è esattamente una <strong>convoluzione discreta</strong> $y_m = (x * h)[m]$ con risposta impulsiva discreta $h[k] = \sinc\!\left(k - \frac{t_0}{T_c}\right)$ ($k \in \Z$)!
+                  </li>
+                  <li>
+                    <strong>(b) Ritardo intero vs ritardo frazionario:</strong>
+                    <ul>
+                      <li><strong>Se $t_0/T_c = k_0 \in \Z$:</strong> $\sinc(m - n - k_0) = \delta_{n,\,m - k_0} \implies \mathbf{y_m = x_{m - k_0}}$ (semplice scorrimento dell'indice!).</li>
+                      <li><strong>Se $t_0/T_c \notin \Z$:</strong> filtro discreto IIR non causale di <strong>ritardo frazionario</strong> — per calcolare anche un solo $y_m$ servono, in teoria, tutti gli infiniti campioni $x_n$!</li>
+                      <li><strong>Check numerico:</strong> per $s(t) = \sinc(t)$ ($f_m = 0.5$, $f_c = 1$, $T_c = 1$), si ha $x_0 = 1$ e $x_n = 0$ per $n \neq 0$. Per $t_0 = 0.3$: $y_0 = 1 \cdot \sinc(-0.3) = \frac{\sin(0.3\pi)}{0.3\pi} \approx \mathbf{0.8584} = s(-0.3)$ ✓!</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>(c) Conservazione dell'energia discreta (Garbo §9.2):</strong>
+                    Poiché sia $s(t)$ sia $s(t - t_0)$ sono passabasso di banda $f_m = f_c/2$ e la traslazione non cambia l'energia:
+                    $$T_c \sum_{m=-\infty}^{+\infty} |y_m|^2 = \int_{-\infty}^{+\infty} |s(t - t_0)|^2\dd t = \int_{-\infty}^{+\infty} |s(t)|^2\dd t = T_c \sum_{n=-\infty}^{+\infty} |x_n|^2 = E_s \quad \checkmark$$
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             SCHEMA ORALE 30 SECONDI & SPUNTA AVANZAMENTO (TH. 22, 23, 24)
+             ================================================================ -->
+        <section id="sec-check" class="checklist-card">
+          <h2><span class="sec-num">✓</span> Schema Mentale in 30 Secondi &amp; Spunta Avanzamento Orale</h2>
+          <ul>
+            <li><strong>Teorema 22 — Nyquist–Shannon (Base):</strong> (1) $S(f) = 0$ per $|f| &gt; f_m$; definisco $S_c(f) = \sum S(f - nf_c)$ → (2) $f_c \ge 2f_m \implies S(f) = S_c(f)\Pi(f/f_c)$ → (3) Serie di Fourier $S_c(f) = \sum C_n e^{j2\pi nf/f_c}$ → (4) $C_n = \frac{1}{f_c}\int_{-f_c/2}^{f_c/2} S_c \stackrel{f_c \ge 2f_m}{=} \frac{1}{f_c}\int_{-f_c/2}^{f_c/2} S \stackrel{S=0\text{ fuori}}{=} \frac{1}{f_c}\int_{-\infty}^{+\infty} S = \frac{1}{f_c}s(-n/f_c)$ → (5) Cambio $n \to -n$ e antitrasformo (con segno $+j2\pi f(t - n/f_c)$!) $\implies s(t) = \sum s(n/f_c)\sinc[f_c(t - n/f_c)]$ $\blacksquare$.</li>
+            <li><strong>Teorema 23 — Campionamento Naturale (🔥 2×):</strong> $\tilde{s}_c(t) = s(t)\sum p(t - nT_c)$ (durata $T &lt; T_c$). Sviluppo $\tilde{v}_0(t)$ in serie di Fourier: $V_{0n} = \frac{P(nf_c)}{T_c}$ (<strong>NON</strong> $P(nf_c T)$!). $\tilde{V}_0(f) = \frac{1}{T_c}\sum P(nf_c)\delta(f - nf_c) \implies \tilde{S}_c(f) = \frac{1}{T_c}\sum P(nf_c)S(f - nf_c)$ (per $\Pi(t/T)$: $\frac{T}{T_c}\sum \sinc(nf_c T)S(f - nf_c)$). In $(-f_c/2, f_c/2)$ resta $\frac{T}{T_c}S(f)$: <strong>nessuna distorsione</strong>, basta LPF $\frac{T_c}{T}\Pi(f/f_c)$, ma non quantizzabile (solo TDM)! $\blacksquare$</li>
+            <li><strong>Teorema 24 — Campionamento Istantaneo (🔥 #1 · 6×!):</strong> $\tilde{s}_c(t) = \sum s(nT_c)p(t - nT_c)$. (1) $p(t - nT_c) = p(t) * \delta(t - nT_c)$ → (2) Estraggo $p(t)$, poi uso $s(nT_c)\delta(t - nT_c) = s(t)\delta(t - nT_c)$ ed estraggo $s(t)$ → (3) TF con Poisson: $\tilde{S}_c(f) = \frac{P(f)}{T_c}\sum S(f - nf_c)$ (per $\Pi(t/T)$: $\frac{T}{T_c}\sinc(fT)\sum S(f - nf_c)$) → (4) In $(-f_c/2, f_c/2)$: $\frac{T}{T_c}\sinc(fT)S(f)$ (<strong>distorsione / effetto apertura!</strong>) → (5) <strong>Equalizzatore</strong> $H_{\text{eq}}(f) = \frac{T_c}{T\sinc(fT)}\Pi(f/f_c)$ (zero poli perché $1/T \ge f_c &gt; f_c/2$!) → (6) Per $T \ll T_c$: poca distorsione ($\sinc \approx 1$), ma <strong>forte attenuazione</strong> ($T/T_c \ll 1$)! $\blacksquare$</li>
+            <li><strong>Aliasing &amp; Prefiltro (§9.4):</strong> $e = \int_{|f| &gt; f_m}|S|^2\dd f + \int_{-f_m}^{f_m}|S - \tilde{S}|^2\dd f \ge \tilde{e} = \int_{|f| &gt; f_m}|S|^2\dd f$: il prefiltro anti-aliasing riduce sempre l'energia dell'errore!</li>
+          </ul>
+          <p style="margin-top:0.9rem;"><strong>Spunta qui sotto (aggiorna la barra dei 30 Teoremi nella Home!):</strong></p>
+          <ul id="examThChecklist" class="checklist">
+            <li><label><input type="checkbox" data-th="22"><span><strong>Teorema 22 (Nyquist–Shannon) pronto!</strong> So dimostrare $C_n = \frac{1}{f_c}s(-n/f_c)$ spiegando $S_c \to S \to \pm\infty$ e ricavare la somma di $\sinc$!</span></label></li>
+            <li><label><input type="checkbox" data-th="23"><span><strong>Teorema 23 (Campionamento Naturale 🔥 2×) pronto!</strong> So scrivere $\frac{P(nf_c)}{T_c}$ (senza $T$ dentro!), il caso $\Pi(t/T)$, il filtro $\frac{T_c}{T}\Pi(f/f_c)$ e perché non si usa per A/D!</span></label></li>
+            <li><label><input type="checkbox" data-th="24"><span><strong>Teorema 24 (Campionamento Istantaneo 🔥 6×!) pronto da 30L!</strong> So fare i passi con $\delta$ + Poisson, l'equalizzatore $H_{\text{eq}}(f) = \frac{T_c}{T\sinc(fT)}\Pi(f/f_c)$ e il compromesso $T \ll T_c$!</span></label></li>
+          </ul>
+        </section>
+
+        <!-- Navigazione -->
+        <nav class="chapter-nav" aria-label="Navigazione moduli esame">
+          <a class="btn" href="teoremi-19-21.html">← Precedente: Modulo 6 (Passabasso Th. 21 &amp; BIBO 🔥 3×)</a>
+          <a class="btn btn-primary" href="../index.html#mod-8a">Prossimo Fascia S: Modulo 8A — Chebyshev (Th. 25 🔥 4×) &amp; Probabilità →</a>
+        </nav>
+
+        <footer class="site-footer">
+          <div><strong>Teoria dei Segnali (9 CFU)</strong> · Modalità Preparazione Esame · Modulo 7 (Campionamento: Teoremi 22, 23 e 24 + Aliasing §9.4)</div>
+          <div>Fonti: Garbo 2024 (Cap. 9 pp. libro 123–138, Es. 4.8 &amp; 9.1–9.3), Teoremi teoria (Th. 22–24 pp. 35–41, §9.4 pp. 51–52), Blocco Teoremi (pp. 3–4), Domande Orale (Ist. 6×, Nat. 2×, S_c 1×), Mangione (Sez. 6) &amp; Comitini Es. 06</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Torna in cima">↑</button>
+
+  <script>
+  (() => {
+    'use strict';
+
+    function sinc(x) { return Math.abs(x) < 1e-6 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x); }
+    function tri(x) { const a = Math.abs(x); return a < 1 ? 1 - a : 0; }
+
+    function setupCanvas(canvas, cssW, cssH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rectW = Math.max(300, Math.min(cssW, (canvas.parentElement && canvas.parentElement.clientWidth) || cssW));
+      const h = Math.round((rectW / cssW) * cssH);
+      canvas.width = Math.round(rectW * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform((rectW / cssW) * dpr, 0, 0, (h / cssH) * dpr, 0, 0);
+      return { ctx, w: cssW, h: cssH };
+    }
+
+    function initLabMod7() {
+      const root = document.getElementById('lab-mod7');
+      if (!root) return;
+      const canvas = document.getElementById('canvasMod7');
+      const titleEl = document.getElementById('lab7Title');
+      const subEl = document.getElementById('lab7Sub');
+      const modeBtns = root.querySelectorAll('[data-mode]');
+      const sampCtrl = document.getElementById('m7SampCtrl');
+      const apCtrl = document.getElementById('m7ApCtrl');
+      const critCtrl = document.getElementById('m7CritCtrl');
+
+      const stypeBtns = root.querySelectorAll('[data-stype]');
+      const ratioIn = document.getElementById('m7Ratio');
+      const ratioOut = document.getElementById('m7RatioOut');
+      const dutyIn = document.getElementById('m7Duty');
+      const dutyOut = document.getElementById('m7DutyOut');
+      const frBtns = root.querySelectorAll('[data-fr]');
+
+      const apDutyIn = document.getElementById('m7ApDuty');
+      const apDutyOut = document.getElementById('m7ApDutyOut');
+      const adBtns = root.querySelectorAll('[data-ad]');
+
+      const phiIn = document.getElementById('m7Phi');
+      const phiOut = document.getElementById('m7PhiOut');
+      const phiBtns = root.querySelectorAll('[data-phi]');
+
+      const l1 = document.getElementById('m7L1'), v1 = document.getElementById('m7V1');
+      const l2 = document.getElementById('m7L2'), v2 = document.getElementById('m7V2');
+      const l3 = document.getElementById('m7L3'), v3 = document.getElementById('m7V3');
+      const l4 = document.getElementById('m7L4'), v4 = document.getElementById('m7V4');
+
+      let mode = 'samp';
+      let stype = 'inst';
+
+      // Segnale liscio di prova nel tempo (banda ~ 1 Hz)
+      function sigT(t) {
+        return 0.58 * Math.cos(2 * Math.PI * 0.42 * t - 0.35) + 0.36 * Math.cos(2 * Math.PI * 0.88 * t + 0.55) + 0.14;
+      }
+
+      function renderSamp() {
+        const ratio = parseFloat(ratioIn.value); // f_c / f_m
+        const d = parseFloat(dutyIn.value);      // T / T_c
+        ratioOut.textContent = ratio.toFixed(2);
+        dutyOut.textContent = d.toFixed(2);
+        stypeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.stype === stype));
+
+        const alias = ratio < 2.0 - 1e-6;
+        const dcGain = stype === 'ideal' ? 1.0 : d;
+        const sincFm = stype === 'inst' ? sinc(d / ratio) : 1.0;
+        const dbFm = 20 * Math.log10(Math.max(1e-6, Math.abs(sincFm)));
+        const firstZero = stype === 'ideal' ? '∞' : (ratio / d).toFixed(2) + ' f_m';
+
+        l1.textContent = 'Stato Aliasing';
+        v1.textContent = alias ? 'ALIASING ATTIVO! ✗' : (Math.abs(ratio - 2) < 0.01 ? 'Limite Nyquist (= 2)' : 'Nessun aliasing ✓');
+        v1.style.color = alias ? '#fb7185' : '#34d399';
+
+        l2.textContent = 'Guadagno DC (f = 0)';
+        v2.textContent = stype === 'ideal' ? '1.000 (Garbo)' : `${dcGain.toFixed(3)} (${(20 * Math.log10(dcGain)).toFixed(1)} dB)`;
+        v2.style.color = '#38bdf8';
+
+        l3.textContent = 'Distorsione a f = f_m';
+        v3.textContent = stype === 'inst' ? `sinc = ${sincFm.toFixed(3)} (${dbFm.toFixed(2)} dB)` : 'NESSUNA (1.000 · 0 dB)';
+        v3.style.color = stype === 'inst' && Math.abs(dbFm) > 0.3 ? '#fbbf24' : '#34d399';
+
+        l4.textContent = '1° zero inviluppo';
+        v4.textContent = stype === 'ideal' ? 'Nessuno (piatto)' : `${firstZero} (> f_c/2 ✓)`;
+        v4.style.color = '#a78bfa';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 340);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 30;
+
+        // TOP: Dominio del tempo
+        const tMid = 92, tAmp = 54, tMax = 2.0;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+        const ty = (y) => tMid - y * tAmp;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        const tLbl = stype === 'ideal' ? 'TEMPO: s(t) e treno ideale di impulsi δ(t − nT_c)' :
+                     stype === 'nat' ? 'TEMPO: Campionamento NATURALE s(t)·Σ Π((t−nT_c)/T) — tetto CURVO!' :
+                     'TEMPO: Campionamento ISTANTANEO Σ s(nT_c)·Π((t−nT_c)/T) — tetto PIATTO (flat-top)!';
+        ctx.fillText(tLbl, padL, 20);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL - 4, tMid); ctx.lineTo(w - padR + 4, tMid); ctx.moveTo(tx(0), 30); ctx.lineTo(tx(0), 152); ctx.stroke();
+
+        // Curva continua s(t) tratteggiata
+        ctx.save(); ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 280; i++) {
+          const t = -tMax + (2 * tMax * i) / 280;
+          if (i === 0) ctx.moveTo(tx(t), ty(sigT(t))); else ctx.lineTo(tx(t), ty(sigT(t)));
+        }
+        ctx.stroke(); ctx.restore();
+
+        const Tc = 1 / ratio;
+        const Tp = d * Tc;
+        const nMax = Math.ceil(tMax / Tc) + 1;
+        for (let n = -nMax; n <= nMax; n++) {
+          const tn = n * Tc;
+          if (Math.abs(tn) > tMax + Tc * 0.5) continue;
+          const sn = sigT(tn);
+          if (stype === 'ideal') {
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(tx(tn), tMid); ctx.lineTo(tx(tn), ty(sn)); ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(tx(tn), ty(sn), 3.6, 0, Math.PI * 2); ctx.fill();
+          } else if (stype === 'inst') {
+            const x0 = Math.max(padL, tx(tn - Tp / 2));
+            const x1 = Math.min(w - padR, tx(tn + Tp / 2));
+            if (x1 <= x0) continue;
+            ctx.fillStyle = 'rgba(251,191,36,0.28)';
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.9;
+            const yTop = Math.min(tMid, ty(sn)), yH = Math.abs(ty(sn) - tMid);
+            ctx.fillRect(x0, yTop, x1 - x0, yH);
+            ctx.strokeRect(x0, yTop, x1 - x0, yH);
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath(); ctx.arc(tx(tn), ty(sn), 2.8, 0, Math.PI * 2); ctx.fill();
+          } else {
+            const a = Math.max(-tMax, tn - Tp / 2);
+            const b = Math.min(tMax, tn + Tp / 2);
+            if (b <= a) continue;
+            ctx.fillStyle = 'rgba(52,211,153,0.28)';
+            ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.9;
+            ctx.beginPath(); ctx.moveTo(tx(a), tMid);
+            for (let k = 0; k <= 16; k++) {
+              const tt = a + ((b - a) * k) / 16;
+              ctx.lineTo(tx(tt), ty(sigT(tt)));
+            }
+            ctx.lineTo(tx(b), tMid); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+        }
+
+        // BOTTOM: Dominio della frequenza (S(f) = tri(f/f_m), f_m = 1)
+        const fBase = 304, fTop = 192, fH = fBase - fTop, fMax = 5.5;
+        const fx = (f) => padL + ((f + fMax) / (2 * fMax)) * (w - padL - padR);
+        const fy = (v) => fBase - v * fH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(`FREQUENZA (f in unità di f_m): Spettro campionato (f_c = ${ratio.toFixed(2)} f_m) vs LPF [−f_c/2, +f_c/2]`, padL, 174);
+
+        // Finestra LPF verde [-f_c/2, +f_c/2]
+        ctx.fillStyle = alias ? 'rgba(248,113,113,0.08)' : 'rgba(52,211,153,0.09)';
+        ctx.fillRect(fx(-ratio / 2), fTop - 2, fx(ratio / 2) - fx(-ratio / 2), fH + 2);
+        ctx.save(); ctx.strokeStyle = alias ? '#fb7185' : '#34d399'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+        ctx.strokeRect(fx(-ratio / 2), fTop - 2, fx(ratio / 2) - fx(-ratio / 2), fH + 2); ctx.restore();
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL - 4, fBase); ctx.lineTo(w - padR + 4, fBase); ctx.moveTo(fx(0), fTop - 10); ctx.lineTo(fx(0), fBase + 6); ctx.stroke();
+
+        // Inviluppo |sinc(fT)| (normalizzato al picco DC per chiarezza, o scalato con d)
+        if (stype !== 'ideal') {
+          ctx.save(); ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 1.7; ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          for (let i = 0; i <= 320; i++) {
+            const f = -fMax + (2 * fMax * i) / 320;
+            const env = d * Math.abs(sinc((f * d) / ratio));
+            if (i === 0) ctx.moveTo(fx(f), fy(env)); else ctx.lineTo(fx(f), fy(env));
+          }
+          ctx.stroke(); ctx.restore();
+        }
+
+        // Repliche individuali (n != 0 in azzurro tenue, n = 0 evidenziata)
+        for (let n = -5; n <= 5; n++) {
+          ctx.strokeStyle = n === 0 ? 'rgba(56,189,248,0.55)' : 'rgba(148,163,184,0.32)';
+          ctx.lineWidth = n === 0 ? 1.6 : 1.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 260; i++) {
+            const f = -fMax + (2 * fMax * i) / 260;
+            const base = tri(f - n * ratio);
+            let val = base;
+            if (stype === 'nat') val = d * Math.abs(sinc(n * d)) * base;
+            if (stype === 'inst') val = d * Math.abs(sinc((f * d) / ratio)) * base;
+            if (i === 0) ctx.moveTo(fx(f), fy(val)); else ctx.lineTo(fx(f), fy(val));
+          }
+          ctx.stroke();
+        }
+
+        // Spettro totale sommato (evidenziazione rossa dove c'è aliasing)
+        const Np = 360;
+        for (let i = 0; i < Np; i++) {
+          const f0 = -fMax + (2 * fMax * i) / Np;
+          const f1 = -fMax + (2 * fMax * (i + 1)) / Np;
+          const evalSpec = (f) => {
+            let sum = 0, active = 0;
+            for (let n = -6; n <= 6; n++) {
+              const b = tri(f - n * ratio);
+              if (b > 1e-4) active++;
+              if (stype === 'ideal') sum += b;
+              else if (stype === 'nat') sum += d * sinc(n * d) * b;
+              else sum += b;
+            }
+            if (stype === 'inst') sum *= d * sinc((f * d) / ratio);
+            return { v: Math.min(1.05, Math.abs(sum)), ov: active > 1 };
+          };
+          const p0 = evalSpec(f0), p1 = evalSpec(f1);
+          const col = (p0.ov || p1.ov) ? '#fb7185' : (stype === 'inst' ? '#fbbf24' : (stype === 'nat' ? '#34d399' : '#38bdf8'));
+          ctx.strokeStyle = col; ctx.lineWidth = (p0.ov || p1.ov) ? 2.8 : 2.3;
+          ctx.beginPath(); ctx.moveTo(fx(f0), fy(p0.v)); ctx.lineTo(fx(f1), fy(p1.v)); ctx.stroke();
+        }
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', fx(0), fBase + 15);
+        ctx.fillText('−f_m', fx(-1), fBase + 15);
+        ctx.fillText('+f_m', fx(1), fBase + 15);
+        if (ratio <= fMax) {
+          ctx.fillText('−f_c', fx(-ratio), fBase + 15);
+          ctx.fillText('+f_c', fx(ratio), fBase + 15);
+        }
+        ctx.fillStyle = alias ? '#fb7185' : '#34d399';
+        ctx.fillText('f_c/2', fx(ratio / 2), fTop - 6);
+        ctx.fillText('−f_c/2', fx(-ratio / 2), fTop - 6);
+
+        ctx.font = '600 10.5px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#a78bfa';
+        if (stype !== 'ideal') ctx.fillText('-- Inviluppo (T/T_c)|sinc(fT)|', padL, h - 8);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText('— Rosso = Aliasing (sovrapposizione repliche!)', padL + 230, h - 8);
+      }
+
+      function renderAp() {
+        const d = parseFloat(apDutyIn.value);
+        apDutyOut.textContent = d.toFixed(2);
+        adBtns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.ad) - d) < 0.005));
+
+        const sHalf = sinc(0.5 * d);
+        const dbDist = 20 * Math.log10(sHalf);
+        const dbAtt = 20 * Math.log10(d);
+        const eqMax = 1 / (d * sHalf);
+
+        l1.textContent = 'Attenuazione DC (T/T_c)'; v1.textContent = `${d.toFixed(2)} (${dbAtt.toFixed(1)} dB)`; v1.style.color = '#38bdf8';
+        l2.textContent = 'sinc(fT) a f = f_c/2'; v2.textContent = `${sHalf.toFixed(4)} (${dbDist.toFixed(2)} dB)`; v2.style.color = '#fbbf24';
+        l3.textContent = 'Equalizzatore |H_eq(0)|'; v3.textContent = `${(1 / d).toFixed(2)}×`; v3.style.color = '#34d399';
+        l4.textContent = 'Equalizzatore |H_eq(f_c/2)|'; v4.textContent = `${eqMax.toFixed(2)}× (finito ✓)`; v4.style.color = '#a78bfa';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 320);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 54, padR = 36, base = 266, topY = 48, spanH = base - topY;
+        const fMax = 1.25; // f / f_c
+        const fx = (f) => padL + (f / fMax) * (w - padL - padR);
+        const fy = (v) => base - (Math.min(1.65, v) / 1.65) * spanH;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'left';
+        ctx.fillText(`EFFETTO APERTURA vs EQUALIZZATORE (normalizzati a f = 0) · Duty cycle T/T_c = ${d.toFixed(2)}`, padL, 24);
+
+        // Banda utile [0, 0.5 f_c]
+        ctx.fillStyle = 'rgba(52,211,153,0.08)';
+        ctx.fillRect(fx(0), topY, fx(0.5) - fx(0), spanH);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(fx(0.5), topY); ctx.lineTo(fx(0.5), base); ctx.stroke(); ctx.setLineDash([]);
+
+        // Assi & linea 1.0
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL - 4, base); ctx.lineTo(w - padR + 4, base); ctx.moveTo(padL, topY - 8); ctx.lineTo(padL, base + 6); ctx.stroke();
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(padL, fy(1)); ctx.lineTo(w - padR, fy(1)); ctx.stroke(); ctx.setLineDash([]);
+
+        // |sinc(fT)| normalizzata
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 300; i++) {
+          const f = (fMax * i) / 300;
+          const v = Math.abs(sinc(f * d));
+          if (i === 0) ctx.moveTo(fx(f), fy(v)); else ctx.lineTo(fx(f), fy(v));
+        }
+        ctx.stroke();
+
+        // (T/T_c)|sinc(fT)| reale (non normalizzata!)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.1; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 300; i++) {
+          const f = (fMax * i) / 300;
+          const v = d * Math.abs(sinc(f * d));
+          if (i === 0) ctx.moveTo(fx(f), fy(v)); else ctx.lineTo(fx(f), fy(v));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Equalizzatore normalizzato 1/sinc(fT) su [0, 0.5]
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const f = (0.5 * i) / 140;
+          const v = 1 / sinc(f * d);
+          if (i === 0) ctx.moveTo(fx(f), fy(v)); else ctx.lineTo(fx(f), fy(v));
+        }
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "JetBrains Mono", monospace'; ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText('0', fx(0), base + 16);
+        ctx.fillText('0.25 f_c', fx(0.25), base + 16);
+        ctx.fillStyle = '#34d399'; ctx.fillText('0.5 f_c (Nyquist)', fx(0.5), base + 16);
+        ctx.fillStyle = '#94a3b8'; ctx.fillText('1.0 f_c', fx(1.0), base + 16);
+        ctx.textAlign = 'right'; ctx.fillText('1.0', padL - 8, fy(1) + 4); ctx.fillText('1.57', padL - 8, fy(1.57) + 4);
+
+        ctx.font = '600 10.8px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('— |sinc(fT)| (distorsione)', padL, h - 10);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('-- (T/T_c)|sinc(fT)| (con attenuazione!)', padL + 195, h - 10);
+        ctx.fillStyle = '#34d399'; ctx.fillText('— 1/sinc(fT) (equalizzatore su [0, f_c/2])', padL + 470, h - 10);
+      }
+
+      function renderCrit() {
+        const deg = parseFloat(phiIn.value);
+        const phi = (deg * Math.PI) / 180;
+        phiOut.textContent = `${deg}°`;
+        phiBtns.forEach((b) => b.classList.toggle('is-active', Math.abs(parseFloat(b.dataset.phi) - deg) < 0.5));
+
+        const amp = Math.cos(phi);
+        l1.textContent = 'Campioni s(nT_c)'; v1.textContent = `(−1)ⁿ · ${amp.toFixed(3)}`; v1.style.color = '#fbbf24';
+        l2.textContent = 'Ricostruito s̃(t)'; v2.textContent = `${amp.toFixed(3)} cos(2πf₀t)`; v2.style.color = '#38bdf8';
+        l3.textContent = 'Ampiezza residua'; v3.textContent = `${(amp * 100).toFixed(1)}%`; v3.style.color = amp < 0.05 ? '#fb7185' : '#34d399';
+        l4.textContent = 'Esito a f_c = 2f_0'; v4.textContent = deg === 0 ? 'Ricostruzione OK ✓' : (deg === 90 ? 'SEGNALE PERSO! ✗' : 'Fase persa + atten.!'); v4.style.color = deg === 0 ? '#34d399' : '#fb7185';
+
+        const { ctx, w, h } = setupCanvas(canvas, 840, 290);
+        ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 30, mid = 148, sc = 92, tMax = 2.2;
+        const tx = (t) => padL + ((t + tMax) / (2 * tMax)) * (w - padL - padR);
+        const ty = (y) => mid - y * sc;
+
+        ctx.font = '800 11.5px Inter, sans-serif'; ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
+        ctx.fillText(`CASO CRITICO f_c = 2f₀ (T_c = 0.5/f₀): s(t) = cos(2πf₀t + ${deg}°) vs ricostruito s̃(t) = ${amp.toFixed(2)} cos(2πf₀t)`, padL, 24);
+
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL - 4, mid); ctx.lineTo(w - padR + 4, mid); ctx.moveTo(tx(0), 40); ctx.lineTo(tx(0), 252); ctx.stroke();
+
+        // Originale
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const t = -tMax + (2 * tMax * i) / 320;
+          const v = Math.cos(2 * Math.PI * t + phi);
+          if (i === 0) ctx.moveTo(tx(t), ty(v)); else ctx.lineTo(tx(t), ty(v));
+        }
+        ctx.stroke();
+
+        // Ricostruito
+        ctx.strokeStyle = deg === 0 ? '#34d399' : '#fb7185'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 320; i++) {
+          const t = -tMax + (2 * tMax * i) / 320;
+          const v = amp * Math.cos(2 * Math.PI * t);
+          if (i === 0) ctx.moveTo(tx(t), ty(v)); else ctx.lineTo(tx(t), ty(v));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Campioni a t = n * 0.5
+        for (let n = -4; n <= 4; n++) {
+          const tn = n * 0.5;
+          const sn = ((n % 2 === 0) ? 1 : -1) * amp;
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx(tn), mid); ctx.lineTo(tx(tn), ty(sn)); ctx.stroke();
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(tx(tn), ty(sn), 5.2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.font = '600 10.8px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— Originale cos(2πf₀t + φ)', padL, h - 10);
+        ctx.fillStyle = '#fbbf24'; ctx.fillText('● Campioni a T_c = 1/(2f₀)', padL + 215, h - 10);
+        ctx.fillStyle = deg === 0 ? '#34d399' : '#fb7185'; ctx.fillText('-- Ricostruito cos(φ)·cos(2πf₀t)', padL + 420, h - 10);
+      }
+
+      function render() {
+        if (mode === 'samp') renderSamp();
+        else if (mode === 'ap') renderAp();
+        else renderCrit();
+      }
+
+      modeBtns.forEach((b) => b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        modeBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+        sampCtrl.style.display = mode === 'samp' ? 'flex' : 'none';
+        apCtrl.style.display = mode === 'ap' ? 'flex' : 'none';
+        critCtrl.style.display = mode === 'crit' ? 'flex' : 'none';
+        if (mode === 'samp') {
+          titleEl.textContent = 'Modalità 1 — Tempo & Spettro: Ideale vs Naturale (Th. 23) vs Istantaneo (Th. 24)';
+          subEl.textContent = 'Guarda il tetto degli impulsi sopra e le repliche spettrali sotto: nel Naturale il triangolo centrale resta dritto; nell’Istantaneo viene deformato da sinc(fT)!';
+        } else if (mode === 'ap') {
+          titleEl.textContent = 'Modalità 2 — Effetto Apertura & Equalizzatore H_eq(f) (Compromesso T/T_c)';
+          subEl.textContent = 'Riduci T/T_c: la curva gialla |sinc(fT)| si appiattisce (zero distorsione), ma la curva azzurra (T/T_c)|sinc(fT)| crolla (forte attenuazione)!';
+        } else {
+          titleEl.textContent = 'Modalità 3 — Caso Critico f_c = 2f_0: cos(2πf_0 t + φ)';
+          subEl.textContent = 'Porta φ a 90° (seno): ogni singolo campione cade esattamente su uno zero della sinusoide!';
+        }
+        render();
+      }));
+
+      stypeBtns.forEach((b) => b.addEventListener('click', () => { stype = b.dataset.stype; render(); }));
+      ratioIn.addEventListener('input', render);
+      dutyIn.addEventListener('input', render);
+      frBtns.forEach((b) => b.addEventListener('click', () => { ratioIn.value = b.dataset.fr; render(); }));
+      apDutyIn.addEventListener('input', render);
+      adBtns.forEach((b) => b.addEventListener('click', () => { apDutyIn.value = b.dataset.ad; render(); }));
+      phiIn.addEventListener('input', render);
+      phiBtns.forEach((b) => b.addEventListener('click', () => { phiIn.value = b.dataset.phi; render(); }));
+
+      render();
+    }
+
+    function initChecklist() {
+      const boxes = document.querySelectorAll('#examThChecklist input[data-th]');
+      boxes.forEach((cb) => {
+        const key = 'tds_exam_th_' + cb.dataset.th;
+        try {
+          if (localStorage.getItem(key) === '1') cb.checked = true;
+          cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+        } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLabMod7();
+      initChecklist();
+    });
+  })();
+  </script>
+</body>
+</html>
